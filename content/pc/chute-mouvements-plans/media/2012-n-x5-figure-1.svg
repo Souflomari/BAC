@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 372" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un tube vertical gradué, posé sur un socle, avec l’indication « Liquide visqueux ». Un axe vertical fléché vers le bas, noté z, traverse le tube ; il porte le point O, en haut, et la bille noire de centre G, plus bas.">
+  <!--
+    Sujet 2012 N, exercice de mécanique, figure 1 — redessinée d'après le scan (p. 5). Liquide en gris (non teinté sur l'original).
+  -->
+  <rect x="218" y="24" width="110" height="290" fill="var(--figure-grid)" stroke="var(--figure-ink-soft)" stroke-width="0.9"/>
+  <path d="M328 32h-26M328 40h-14M328 48h-14M328 56h-14M328 64h-14M328 72h-26M328 80h-14M328 88h-14M328 96h-14M328 104h-14M328 112h-26M328 120h-14M328 128h-14M328 136h-14M328 144h-14M328 152h-26M328 160h-14M328 168h-14M328 176h-14M328 184h-14M328 192h-26M328 200h-14M328 208h-14M328 216h-14M328 224h-14M328 232h-26M328 240h-14M328 248h-14M328 256h-14M328 264h-14M328 272h-26M328 280h-14M328 288h-14M328 296h-14M328 304h-14" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M218 314H328L348 326H198Z" fill="var(--figure-ink)"/>
+  <path d="M272 6L272 342" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M272 350L268.4 341L275.6 341Z" fill="var(--figure-ink)"/>
+  <path d="M264 32L280 32" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="272" cy="152" r="10" fill="var(--figure-accent)"/>
+  <text x="258" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="end">O</text>
+  <text x="256" y="157" fill="var(--figure-ink)" font-size="13" text-anchor="end">G</text>
+  <text x="260" y="346" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">z</tspan></text>
+  <text x="130" y="84" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Liquide</text>
+  <text x="130" y="100" fill="var(--figure-ink)" font-size="13" text-anchor="middle">visqueux</text>
+  <path d="M150 108L234.6 200.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M240 206L231.3 201.8L236.6 196.9Z" fill="var(--figure-ink)"/>
+  <text x="272" y="366" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

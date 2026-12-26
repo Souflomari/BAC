@@ -1,0 +1,84 @@
+/* Leçon « décroissance radioactive » (V3) — compléments à
+   ../logarithme/pilote.css (habillage Grille, commun aux trois leçons).
+   Tout reste scopé sous [data-pilote="radioactivite"], et les couleurs ne viennent QUE des
+   variables posées par pilote.css (--st-*) ou de tokens.ts (--color-*). */
+
+/* contrôles du script : tenir le bouton (encre), recommencer (contour), saisir N₀ */
+.pilote[data-pilote="radioactivite"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
+.pilote[data-pilote="radioactivite"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="radioactivite"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="radioactivite"] .ctl-btn[hidden] { display: none; }
+.pilote[data-pilote="radioactivite"] .ctl-btn:disabled { opacity: .45; cursor: default; }
+.pilote[data-pilote="radioactivite"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="radioactivite"] .saut { margin-top: 4px; }
+.pilote[data-pilote="radioactivite"] .saisie { display: flex; align-items: baseline; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="radioactivite"] .saisie input { font: 1.0625rem var(--font-ui); padding: 10px 12px; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); width: min(16rem, 100%); }
+.pilote[data-pilote="radioactivite"] .saisie span { white-space: nowrap; }
+.pilote[data-pilote="radioactivite"] .saisie input { flex: 0 1 auto; min-width: 0; }
+.pilote[data-pilote="radioactivite"] .saisie input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
+.pilote[data-pilote="radioactivite"] .saisie input:disabled { color: var(--color-text-secondary); }
+.pilote[data-pilote="radioactivite"] .apres:empty { display: none; }
+.pilote[data-pilote="radioactivite"] .apres { margin-top: 14px; }
+.pilote[data-pilote="radioactivite"] .apres .small { margin: 0 0 6px; }
+
+/* un noyau écrit dans le texte : le nombre de masse au-dessus du nombre de charge, alignés à droite */
+.pilote[data-pilote="radioactivite"] .nuc { display: inline-flex; flex-direction: column; align-items: flex-end; vertical-align: 0.26em; font-size: 0.62em; line-height: 1.04; margin-right: 0.06em; font-variant-numeric: tabular-nums; }
+
+/* scène SVG : deux styles de texte en plus de ceux du noyau (même taille que t-lab, en gras ; indice du symbole) */
+.pilote[data-pilote="radioactivite"] .rd-fort { font-size: 18px; font-weight: 700; }
+.pilote[data-pilote="radioactivite"] .rd-ind { font-size: 16px; }
+/* la foule : un atome présent est plein ; il part en rouge, puis laisse sa place vide */
+.pilote[data-pilote="radioactivite"] .at { fill: var(--st-ink); stroke: var(--st-ink); stroke-width: 1.5; }
+.pilote[data-pilote="radioactivite"] .at.parti { fill: transparent; stroke: var(--st-line); animation: rd-part .7s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes rd-part { 0% { fill: var(--st-a); stroke: var(--st-a); transform: scale(1.5); } 60% { fill: var(--st-a); stroke: var(--st-a); transform: scale(.7); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pilote[data-pilote="radioactivite"] .at.parti { animation: none; } }
+.pilote[data-pilote="radioactivite"] .rd-pts { fill: none; stroke: var(--st-ink); stroke-width: 7.4; stroke-linecap: round; }
+.pilote[data-pilote="radioactivite"] .rd-pts.parti { stroke: var(--st-line); }
+.pilote[data-pilote="radioactivite"] .rd-main { stroke: var(--st-c); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 11; }
+.pilote[data-pilote="radioactivite"] .rd-autre { stroke: var(--st-dim); stroke-width: 1.6; opacity: .7; }
+/* la zone où l'on trace : le doigt dessine, la page ne défile pas */
+.pilote[data-pilote="radioactivite"] .rd-zone { fill: transparent; pointer-events: none; touch-action: none; cursor: crosshair; }
+/* la grotte, en coupe */
+.pilote[data-pilote="radioactivite"] .gr-roche { fill: var(--st-cell); stroke: var(--st-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.pilote[data-pilote="radioactivite"] .gr-vide { fill: var(--st-bg); stroke: var(--st-ink); stroke-width: 2; }
+.pilote[data-pilote="radioactivite"] .gr-c0 { fill: var(--st-ink); fill-opacity: .05; }
+.pilote[data-pilote="radioactivite"] .gr-c1 { fill: var(--st-ink); fill-opacity: .10; }
+.pilote[data-pilote="radioactivite"] .gr-c2 { fill: var(--st-ink); fill-opacity: .16; }
+.pilote[data-pilote="radioactivite"] .gr-c3 { fill: var(--st-ink); fill-opacity: .23; }
+.pilote[data-pilote="radioactivite"] .gr-pierre { fill: var(--st-dim); opacity: .5; }
+.pilote[data-pilote="radioactivite"] .gr-os { fill: var(--st-bg); stroke: var(--st-ink); stroke-width: 3; stroke-linejoin: round; }
+.pilote[data-pilote="radioactivite"] .gr-trou { fill: var(--st-ink); }
+/* en thème sombre, l'os reste clair et ses trous sombres */
+.dark .pilote[data-pilote="radioactivite"] .gr-os { fill: var(--st-ink); stroke: var(--st-ink); }
+.dark .pilote[data-pilote="radioactivite"] .gr-trou { fill: var(--st-bg); }
+.dark .pilote[data-pilote="radioactivite"] .gr-crane .gr-trait { stroke: var(--st-bg); }
+.pilote[data-pilote="radioactivite"] .gr-trait { fill: none; stroke: var(--st-ink); stroke-width: 2; stroke-linecap: round; }
+.pilote[data-pilote="radioactivite"] .gr-loupe { fill: var(--st-bg); stroke: var(--st-ink); stroke-width: 5; }
+.pilote[data-pilote="radioactivite"] .gr-pointe { fill: var(--st-cell); stroke: var(--st-ink); stroke-width: 3; stroke-linejoin: round; }
+/* où poser le doigt pour tracer */
+.pilote[data-pilote="radioactivite"] .rd-halo { transform-box: fill-box; transform-origin: center; animation: rd-halo 1.6s ease-in-out infinite; }
+@keyframes rd-halo { 50% { transform: scale(1.35); opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .pilote[data-pilote="radioactivite"] .rd-halo { animation: none; } }
+.pilote[data-pilote="radioactivite"] .retenir { margin: 6px 0 14px; padding-left: 1.1em; list-style: disc; }
+.pilote[data-pilote="radioactivite"] .retenir li { margin: 4px 0; }
+.pilote[data-pilote="radioactivite"] .gr-silex { fill: var(--st-a); stroke: var(--st-bg); stroke-width: 1.5; }
+/* tenir : un grand bouton, sous le pouce ; il se remplit tant qu'on le tient */
+.pilote[data-pilote="radioactivite"] #tenir { flex: 1 1 100%; min-height: 64px; font-size: 1.125rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pilote[data-pilote="radioactivite"] #tenir.tenu { background: var(--color-signal); border-color: var(--color-signal); }
+.pilote[data-pilote="radioactivite"] .son { min-height: 44px; padding: 8px 14px; font-weight: 500; }
+.pilote[data-pilote="radioactivite"] .son[aria-pressed="true"] { background: var(--color-text-primary); color: var(--color-surface-base); }
+.pilote[data-pilote="radioactivite"] .formes .ctl-btn { font-weight: 500; }
+/* l'atome : protons pleins, neutrons creux, électrons gris ; le rouge est réservé à ce qui part */
+.pilote[data-pilote="radioactivite"] .prot { fill: var(--st-ink); stroke: var(--st-ink); }
+.pilote[data-pilote="radioactivite"] .neut { fill: var(--st-cell); stroke: var(--st-ink); }
+.pilote[data-pilote="radioactivite"] .elec { fill: var(--st-dim); }
+.pilote[data-pilote="radioactivite"] .band { fill: var(--st-fa); }
+
+/* neuf parties dans la barre du haut : des noms courts (≤ 9 lettres), jamais tronqués ; la matière
+   (« Physique-chimie · 2ᵉ Bac ») cède sa place à la barre tant que l'écran est étroit */
+.pilote[data-pilote="radioactivite"] .beats { gap: 6px; }
+@media (max-width: 1500px) and (min-width: 900px) {
+  .pilote[data-pilote="radioactivite"] .pilote-barre { gap: 20px; }
+}
+/* un mot à fiche et la ponctuation qui le suit ne se séparent pas à la ligne */
+.pilote[data-pilote="radioactivite"] .nw { white-space: nowrap; }

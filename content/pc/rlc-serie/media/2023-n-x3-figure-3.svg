@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : circuit en une seule boucle. À gauche, le condensateur C ; en haut, une flèche de courant i vers la droite ; à droite, la bobine (b) ; en bas, un fil simple.">
+  <!--
+    Sujet 2023 N, Exercice 3, figure 3, d'après le scan (page 4).
+    Schéma de principe : seules les proportions diffèrent de l'original.
+  -->
+  <path d="M80 34L80 102.5" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M80 111.5L80 180" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M63 102.5H97M63 111.5H97" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <path d="M80 34L220 34" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M156 34L147 38L147 30z" fill="var(--figure-ink)"/>
+  <path d="M220 34L220 68" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M220 146L220 180" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M220 68a9.8 9.8 0 0 1 0 19.5a9.8 9.8 0 0 1 0 19.5a9.8 9.8 0 0 1 0 19.5a9.8 9.8 0 0 1 0 19.5" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <path d="M80 180L220 180" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <text x="150" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+  <text x="104" y="111.5" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">C</tspan></text>
+  <text x="211" y="111.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">(b)</text>
+  <text x="150" y="212" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 3</text>
+</svg>

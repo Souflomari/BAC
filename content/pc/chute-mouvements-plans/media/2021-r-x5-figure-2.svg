@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 322" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : deux graphiques côte à côte, sur quadrillage fin. À gauche, la composante v_x, en mètre par seconde, en fonction du temps t, en secondes : l’axe vertical porte les graduations 68,5 ; 69 et 69,5, l’axe horizontal 0,2 ; 0,4 ; 0,6 et 0,8 ; la courbe C₁ est une droite horizontale. À droite, la composante v_y, en mètre par seconde, en fonction du temps t, en secondes : l’axe vertical porte les graduations 6 ; 4 ; 2 ; 0 et −2, l’axe horizontal 0,2 ; 0,4 et 0,6 ; la courbe C₂ est une droite qui descend.">
+  <!--
+    Sujet 2021 R, exercice 5, figure 2 — relevée au pixel dans docs/sujets/_incoming/pc-spc-2021-r.md :
+    C₁ : v_x = 69,70 m/s, deux petits carreaux au-dessus de 69,5 ; C₂ : v_y = 6 − 10 t.
+    Cadres et quadrillages du scan (cinq petits carreaux par division) ; graduations imprimées seulement.
+  -->
+  <rect x="50" y="52" width="206" height="206" fill="var(--figure-surface)"/>
+  <path d="M58.2 52V258M66.5 52V258M74.7 52V258M83 52V258M99.4 52V258M107.7 52V258M115.9 52V258M124.2 52V258M140.6 52V258M148.9 52V258M157.1 52V258M165.4 52V258M181.8 52V258M190.1 52V258M198.3 52V258M206.6 52V258M223 52V258M231.3 52V258M239.5 52V258M247.8 52V258M50 247.7H256M50 237.4H256M50 227.1H256M50 216.8H256M50 196.2H256M50 185.9H256M50 175.6H256M50 165.3H256M50 144.7H256M50 134.4H256M50 124.1H256M50 113.8H256M50 93.2H256M50 82.9H256M50 72.6H256M50 62.3H256" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.7" opacity="0.28"/>
+  <path d="M50 52V258M91.2 52V258M132.4 52V258M173.6 52V258M214.8 52V258M256 52V258M50 258H256M50 206.5H256M50 155H256M50 103.5H256M50 52H256" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M50 52H256V258H50Z" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M50 258L268 258" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M276 258L267 261.6L267 254.4Z" fill="var(--figure-ink)"/>
+  <path d="M50 258L50 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M50 34L53.6 43L46.4 43Z" fill="var(--figure-ink)"/>
+  <text x="59" y="43" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="9.5">x</tspan><tspan dy="-3"> (m.s</tspan><tspan dy="-5" font-size="9.5">−1</tspan><tspan dy="5">)</tspan></text>
+  <text x="272" y="275" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">t</tspan> (s)</text>
+  <path d="M91.2 255L91.2 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="91.2" y="275" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,2</text>
+  <path d="M132.4 255L132.4 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="132.4" y="275" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,4</text>
+  <path d="M173.6 255L173.6 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="173.6" y="275" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,6</text>
+  <path d="M214.8 255L214.8 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="214.8" y="275" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,8</text>
+  <path d="M46 206.5L53 206.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="42" y="211" fill="var(--figure-ink)" font-size="13" text-anchor="end">68,5</text>
+  <path d="M46 155L53 155" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="42" y="159.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">69</text>
+  <path d="M46 103.5L53 103.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="42" y="108" fill="var(--figure-ink)" font-size="13" text-anchor="end">69,5</text>
+  <path d="M50.0 82.9L256.0 82.9" fill="none" stroke="var(--figure-accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="133.4" y="94.5" width="40" height="30" fill="var(--figure-surface)"/>
+  <text x="153" y="114.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="3" font-size="9.5">1</tspan></text>
+  <rect x="330" y="42" width="176" height="220" fill="var(--figure-surface)"/>
+  <path d="M338.8 42V262M347.6 42V262M356.4 42V262M365.2 42V262M382.8 42V262M391.6 42V262M400.4 42V262M409.2 42V262M426.8 42V262M435.6 42V262M444.4 42V262M453.2 42V262M470.8 42V262M479.6 42V262M488.4 42V262M497.2 42V262M330 257.6H506M330 248.8H506M330 231.2H506M330 222.4H506M330 213.6H506M330 204.8H506M330 187.2H506M330 178.4H506M330 169.6H506M330 160.8H506M330 143.2H506M330 134.4H506M330 125.6H506M330 116.8H506M330 99.2H506M330 90.4H506M330 81.6H506M330 72.8H506M330 55.2H506M330 46.4H506" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.7" opacity="0.28"/>
+  <path d="M330 42V262M374 42V262M418 42V262M462 42V262M506 42V262M330 240H506M330 196H506M330 152H506M330 108H506M330 64H506" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M330 42H506V262H330Z" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M330 196L518 196" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M526 196L517 199.6L517 192.4Z" fill="var(--figure-ink)"/>
+  <path d="M330 262L330 32" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M330 24L333.6 33L326.4 33Z" fill="var(--figure-ink)"/>
+  <text x="339" y="33" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="9.5">y</tspan><tspan dy="-3"> (m.s</tspan><tspan dy="-5" font-size="9.5">−1</tspan><tspan dy="5">)</tspan></text>
+  <text x="522" y="214" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">t</tspan> (s)</text>
+  <path d="M374 193L374 200" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="362.9" y="201" width="22.2" height="16" fill="var(--figure-surface)"/>
+  <text x="374" y="213" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,2</text>
+  <path d="M418 193L418 200" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="406.9" y="201" width="22.2" height="16" fill="var(--figure-surface)"/>
+  <text x="418" y="213" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,4</text>
+  <path d="M462 193L462 200" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="450.9" y="201" width="22.2" height="16" fill="var(--figure-surface)"/>
+  <text x="462" y="213" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,6</text>
+  <path d="M326 64L333 64" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="322" y="68.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">6</text>
+  <path d="M326 108L333 108" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="322" y="112.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <path d="M326 152L333 152" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="322" y="156.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <path d="M326 196L333 196" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="322" y="200.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M326 240L333 240" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="322" y="244.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">−2</text>
+  <rect x="422.4" y="108" width="40" height="34" fill="var(--figure-surface)"/>
+  <text x="442.4" y="130" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="3" font-size="9.5">2</tspan></text>
+  <path d="M330.0 64.0L506.0 240.0" fill="none" stroke="var(--figure-accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="280" y="312" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

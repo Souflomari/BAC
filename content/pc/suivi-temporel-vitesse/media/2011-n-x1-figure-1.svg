@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 641 448" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : courbe donnant la variation de pression, en hectopascals, en fonction du temps, en minutes. Elle part de l’origine, monte de moins en moins vite, puis reste horizontale. L’axe horizontal porte 50, 100, 150, 200 et 250 ; l’axe vertical 0, 200, 400 et 600.">
+  <!--
+    Sujet 2011 N, Chimie, Partie I, figure 1 (page 3 du sujet, alloschool course-421).
+    Courbe interpolée sur 22 points relevés au pixel jusqu'à 110 min, puis les segments de l'original. L'échelle verticale est celle du sujet, reproduite telle quelle : son palier ne correspond pas aux données de l'énoncé.
+    Cadre 300 min sur 800 hPa, petites divisions 5 min et 20 hPa.
+  -->
+  <rect x="52" y="46" width="525" height="336" fill="var(--figure-surface)"/>
+  <path d="M60.8 46v336M69.5 46v336M78.2 46v336M87 46v336M95.8 46v336M104.5 46v336M113.2 46v336M122 46v336M130.8 46v336M148.2 46v336M157 46v336M165.8 46v336M174.5 46v336M183.2 46v336M192 46v336M200.8 46v336M209.5 46v336M218.2 46v336M235.8 46v336M244.5 46v336M253.2 46v336M262 46v336M270.8 46v336M279.5 46v336M288.2 46v336M297 46v336M305.8 46v336M323.2 46v336M332 46v336M340.8 46v336M349.5 46v336M358.2 46v336M367 46v336M375.8 46v336M384.5 46v336M393.2 46v336M410.8 46v336M419.5 46v336M428.2 46v336M437 46v336M445.8 46v336M454.5 46v336M463.2 46v336M472 46v336M480.8 46v336M498.2 46v336M507 46v336M515.8 46v336M524.5 46v336M533.2 46v336M542 46v336M550.8 46v336M559.5 46v336M568.2 46v336M52 373.6h525M52 365.2h525M52 356.8h525M52 348.4h525M52 340h525M52 331.6h525M52 323.2h525M52 314.8h525M52 306.4h525M52 289.6h525M52 281.2h525M52 272.8h525M52 264.4h525M52 256h525M52 247.6h525M52 239.2h525M52 230.8h525M52 222.4h525M52 205.6h525M52 197.2h525M52 188.8h525M52 180.4h525M52 172h525M52 163.6h525M52 155.2h525M52 146.8h525M52 138.4h525M52 121.6h525M52 113.2h525M52 104.8h525M52 96.4h525M52 88h525M52 79.6h525M52 71.2h525M52 62.8h525M52 54.4h525" fill="none" stroke="var(--figure-grid)" stroke-width="0.5" opacity="0.55"/>
+  <path d="M139.5 46v336M227 46v336M314.5 46v336M402 46v336M489.5 46v336M577 46v336M52 298h525M52 214h525M52 130h525M52 46h525M52 46h525v336" fill="none" stroke="var(--figure-grid)" stroke-width="1.3"/>
+  <path d="M52 382H597M52 382V22" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M603 382l-9 -4v8zM52 16l-4 9h8z" fill="var(--figure-ink)"/>
+  <path d="M139.5 382v5M227 382v5M314.5 382v5M402 382v5M489.5 382v5M52 298h-5M52 214h-5M52 130h-5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="139.5" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">50</text>
+  <text x="227" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">100</text>
+  <text x="314.5" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">150</text>
+  <text x="402" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">200</text>
+  <text x="489.5" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">250</text>
+  <text x="44" y="386.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="44" y="302.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">200</text>
+  <text x="44" y="218.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">400</text>
+  <text x="44" y="134.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">600</text>
+  <text x="61" y="29" fill="var(--figure-ink)" font-size="13">Δ<tspan font-style="italic">P</tspan> (hPa)</text>
+  <text x="617" y="402" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (min)</text>
+  <path d="M52 382L55.1 367.6L56.2 363.5L58.2 358.3L60.1 354.1L64.3 345.8L80.9 309.6L89 292.4L93.6 283.5L108.6 256.1L119.8 234.6L126.7 221.6L138.6 201.1L146.7 188.4L159 170.4L164.8 162.7L173.7 152.3L177.9 147.8L182.1 143.6L197.1 130L205.6 123L229.9 106L244.5 96.4L297 76.2L384.5 72L577 72" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="314.5" y="440" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

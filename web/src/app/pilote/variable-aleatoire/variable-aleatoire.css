@@ -1,0 +1,30 @@
+/* Leçon « Un nombre au hasard » (variable aléatoire et loi binomiale) : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="variable-aleatoire"] ; couleurs : jetons seulement. */
+
+/* texte de scène : la taille vient de la scène (grande, elle se lit au téléphone) */
+.pilote[data-pilote="variable-aleatoire"] [data-pilote-scene] .va-f { font-weight: 600; }
+.pilote[data-pilote="variable-aleatoire"] [data-pilote-scene] .va-p { font-weight: 400; }
+.pilote[data-pilote="variable-aleatoire"] [data-pilote-scene] .va-boule { stroke: var(--st-ink); stroke-width: 2.5; }
+.pilote[data-pilote="variable-aleatoire"] [data-pilote-scene] .va-fond { fill: var(--st-bg); stroke: none; }
+.pilote[data-pilote="variable-aleatoire"] [data-pilote-scene] .va-cadre { stroke: var(--st-ink); stroke-width: 2; }
+.pilote[data-pilote="variable-aleatoire"] [data-pilote-scene] .va-cadre.hl-a { stroke: var(--st-a); stroke-width: 4; }
+
+/* une formule courte ne se coupe pas ; un lien dans une phrase se voit */
+.pilote[data-pilote="variable-aleatoire"] .va-n { white-space: nowrap; }
+.pilote[data-pilote="variable-aleatoire"] a[href="/pilote/denombrement"],
+.pilote[data-pilote="variable-aleatoire"] a[href="/pilote/conditionnelles"] { text-decoration: underline; text-underline-offset: 3px; }
+
+/* les valeurs de X à choisir : en contour, le noir plein est à « Suivant » */
+.pilote[data-pilote="variable-aleatoire"] .va-listes { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilote[data-pilote="variable-aleatoire"] .va-listes[hidden] { display: none; }
+.pilote[data-pilote="variable-aleatoire"] .va-liste.ctl-btn { flex: 1 0 auto; min-width: 84px; min-height: 44px; margin: 0; padding: 6px 12px; font: 600 1.0625rem/1.2 var(--font-ui); cursor: pointer; background: transparent; color: var(--color-text-primary); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="variable-aleatoire"] .va-liste.ctl-btn:hover:not(:disabled) { background: var(--color-surface-container-low); }
+.pilote[data-pilote="variable-aleatoire"] .va-liste.ctl-btn:disabled { opacity: .4; cursor: default; }
+.pilote[data-pilote="variable-aleatoire"] .va-liste.ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* les lignes d'un sujet */
+.pilote[data-pilote="variable-aleatoire"] .va-src { margin: 12px 0 0; font-size: 0.9375rem; color: var(--color-text-secondary); }
+.pilote[data-pilote="variable-aleatoire"] .va-cite { margin: 6px 0 10px; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="variable-aleatoire"] .va-cite p { margin: 4px 0; }
+.pilote[data-pilote="variable-aleatoire"] .va-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="variable-aleatoire"] .va-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }

@@ -1,0 +1,1796 @@
+# Annales de SVT, filière SVT. Sujet et corrigé : docs/sujets/svt/epreuve-2024-normale-filiere-svt.md.
+# L'énoncé et `corrige_officiel` sont mot pour mot ; `reasoning` et `note_maison` sont de nous.
+notion: svt/moyens-de-defense
+
+entries:
+  - id: bk-2024-n-x4
+    title: "Les anticorps contre la toxine des streptocoques"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 4
+    duration_min: 24
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière SVT, code NS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/element/145877) ; corrigé NR 32F, pages 4 et 5 sur 5
+        (https://www.alloschool.com/element/145878). Barème : 1 + 1 + 0,75 + 1,25 = 4. Coquille gardée sur le document 1 :
+        « pendant15min ». Document 4 posé aux coordonnées vectorielles du PDF ; les valeurs entre deux nombres imprimés
+        sont approchées. Souris et seringues du document 3 : dessins à notre main. Aucun détail de points n'est imprimé
+        pour 3.a ni pour 3.b.
+    intro: |-
+      Dans le cadre de l'étude de certains aspects de la réponse immunitaire spécifique, et pour comprendre l'utilisation de ces aspects par les laboratoires d'analyses médicales dans la détection d'une éventuelle infection par les bactéries chez les patients, on propose l'exploitation des données suivantes :
+
+      **Donnée 1** : Au sein de l'organisme, les bactéries streptocoques libèrent une toxine appelée la streptolysine O, qui induit la lyse des globules rouges, conduisant ainsi à la libération d'hémoglobine dans le plasma. Le système immunitaire réagit contre cette toxine par la libération des anticorps spécifiques appelés antistreptolysines O (ASLO).
+
+      Au sein d'un laboratoire d'analyses médicales, on prélève le sérum de deux sujets **A** et **B** auquel on ajoute des globules rouges normaux et de la streptolysine O. Le document 1 présente les résultats obtenus du test.
+
+      [[figure:2024-n-x4-document-1]]
+
+      **NB : La centrifugation est une technique de séparation des composants d'un mélange par rotation rapide, formant parfois des précipités.**
+
+      Le document 2 montre comment la streptolysine O induit la lyse des globules rouges (figure a) et comment les anticorps antistreptolysines O (ASLO) neutralisent cette toxine (figure b).
+
+      [[figure:2024-n-x4-document-2]]
+    note_maison: |-
+      Au laboratoire, des anticorps ASLO dans le sang disent que le corps **a rencontré** des streptocoques. Ils restent un certain temps après la guérison : l'infection peut être récente, pas forcément en cours. Au bac, réponds comme le corrigé : le sujet B est infecté.
+    questions:
+      - id: "1"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **1.** En vous basant sur les documents 1 et 2, **expliquez** les résultats du test chez le sujet A et chez le sujet B, puis **déduisez** lequel des sujets (A ou B) est infecté par les streptocoques. **(1pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          - **Sujet A** : le sérum ne contient pas les anticorps ASLO → fixation de la streptolysine O sur le récepteur membranaire du globule rouge → lyse du globule rouge → libération de l'hémoglobine → coloration rouge du liquide. **(0,25pt)**
+          - **Sujet B** : le sérum contient les anticorps ASLO → fixation des anticorps (ASLO) sur la toxine (antigène) → pas de fixation de la toxine sur le récepteur → globule rouge intact → pas de libération de l'hémoglobine → liquide incolore. **(0,25pt)**
+
+          **Déduction :**
+
+          Le sujet B : possède des anticorps antistreptolysine O (ASLO) , il est donc infecté par les streptocoques. **(0,5pt)**
+        reasoning: |-
+          Pars de ce que tu **vois**, et remonte à la cause avec le document 2.
+
+          **Sujet A : liquide rouge.** L'hémoglobine est sortie, donc les globules rouges ont éclaté. Donc la toxine s'est fixée sur leurs récepteurs (figure a). Donc rien ne l'a arrêtée : le sérum de A n'a **pas** d'anticorps ASLO.
+
+          **Sujet B : liquide incolore.** Les globules rouges sont intacts. Donc la toxine n'a pas pu se fixer : des anticorps ASLO l'ont prise avant (figure b). Le sérum de B **contient** des ASLO.
+
+          **Déduire.** On ne fabrique ces anticorps qu'après avoir rencontré la toxine des streptocoques. Le sujet infecté est donc **B**.
+
+          **Le piège :** choisir A parce que son tube est rouge et paraît « malade ». Dans ce test, on **ajoute** la toxine dans les deux tubes. Le rouge dit seulement que A n'est pas protégé.
+      - id: "2"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **Donnée 2 :** Afin de comprendre le mécanisme de la production des antistreptolysines O (ASLO), une série d'expériences a été réalisée. Des lymphocytes B et des lymphocytes T issus de souris normales ont été cultivés dans un milieu convenable, puis injectés à trois lots de souris irradiées (2, 3 et 4) de même lignée. Le document 3 présente les conditions expérimentales et les résultats obtenus. Le lot 1 est un lot témoin.
+
+          [[figure:2024-n-x4-document-3]]
+
+          **2.** En vous basant sur le document 3, **décrivez** les résultats de ces expériences, puis **déterminez** les conditions nécessaires pour la production des anticorps antistreptolysines O (ASLO). **(1pt)**
+        corrige_officiel: |-
+          **Description : (0,5pt)**
+
+          - Chez les souris du lot 1 (témoin), le liquide est incolore avec présence des globules rouges intacts.
+          - Chez les souris du lot 2 qui ont subi une injection des lymphocytes T seuls, le liquide rougi par l'hémoglobine, avec présence des globules rouges lysés.
+          - Chez les souris du lot 3 qui ont subi une injection des lymphocytes B seuls, le liquide rougi par l'hémoglobine, avec présence des globules rouges lysés.
+          - Chez les souris qui ont subi une injection combinée de LB et LT, le liquide est incolore avec présence des globules rouges intacts.
+
+          **Détermination des conditions de production des anticorps : (0,5pt)**
+
+          La production des anticorps nécessite :
+
+          - le contact avec l'antigène.
+          - la présence des LB et LT ensemble.
+        reasoning: |-
+          **Décrire** : un lot, une phrase. Dis ce que la souris a reçu, puis les deux choses qu'on voit dans le tube : la couleur du liquide et l'état des globules rouges.
+
+          | Lot | Lymphocytes présents | Liquide | Globules rouges | Anticorps ASLO ? |
+          |:-:|---|---|---|:-:|
+          | 1 | T et B (les siens) | incolore | intacts | oui |
+          | 2 | T seuls | rouge | lysés | non |
+          | 3 | B seuls | rouge | lysés | non |
+          | 4 | T et B | incolore | intacts | oui |
+
+          La dernière colonne vient de la question 1 : liquide incolore = toxine neutralisée = anticorps présents.
+
+          **Déterminer les conditions.** Compare les lots deux à deux.
+
+          - Lots 2 et 4 : sans les **B**, pas d'anticorps.
+          - Lots 3 et 4 : sans les **T**, pas d'anticorps non plus.
+
+          Il faut donc les LB **et** les LT ensemble. C'est la **coopération cellulaire**.
+
+          **L'oubli fréquent :** la première condition, le contact avec l'antigène. Toutes les souris ont reçu des streptocoques. Sans eux, il n'y aurait pas eu de réponse.
+      - id: 3-a
+        revoir: pilote/immunite-reponse
+        stem: |-
+          A la fin de cette expérience, on réalise des prélèvements réguliers du sang de la rate des souris du lot 4, et on procède à l'énumération (comptage) des lymphocytes B, des plasmocytes, et au dosage des anticorps ASLO. Le document 4 présente les résultats obtenus.
+
+          [[figure:2024-n-x4-document-4]]
+
+          **3.** En vous basant sur le document 4 et les données précédentes et vos connaissances :
+
+          **a. Etablissez** la relation entre les variations du nombre de lymphocytes B, de plasmocytes et de la concentration des anticorps ASLO. **(0,75 pt)**
+        corrige_officiel: |-
+          **Mise en relation :** En présence des lymphocytes T, les lymphocytes B se multiplient et se différencient en plasmocytes qui sécrètent des anticorps.
+        reasoning: |-
+          Lis les courbes **dans l'ordre où elles montent**. Cet ordre raconte l'histoire.
+
+          1. **Les lymphocytes B** montent les premiers, avec un maximum vers le jour 7 : ils se **multiplient**.
+          2. **Les plasmocytes** montent ensuite, à partir du jour 8 environ, pendant que les LB diminuent. Des LB se **transforment** en plasmocytes : c'est la différenciation.
+          3. **Les anticorps ASLO** montent en dernier, à partir du jour 10 environ : les plasmocytes les **sécrètent**.
+
+          À la fin, les plasmocytes diminuent, et la concentration des anticorps diminue aussi.
+
+          La phrase à écrire : en présence des LT, les LB se multiplient, puis se différencient en plasmocytes, qui sécrètent les anticorps ASLO.
+
+          **Le piège :** décrire trois courbes séparément. La question demande la **relation** : relie-les par « donc » ou « puis ».
+      - id: 3-b
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **b. Réalisez** un schéma de synthèse montrant comment les lymphocytes T et B interviennent dans la réaction immunitaire contre les bactéries streptocoques. **(1,25 pts)**.
+        corrige_officiel: |-
+          **Schéma de synthèse :**
+
+          [[figure:2024-n-x4-corrige-schema]]
+        reasoning: |-
+          Un schéma de synthèse se fait avec des **cadres** et des **flèches**. Place un événement par cadre, dans l'ordre :
+
+          1. les streptocoques sont là ;
+          2. ils sécrètent la streptolysine O : c'est l'**antigène** ;
+          3. les LT et les LB **coopèrent** (question 2) ;
+          4. les LB se différencient en **plasmocytes** (question 3.a) ;
+          5. les plasmocytes sécrètent les **anticorps** ASLO ;
+          6. l'anticorps se fixe sur l'antigène : c'est le **complexe immun**.
+
+          Termine par une flèche « neutralisation » qui revient du complexe immun vers la toxine. Elle montre à quoi sert toute la réponse.
+
+          **Pour vérifier ton schéma :** les mots LT, LB, plasmocytes, anticorps et complexe immun doivent tous y être.
+
+  # 2024, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2024-rattrapage-filiere-svt.md.
+  - id: bk-2024-r-x4
+    title: "L'effet du THC sur la réponse immunitaire contre une tumeur"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 4
+    duration_min: 24
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière SVT, code RS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/element/145879) ; corrigé RR 32F, page 4 sur 4
+        (https://www.alloschool.com/element/145880). Barème : 1 + 0,75 + 1 + 1,25 = 4. Document 2 posé aux coordonnées
+        vectorielles du PDF ; les valeurs entre deux nombres imprimés sont approchées. Souris et seringue du document 1 :
+        dessins à notre main. Coquilles gardées : « INF-γ » (document 4), « secrétées », « IFN γ. », et dans le corrigé
+        « affaiblie », « entraine », « différentiation », « la THC ». Le corrigé imprime le gamma « ɤ » : rendu « γ ».
+    intro: |-
+      Le cannabis (*Cannabis sativa*) est une plante utilisée comme drogue dont la substance active est le tétrahydrocannabinol (THC). Afin de déterminer l'effet de cette substance sur la réponse immunitaire, on propose les données suivantes :
+
+      **Donnée 1** : Des souris de même lignée sont immunisées suite à une implantation de cellules tumorales irradiées : l'irradiation rend ces cellules moins nocives mais elles restent capables de déclencher une réaction immunitaire. Quatre semaines après ce premier contact, les souris immunisées sont réparties en deux lots :
+
+      - Lot 1 (témoin) : souris non injectées par le THC.
+      - Lot 2 : souris injectées par le THC.
+
+      Les souris des deux lots sont soumises à une implantation de cellules tumorales non irradiées en nombre de 3.10⁵ cellules. On suit pour chaque lot, l'évolution de la taille de la tumeur. Le document 1 présente les résultats obtenus.
+
+      [[figure:2024-r-x4-document-1]]
+    note_maison: |-
+      Sur le document 4, « INF-γ » et « IFN-γ » désignent la même molécule : l'interféron gamma. L'écriture habituelle est IFN-γ.
+    questions:
+      - id: "1"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **1.** A partir du document 1, **décrivez** les résultats obtenus, et **proposez une hypothèse** déterminant l'effet du THC sur la réponse immunitaire. **(1pt)**
+        corrige_officiel: |-
+          **Description des résultats :**
+
+          - Chez le lot 1 (témoin) : après quelques semaines d'implantation des cellules tumorales on note une régression de la tumeur. **(0,25pt)**
+          - Chez le lot 2 : après quelques semaines d'implantation des cellules tumorales on note un développement de la tumeur. **(0,25pt)**
+
+          **Formulation d'une Hypothèse :**
+
+          Accepter toute hypothèse qui évoque la relation entre THC et la réponse immunitaire dirigée contre les cellules cancéreuses, telle que : La substance THC affaiblie la réponse immunitaire contre les cellules cancéreuses. **(0,5pt)**
+        reasoning: |-
+          **Décrire.** Suis chaque rangée de gauche à droite.
+
+          - Après 30 jours, une tumeur est visible dans les deux lots. Elle est déjà un peu plus grande dans le lot 2.
+          - Quelques semaines plus tard, elle a **régressé** dans le lot 1 (sans THC). Elle s'est **développée** dans le lot 2 (avec THC).
+
+          **Proposer une hypothèse.** Une seule chose change entre les deux lots : le THC. Chez le témoin, l'immunité fait reculer la tumeur. Avec le THC, elle n'y arrive plus. On suppose donc que le THC **affaiblit la réponse immunitaire** contre les cellules tumorales.
+
+          Ton hypothèse doit contenir trois mots : THC, réponse immunitaire, tumeur.
+
+          **Le piège :** écrire « le THC fait grossir la tumeur ». La question porte sur la **réponse immunitaire** : c'est d'elle qu'il faut parler.
+      - id: "2"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **Donnée 2 :** Le développement d'une tumeur déclenche une réaction immunitaire par l'activation et la multiplication des lymphocytes T. On suit pour chaque lot de souris (lots 1 et 2), la prolifération de lymphocytes T (exprimée par le nombre) en fonction du nombre de cellules tumorales implantées. Les résultats sont présentés dans le document 2.
+
+          [[figure:2024-r-x4-document-2]]
+
+          **2.** A partir du document 2, **comparez** les résultats obtenus entre les deux lots de souris, puis **déduisez** l'action du THC sur la prolifération des lymphocytes T. **(0,75pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          - Chez les souris des deux lots 1 et 2, la prolifération des lymphocytes T augmente avec l'augmentation du nombre des cellules tumorales implantées. **(0,25pt)**
+          - Cette augmentation est plus importante chez les souris du lot 1 par rapport aux souris du lot 2 dont l'augmentation est moins importante. **(0,25pt)**
+
+          **Déduction :**
+
+          Le THC réduit la prolifération des lymphocytes T. **(0,25pt)**
+        reasoning: |-
+          **Comparer**, c'est dire ce qui est pareil, puis ce qui est différent.
+
+          - **Pareil :** dans les deux lots, plus on implante de cellules tumorales, plus les lymphocytes T se multiplient.
+          - **Différent :** la barre du lot 2 est toujours plus basse que celle du lot 1. À la graduation 2500, on lit environ 21000 UA dans le lot 1, et environ 11000 UA dans le lot 2. (UA veut dire « unité arbitraire » : elle sert seulement à comparer.)
+
+          **Déduire.** Le lot 2 a reçu du THC, et ses lymphocytes T se multiplient moins. Le THC **réduit la prolifération** des lymphocytes T.
+
+          **Le piège :** écrire que le THC « bloque » la prolifération. Dans le lot 2, elle augmente encore : elle est **réduite**, pas supprimée.
+      - id: "3"
+        revoir: pilote/immunite-soi
+        stem: |-
+          **Donnée 3 :** Les réactions anti-tumorales font intervenir des molécules appelées cytokines, secrétées par certaines cellules immunitaires. La concentration de l'IFN-γ (type de cytokines secrétées) a été mesurée au niveau de la tumeur et au niveau de la rate chez les souris des deux lots. Les résultats de ces mesures sont présentés dans le tableau du document 3.
+
+          **Document 3 : La concentration de l'IFN-γ**
+
+          | | Au niveau de la tumeur (pg/ml/500 mg de la tumeur) | Au niveau de la rate (pg/ml/10⁶ cellules) |
+          |---|:-:|:-:|
+          | **Souris du lot 1 (témoin) non injectées par le THC** | **190** | **37,3** |
+          | **Souris du lot 2 injectées par le THC** | **73,2** | **21,1** |
+
+          **3.** En vous basant sur le document 3, **comparez** la concentration de l'IFN-γ, au niveau de la tumeur et au niveau de la rate, chez les deux lots de souris, puis **dégagez** l'effet du THC sur la sécrétion de l'IFN-γ. **(1pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          La concentration de l'IFN-γ dans la rate et dans la tumeur chez le lot 2 est faible par rapport au lot 1 (témoin) dont la concentration est plus forte. **(0,5pt)**
+
+          **Effet de la THC sur la sécrétion des IFN-γ :**
+
+          La THC entraine la diminution de la sécrétion des IFN-γ par certaines cellules immunitaires. **(0,5pt)**
+        reasoning: |-
+          **Comparer.** Prends une colonne à la fois, avec les valeurs et les unités.
+
+          - Dans la tumeur : 190 pg/ml/500 mg sans THC, contre 73,2 avec THC. C'est environ 2,6 fois moins.
+          - Dans la rate : 37,3 pg/ml/10⁶ cellules sans THC, contre 21,1 avec THC. C'est environ 1,8 fois moins.
+
+          **Dégager l'effet.** Aux deux endroits, la concentration est plus faible avec le THC. Le THC **diminue la sécrétion** de l'IFN-γ.
+
+          **Le piège :** comparer la tumeur à la rate. Les unités ne sont pas les mêmes. On compare le lot 1 au lot 2, **dans la même colonne**.
+      - id: "4"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **Donnée 4 :** Le document 4 présente un modèle explicatif de la coopération cellulaire lors d'une réponse immunitaire anti- tumorale précisant l'intervention de IFN γ.
+
+          [[figure:2024-r-x4-document-4]]
+
+          **4.** En vous aidant du document 4 et des données précédentes, **expliquez** l'effet du THC sur la réponse immunitaire anti-tumorale et **vérifiez** l'hypothèse proposée. **(1,25 pts)**
+        corrige_officiel: |-
+          **Explication :**
+
+          En présence de la THC → diminution de la sécrétion des IFN-γ par les lymphocytes T₄ → réduction de la multiplication et la différentiation de T₈ en Tc → réduction de la sécrétion des perforines et des granzymes → pas de destruction des cellules tumorales → développement de la tumeur. **(1pt)**
+
+          **Vérification de l'hypothèse :**
+
+          Accepter toute vérification logique. **(0,25pt)**
+        reasoning: |-
+          **Lis d'abord le document 4, sans THC.** Suis les flèches.
+
+          - Le lymphocyte T4 reconnaît l'antigène présenté par la CPA. Il libère de l'**IFN-γ**.
+          - L'IFN-γ se fixe sur ses récepteurs. Les T8 se multiplient et deviennent des **Tc**.
+          - Le Tc reconnaît la cellule tumorale. Il libère la **perforine** et le **granzyme**, et la cellule tumorale meurt.
+
+          **Reprends la même chaîne avec le THC.** Chaque maillon s'affaiblit :
+
+          - moins d'IFN-γ (document 3) ;
+          - donc moins de T8 qui se multiplient et deviennent des Tc (le document 2 montre moins de lymphocytes T, et les T8 en font partie) ;
+          - donc moins de perforine et de granzyme ;
+          - donc les cellules tumorales ne sont plus assez détruites ;
+          - donc la tumeur se développe (document 1).
+
+          Cette chaîne vaut 1 point. N'en saute aucun maillon.
+
+          **Vérifier.** Reviens à ton hypothèse et conclus. Par exemple : « L'hypothèse est confirmée : le THC affaiblit la réponse immunitaire contre les cellules tumorales, car il diminue la sécrétion de l'IFN-γ. »
+
+          **L'oubli fréquent :** cette dernière phrase. Elle vaut 0,25 point.
+
+  # 2022 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2022-normale-filiere-svt.md.
+  - id: bk-2022-n-x3
+    title: "Le corps face au virus de la grippe"
+    source:
+      year: 2022
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session normale, filière SVT, code NS 32F, pages 4 et 5 sur 6
+        (https://www.alloschool.com/element/138541) ; corrigé NR 32F, page 4 sur 4
+        (https://www.alloschool.com/element/138542). Barème : 1 + 0,5 + 0,75 + 0,75 = 3. L'énoncé imprime « (0, 5 pt) »,
+        avec une espace. Coquilles du corrigé gardées : « Sa quantités », « 2e jours ».
+    intro: |-
+      La grippe est une maladie infectieuse causée par le virus « *Influenza* » qui touche essentiellement les voies respiratoires supérieures. Dans le but de comprendre quelques caractéristiques des réponses immunitaires contre l'infection virale, on propose les données suivantes :
+
+      **Donnée 1 :** Le graphique du document 1 présente la quantité de virus dans le sang, la quantité des anticorps et des lymphocytes T cytotoxiques après contamination par le virus de la grippe.
+
+      [[figure:2022-n-x3-document-1]]
+    questions:
+      - id: "1"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **1.** En vous basant sur le document 1, **décrivez** les variations observées suite à la contamination par le virus de la grippe puis **déduisez** la nature de la réponse immunitaire mise en évidence contre ce virus. **(1 pt)**
+        corrige_officiel: |-
+          **Description :**
+
+          - Le virus apparait directement après la contamination. Sa quantités augmente (elle atteint 4,5 UA) puis diminue progressivement pour disparaitre au 12e jour **0.25 pt**
+          - Les lymphocytes apparaissent à partir du 2e jours. Leur quantité augmente progressivement, se stabilise ( à 5,5 UA) puis diminue progressivement après le 10e jour. **0.25 pt**
+          - Les anticorps apparaissent à partir du 5e jour. Leur quantité augmente progressivement, elle atteint la valeur de 5,5 UA, puis connait une légère diminution **0.25 pt**
+
+          **Déduction :**
+
+          La nature de la réponse immunitaire : réponse immunitaire spécifique à médiation humorale et cellulaire **0.25 pt**
+        reasoning: |-
+          **Décrire.** Trois courbes, donc trois phrases. Pour chacune : quand elle commence, son maximum, comment elle finit.
+
+          - **Virus** : part du jour 0, monte à 4,5 UA environ vers le jour 5, puis disparaît vers le jour 12.
+          - **Lymphocytes Tc** : partent après le jour 2, montent à 5,5 UA environ, restent stables jusqu'au jour 10, puis diminuent.
+          - **Anticorps** : partent vers le jour 5, montent à 5,5 UA environ après le jour 10, puis baissent un peu.
+
+          Une lecture à quelques dixièmes près est juste.
+
+          **Déduire.** Deux acteurs montent pendant que le virus recule :
+
+          - les **anticorps** : c'est la voie **humorale** ;
+          - les **lymphocytes T cytotoxiques** : c'est la voie **cellulaire**.
+
+          Pourquoi « spécifique » ? Les anticorps et les lymphocytes Tc visent un antigène précis. Il faut quelques jours pour les produire : c'est pour cela qu'ils arrivent après le virus.
+
+          La réponse est donc spécifique, à médiation humorale **et** cellulaire.
+
+          **L'oubli fréquent :** ne citer qu'une des deux voies, ou oublier le mot « spécifique ».
+      - id: "2"
+        revoir: pilote/immunite-reponse
+        points: 0.5
+        stem: |-
+          **Donnée 2 :** l'hémagglutinine est une protéine présente à la surface du virus de la grippe. Cette protéine lui permet de se fixer à un récepteur situé sur la cellule cible et ainsi de l'infecter.
+
+          Afin de déterminer l'action des anticorps anti-hémagglutinine contre l'infection par le virus de la grippe, on propose les données du document 2 :
+
+          [[figure:2022-n-x3-document-2]]
+
+          **2. En exploitant** les données du document 2, **expliquez** le mode d'action des anticorps contre le virus de la grippe. **(0, 5 pt)**
+        corrige_officiel: |-
+          Les anticorps anti-hémagglutinine se fixent sur les protéines hémagglutinine ce qui empêche les virus de reconnaitre les récepteurs de la cellule cible et empêche l'infection de cette cellule.
+        reasoning: |-
+          Pars de ce que fait le virus **sans** anticorps : son hémagglutinine se fixe au récepteur de la cellule, comme une clé dans une serrure. Puis il l'infecte.
+
+          **Avec** les anticorps :
+
+          - ils se fixent sur l'hémagglutinine : la clé est couverte ;
+          - le virus ne peut plus se fixer au récepteur ;
+          - la cellule n'est pas infectée.
+
+          On dit que le virus est **neutralisé**.
+
+          **Le piège :** écrire que l'anticorps « tue » le virus. Il le **bloque**. Et il se fixe sur le virus, pas sur la cellule : sur le document 2, les récepteurs de la cellule sont vides.
+      - id: 3-a
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **Donnée 3 :** les lymphocytes T cytotoxiques (Tc) jouent un rôle primordial dans la lutte contre les virus. Afin de comprendre ce rôle, on réalise l'expérience suivante : on cultive des cellules dermiques (de la peau) de souris saines ainsi que d'autres infectées par un virus (virus A ou virus B) dans des milieux de culture convenables, puis on les soumet à différentes conditions expérimentales.
+
+          Le tableau du document 3 présente les conditions expérimentales et les résultats obtenus.
+
+          Le document 4 montre le mode d'action des lymphocytes Tc vis-à-vis des cellules infectées.
+
+          [[figure:2022-n-x3-document-3]]
+
+          [[figure:2022-n-x3-document-4]]
+
+          **3. a.** En exploitant les résultats du document 3, **dégagez** les conditions de lyse des cellules dermiques par les Tc. **(0,75 pt)**
+        corrige_officiel: |-
+          - La cellule doit être infectée. **0.25 pt**
+          - Les LTc doivent être sensibilisées contre le virus. **0.25 pt**
+          - Les LTc doivent être sensibilisées par le même virus qui a infecté la cellule cible. **0.25 pt**
+        reasoning: |-
+          Une seule case du tableau montre une lyse : Tc d'une souris infectée par A, avec une cellule infectée par A. Compare cette case aux autres, en changeant **une seule chose** à la fois.
+
+          - **La cellule est saine** (même ligne, première colonne) : pas de lyse. Il faut donc une cellule **infectée**.
+          - **Les Tc viennent d'une souris saine** (même colonne, ligne du dessus) : pas de lyse. Il faut donc des Tc **sensibilisés**, c'est-à-dire qui ont déjà rencontré le virus.
+          - **La cellule est infectée par B** (même ligne, dernière colonne) : pas de lyse. Il faut donc le **même** virus des deux côtés.
+
+          Trois comparaisons, trois conditions, 0,25 point chacune.
+
+          Le NB dit que toutes les souris sont de même souche. Cette condition ne change jamais dans le tableau : l'expérience ne la teste pas.
+
+          **L'oubli fréquent :** fondre les deux dernières conditions en une seule. Écris-les séparément.
+      - id: 3-b
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **b.** À partir des données du document 4, **expliquez** comment les lymphocytes T cytotoxiques (Tc) interviennent dans l'élimination des cellules infectées par le virus. **(0,75 pt)**
+        corrige_officiel: |-
+          - Le récepteur T des LTc se fixe sur le complexe CMHI – antigène de la cellule infectée **0.25 pt**
+          - Libération des perforines et des granzymes **0.25 pt**
+          - Formation des pores dans la membrane de la cellule infectée et entrée du granzyme, entrainant le déclenchement de la mort de la cellule infectée (cellule cible) **0.25 pt**
+        reasoning: |-
+          Suis les flèches du document 4. Elles racontent trois étapes.
+
+          1. **Reconnaître.** Le récepteur T se fixe sur l'antigène porté par la molécule CMH I de la cellule infectée.
+          2. **Libérer.** Le lymphocyte vide ses vésicules. Il en sort de la perforine et des granzymes.
+          3. **Tuer.** La perforine forme des **pores** dans la membrane. Les granzymes entrent par ces pores et déclenchent la mort de la cellule : l'**apoptose**.
+
+          Sans la cellule, le virus ne peut plus se multiplier.
+
+          **Le piège :** échanger les deux molécules. **Per**forine **per**ce ; le granzyme entre et déclenche la mort.
+
+  # 2023, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2023-rattrapage-filiere-svt.md.
+  - id: bk-2023-r-x4
+    title: "Deux expériences historiques : Nossal, puis Morgan et Ruscetti"
+    source:
+      year: 2023
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2023 session de rattrapage, filière SVT, code RS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-sujet.pdf) ;
+        corrigé RR 32F, page 4 sur 4 (même adresse, « corrige »). Barème : 0,5 + 0,5 + 1 + 1 = 3. Documents redessinés ;
+        bactérie, animal et seringue à notre main ; les figures a et b du document 1, côte à côte sur le sujet, sont l'une sous l'autre. Coquilles gardées : « document1 », « prélevé puis ajouter »,
+        « Expliquer » ; dans le corrigé, « il y'a », « surnagent », « secrétées ».
+    intro: |-
+      Dans le cadre de l'étude de certains aspects cellulaires et moléculaires de la réponse immunitaire, on propose l'exploitation des expériences historiques suivantes :
+
+      **I. Expérience historique de Gustav Nossal 1959:**
+
+      Gustav Nossal a travaillé sur deux souches A et B de salmonelles, bactéries mobiles grâce à des flagelles (Figure a du document1). Chaque souche de salmonelle possède au niveau de ses flagelles des antigènes qui lui sont spécifiques.
+
+      L'expérience est réalisée en trois étapes :
+
+      **- Etape 1 :** Gustav Nossal a injecté des bactéries des deux souches A et B à des rats. Après quelques jours il a prélevé des plasmocytes dans les ganglions lymphatiques proches du point d'injection. (Figure b du document 1).
+
+      [[figure:2023-r-x4-document-1]]
+
+      **- Etape 2 :** Il a ensuite préparé quatre micropuits, contenant chacun un milieu de culture approprié à la survie des bactéries et des cellules immunitaires puis il a placé dans chacun des quatre micropuits un seul plasmocyte auquel il a ajouté cinq à six bactéries de la souche A. La figure a du document 2 présente les résultats obtenus après une heure.
+
+      **- Etape 3 :** Gustav introduit des bactéries de la souche B dans les micropuits « 2 » et « 4 ». La Figure b du document 2 présente les résultats obtenus.
+
+      ***NB : Aucun contact membranaire n'est établi entre le plasmocyte et les bactéries des deux souches A et B à l'intérieur des micropuits.***
+
+      [[figure:2023-r-x4-document-2]]
+    questions:
+      - id: 1-a
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **1.** En vous basant sur la figure a du document 2 :
+
+          **a. Comparez** les résultats observés puis **déduisez,** en **justifiant** votre réponse, le type de la réponse immunitaire. **(0.5pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          Contrairement aux milieux 1 et 3, les bactéries de la souche A sont immobilisées dans les deux milieux 2 et 4 **(0.25pt)**
+
+          **Déduction du type de la réponse immunitaire :**
+
+          → Réponse immunitaire à médiation humorale, car il y'a production des anticorps par les plasmocytes ( Action des plasmocytes malgré l'absence de contact avec les bactéries) **(0.25pt)**
+        reasoning: |-
+          **Comparer.** Regarde la légende : trait ondulé, bactérie mobile ; trait droit, bactérie immobile. Après une heure :
+
+          - micropuits **2 et 4** : les bactéries A sont **immobiles** ;
+          - micropuits **1 et 3** : elles sont restées **mobiles**.
+
+          **Déduire.** Lis bien le NB : le plasmocyte ne **touche pas** les bactéries. Pourtant, il les immobilise. Il agit donc à distance, par des molécules libérées dans le milieu. Un plasmocyte libère des **anticorps**.
+
+          Une réponse qui passe par des anticorps est une réponse **à médiation humorale**.
+
+          **L'oubli fréquent :** la justification. « Sans contact » est l'argument clé : une réponse à médiation cellulaire demande un contact entre les cellules.
+      - id: 1-b
+        revoir: pilote/immunite-reponse
+        points: 0.5
+        stem: |-
+          **b. Expliquer** les différences observées. **(0.5pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          Les plasmocytes dans les deux milieux 2 et 4 ont produit des anticorps contre les antigènes de la souche A (déclenchement de la réponse immunitaire) ce qui a immobilisé les bactéries, alors que les plasmocytes dans les autres milieux 1 et 3 n'ont pas produit des anticorps contre ces antigènes (pas de réponse immunitaire).
+        reasoning: |-
+          Il y a **un seul** plasmocyte par micropuits. Les quatre ne sont pas identiques : chacun fabrique **une seule sorte** d'anticorps.
+
+          - **Micropuits 2 et 4** : le plasmocyte fabrique des anticorps contre la souche A. Ils se fixent sur les antigènes des **flagelles**. Les bactéries ne peuvent plus nager.
+          - **Micropuits 1 et 3** : le plasmocyte ne fabrique pas d'anticorps contre la souche A. Rien ne se fixe : les bactéries nagent toujours.
+
+          **Pourquoi des plasmocytes différents ?** Les rats ont reçu les **deux** souches, A et B. Ceux des micropuits 1 et 3 peuvent donc viser un autre antigène.
+
+          **Le piège :** écrire que ces plasmocytes « ne marchent pas ». L'expérience montre seulement qu'ils ne visent pas la souche **A**.
+      - id: "2"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **2. Décrivez** les résultats de la figure b du document 2 et **dégagez** la caractéristique de la réponse immunitaire mise en évidence. **Justifiez** votre réponse. **(1pt)**
+        corrige_officiel: |-
+          **Description des résultats :**
+
+          Dans les milieux 2 et 4, les bactéries de la souche A sont immobiles, alors que les bactéries de la souche B restent mobiles (absence de réponse immunitaire contre les bactéries de la souche B) **(0.5pt)**
+
+          **La caractéristique de la réponse immunitaire mise en évidence :**
+
+          Les anticorps produits par les plasmocytes des milieux 2 et 4 ont reconnu les antigènes de la souche A mais n'ont pas reconnu les antigènes de la souche B → **Spécificité de la réponse immunitaire** **(0.5pt)**
+        reasoning: |-
+          **Décrire.** Regarde les micropuits 2 et 4, où l'on a ajouté la souche B (en tirets).
+
+          - Souche A : traits droits, bactéries **immobiles**.
+          - Souche B : tirets ondulés, bactéries **mobiles**.
+
+          **Dégager la caractéristique.** Les deux souches sont dans le même micropuits, avec les **mêmes anticorps**. Une seule est arrêtée. Ces anticorps reconnaissent l'antigène de A, pas celui de B. C'est la **spécificité** : un anticorps ne reconnaît que son antigène.
+
+          **Pour justifier,** reprends l'énoncé : chaque souche a, sur ses flagelles, des antigènes qui lui sont propres.
+
+          **Le piège :** croire que les anticorps sont épuisés, ou qu'il faut attendre encore. B nage toujours parce que ces anticorps ne la **reconnaissent** pas.
+
+          **L'oubli fréquent :** la description. Le mot « spécificité » ne suffit pas : décrire les résultats vaut la moitié des points.
+      - id: "3"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **II. Expérience historique de Morgan et Ruscetti (1975) :**
+
+          Afin de mettre en évidence certains facteurs qui interviennent dans la réponse immunitaire, on propose l'exploitation des résultats des travaux de Morgan et Ruscetti.
+
+          Des lymphocytes de type T₄ sont prélevés du sang d'un individu sain et activés en présence d'une substance qui joue le rôle d'antigène : PHA. Le liquide surnageant de cette culture est ensuite prélevé puis ajouter dans des cultures de lymphocytes T ou B.
+
+          Le document 3 représente les conditions et les résultats de cette expérience.
+
+          [[figure:2023-r-x4-document-3]]
+
+          **3. Décrivez** les résultats présentés sur le document 3 puis **déduisez** l'autre caractéristique de la réponse immunitaire mise en évidence par l'expérience de Morgan et Ruscetti. **(1pt)**
+        corrige_officiel: |-
+          **Description des résultats :**
+
+          - En absence du surnageant : Pas de multiplication ni des lymphocytes B, ni des lymphocytes T.
+          - En présence du surnageant : multiplication des lymphocytes B et des lymphocytes T. **(0.5pt)**
+
+          **Déduction de la deuxième caractéristique de la réponse immunitaire :**
+
+          Le liquide surnagent contient des substances chimiques : (des cytokines ou interleukines), secrétées par les lymphocytes T₄ qui activent la multiplication cellulaire LB et LT → **Coopération cellulaire**. **(0.5pt)**
+        reasoning: |-
+          **Un mot à connaître.** Le **surnageant** est le liquide au-dessus des cellules. Il ne contient pas les cellules, mais ce qu'elles ont libéré.
+
+          **Décrire.** Compare les deux cultures de T entre elles, puis les deux cultures de B. Chaque fois, une seule chose change : le surnageant.
+
+          | | Sans surnageant | Avec surnageant |
+          |---|:-:|:-:|
+          | Lymphocytes T | pas de prolifération | prolifération |
+          | Lymphocytes B | pas de prolifération | prolifération |
+
+          **Déduire.** Avance pas à pas.
+
+          - Le surnageant vient d'une culture de **T4 activés**.
+          - Il fait se multiplier les T et les B. Il contient donc des messagers chimiques, libérés par les T4 : les **interleukines** (des cytokines).
+          - Les T4 aident ainsi les autres lymphocytes. C'est la **coopération cellulaire**.
+
+          **L'oubli fréquent :** nommer les interleukines et s'arrêter. La question demande une **caractéristique** de la réponse immunitaire : écris « coopération cellulaire ».
+
+  # 2022 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2022-rattrapage-filiere-svt.md.
+  - id: bk-2022-r-x4
+    title: "Le syndrome de Di George : un déficit immunitaire"
+    source:
+      year: 2022
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session de rattrapage, filière SVT, code RS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/element/138543) ; corrigé RR 32F, page 4 sur 4
+        (https://www.alloschool.com/element/138544). Barème : 0,5 + 0,5 + 0,5 + 0,5 + 1 = 3. L'énoncé imprime « (0, 5 pt) »,
+        avec une espace. Coquilles gardées : « lymphocytes T circulant », « document 1qui », « Lot4 », « préalablement
+        activées » ; dans le corrigé, « en/ interleukines », « survenu des infections ». Document 3 : points aux
+        coordonnées vectorielles du PDF.
+    intro: |-
+      Le syndrome de **Di George** est un déficit immunitaire, provoqué par un développement anormal du thymus. Ce déficit immunitaire est caractérisé par la survenue d'infections récurrentes et sévères, bactériennes et virales. Des analyses réalisées chez certains patients souffrant de ce déficit montrent une absence complète de lymphocytes T circulant, un taux normal de lymphocytes B et une concentration faible en anticorps sériques. Afin d'expliquer la faible quantité d'anticorps malgré la présence des lymphocytes B et la survenue des infections chez les personnes atteintes de ce déficit, on présente les données suivantes :
+
+      **Donnée 1** : Des lymphocytes B et T, prélevés chez des souris normales, sont placés dans un milieu de culture puis injectés à 3 lots de souris selon les conditions expérimentales présentées dans le document 1qui présente aussi les résultats obtenus. Le lot 4 est un lot témoin.
+
+      [[figure:2022-r-x4-document-1]]
+
+      **NB :** Dans cette expérience, les GRM (globules rouges de mouton) jouent le rôle d'un antigène. L'agglutination indique le déroulement d'une réponse immunitaire.
+    questions:
+      - id: 1-a
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **1- a.** A partir des données du document 1, **montrez** que la réponse immunitaire nécessite une coopération cellulaire. **(0,5 pt)**
+        corrige_officiel: |-
+          **a.** L'apparition d'une réponse immunitaire nécessite des lymphocytes B et T (lot 3) **0,5**
+        reasoning: |-
+          L'irradiation a détruit tous les lymphocytes des lots 1, 2 et 3. Ces souris n'ont donc **que** les lymphocytes qu'on leur injecte. C'est ce qui rend l'expérience lisible.
+
+          | Lot | Lymphocytes présents | Agglutination |
+          |:-:|---|:-:|
+          | 1 | B seuls | non |
+          | 2 | T seuls | non |
+          | 3 | B **et** T | **oui** |
+          | 4 (témoin) | B et T, les siens | oui |
+
+          Les B seuls ne suffisent pas. Les T seuls non plus. Il faut les **deux** ensemble : ils **coopèrent**.
+
+          **Ce qu'on écrit :** « Dans les lots 1 et 2, avec un seul type de lymphocytes, il n'y a pas d'agglutination. Dans le lot 3, avec les B et les T, il y en a une. La réponse immunitaire demande donc une coopération entre B et T. »
+
+          **L'oubli fréquent :** citer seulement le lot 3. Seul, il ne prouve pas que les deux sont nécessaires. Ce sont les lots 1 et 2 qui le montrent.
+      - id: 1-b
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **b. Déduisez** la nature de la réponse immunitaire mise en évidence. **Justifiez** votre réponse. **(0,5 pt)**
+        corrige_officiel: |-
+          **b.** Réponse immunitaire spécifique à médiation humorale **0,25**
+
+          **Justification :** intervention des anticorps (présents dans le sérum) **0,25**
+        reasoning: |-
+          Regarde ce qu'on met dans le test : une goutte de **sérum**, pas des cellules.
+
+          - Le sérum est le liquide du sang : il n'y a pas de cellules dedans.
+          - Il colle pourtant les GRM entre eux : c'est l'**agglutination**.
+          - Ce qui colle des antigènes entre eux, ce sont les **anticorps**.
+
+          Une réponse qui agit par des anticorps est à médiation **humorale**. Elle est **spécifique** : ces anticorps visent un antigène précis, ici les GRM.
+
+          **Le piège :** répondre « à médiation cellulaire » parce qu'il y a des lymphocytes T. Ici, les T **aident** les B. Ce qui agit à la fin, ce sont les anticorps.
+      - id: "2"
+        revoir: pilote/immunite-reponse
+        points: 0.5
+        stem: |-
+          **Donnée 2 :** à partir d'un prélèvement sanguin réalisé chez un individu sain, on prépare par centrifugation un mélange enrichi en lymphocytes T. Ces cellules sont mises en culture en présence d'une substance, la PHA, qui joue le rôle d'antigène. Le sérum surnageant (sérum S) de cette culture est prélevé puis introduit dans des milieux de cultures de lymphocytes T ou B préalablement activées et qui ne se divisaient pas avant l'introduction du sérum S. Le document 2 présente les conditions expérimentales et les résultats obtenus.
+
+          [[figure:2022-r-x4-document-2]]
+
+          | | Milieu 1 | Milieu 2 | Milieu 3 | Milieu 4 |
+          |:-:|:-:|:-:|:-:|:-:|
+          | **Ajout de sérum S** | Non | Oui | Oui | Non |
+          | **Culture de :** | Lymphocytes T | Lymphocytes T | Lymphocytes B | Lymphocytes B |
+          | **Résultat** | Pas de prolifération | Prolifération cellulaire | Prolifération cellulaire | Pas de prolifération |
+
+          **Remarque :** le surnageant contient des substances appelées interleukines.
+
+          **Document 2**
+
+          **2.** A partir des données du document 2, **montrez** comment se déroule la coopération cellulaire au cours de la réponse immunitaire. **Justifiez** votre réponse. **(0, 5 pt)**
+        corrige_officiel: |-
+          - La coopération est induite par des substances contenues dans le surnageant appelées interleukines **0,25**
+          - **justification :** la prolifération cellulaire ne se déroule qu'en présence de sérum contenant des interleukines qui provient du milieu de culture des lymphocytes T **0, 25**
+        reasoning: |-
+          (« Prolifération » : les cellules se multiplient. « Surnageant » : le liquide au-dessus des cellules.)
+
+          Compare deux milieux qui ne diffèrent que par **une** chose, le sérum S.
+
+          - **Lymphocytes T** : sans sérum S (milieu 1), rien ; avec (milieu 2), ils se multiplient.
+          - **Lymphocytes B** : sans sérum S (milieu 4), rien ; avec (milieu 3), ils se multiplient.
+
+          C'est donc le sérum S qui déclenche la multiplication. Il ne contient pas les cellules, seulement ce qu'elles ont libéré : des **interleukines**. Et il vient d'une culture de lymphocytes **T**.
+
+          **Ce qu'on en déduit.** Ici, le liquide suffit, sans les cellules qui l'ont produit. Les lymphocytes T aident donc les autres lymphocytes, T et B, par un **message chimique** : les interleukines.
+
+          **L'oubli fréquent :** dire **qui** fabrique les interleukines. Sans « lymphocytes T » dans ta phrase, il n'y a pas de coopération : on ne sait pas qui aide qui.
+      - id: 3-a
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **Donnée 3 :** Pour étudier le rôle des interleukines (substances secrétées par les lymphocytes T matures) dans la différenciation des lymphocytes B en plasmocytes, on met dans des milieux de culture des lymphocytes B avec des concentrations croissantes d'interleukines. Les lymphocytes B sont préalablement activés par contact avec un antigène. Le graphique du document 3 présente les résultats obtenus.
+
+          [[figure:2022-r-x4-document-3]]
+
+          **3- a.** En vous basant sur le graphique du document 3, **montrez** la relation entre la concentration des interleukines et la différenciation des lymphocytes B. **(0,5 pt)**
+        corrige_officiel: |-
+          **L'effet de la concentration des interleukines sur la différenciation des lymphocytes B :**
+
+          - Concentration en interleukines entre 0 et 10 UI.L⁻¹ (accepter 10² UI.L⁻¹) : le nombre de plasmocytes reste constant à une valeur minimale → pas de différenciation des lymphocytes B en plasmocytes **0,25**
+          - Concentration en/ interleukines est supérieure à 10² UI/L → différenciation des lymphocytes B en plasmocytes → augmentation progressive du nombre des plasmocytes **0,25**
+        reasoning: |-
+          **Un mot d'abord.** Se différencier, c'est se spécialiser : le lymphocyte B devient un **plasmocyte**, une usine à anticorps. Compter les plasmocytes, c'est donc mesurer la différenciation.
+
+          **Lire.** Coupe la courbe en deux morceaux.
+
+          - **De 0 à 10² UI/L** : presque plate, tout en bas. Il y a environ 50 plasmocytes, puis 100, pour 10 000 lymphocytes B. Il n'y a presque pas de différenciation.
+          - **Au-delà de 10² UI/L** : elle monte fort. Elle atteint environ 700 un peu avant 10³, puis environ 1000 vers 10⁴.
+
+          **Conclure.** Quand la concentration en interleukines dépasse 10² UI/L, plus il y en a, plus les lymphocytes B se différencient en plasmocytes.
+
+          **Le piège :** l'axe du bas. Chaque trait multiplie par **10** : 10, 100, 1000, 10 000. Ce n'est pas une règle ordinaire.
+      - id: 3-b
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **b.** Sachant que les plasmocytes sont les cellules responsables de la production des anticorps, **expliquez** la survenue des infections virales et bactériennes, chez les personnes atteintes par le syndrome de Di George. **(1 pt)**
+        corrige_officiel: |-
+          Les personnes atteintes de la maladie de Di George ont un thymus anormal et non fonctionnel → pas de maturation des lymphocytes T et pas de libération des interleukines → Pas de différenciation des lymphocytes B en plasmocytes → faible concentration d'anticorps et survenu des infections virales et bactériennes.
+        reasoning: |-
+          C'est la question bilan. Tout est dans l'exercice : mets les morceaux dans l'ordre.
+
+          | Maillon | Où on le trouve |
+          |---|---|
+          | Le **thymus** est anormal | l'énoncé |
+          | Donc pas de **lymphocytes T** mûrs | l'énoncé ; le thymus est l'endroit où ils mûrissent |
+          | Donc pas d'**interleukines** | les données 2 et 3 : ce sont les T qui les libèrent |
+          | Donc les **B** ne deviennent pas des **plasmocytes** | le document 3 |
+          | Donc très peu d'**anticorps** | l'énoncé et la question |
+          | Donc des **infections** | la conclusion |
+
+          Écris cette chaîne avec des « donc », sans sauter de maillon.
+
+          **Pour les virus, tu peux ajouter :** sans lymphocytes T, il n'y a pas non plus de lymphocytes T cytotoxiques. Les cellules infectées ne sont pas détruites. Le corrigé ne le demande pas, mais c'est juste.
+
+          **Le piège :** écrire que les malades manquent de lymphocytes B. L'énoncé dit que leur taux est **normal**. Ils sont là, mais personne ne leur donne le signal.
+
+  # 2019 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2019-normale-filiere-svt.md.
+  - id: bk-2019-n-x4
+    title: "Tester un vaccin contre le VIH chez le macaque"
+    source:
+      year: 2019
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3.75
+    duration_min: 23
+    sourcing:
+      status: sourced
+      note: >-
+        2019 session normale, filière SVT, code NS 32F, pages 5, 6 et 7 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-sujet.pdf)
+        ; corrigé NR 32F, page 4 sur 4 (même adresse, « corrige »). Barème : 1,25 + 0,75 + 0,75 + 1 = 3,75. Coquilles
+        gardées : « ont reçus » (deux fois), « les macaques continue », « des LT4 sain », « granymes », « molécule
+        signale » ; dans le corrigé, « elle a diminuée », « lymphocytes LT4 infectées ». Une note du corrigé est
+        imprimée « 025 », rendue 0.25. Document 1 : tracés du PDF. Documents 2 et 3 : images, points et barres mesurés
+        au pixel.
+    intro: |-
+      L'infection par le VIH (Virus de l'immunodéficience Humaine) se fait en plusieurs étapes. La dernière étape de cette infection est le SIDA (Syndrome d'immunodéficience acquise) qui se caractérise par la déclaration de maladies opportunistes.
+
+      - La connaissance des mécanismes de la réponse immunitaire et l'étude de la réaction des individus contaminés par le VIH permettent aux scientifiques d'envisager un vaccin contre le virus du SIDA. Le document 1 montre l'évolution du nombre des lymphocytes T4 et de la charge virale suite à l'infection par le VIH.
+
+      **Remarque : La charge virale correspond à la concentration du virus dans le sang et elle est indiquée en nombre de copies d'ARN viral par millilitre de plasma.**
+
+      [[figure:2019-n-x4-document-1]]
+    questions:
+      - id: "1"
+        revoir: pilote/immunite-aides
+        stem: |-
+          **1.** En vous basant sur le document 1, **décrivez** l'évolution du nombre des lymphocytes T4 et de la charge virale, puis **déduisez** l'effet de l'infection par le VIH sur la réponse immunitaire. **(1.25pts)**
+        corrige_officiel: |-
+          **Description des résultats obtenus:**
+
+          - Le nombre des lymphocytes T₄ a diminué progressivement après l'infection par le virus VIH. Il est passé de 900 cellules/µl à environ 50 cellules/µl après 10 ans de l'infection **0.5**
+          - La charge virale a augmenté rapidement après l'infection pour atteindre son pic (entre 10⁶ et 10⁷ copies/ml de plasma) après la 6ᵉᵐᵉ semaine de l'infection. Après elle a diminuée pour se stabiliser à une valeur (entre 10³ et 10⁴ copies/ml de plasma. Après 8 ans elle a augmenté de nouveau pour atteindre une valeur supérieure à 10⁷ copies/ml de plasma **0.5**
+
+          **Déduction**
+
+          infection par VIH → ↓ LT4 → ↓ défenses immunitaires de l'organisme → organisme exposé aux maladies opportunistes. **0.25**
+        reasoning: |-
+          **D'abord, les axes.** Les lymphocytes T4 se lisent à **gauche**. La charge virale se lit à **droite**, et chaque graduation multiplie par **10**. En bas, l'axe change d'unité : des semaines, puis des années.
+
+          **Ensuite, lis phase par phase.**
+
+          | | Charge virale | Lymphocytes T4 |
+          |---|---|---|
+          | **0 à 12 semaines** | monte à un pic (entre 10⁶ et 10⁷, 6ème semaine), puis redescend | tombent d'environ 940 à 500, puis remontent un peu |
+          | **Jusqu'à 7 ou 8 ans** | reste basse, entre 10³ et 10⁴ | baissent lentement, jusqu'à 200 environ |
+          | **Après 8 ans** | remonte au-dessus de 10⁷ | chutent d'environ 200 à moins de 50 (après 10 ans) |
+
+          Le corrigé dit que les T4 baissent « progressivement ». La petite remontée du début se voit sur la courbe : tu peux la signaler.
+
+          **Ce qu'on en déduit.** Le VIH détruit les T4. Or les T4 **coordonnent** la réponse immunitaire. Sans eux, l'organisme se défend très mal : les maladies **opportunistes** s'installent.
+
+          **Le piège :** écrire que le VIH ne fait rien pendant la phase de latence. La charge virale est basse, mais les T4 baissent toujours.
+
+          **L'oubli fréquent :** des valeurs avec leur unité, pour les **deux** courbes.
+      - id: "2"
+        stem: |-
+          - La communauté scientifique s'accorde actuellement sur le fait que pour être efficace, un vaccin contre le VIH devra stimuler les réponses immunitaires spécifiques. Pour mettre au point un vaccin contre ce virus, des chercheurs ont réalisé l'étude suivante :
+
+          Pour tester le vaccin deux lots de macaques non infectés par le VIH sont utilisés :
+
+          - Les macaques du premier lot ont reçus une série de cinq injections de ce vaccin.
+          - Les macaques du deuxième lot n'ont reçus aucune injection.
+
+          Par la suite, les macaques des deux lots ont été exposés au virus.
+
+          - On évalue la proportion de lymphocytes T8 spécifiques du virus du SIDA dans le sang des macaques. Le document 2 présente les résultats de cette évaluation.
+
+          [[figure:2019-n-x4-document-2]]
+
+          **2. Comparez** l'évolution des proportions des lymphocytes T8 spécifiques au VIH entre les macaques vaccinés et les macaques non vaccinés lors des trois premières semaines, puis **déduisez** la caractéristique de la réponse immunitaire expliquant la différence observée. **(0.75 pt)**
+        corrige_officiel: |-
+          Chez les macaques vaccinés la production des LT8 est plus rapide (après une semaine de l'injection du VIH contre 2 semaines pour les non vaccinés) et plus intense (pic à 7 au lieu de 2 pour les non vaccinés) que chez les macaques non vaccinés **0.5**
+
+          **Déduction :** La caractéristique est la mémoire immunitaire. **0.25**
+        reasoning: |-
+          **Compare sur deux points : quand, et combien.**
+
+          | | Vaccinés | Non vaccinés |
+          |---|---|---|
+          | **Quand** la montée commence | après **1** semaine | après **2** semaines |
+          | **Combien**, au plus haut des 3 premières semaines | environ **6,6** | environ **1,6** |
+
+          Chez les vaccinés, la réponse est plus **rapide** et plus **forte**. (Le corrigé écrit 7 et 2 : il arrondit 6,6, et pour les non vaccinés il prend le point de la 4ème semaine.)
+
+          **Ce qu'on en déduit.** Une réponse plus rapide et plus forte, c'est la marque d'une réponse **secondaire**. L'organisme « connaît » déjà l'antigène, grâce au vaccin : il a gardé des lymphocytes **mémoire**. La caractéristique est la **mémoire immunitaire**.
+
+          **Le piège :** écrire que le vaccin contient des lymphocytes T8. Il contient l'antigène du virus, sous une forme qui ne donne pas la maladie. C'est l'organisme qui fabrique les T8.
+
+          **L'oubli fréquent :** la question s'arrête aux **trois premières semaines**. Ne décris pas toute la courbe.
+      - id: "3"
+        revoir: pilote/immunite-aides
+        stem: |-
+          - On mesure la charge virale chez les macaques des deux lots après 8 et 24 semaines de l'exposition au virus. Les résultats des mesures sont présentés dans le document 3.
+
+          [[figure:2019-n-x4-document-3]]
+
+          **3. Comparez** la charge virale chez des macaques vaccinés et des macaques non vaccinés, puis **déduisez** l'action du vaccin expérimenté sur la charge virale. **(0.75 pt)**
+        corrige_officiel: |-
+          **La comparaison des proportions de la charge virale chez les macaques:**
+
+          A la 8ᵉ semaine, de l'exposition au virus, la charge virale chez les macaques non vaccinés est presque 5 fois plus importante que chez les macaques vaccinés. **0.25**
+
+          Après 24 semaines la charge virale n'a pas beaucoup augmenté chez les macaques vaccinés alors que chez les non vaccinés elle s'est multipliée par deux **0.25**
+
+          **Déduction** : Le vaccin expérimenté inhibe la multiplication du VIH **0.25**
+        reasoning: |-
+          **Lis les quatre barres.**
+
+          | (copies par mL) | 8 semaines | 24 semaines | Évolution |
+          |---|:-:|:-:|---|
+          | Non vaccinés | environ 25 × 10⁴ | environ 53 × 10⁴ | × 2 |
+          | Vaccinés | environ 5 × 10⁴ | environ 5 × 10⁴ | presque stable |
+
+          **Compare dans les deux sens.**
+
+          - **Entre les lots** : à 8 semaines, les non vaccinés ont environ **5 fois** plus de virus. À 24 semaines, environ **10 fois** plus.
+          - **Dans le temps** : la charge **double** chez les non vaccinés. Elle ne bouge presque pas chez les vaccinés.
+
+          **Ce qu'on en déduit.** Le vaccin **freine la multiplication** du virus.
+
+          **Le piège :** écrire que le vaccin élimine le virus, ou qu'il empêche l'infection. La barre des vaccinés n'est pas à zéro : le virus est là, mais il se multiplie peu.
+
+          **L'oubli fréquent :** la phrase de déduction. Elle vaut 0,25 point.
+      - id: "4"
+        stem: |-
+          - L'étude des mécanismes de la destruction des lymphocytes T4, infectés par le VIH, par les lymphocytes T cytotoxiques permet de dégager deux mécanismes conduisant à la mort de la cellule cible. Le document 4 présente ces deux mécanismes.
+
+          **N.B : malgré la destruction des LT4 infectées par le VIH, les macaques continue à produire des LT4 sain.**
+
+          [[figure:2019-n-x4-document-4a]]
+
+          [[figure:2019-n-x4-document-4b]]
+
+          **4.** En vous basant sur le document 4 et votre réponse aux questions 2 et 3, **expliquez** le mécanisme d'action du vaccin testé chez les macaques étudiés. **(1 pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          L'utilisation du vaccin conduit à l'augmentation des LTc **0.25**
+
+          → destruction des lymphocytes LT₄ infectées par le VIH à travers deux voies : la libération de la perforine et des granzymes ou des signaux provoquant la mort cellulaire de la cellule infectée → diminution de nombres des lymphocytes T₄ infectées **0.5**
+
+          →diminution de la charge virale→ éviter l'apparition des maladies opportunistes **0.25**
+        reasoning: |-
+          **Lis d'abord le document 4.** Dans les deux figures, le lymphocyte **Tc** reconnaît l'antigène viral sur le T4 infecté. Puis il le tue, de deux façons :
+
+          - **figure (a)** : il envoie une **molécule signal**. Elle donne au T4 l'ordre de se suicider ;
+          - **figure (b)** : il libère de la **perforine**, qui perce la membrane, et des **granzymes**, qui entrent et provoquent la mort de la cellule.
+
+          **Relie ensuite les trois documents**, sans sauter de maillon :
+
+          1. Le vaccin crée une mémoire : après l'infection, il y a plus de T8 (document 2). Les T8 activés deviennent des **Tc**, les lymphocytes T cytotoxiques : il y a donc plus de Tc.
+          2. Les Tc détruisent les **T4 infectés**, par les deux voies (document 4).
+          3. Le virus se multiplie **dans** les T4. Moins de T4 infectés, c'est moins de virus : la **charge virale reste basse**, bien plus basse que chez les non vaccinés (document 3). Le corrigé dit « diminution de la charge virale ».
+          4. L'organisme continue à fabriquer des T4 **sains**. Les défenses tiennent, et les maladies opportunistes sont évitées.
+
+          **Le piège :** « les Tc détruisent des T4, donc le vaccin affaiblit l'organisme ». Seuls les T4 **infectés** sont tués. Le N.B. est là pour te le rappeler.
+
+          **Autre piège :** écrire que les Tc détruisent le virus. Ils détruisent la **cellule** où il se multiplie.
+
+          **L'oubli fréquent :** la fin de la chaîne, charge virale et maladies opportunistes. Elle vaut 0,25 point.
+
+  # 2017 rattrapage. Sujet et corrigé : docs/sujets/svt/epreuve-2017-rattrapage-filiere-svt.md.
+  - id: bk-2017-r-x3
+    title: "La réponse immunitaire acquise chez la souris"
+    source:
+      year: 2017
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session de rattrapage, filière SVT, code RS 32F, pages 4 à 6 sur 7
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-rattrapage-sujet.pdf)
+        ; corrigé NR 32F, page 3 sur 4 (même adresse, « corrige »). Barème : 0,75 + 0,75 + 0,75 + 0,75 = 3. Coquilles
+        gardées : « sourie n°1 » sur le schéma, « prélevées » ; dans le corrigé, « 4900UA UA », « contact ave
+        l'antigène », « Les cellules dermiques doivent être infectée », « sensibilisé », et l'ordre des mots de la
+        deuxième condition.
+    intro: |-
+      Dans le but de préciser quelques caractéristiques de la réponse immunitaire acquise on présente les données expérimentales suivantes :
+
+      - Le document 1 présente la réponse immunitaire contre le virus de la grippe chez des souris infectées pour la première fois par ce virus (figure a) et chez d'autres souris infectées pour la deuxième fois par le même virus (figure b).
+
+      [[figure:2017-r-x3-document-1a]]
+
+      [[figure:2017-r-x3-document-1b]]
+    questions:
+      - id: "1"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          1\. **Décrivez** puis **expliquez** l'évolution de la concentration du virus présentée dans la figure (a) du document1. (0,75 pts)
+        corrige_officiel: |-
+          **Description :**
+
+          durant les deux premières journées de l'infection, la concentration du virus augmente légèrement pour atteindre une valeur maximale 6,5 UA , après cette concentration diminue progressivement pour disparaitre à la 11ème journée
+
+          **Explication :**
+
+          - l'augmentation de la concentration du virus s'explique par sa prolifération dans le corps avant le développement d'une réponse immunitaire convenable
+          - La diminution de la concentration du virus s'explique par son élimination par les effecteurs de la réponse immunitaire cellulaire(LTC) et humorale (AC)
+
+          **0,25×3**
+        reasoning: |-
+          **D'abord, les axes.** UA veut dire « unité arbitraire » : on compare des valeurs, sans unité précise. La courbe du virus (trait plein) se lit à **gauche**. Les lymphocytes T cytotoxiques (**LTc**, notés aussi Tc) et les anticorps se lisent à **droite**.
+
+          **Décris en deux temps.**
+
+          - De 0 à 2 ou 3 jours : le virus augmente un peu, de 6 à environ **6,5 UA**.
+          - Ensuite : il diminue. Il vaut environ 1 UA à 10 jours, et il a presque disparu vers **11 ou 12 jours**.
+
+          **Explique chaque temps.**
+
+          - **Il augmente**, parce que le virus se multiplie et que la réponse immunitaire n'est pas encore prête.
+          - **Il diminue**, parce que l'organisme l'élimine. Regarde les deux autres courbes : les LTc montent à partir du 5ᵉ jour, les anticorps à partir du 7ᵉ jour environ. Les **LTc** détruisent les cellules infectées. Les **anticorps** se fixent sur le virus et le neutralisent.
+
+          **Le piège :** confondre décrire et expliquer. Décrire, c'est dire ce que fait la courbe, avec des nombres. Expliquer, c'est dire **pourquoi**.
+
+          **L'oubli fréquent :** les deux armes. Il faut citer les LTc (réponse cellulaire) **et** les anticorps (réponse humorale).
+      - id: "2"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          2\. **Comparez** la réaction du système immunitaire lors d'une réponse immunitaire primaire et d'une réponse secondaire, et **déduisez**, en **justifiant** votre réponse, l'existence d'une mémoire immunitaire. (0,75 pts)
+        corrige_officiel: |-
+          **Différence :**
+
+          - **réponse primaire :** élimination du virus après 11 jours suite à l'augmentation des LTc qui atteint 500 UA et des anticorps qui atteignent environ 550UA.
+          - **réponse secondaire :** élimination du virus après 5 jours suite à l'augmentation des LTc qui atteint 4900UA UA et des anticorps qui atteignent environ 1100UA.
+
+          **0,5**
+
+          **Déduction :** Le 2ème contact ave l'antigène (virus de la grippe) produit une réponse immunitaire puissante (forte) et instantanée (rapide) →Elimination rapide de l'antigène → présence d'une mémoire immunitaire **0,25**
+        reasoning: |-
+          **Compare point par point, avec des nombres.**
+
+          | | Réponse primaire (a) | Réponse secondaire (b) |
+          |---|:-:|:-:|
+          | LTc, au plus haut | environ **500** UA | environ **4900** UA |
+          | Anticorps, au plus haut | environ **550** UA | environ **1100** UA |
+          | Début de la montée | LTc : 5ᵉ jour ; anticorps : 7ᵉ jour | dès les **premiers jours** |
+          | Virus éliminé vers | **11 à 12** jours | **5 à 6** jours |
+
+          La réponse secondaire est donc plus **forte** (presque 10 fois plus de LTc, 2 fois plus d'anticorps) et plus **rapide**.
+
+          Regarde les dates : le maximum de 4900 vient vers 12 jours, **après** la disparition du virus. À 5 jours, les LTc ne sont qu'à 300 UA environ. C'est donc le **départ rapide** qui compte, avec les anticorps déjà présents. Le corrigé ne le précise pas.
+
+          **Ce qu'on en déduit.** Le virus est le même. La seule différence : les souris de la figure (b) l'ont **déjà rencontré**. Leur organisme s'en est « souvenu ». Il a gardé des **lymphocytes mémoire**, prêts à réagir. C'est la **mémoire immunitaire**.
+
+          **Un autre indice sur la courbe (b) :** au jour 0, il y a déjà des anticorps, environ 270 UA. Ils restent de la première infection.
+
+          **Le piège :** les deux axes. 4900 se lit à droite. À gauche, tu lirais 9,8, et cela ne voudrait rien dire pour les LTc.
+
+          **L'oubli fréquent :** justifier. « Il y a une mémoire » ne suffit pas. Écris « **car** la deuxième réponse est plus rapide et plus forte ».
+      - id: "3"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          - Afin de déterminer les éléments responsables de la mémoire immunitaire, on présente Le document 2 qui montre les résultats d'une expérience de transfert de lymphocytes chez les souris. (Les souris numéro 2,3 et 4 n'ont jamais été en contact avec la bactérie responsable du choléra ou avec la toxine qu'elle produit).
+
+          [[figure:2017-r-x3-document-2]]
+
+          3\. **Comparez** les résultats de l'expérience et **déduisez** les cellules responsables de la mémoire immunitaire. (0,75 pts)
+        corrige_officiel: |-
+          **Comparaison:**
+
+          Suite à l'injection de la toxine cholérique:
+
+          Les deux souris 2 et 4 produisent des anticorps anti-toxine cholérique. **0,25**
+
+          La souris 2, a produit une quantité d'anticorps antitoxine cholérique supérieure à celle produite par la souris 4 : (22UA) contre (2UA) **0,25**
+
+          **Déduction:** les cellules responsables de la mémoire immunitaire sont les lymphocytes. **0,25**
+        reasoning: |-
+          **Cherche d'abord la seule différence entre les deux expériences.**
+
+          | | Souris n°2 | Souris n°4 |
+          |---|---|---|
+          | Lymphocytes reçus de | la n°1, qui a **déjà rencontré** la toxine | la n°3, qui ne l'a **jamais rencontrée** |
+          | Injection de toxine | oui | oui |
+          | Anticorps après 6 jours | environ **23** UA | moins de **3** UA |
+
+          **Écris d'abord le point commun :** les deux souris produisent des anticorps contre la toxine. Il vaut 0,25 point. **Puis la différence :** la souris n°2 en produit beaucoup plus.
+
+          (Le corrigé lit 22 et 2. L'axe n'est pas régulier : écris « environ ».)
+
+          **Ce qu'on en déduit.** La souris n°2 n'avait jamais vu la toxine. Pourtant, elle répond très fort, comme si c'était la **deuxième fois**. La seule chose venue de la souris n°1, ce sont ses **lymphocytes**. Ils ont donc apporté la mémoire avec eux.
+
+          Les cellules responsables de la mémoire immunitaire sont les **lymphocytes** : plus précisément, des lymphocytes **mémoire**.
+
+          **Le piège :** répondre « les anticorps ». On n'a pas transféré d'anticorps, on a transféré des **cellules**.
+
+          **À quoi sert la souris n°4 ?** C'est le **témoin**. Elle montre que recevoir n'importe quels lymphocytes ne suffit pas : il faut qu'ils aient déjà rencontré la toxine.
+      - id: "4"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          - Des cellules dermiques de souris sont cultivées in vitro. certaines sont saines, d'autres ont été infectées soit par un virus A soit par un virus B. Des lymphocytes cytotoxiques prélevées d'autres souris, soit saines, soit infectées par l'un ou l'autre virus, sont rajoutées dans le milieu. le document 3 présente les conditions de l'expérience et le devenir des cellules dermiques.
+
+          **Document 3**
+
+          | Provenance des lymphocytes T cytotoxiques ↓ / Provenance des cellules dermiques → | Souris saines | Souris infectées par le virus A | Souris infectées par le virus B |
+          |---|---|---|---|
+          | Souris saines | Absence de lyse | Absence de lyse | Absence de lyse |
+          | Souris infectées par le virus A | Absence de lyse | Lyse des cellules dermiques | Absence de lyse |
+          | Souris infectées par le virus B | Absence de lyse | Absence de lyse | Lyse des cellules dermiques |
+
+          4\. A partir des résultats du document 3, **déterminez** les conditions de lyse des cellules dermiques, et **déduisez** la caractéristique de la réponse immunitaire mise en évidence par cette expérience. (0,75 pts)
+        corrige_officiel: |-
+          **Conditions de lyse des cellules dermiques**
+
+          - Les cellules dermiques doivent être infectée; **0,25**
+          - les lymphocytes doivent être sensibilisé contre le même virus ayant été infectés Les cellules dermiques **0,25**
+
+          **Déduction:** La caractéristique de la réponse immunitaire mise en évidence est la spécificité **0,25**
+        reasoning: |-
+          **Trois mots.** **Lyse** : destruction de la cellule. **Dermique** : de la peau. **Cytotoxique** : qui tue des cellules.
+
+          Sur neuf cases, **deux** seulement montrent une lyse. Demande-toi ce qu'elles ont en commun.
+
+          - Lymphocytes d'une souris infectée par **A**, sur des cellules infectées par **A** : lyse.
+          - Lymphocytes d'une souris infectée par **B**, sur des cellules infectées par **B** : lyse.
+          - **A** sur **B**, ou **B** sur **A** : rien.
+
+          Il faut donc **deux conditions en même temps** :
+
+          1. la cellule dermique est **infectée** ;
+          2. le lymphocyte vient d'une souris qui a rencontré **le même virus** (on dit qu'il est « sensibilisé » contre ce virus).
+
+          **Ce qu'on en déduit.** Un lymphocyte T cytotoxique n'attaque que les cellules qui portent **son** antigène, c'est-à-dire la molécule étrangère qu'il sait reconnaître. C'est la **spécificité** de la réponse immunitaire.
+
+          **Le piège :** répondre « la mémoire ». Les questions 2 et 3 parlaient de mémoire. Ici, on change le **virus** : c'est la spécificité qu'on teste.
+
+          **L'oubli fréquent :** la première condition. Des cellules saines ne sont jamais détruites, même par des lymphocytes sensibilisés.
+
+  # 2025 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2025-normale-filiere-svt.md.
+  - id: bk-2025-n-x4
+    title: "La réponse immunitaire contre Listeria"
+    source:
+      year: 2025
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2025 session normale, filière SVT, code NS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-sujet.pdf)
+        ; corrigé NR 32F, page 5 sur 5 (même adresse, « corrige »). Barème : 1 + 1 (0,5 + 0,5) + 1 = 3. Coquilles gardées
+        : « poucentage », « pésente », « déstruction », « inféctées », « bactérie endogène ». Courbes mesurées sur le
+        scan, à 1 ou 2 près. Le corrigé lit deux valeurs autrement que les courbes : voir la note.
+    note_maison: |-
+      **Deux valeurs du corrigé officiel ne sont pas celles des courbes.** Les conclusions, elles, sont justes.
+
+      | | Le corrigé écrit | La courbe montre |
+      |---|---|---|
+      | **Question 1**, tube 2, 4ème jour | presque 95 % | environ **89 %** |
+      | **Question 2.a**, milieu 1, 4ème jour | s'annule | environ **9 %** |
+
+      **Sur ta copie :** écris ce que tu lis sur le document, avec « environ ». Une valeur lue sur la courbe est toujours défendable.
+    intro: |-
+      La listériose est une maladie grave causée par la bactérie *Listeria monocytogenes*. Cette bactérie se propage et prolifère dans l'organisme, causant des infections comme des méningites et des infections du cerveau. Au cours de l'infection, *Listeria monocytogenes* produit des substances qui lui permettent de se multiplier à l'intérieur de nombreuses cellules de l'organisme, d'où elle est qualifiée de bactérie endogène (document 1). Afin d'élucider certains aspects de la réponse immunitaire dirigée contre la *Listeria*, on propose les données suivantes:
+
+      [[figure:2025-n-x4-document-1]]
+    questions:
+      - id: "1"
+        revoir: pilote/immunite-soi
+        stem: |-
+          - **Donnée 1 :** In vitro, des macrophages sont isolés à partir de souris, qui n'ont pas été préalablement infectées par *Listeria monocytogenes* (souris naïves). Ces macrophages sont ensuite répartis dans deux tubes à essai :
+            - **Tube 1** : contient les macrophages et la bactérie *Listeria monocytogenes*.
+            - **Tube 2** : contient les macrophages et la bactérie *Listeria monocytogenes* ainsi que, des interleukines sécrétées par les lymphocytes T4 spécifiques à cette bactérie.
+
+          On suit le poucentage de la destruction des bactéries en fonction du temps. Le document 2 pésente les résultats obtenus.
+
+          [[figure:2025-n-x4-document-2]]
+
+          **1.** En vous basant sur le document 2, **comparez** le pourcentage de déstruction de *Listeria* dans les deux tubes, puis **déduisez** la condition nécessaire à la destruction de cette bactérie par les macrophages. **(1pt)**
+        corrige_officiel: |-
+          **▪ Comparaison : 0,5pt**
+
+          Le pourcentage de destruction de *Listeria* est très important dans le tube 2, il atteint 80% au bout de 2 jours et presque 95% dans 4 jours alors que le pourcentage de destruction de *Listeria* dans le tube 1 est très faible et ne dépasse pas les 20% après le 5ème jour.
+
+          **▪ Déduction : 0,5pt**
+
+          La destruction de *Listeria* nécessite la présence :
+
+          → des interleukines sécrétées par les lymphocytes T4 spécifiques à *Listeria*.
+        reasoning: |-
+          **Compare avec des nombres**, aux mêmes jours. Tube 1 : sans interleukines. Tube 2 : avec interleukines.
+
+          | | Tube 1, sans | Tube 2, avec |
+          |---|:-:|:-:|
+          | **2ème jour** | environ 14 % | environ 80 % |
+          | **5ème jour** | environ 17 % | environ 91 % |
+
+          Dans le tube 2, la destruction est rapide et forte. Dans le tube 1, elle reste sous 20 %.
+
+          **Cherche la seule différence entre les tubes.** Les deux ont des macrophages et la bactérie. Seul le tube 2 a des **interleukines**, sécrétées par des T4 spécifiques. C'est donc la condition.
+
+          **Ce qui se passe :** les interleukines sont des messages. Elles **activent** les macrophages, qui digèrent alors bien mieux les bactéries.
+
+          **Le piège :** écrire « il faut des lymphocytes T4 ». Il n'y a pas de T4 dans le tube 2 : il y a seulement ce qu'ils ont **sécrété**.
+
+          **Autre piège :** dire que les interleukines tuent la bactérie. Ce sont les macrophages qui la détruisent.
+      - id: 2-a
+        revoir: pilote/immunite-reponse
+        points: 0.5
+        stem: |-
+          - **Donnée 2:** Parfois *Listeria monocytogenes* échappe à la phagocytose et se retrouve dans le cytoplasme des cellules hôtes (document 1), dans ce cas le système immunitaire met en œuvre un autre mécanisme pour lutter contre les cellules infectées par *Listeria.*
+
+          Pour étudier ce mécanisme, on a réalisé une expérience sur deux lots de souris:
+
+          - **Lot 1** : souris injectées par une dose non mortelle de la bactérie *Listeria monocytogenes*.
+          - **Lot 2** : souris non injectées par la bactérie *Listeria monocytogenes*.
+
+          Le document 3 présente les étapes de l'expérience réalisée (figure a) et les résultats obtenus (figure b).
+
+          [[figure:2025-n-x4-document-3a]]
+
+          [[figure:2025-n-x4-document-3b]]
+
+          **2.** A partir des données du document 3 : **(1pt)**
+
+          **a. Décrivez** la variation du taux de cellules infectées par *Listeria*, puis **déterminez** la condition nécessaire à la destruction des cellules infectées.
+        corrige_officiel: |-
+          **a-**
+
+          **▪ Description : 0,25pt**
+
+          - Dans le milieu 1, le taux de cellules infectées par Listeria diminue progressivement et passe de 100% pour s'annuler vers le 4ème jour de l'expérience.
+          - Dans le milieu 2, le taux de cellules infectées par Listeria reste presque constant à 100% tout au long de la durée de l'expérience.
+
+          **▪ La condition : 0,25pt**
+
+          → Les lymphocytes doivent être sensibilisés.
+        reasoning: |-
+          **Décris les deux courbes**, avec le début et la fin.
+
+          - **Milieu 1** : le taux baisse sans arrêt, de 100 % à environ 9 % au 4ème jour. (Le corrigé écrit qu'il s'annule : sur la courbe, il n'arrive pas tout à fait à zéro.)
+          - **Milieu 2** : il reste à 100 % environ.
+
+          **Remonte ensuite à la cause.** Dans les deux milieux, il y a des T4, des T8 et des cellules infectées. Ce qui change, c'est l'**histoire** des lymphocytes :
+
+          - **lot 1** : la souris a déjà rencontré *Listeria*. Ses lymphocytes la connaissent ;
+          - **lot 2** : la souris ne l'a jamais rencontrée.
+
+          La condition : les lymphocytes doivent être **sensibilisés**, c'est-à-dire avoir déjà été en contact avec cette bactérie.
+
+          **Le piège :** écrire « il faut des T4 et des T8 ». Le milieu 2 en contient aussi, et rien n'est détruit.
+      - id: 2-b
+        revoir: pilote/immunite-reponse
+        points: 0.5
+        stem: |-
+          **b. Déduisez** la nature de la réponse immunitaire dirigée contre *Listeria.*
+        corrige_officiel: |-
+          **b-Déduction : 0,5pt**
+
+          Réaction immunitaire spécifique à médiation cellulaire car il y a intervention des lymphocytes T8 et T4.
+        reasoning: |-
+          Deux mots à trouver, et chacun a sa preuve.
+
+          - **Spécifique** : seuls les lymphocytes qui ont déjà rencontré *Listeria* détruisent les cellules infectées.
+          - **À médiation cellulaire** : ce sont des **cellules**, les lymphocytes T4 et T8, qui font le travail. On n'a mis aucun anticorps dans les milieux.
+
+          **Ce qu'on écrit :** « C'est une réponse immunitaire **spécifique à médiation cellulaire**, car elle fait intervenir les lymphocytes T4 et T8. »
+
+          **Le piège :** la médiation **humorale**. Elle passe par les lymphocytes B et les anticorps. Or les anticorps n'entrent pas dans les cellules, et ici la bactérie est cachée **dedans**.
+
+          **L'oubli fréquent :** la justification (« car… »).
+      - id: "3"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          Le document 4 présente un schéma montrant le mécanisme de la destruction des cellules cibles inféctées par la bactérie.
+
+          [[figure:2025-n-x4-document-4]]
+
+          **3.** En vous basant sur le document 4, **expliquez** le mécanisme par lequel les lymphocytes T spécifiques détruisent les cellules infectées par *Listeria.***(1pt)**
+        corrige_officiel: |-
+          L'élimination des cellules infectées par la bactérie *Listeria* se fait selon les étapes suivantes :
+
+          - Présentation du déterminant antigénique par le CMH de la cellule infectée ;
+          - Libération des perforines et des granzymes par le lymphocyte T cytotoxique ;
+          - Formation des pores de perforine au niveau de la membrane cytoplasmique de la cellule cible ;
+          - Entrée des granzymes et mort programmée de la cellule cible (cellule infectée par *Listeria*).
+        reasoning: |-
+          Le schéma se lit comme une histoire en **quatre étapes**. Suis les flèches.
+
+          1. **Reconnaître.** La cellule infectée montre un morceau de la bactérie (le **déterminant antigénique**) sur son **CMH**. Le lymphocyte T cytotoxique le reconnaît avec son **récepteur T**.
+          2. **Libérer.** Le lymphocyte vide ses vésicules : des **perforines** et des **granzymes** sortent.
+          3. **Percer.** Les perforines s'assemblent dans la membrane de la cellule cible. Elles forment un **pore**, un trou.
+          4. **Tuer.** Les granzymes entrent par ce trou et vont vers le noyau. Elles déclenchent la **mort programmée** de la cellule : l'**apoptose**.
+
+          **Pour t'en souvenir :** la **perforine perfore**, la granzyme entre et donne l'ordre de mourir.
+
+          **Le piège :** écrire que le lymphocyte tue la **bactérie**. Il tue la **cellule** où elle se cache.
+
+          **L'oubli fréquent :** la première étape. Sans reconnaissance, rien ne commence.
+
+  # 2016 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2016-normale-filiere-svt.md.
+  - id: bk-2016-n-x4
+    title: "La réponse immunitaire contre le virus de la grippe"
+    source:
+      year: 2016
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2016 session normale, filière SVT, code NS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2016-normale-sujet.pdf)
+        ; corrigé NR 32F, pages 3 et 4 sur 4 (même adresse, « corrige »). Barème : 1 + 1 + 1 = 3. Graphies gardées :
+        « Recepteur T » (document 3) ; dans le corrigé, « ce quelle », « 9éme », « a entrainée ». Courbes et barres
+        mesurées sur le PDF.
+    intro: |-
+      Afin de mettre en évidence certains aspects du déroulement de la réponse immunitaire contre le virus de la grippe, on présente les données suivantes :
+    questions:
+      - id: "1"
+        revoir: pilote/immunite-soi
+        stem: |-
+          - **Donnée 1 :** La grippe est une infection virale associée à une réaction inflammatoire au niveau de la muqueuse du nez et de la gorge. En plus de la fièvre, ses principaux symptômes sont un écoulement nasal abondant, des maux de gorge et des migraines. Le document 1 présente le suivi de quelques paramètres physiologiques au cours des 11 premiers jours suivant une infection grippale.
+
+          [[figure:2016-n-x4-document-1]]
+
+          **1- En exploitant** les données du document 1, **décrivez** les résultats obtenus et **déduisez** le type de la réponse immunitaire spécifique développée par l'organisme contre le virus de la grippe. (1 pt)
+        corrige_officiel: |-
+          **Description des résultats obtenus:**
+
+          - l'importance des symptômes de la réponse inflammatoire augmente juste après l'infection pour atteindre une valeur maximale à la deuxième journée, après elle diminue progressivement jusqu'à la disparition totale au 9éme jour **0,25**
+          - la concentration du virus dans le sang augmente rapidement pour atteindre une valeur maximale au 2ème jour, et reste constante jusqu'au 5ème jour, ensuite elle diminue jusqu'à ce quelle s'annule au 9éme jour. **0,25**
+          - avant le 5ème jour la concentration des anticorps est nulle, à partir de ce jour elle augmente progressivement **0,25**
+
+          **Déduction**
+
+          Réponse immunitaire spécifique à médiation humorale. **0,25**
+        reasoning: |-
+          **Une courbe à la fois.** Pour chacune : elle monte, elle atteint un maximum, elle descend, et **quand**.
+
+          - **Symptômes** (trait plein) : ils montent dès le début, maximum au 2ème jour, puis ils baissent. Nuls au 9ème jour.
+          - **Virus** (tirets) : il monte dès le début, reste haut du 2ème au 5ème jour environ, puis baisse. Nul au 9ème jour.
+          - **Anticorps** (tirets et points) : rien avant le 5ème jour, puis ils montent. Ils montent encore au 11ème jour.
+
+          **La déduction.** Le mot « spécifique » te guide. Quand les **anticorps** montent, le virus baisse. Or les anticorps sont l'arme de la réponse **humorale**.
+
+          **Ce qu'on écrit :** « C'est une réponse immunitaire spécifique à **médiation humorale**, car des anticorps apparaissent dans le sang. »
+
+          **Le piège :** répondre « réaction inflammatoire ». Elle est bien là, mais elle n'est **pas spécifique** : elle est la même contre tous les microbes.
+
+          **L'oubli fréquent :** les jours. Une description sans dates est incomplète.
+      - id: "2"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          - **Donnée 2 :** Chez des souris infectées par le virus de la grippe, on mesure l'évolution, en fonction du temps, du nombre de lymphocytes T cytotoxiques dans les poumons et l'évolution de la concentration sanguine en virus de la grippe. Le document 2 présente les résultats obtenus.
+
+          [[figure:2016-n-x4-document-2]]
+
+          **2. En vous aidant** des données du document 2, **précisez** la relation entre l'évolution de la concentration sanguine en virus de la grippe et celle du nombre de lymphocytes T cytotoxiques, et **déduisez**, en **justifiant** votre réponse, le type de réaction immunitaire intervenant dans l'élimination du virus de la grippe. (1 pt)
+        corrige_officiel: |-
+          **La relation entre la concentration sanguine en virus de la grippe et celle du nombre de lymphocytes Tc :**
+
+          - Au départ, la concentration du virus dans le sang était très élevée car le nombre de lymphocytes Tc était très faible **0,25**
+          - L'augmentation progressive du nombre de LTc a entrainée une diminution progressive de la concentration des virus dans le sang. **0,25**
+          - Suite à la diminution de la concentration des virus dans le sang, le nombre de lymphocytes Tc a diminué. **0,25**
+
+          **Type de réponse immunitaire intervenant dans l'élimination du virus de la grippe :**
+
+          Réponse immunitaire spécifique à médiation cellulaire puisqu'elle fait intervenir des LTc **0,25**
+        reasoning: |-
+          **Deux axes, deux grandeurs.** La **courbe** (le virus) se lit à gauche. Les **barres** (les LTc) se lisent à droite.
+
+          **Coupe le temps en trois :**
+
+          | Jours | LTc | Virus |
+          |:-:|---|---|
+          | **1 à 3** | presque aucun | très élevé |
+          | **4 à 6** | augmentent, jusqu'à 280 × 10³ environ | baisse |
+          | **7** | retombent, vers 135 × 10³ | presque nul |
+
+          **Relie-les.** Peu de LTc : le virus est libre. Beaucoup de LTc : le virus recule. Plus de virus : les LTc ne servent plus, leur nombre baisse.
+
+          **Le type de réponse :** les LTc sont des **cellules** qui tuent d'autres cellules. C'est une réponse spécifique à **médiation cellulaire**.
+
+          **Le piège :** l'axe de gauche. Chaque trait vaut **dix fois** le précédent. Du jour 1 au jour 6, la courbe baisse peu sur le papier, mais le virus est divisé par plus de dix.
+
+          **L'oubli fréquent :** la troisième étape, quand les LTc diminuent. Elle vaut autant que les deux autres.
+      - id: "3"
+        revoir: pilote/immunite-reponse
+        stem: |-
+          - **Donnée 3 :** Les schémas du document 3 résument le mode d'action des lymphocytes T cytotoxiques et des anticorps contre le virus de la grippe.
+
+          [[figure:2016-n-x4-document-3a]]
+
+          [[figure:2016-n-x4-document-3b]]
+
+          **3. A partir des données** du document 3 et de vos connaissances, **expliquez** comment les anticorps et les lymphocytes T cytotoxiques interviennent dans l'élimination du virus de la grippe. (1 pt)
+        corrige_officiel: |-
+          **Explication :**
+
+          - Les anticorps se lient aux virus et forment des complexes immuns qui neutralisent les virus et facilitent leur phagocytose **0.5**
+          - Les LTc reconnaissent, par l'intermédiaire des récepteurs T, les déterminants antigéniques du virus portés par les molécules du CMH ( double reconnaissance), et secrètent les perforines et les granzymes ce qui aboutit à la mort des cellules infectées par le virus. **0.5**
+        reasoning: |-
+          Deux figures, deux armes, 0,5 point chacune.
+
+          **Figure (a) : les anticorps, contre le virus libre.**
+
+          1. Les anticorps se fixent sur le virus : c'est le **complexe immun**.
+          2. Le virus est **neutralisé** : il ne peut plus entrer dans une cellule.
+          3. Le phagocyte a des **récepteurs** pour les anticorps. Il attrape le complexe et le digère : c'est la **phagocytose**, devenue plus facile.
+
+          **Figure (b) : les LTc, contre la cellule infectée.**
+
+          1. La cellule infectée montre un **peptide viral** sur sa molécule de **CMH I**.
+          2. Le LTc reconnaît les **deux** à la fois avec son récepteur T : c'est la **double reconnaissance**.
+          3. Il libère des **perforines** et des **granzymes** : la cellule meurt, et le virus ne peut plus s'y multiplier.
+
+          **Pour ne plus confondre :** le virus est **dehors** → anticorps. Le virus est **dedans** → LTc.
+
+          **Le piège :** écrire que l'anticorps **tue** le virus. Il le bloque et le signale. C'est le phagocyte qui le détruit.
+
+  # 2026 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2026-normale-filiere-svt.md.
+  - id: bk-2026-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      ***Il est permis d'utiliser la calculatrice non programmable***
+    examen_seul: true
+    source:
+      year: 2026
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2026 session normale, filière SVT, code NS 32F, pages imprimées 14/2 et 14/3 (https://www.svtsciences.com/2026/06/bacsvtbiof2026.html, scan relayé, page de garde absente) ;
+        corrigé RB 32F, page 1 sur 5 (même page de relais). Scans sans texte, lus à l'œil. Barème : I 1 (0,5 + 0,5) + II 2 (0,5 x 4) + III 1 (0,25 x 4) +
+        IV 1 (0,25 x 4) = 5. Le tableau du II et la liste du III sont servis proposition par proposition. « Payer » (pour Peyer) est
+        l'orthographe du sujet.
+    questions:
+      - id: I-1
+        points: 0.5
+        revoir: pilote/immunite-soi
+        stem: |-
+          **I. 1. Citez** deux types de cellules qui interviennent dans la réponse immunitaire non spécifique. **(0.5 pt)**
+        corrige_officiel: |-
+          **1. Deux types de cellules qui interviennent dans la réponse immunitaire non spécifique :** **0,5pt**
+
+          - Les macrophages.
+          - Les polynucléaires (neutrophiles).
+        reasoning: |-
+          « Non spécifique » veut dire : la même réponse contre tous les intrus. Cherche donc les cellules qui **mangent** sans choisir, les **phagocytes** :
+
+          - les **macrophages**, dans les tissus ;
+          - les **polynucléaires neutrophiles**, qui arrivent par le sang.
+
+          **Le piège :** citer un lymphocyte B ou un lymphocyte T. Chacun ne reconnaît qu'un seul antigène : c'est la réponse **spécifique**.
+      - id: I-2
+        points: 0.5
+        revoir: pilote/immunite-soi
+        stem: |-
+          **I. 2. Citez** deux rôles du système du complément. **(0.5 pt)**
+        corrige_officiel: |-
+          **2. Deux rôles du système du complément parmi :** **0,5pt**
+
+          - Formation du CAM et lyse des agents pathogènes ;
+          - Facilitation de la phagocytose (opsonisation) ;
+          - Attraction des phagocytes (C3a et C5a).
+        reasoning: |-
+          Le **complément** est un groupe de protéines du sang. Une fois activé, il fait trois choses. Deux suffisent :
+
+          1. **percer** : des protéines s'assemblent en un tube, le **complexe d'attaque membranaire** (CAM). Il troue la membrane du microbe, qui éclate ;
+          2. **marquer** : des protéines se collent sur le microbe. Le phagocyte l'attrape mieux : c'est l'**opsonisation** ;
+          3. **appeler** : de petits morceaux (C3a, C5a) attirent les phagocytes.
+
+          **Le piège :** écrire « il aide à la défense ». C'est trop vague. Dis ce qu'il **fait** au microbe ou au phagocyte.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule proposition correcte. **Recopiez,** sur votre feuille de réponses, les couples : (1,…) ; (2,…) ; (3,…) ; (4,…) et **adressez** à chaque numéro la lettre qui correspond à la proposition correcte. **(2 pts)**
+
+          **1. Les organes lymphoïdes centraux sont :**
+
+          **a-** Les plaques de Payer et le thymus.
+
+          **b-** Les ganglions lymphatiques et le thymus.
+
+          **c-** La moelle osseuse et le thymus.
+
+          **d-** La rate et les ganglions lymphatiques.
+        corrige_officiel: |-
+          (1, c) — **0,5pt**
+        reasoning: |-
+          Un organe lymphoïde **central** est l'endroit où les lymphocytes **naissent** ou **mûrissent**. Il n'y en a que deux :
+
+          - la **moelle osseuse** : tous y naissent, et les lymphocytes B y mûrissent ;
+          - le **thymus** : les lymphocytes T y mûrissent.
+
+          Réponse **c**.
+
+          La rate, les ganglions et les plaques de Peyer sont **périphériques** : les lymphocytes déjà mûrs y rencontrent l'antigène.
+
+          **Le piège :** voir « thymus » et cocher a ou b. Il faut que les **deux** organes soient centraux.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **2. Par rapport à la réponse immunitaire primaire, la réponse secondaire est :**
+
+          **a-** Moins rapide et plus forte.
+
+          **b-** Moins rapide et moins forte.
+
+          **c-** Plus rapide et plus forte.
+
+          **d-** Plus rapide et moins forte.
+        corrige_officiel: |-
+          (2, c) — **0,5pt**
+        reasoning: |-
+          Au premier contact, le corps garde des **lymphocytes mémoire**. Ils sont nombreux et déjà prêts.
+
+          Au deuxième contact avec le **même** antigène :
+
+          - ils démarrent tout de suite : la réponse est **plus rapide** ;
+          - ils sont plus nombreux : la réponse est **plus forte**.
+
+          Réponse **c**. C'est le principe du vaccin.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **3. Le complexe immun se forme par liaison entre :**
+
+          **a-** Les anticorps et le complément.
+
+          **b-** Les anticorps et l'antigène.
+
+          **c-** Les antigènes et le complément.
+
+          **d-** Les lymphocytes Tc et l'antigène.
+        corrige_officiel: |-
+          (3, b) — **0,5pt**
+        reasoning: |-
+          Un **complexe immun**, c'est un **anticorps** accroché à **son antigène**. Réponse **b**.
+
+          **Le piège :** choisir a. Le complément peut venir se fixer **ensuite**, sur un complexe déjà formé. Il ne le forme pas.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/immunite-aides
+        stem: |-
+          **4. Au cours de la phase de la sensibilisation allergique :**
+
+          **a-** Les plasmocytes secrètent les immunoglobulines de type E (IgE).
+
+          **b-** Les mastocytes secrètent les immunoglobulines de type E (IgE).
+
+          **c-** Les plasmocytes secrètent l'histamine.
+
+          **d-** Les mastocytes secrètent l'histamine.
+        corrige_officiel: |-
+          (4, a) — **0,5pt**
+        reasoning: |-
+          Une allergie se fait en deux temps.
+
+          | | Sensibilisation (1ᵉʳ contact) | Réaction (contact suivant) |
+          |---|---|---|
+          | Qui agit | les **plasmocytes** | les **mastocytes** |
+          | Ce qui sort | les **IgE** | l'**histamine** |
+
+          La question parle de la **sensibilisation** : réponse **a**. Les IgE se fixent ensuite sur les mastocytes, qui attendent.
+
+          **Le piège :** choisir d. La phrase est vraie, mais pour l'**autre** phase. Relis toujours le début de la phrase.
+      - id: III-1
+        points: 0.25
+        revoir: pilote/immunite-soi
+        stem: |-
+          **III. Recopiez,** sur votre feuille de réponses, le numéro qui correspond à chaque proposition parmi les propositions suivantes, et **écrivez** devant chacun d'eux « **vrai** » ou « **faux** ». **(1 pt)**
+
+          **1** Au cours de la réaction immunitaire non spécifique il y a sécrétion des histamines et des prostaglandines.
+        corrige_officiel: |-
+          1- Vrai — **0.25pt**
+        reasoning: |-
+          **Vrai.** Pense à une écharde dans le doigt : rouge, chaud, gonflé, douloureux. C'est l'**inflammation**, une réaction **non spécifique**.
+
+          L'**histamine** et les **prostaglandines** la déclenchent. Elles dilatent les vaisseaux, et les prostaglandines participent à la douleur.
+      - id: III-2
+        points: 0.25
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **2** Au cours de la réaction immunitaire spécifique, les lymphocytes T₄ reconnaissent directement l'antigène.
+        corrige_officiel: |-
+          2- Faux — **0.25pt**
+        reasoning: |-
+          **Faux.** Le mot qui rend la phrase fausse est « **directement** ».
+
+          Un lymphocyte T₄ ne voit pas un antigène libre. Il lui faut une cellule qui le lui **présente** : elle montre un morceau de l'antigène sur une molécule **CMH-II**.
+
+          **Pour ne plus confondre :** le lymphocyte **B** reconnaît l'antigène directement ; le lymphocyte **T** a besoin d'une présentation.
+      - id: III-3
+        points: 0.25
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **3** Les lymphocytes B interviennent dans la réaction immunitaire spécifique humorale.
+        corrige_officiel: |-
+          3- Vrai — **0.25pt**
+        reasoning: |-
+          **Vrai.** « Humorale » veut dire : par les liquides du corps, avec des **anticorps**.
+
+          Les lymphocytes **B** deviennent des **plasmocytes**, et les plasmocytes sécrètent les anticorps.
+      - id: III-4
+        points: 0.25
+        revoir: pilote/immunite-aides
+        stem: |-
+          **4** Le VIH se fixe sur les lymphocytes T₄ après reconnaissance entre la protéine gp₁₂₀ et le récepteur CD₈.
+        corrige_officiel: |-
+          4- Faux — **0.25pt**
+        reasoning: |-
+          **Faux.** La protéine gp₁₂₀ du virus reconnaît le récepteur **CD₄**. C'est pour cela qu'il attaque les lymphocytes T₄, qui le portent.
+
+          Le récepteur CD₈ est sur les lymphocytes **T₈**.
+
+          **Le piège :** le début de la phrase est juste. L'erreur est le tout dernier mot : lis jusqu'au bout.
+      - id: IV
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **IV. Recopiez,** sur votre feuille de réponses, les couples : (1,…) ; (2,…) ; (3,…) ; (4,…) et **adressez** à chacune des cellules effectrices de la réponse immunitaire de l'ensemble **1** la lettre qui lui correspond parmi leurs fonctions indiquées dans l'ensemble **2.** **(1 pt)**
+
+          | Ensemble 1 | Ensemble 2 |
+          |---|---|
+          | **1-** Lymphocyte B | **a-** intervient dans la réponse immunitaire non spécifique en détruisant l'antigène. |
+          | **2-** Lymphocyte Tₕ | **b-** se différencie en plasmocyte sécrétrice d'anticorps. |
+          | **3-** Macrophage | **c-** reconnait les antigènes présentés par les protéines du complexe CMH-I. |
+          | **4-** Lymphocyte T₈ | **d-** reconnait les antigènes présentés par les protéines du complexe CMH-II et active les réponses immunitaires spécifiques. |
+        corrige_officiel: |-
+          (1, b) ; (2, d) ; (3, a) ; (4, c) — **0.25pt x 4**
+        reasoning: |-
+          Commence par les plus sûrs.
+
+          - **1 → b.** Lymphocyte B, plasmocyte, anticorps : les trois vont ensemble.
+          - **3 → a.** Le macrophage mange l'intrus, quel qu'il soit : non spécifique.
+          - Restent les deux lymphocytes T. Le **Tₕ** (T₄) lit le **CMH-II** et active les autres : **2 → d**. Le **T₈** lit le **CMH-I** : **4 → c**.
+
+          **L'astuce :** multiplie. 4 × 2 = 8 et 8 × 1 = 8 : T₄ avec CMH-II, T₈ avec CMH-I.
+
+  # 2017 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2017-normale-filiere-svt.md.
+  - id: bk-2017-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      ***L'usage de la calculatrice non programable est autorisé***
+    examen_seul: true
+    source:
+      year: 2017
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2017 session normale, filière SVT, code NS 32F, page 1 sur 6 (https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2017-normale-sujet.pdf) ;
+        corrigé NR 32F, page 1 sur 4 (même dossier, examen-national-svt-2eme-bac-svt-2017-normale-corrige.pdf). Scans sans texte, lus à l'œil.
+        Barème : I (0,5 x 4) + II (0,5 + 0,5) + III (0,25 x 4) + IV (0,5 + 0,5) = 5. Le I et le III sont servis proposition par proposition.
+        « programable » et « complexe immune » sont les orthographes du sujet.
+    questions:
+      - id: I-1
+        points: 0.5
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **I.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** les couples (1,…) ; (2,…) ; (3,…) ; (4,…), et **donnez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1 – Le complexe immune se forme par la liaison entre :**
+
+          **a -** Les lymphocytes Tc et les antigènes;
+
+          **b -** Le complément et les antigènes;
+
+          **c -** Le complément et les anticorps;
+
+          **d -** Les anticorps et les antigènes.
+        corrige_officiel: |-
+          (1, d) — **0,5 pt**
+        reasoning: |-
+          Un **complexe immun**, c'est un **anticorps** accroché à **son antigène**. Réponse **d**.
+
+          **Le piège :** choisir c. Le complément peut se fixer **ensuite**, sur un complexe déjà formé. Il ne le forme pas.
+      - id: I-2
+        points: 0.5
+        revoir: pilote/immunite-aides
+        stem: |-
+          **2 – La sérothérapie est un moyen de soutien du système immunitaire qui assure au corps:**
+
+          **a -** Une immunité active contre les antigènes;
+
+          **b -** Une mémoire immunitaire contre les antigènes;
+
+          **c -** Une protection instantanée contre les antigènes;
+
+          **d -** Des lymphocytes spécifiques contre les antigènes.
+        corrige_officiel: |-
+          (2, c) — **0,5 pt**
+        reasoning: |-
+          La **sérothérapie**, c'est injecter des **anticorps déjà fabriqués** par un autre organisme.
+
+          - Ils sont prêts : la protection est **immédiate**.
+          - Le corps du malade n'a rien fabriqué : pas de lymphocytes mémoire, donc une protection **courte**.
+
+          Réponse **c**.
+
+          **Le piège :** confondre avec le **vaccin**. C'est lui qui donne une immunité active et une mémoire, mais il lui faut du temps.
+      - id: I-3
+        points: 0.5
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **3- La mémoire immunitaire se manifeste par :**
+
+          **a -** Des anticorps qui persistent longtemps, à forte dose, dans le corps;
+
+          **b -** Des plasmocytes qui sécrètent de grandes quantités d'anticorps, pour une longue durée;
+
+          **c -** Des lymphocytes spécifiques sensibilisés qui persistent longtemps dans le corps;
+
+          **d -** Des antigènes que l'organisme garde longtemps dans les organes lymphoïdes.
+        corrige_officiel: |-
+          (3, c) — **0,5 pt**
+        reasoning: |-
+          La mémoire est portée par des **cellules** : des lymphocytes B et T qui ont déjà rencontré l'antigène et qui **vivent longtemps**. Réponse **c**.
+
+          **Pourquoi pas a ni b ?** Après la réponse, la plupart des plasmocytes meurent et le taux d'anticorps baisse. Les cellules mémoire, elles, restent.
+      - id: I-4
+        points: 0.5
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **4- Les lymphocytes Tc reconnaissent les cellules infectées suite à la liaison :**
+
+          **a -** Du récepteur T et du marqueur CD₄ avec le déterminant antigénique et le CMHI ;
+
+          **b -** Du récepteur T et du marqueur CD₈ avec le déterminant antigénique et le CMHI;
+
+          **c -** Du récepteur T et du marqueur CD₄ avec le déterminant antigénique et le CMHII;
+
+          **d -** Du récepteur T et du marqueur CD₈ avec le déterminant antigénique et le CMHII.
+        corrige_officiel: |-
+          (4, b) — **0,5 pt**
+        reasoning: |-
+          Le lymphocyte Tc vient d'un lymphocyte **T8**. Il porte donc **CD8**, et CD8 se lie au **CMH I**. Réponse **b**.
+
+          **Pour retenir :** multiplie. CD**8** × CMH **I** = 8 ; CD**4** × CMH **II** = 8. Le produit est toujours 8.
+      - id: II-1
+        points: 0.5
+        revoir: pilote/immunite-soi
+        stem: |-
+          **II. Définissez** ce qui suit :
+
+          **1.** Les gènes du complexe majeur d'histocompatibilité. **(0.5 pt)**
+        corrige_officiel: |-
+          **1. Les gènes du complexe majeur d'histocompatibilité :** réponse correcte telle : ensemble de gènes qui contrôlent les marqueurs membranaires CMH (les protéines CMH). **0,5 pt**
+        reasoning: |-
+          Une définition tient en deux morceaux : **ce que c'est**, puis **à quoi ça sert**.
+
+          - Ce que c'est : un ensemble de **gènes**.
+          - À quoi ça sert : ils commandent la fabrication des **protéines CMH**, les marqueurs du soi portés par la membrane des cellules.
+
+          **Le piège :** définir les protéines CMH à la place des gènes. La question porte sur les **gènes**.
+      - id: II-2
+        points: 0.5
+        revoir: pilote/immunite-soi
+        stem: |-
+          **2.** L'autogreffe. **(0.5 pt)**
+        corrige_officiel: |-
+          **2. L'autogreffe :** réponse correcte telle :greffe d'un tissu ou d'un organe (greffon) d'un donneur qui est lui-même le receveur. **0,5 pt**
+        reasoning: |-
+          « Auto » veut dire **soi-même**. Le donneur et le receveur sont la **même personne**.
+
+          Exemple : après une brûlure, on prend de la peau sur la cuisse du patient et on la pose sur son bras. Les cellules portent les mêmes CMH : il n'y a pas de rejet.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/immunite-soi
+        stem: |-
+          **III. Recopiez** la lettre de chacune des propositions suivantes, et **écrivez** devant chacune d'elle « vrai » ou « faux » : **(1 pt)**
+
+          **a.** Les Macrophages reconnaissent spécifiquement les antigènes.
+        corrige_officiel: |-
+          a : faux — **0,25 pt**
+        reasoning: |-
+          Le mot qui rend la phrase fausse est « **spécifiquement** ». Un macrophage mange beaucoup d'intrus différents : il est **non spécifique**. Ce sont les lymphocytes B et T qui reconnaissent un seul antigène.
+      - id: III-b
+        points: 0.25
+        revoir: pilote/immunite-reponse
+        stem: |-
+          **b.** Les immunoglobulines sont des protéines sériques qui se lient spécifiquement aux antigènes.
+        corrige_officiel: |-
+          b : vrai — **0,25 pt**
+        reasoning: |-
+          **Immunoglobuline** est l'autre nom de l'**anticorps**. C'est une protéine du sérum, et chaque anticorps ne se lie qu'à **un** antigène. La phrase est vraie.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/immunite-soi
+        stem: |-
+          **c.** Les histamines se fixent sur les membranes des cellules cibles pour former le complexe d'attaque membranaire.
+        corrige_officiel: |-
+          c : faux — **0,25 pt**
+        reasoning: |-
+          Le **complexe d'attaque membranaire** est fait de protéines du **complément**. Elles percent la membrane de la cellule cible.
+
+          L'**histamine** fait autre chose : elle dilate les vaisseaux dans l'inflammation et dans l'allergie. La phrase est fausse.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/immunite-aides
+        stem: |-
+          **d.** La phase de sensibilisation allergique consiste en la fixation des anticorps spécifiques de l'allergène sur les membranes des mastocytes et des basophiles.
+        corrige_officiel: |-
+          d : vrai — **0,25 pt**
+        reasoning: |-
+          L'allergie a deux temps.
+
+          - **Premier contact, la sensibilisation :** le corps fabrique des anticorps **IgE**, qui se fixent sur les **mastocytes** et les **basophiles**. On ne sent rien.
+          - **Deuxième contact :** l'allergène se lie à ces IgE, et les cellules libèrent l'histamine. Les signes apparaissent.
+
+          La phrase décrit le premier temps : elle est vraie.
+      - id: IV-1
+        points: 0.5
+        revoir: pilote/immunite-aides
+        stem: |-
+          **IV.** En vous basant sur vos connaissances, **répondez** aux questions suivantes :
+
+          **1.** Qu'est ce qu'une séropositivité vis-à-vis du VIH ? **(0.5 pt)**
+        corrige_officiel: |-
+          **1.Séropositif pour le VIH** : présence d'anticorps spécifiques contre les déterminants antigéniques du VIH dans le sérum. (accepter toute réponse qui indique la présence d'anticorps spécifiques au virus VIH dans le sérum). **0,5 pt**
+        reasoning: |-
+          Coupe le mot : « **séro** » pour sérum, « **positif** » pour le test qui trouve ce qu'il cherche. Et ce qu'il cherche, ce sont les **anticorps anti-VIH**.
+
+          **Ce qu'on écrit.** « Présence, dans le sérum, d'anticorps spécifiques du VIH. »
+
+          **Le piège :** écrire « avoir le SIDA ». Une personne séropositive est infectée, mais elle peut rester des années sans la maladie.
+      - id: IV-2
+        points: 0.5
+        revoir: pilote/immunite-aides
+        stem: |-
+          **2.** Citez deux mécanismes différents de destruction des lymphocytes T4 suite à une infection par le VIH. **(0.5 pt)**
+        corrige_officiel: |-
+          **2. Deux mécanismes de destruction des lymphocytes T4 suite à l'infection par VIH tels** : **0,25x2**
+
+          - destruction des LT4 infectées par les lymphocytes LTc ;
+          - Multiplication du VIH dans les LT4 ce qui cause leur mort.
+          - Fixation des anticorps spécifiques au VIH sur les LT4 infectées.
+          - Formation de syncytiums à partir des LT4.
+          - Mort des LT4 infectées par apoptose.
+        reasoning: |-
+          Deux suffisent. Les deux plus simples à retenir :
+
+          - **le virus les tue** : il se multiplie dedans, et la cellule meurt ;
+          - **notre défense les tue** : les lymphocytes Tc détruisent les T4 infectés, comme toute cellule infectée.
+
+          Les autres du corrigé : des anticorps se fixent sur les T4 infectés, des T4 **fusionnent** entre eux (syncytium), ou ils déclenchent leur propre mort (**apoptose**).
+
+          **Le piège :** citer deux fois la même idée. « Le virus se multiplie » et « le virus sort en tuant la cellule » sont un seul mécanisme.

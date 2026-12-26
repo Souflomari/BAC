@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 216" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un circuit série. En haut, un rectangle traversé d’une flèche oblique, marqué R. À droite, un générateur de tension, avec une flèche E vers le haut. En bas, un condensateur marqué C, puis un interrupteur K.">
+  <!--
+    Sujet 2021 R, Exercice 4, figure 1 : schéma redessiné d'après le scan (page 5).
+    Le rectangle fléché est la résistance réglable du sujet. K : lame presque refermée, comme sur l'original.
+    Le sujet n'oriente pas le courant : aucune flèche i ajoutée.
+  -->
+  <path d="M80 52L148 52" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M192 52L320 52" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <rect x="148" y="43" width="44" height="18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M146 78L191.8 30.3" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M196 26L192.6 35.3L186.9 29.7z" fill="var(--figure-ink)"/>
+  <text x="172" y="82" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+  <path d="M320 160L320 52" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="320" cy="106" r="18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M352 134L352 84" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M352 78L356 87L348 87z" fill="var(--figure-ink)"/>
+  <text x="362" y="111" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">E</tspan></text>
+  <path d="M80 52L80 160" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M80 160L145 160" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M155 160L212 160" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M248 160L320 160" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M145 143L145 177M155 143L155 177" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <circle cx="212" cy="160" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="248" cy="160" r="2.8" fill="var(--figure-ink)"/>
+  <path d="M212 160L246 155" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <text x="150" y="196" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">C</tspan></text>
+  <text x="230" y="146" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">K</tspan></text>
+  <text x="330" y="207" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

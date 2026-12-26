@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 392" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : la teneur en glycogène musculaire (en UA) en fonction du temps (en min). Trois courbes partent du même point, au niveau de l’étiquette 100. Exercice peu intense, tirets : environ 82 à 60 min, 70 à 120 min. Exercice modéré, trait continu : environ 61 à 60 min, 38 à 120 min. Exercice intense, pointillés : environ 31 à 60 min, 18 à 80 min, 14 à 90 min, où la courbe s’arrête. L’axe vertical commence à 10, pas à zéro.">
+  <!--
+    Sujet de SVT 2020, session de rattrapage, filière SVT (RS 32F), exercice 1, document 2, page 2.
+    Sommets des courbes et graduations aux coordonnées vectorielles du PDF, à une échelle près. L'étiquette « 100 » est
+    imprimée sous sa graduation, au niveau du départ des courbes : placée ici comme sur le sujet.
+  -->
+  <text x="6" y="16" fill="var(--figure-ink)" font-size="13">La teneur en glycogène musculaire</text>
+  <text x="6" y="33" fill="var(--figure-ink)" font-size="13">(en UA)</text>
+  <path d="M62 327.8L62 40" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M62 32L65.8 40L58.2 40z" fill="var(--figure-ink)"/>
+  <path d="M62 327.8L518.7 327.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M525.7 327.8L517.7 331.6L517.7 324z" fill="var(--figure-ink)"/>
+  <path d="M56 52L62 52" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="52" y="72.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">100</text>
+  <path d="M56 112.9L62 112.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="52" y="117.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">80</text>
+  <path d="M56 174.1L62 174.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="52" y="178.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">60</text>
+  <path d="M56 235.5L62 235.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="52" y="240" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <path d="M56 296.9L62 296.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="52" y="301.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M56 327.8L62 327.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M62 327.8L62 333.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="62" y="348.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <path d="M174.9 327.8L174.9 333.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="174.9" y="348.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">30</text>
+  <path d="M284.8 327.8L284.8 333.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="284.8" y="348.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">60</text>
+  <path d="M396.8 327.8L396.8 333.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="396.8" y="348.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">90</text>
+  <path d="M505.9 327.8L505.9 333.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="505.9" y="348.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">120</text>
+  <path d="M62.5 69.9L144.1 86.3L279.6 105.4L507.3 143.3" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="13 6"/>
+  <path d="M62.5 69.9L143.1 109L281 172.1L507.3 241.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M62.5 68.1L145 144L215.7 207L279.6 263.8L361.2 303.6L397.1 314" fill="none" stroke="var(--figure-ink)" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+  <text x="270" y="88" fill="var(--figure-ink)" font-size="13">Exercice peu intense</text>
+  <text x="380" y="196" fill="var(--figure-ink)" font-size="13">Exercice modéré</text>
+  <text x="346" y="284" fill="var(--figure-ink)" font-size="13">Exercice intense</text>
+  <text x="290" y="368" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Temps en (min)</text>
+  <text x="290" y="387" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

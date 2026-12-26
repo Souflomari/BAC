@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 262" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Un faisceau horizontal issu de la source S traverse la première face, verticale, d’un prisme P de section triangulaire. À la sortie de la face inclinée, deux traits pointillés s’écartent vers le bas jusqu’à un écran vertical E, où une flèche désigne le spectre lumineux.">
+  <!--
+    Sujet 2021 N, Exercice II, figure 1 (page 3). Relevé au pixel sur le scan, échelle 1,07.
+  -->
+  <path d="M198.5 23.3L198.5 221.2L351.5 221.2z" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <rect x="460.6" y="11.5" width="7" height="214" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M26.9 127.1L198.5 127.1" stroke="var(--figure-accent)" stroke-width="1.8" fill="none"/>
+  <path d="M130.4 127.1L121.4 123.1L121.4 131.1z" fill="var(--figure-accent)"/>
+  <path d="M198.5 127.1L278.7 127.1" stroke="var(--figure-accent)" stroke-width="1.8" fill="none"/>
+  <path d="M236.2 127.1L227.2 123.1L227.2 131.1z" fill="var(--figure-accent)"/>
+  <path d="M278.7 127.1L460.6 162.4" stroke="var(--figure-accent)" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+  <path d="M278.7 127.1L460.6 190.2" stroke="var(--figure-accent)" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+  <circle cx="21.9" cy="127.1" r="4.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="21.9" y="114.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle">S</text>
+  <text x="211.3" y="29.7" fill="var(--figure-ink)" font-size="13">(P)</text>
+  <text x="473.5" y="92.8" fill="var(--figure-ink)" font-size="13">(E)</text>
+  <text x="388.9" y="92.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Spectre lumineux</text>
+  <path d="M388.9 100.3L454.7 173.2" stroke="var(--figure-ink)" stroke-width="1.1" fill="none"/>
+  <path d="M458.5 177.3L455.7 169.1L450.5 173.7z" fill="var(--figure-ink)"/>
+  <text x="308.7" y="251.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Figure 1</text>
+</svg>

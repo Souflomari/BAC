@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 372" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : deux courbes de 1995 à 2015. En ordonnée, quantité de CO2 en Gt par an, de 0 à 45 ; l’axe des années est coupé avant 1995. Trait plein, au-dessus : émission de CO2 ; la courbe monte nettement. Tirets, au-dessous : absorption de CO2 ; la courbe monte un peu.">
+  <!--
+    Sujet de SVT 2024, session normale, filière Sciences Physiques (NS 34F), exercice 3, document 1, page 5.
+    Courbes posées d’après les tracés du PDF. Mesures : émission 25,1 en 1995 et 45 en 2015 ; absorption 15,5 en 1995 et 19,5 en 2015
+    (le corrigé lit 25, 45, 15 et 20).
+  -->
+  <rect x="4" y="4" width="548" height="340" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="76" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Quantité de</text>
+  <text x="76" y="41" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">CO<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3"> en (Gt/an)</tspan></text>
+  <path d="M62 300L62 54" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M62 48L65.6 56L58.4 56z" fill="var(--figure-ink)"/>
+  <path d="M62 300L72 300" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M82 300L464 300" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M470 300L462 303.6L462 296.4z" fill="var(--figure-ink)"/>
+  <path d="M68 310L76 289" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M76 310L84 289" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="484" y="304.5" fill="var(--figure-ink)" font-size="13" font-weight="600">Années</text>
+  <path d="M54 299L62 299" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="303.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0</text>
+  <path d="M54 278.9L62 278.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="283.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">5</text>
+  <path d="M54 257.4L62 257.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="261.9" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">10</text>
+  <path d="M54 234.3L62 234.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="238.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">15</text>
+  <path d="M54 211.3L62 211.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="215.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">20</text>
+  <path d="M54 189.8L62 189.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="194.3" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">25</text>
+  <path d="M54 168.3L62 168.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="172.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">30</text>
+  <path d="M54 147L62 147" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="151.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">35</text>
+  <path d="M54 123.9L62 123.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="128.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">40</text>
+  <path d="M54 100.9L62 100.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="105.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">45</text>
+  <path d="M99.2 300L99.2 308" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="99.2" y="324" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1995</text>
+  <path d="M174.5 300L174.5 308" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="174.5" y="324" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2000</text>
+  <path d="M249.8 300L249.8 308" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="249.8" y="324" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2005</text>
+  <path d="M329.6 300L329.6 308" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="329.6" y="324" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2010</text>
+  <path d="M407.8 300L407.8 308" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="407.8" y="324" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2015</text>
+  <path d="M96.8 189.3C143.8 178.3 160.2 168.1 174.2 163.9C188.1 159.7 243.8 146.5 257.9 142.3C271.9 138.3 286.4 128.5 310.3 124.5C334.3 120.4 350.2 114.6 358.5 110.5C366.8 106.3 372.8 104.5 381.3 103C389.9 101.6 404.2 102.1 410.2 101.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M97.7 232.3C144.7 230.1 161.1 228 175 227.1C188.9 226.2 244.6 223.5 258.6 222.7C272.6 221.8 287 219.8 310.9 219C334.9 218.2 350.7 217 359 216.1C367.3 215.3 376.2 214.2 381.9 214.6C387.6 215 395.5 214.5 410.8 213.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 3"/>
+  <text x="484" y="84" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Emission</text>
+  <text x="484" y="101" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">de CO<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="484" y="204" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Absorption</text>
+  <text x="484" y="221" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">de CO<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="278" y="364" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

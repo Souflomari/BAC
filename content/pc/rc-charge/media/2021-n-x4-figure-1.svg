@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 256" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un circuit série. À gauche, un générateur de tension, avec une flèche E vers le haut. En haut, la flèche du courant i vers la droite, puis un rectangle marqué R. À droite, un condensateur marqué D, avec une flèche u_C vers le haut. En bas, un interrupteur K.">
+  <!--
+    Sujet 2021 N, Exercice IV, figure 1 : schéma redessiné d'après le scan (page 5).
+    La lettre D est le nom du condensateur dans le sujet. K : lame presque refermée, comme sur l'original.
+  -->
+  <path d="M90 190L90 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="90" cy="117" r="18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M58 145L58 95" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M58 89L62 98L54 98z" fill="var(--figure-ink)"/>
+  <text x="50" y="121" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">E</tspan></text>
+  <path d="M90 44L188 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M232 44L320 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M129 44L119 48.5L119 39.5z" fill="var(--figure-ink)"/>
+  <rect x="188" y="35" width="44" height="18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="124" y="34" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+  <text x="210" y="71" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+  <path d="M320 44L320 112" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M320 122L320 190" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M337 112L303 112M337 122L303 122" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <text x="296" y="122" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">D</tspan></text>
+  <path d="M352 145L352 95" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M352 89L356 98L348 98z" fill="var(--figure-ink)"/>
+  <text x="361" y="122" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">u</tspan><tspan dy="3" font-size="9.5">C</tspan></text>
+  <path d="M90 190L187 190" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M223 190L320 190" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="187" cy="190" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="223" cy="190" r="2.8" fill="var(--figure-ink)"/>
+  <path d="M187 190L221 185" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <text x="205" y="176" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">K</tspan></text>
+  <text x="215" y="247" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

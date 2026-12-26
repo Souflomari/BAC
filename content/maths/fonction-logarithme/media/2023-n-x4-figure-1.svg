@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 176" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Tableau de variations de la fonction dérivée f′. Première ligne, x : 0, 1, β, +∞. Deuxième ligne, f′(x) : double barre en 0, puis +∞ ; une flèche descend jusqu’à la valeur 0 sous 1 ; une flèche monte jusqu’à f′(β) sous β ; une flèche descend jusqu’à la valeur 0 sous +∞.">
+  <!--
+    Sujet 2023 N (Sciences Expérimentales), Problème, question 3 : tableau de variations de f',
+    recopié du scan (mêmes lignes, mêmes valeurs, double barre en 0). Seul le format change.
+  -->
+  <path d="M8 10H492V166H8zM8 54H492M88 10V166M94 54V166" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <text x="48" y="37" fill="var(--figure-ink)" font-size="13" font-style="italic" text-anchor="middle">x</text>
+  <text x="48" y="115" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">f′</tspan>(<tspan font-style="italic">x</tspan>)</text>
+  <text x="100" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <text x="228" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <text x="322" y="37" fill="var(--figure-ink)" font-size="13" font-style="italic" text-anchor="middle">β</text>
+  <text x="464" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="middle">+∞</text>
+  <text x="110" y="78" fill="var(--figure-ink)" font-size="13" text-anchor="middle">+∞</text>
+  <text x="228" y="154" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <text x="322" y="78" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">f′</tspan>(<tspan font-style="italic">β</tspan>)</text>
+  <text x="464" y="154" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <path d="M126 86L214 143" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M214 143L209.1 135.5L205.1 141.6z" fill="var(--figure-ink)"/>
+  <path d="M240 143L300 87" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M300 87L291.5 89.9L296.5 95.3z" fill="var(--figure-ink)"/>
+  <path d="M346 87L450 143" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M450 143L444.5 135.9L441.0 142.3z" fill="var(--figure-ink)"/>
+</svg>

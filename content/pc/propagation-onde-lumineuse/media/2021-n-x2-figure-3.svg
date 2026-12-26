@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 516" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Courbe de la largeur L, en centimètres, en fonction de la distance D, en centimètres, sur papier quadrillé. C’est une droite qui part de l’origine et monte jusqu’au bord droit du quadrillage. L’axe de D est gradué 50, 100, 150 ; l’axe de L est gradué 0,8 ; 1,6 ; 2,4.">
+  <!--
+    Sujet 2021 N, Exercice II, figure 3 (page 4). Mesuré au pixel : 1 carreau = 50 cm en D et 0,8 cm en L, cinq mailles par carreau ;
+    la droite passe à 1,00 cm pour D = 50, 2,00 pour 100, 3,00 pour 150 : L = 0,020 D, tracée par cette relation.
+    La figure ne marque aucun point : le choix du point de lecture est la question.
+  -->
+  <rect x="48" y="36.6" width="336" height="413.4" fill="var(--figure-surface)"/>
+  <path d="M64 36.6V450M80 36.6V450M96 36.6V450M112 36.6V450M144 36.6V450M160 36.6V450M176 36.6V450M192 36.6V450M224 36.6V450M240 36.6V450M256 36.6V450M272 36.6V450M304 36.6V450M320 36.6V450M336 36.6V450M352 36.6V450M384 36.6V450M48 434.4H384M48 418.8H384M48 403.2H384M48 387.6H384M48 356.4H384M48 340.8H384M48 325.2H384M48 309.6H384M48 278.4H384M48 262.8H384M48 247.2H384M48 231.6H384M48 200.4H384M48 184.8H384M48 169.2H384M48 153.6H384M48 122.4H384M48 106.8H384M48 91.2H384M48 75.6H384M48 44.4H384" stroke="var(--figure-ink-soft)" stroke-width="0.5" opacity="0.3" fill="none"/>
+  <path d="M48 36.6V450M128 36.6V450M208 36.6V450M288 36.6V450M368 36.6V450M48 450H384M48 372H384M48 294H384M48 216H384M48 138H384M48 60H384" stroke="var(--figure-ink-soft)" stroke-width="1.0" opacity="0.45" fill="none"/>
+  <path d="M48 450L394.4 450" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M400 450L392 446.5L392 453.5z" fill="var(--figure-ink)"/>
+  <path d="M48 450L48 26.2" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M48 20.6L44.5 28.6L51.5 28.6z" fill="var(--figure-ink)"/>
+  <path d="M48 450L384 40.5" stroke="var(--figure-accent)" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <text x="128" y="467" fill="var(--figure-ink)" font-size="13" text-anchor="middle">50</text>
+  <text x="208" y="467" fill="var(--figure-ink)" font-size="13" text-anchor="middle">100</text>
+  <text x="288" y="467" fill="var(--figure-ink)" font-size="13" text-anchor="middle">150</text>
+  <text x="40" y="454" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="40" y="376" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,8</text>
+  <text x="40" y="298" fill="var(--figure-ink)" font-size="13" text-anchor="end">1,6</text>
+  <text x="40" y="220" fill="var(--figure-ink)" font-size="13" text-anchor="end">2,4</text>
+  <text x="58" y="27.6" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">L</tspan> (cm)</text>
+  <text x="396" y="468" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">D</tspan> (cm)</text>
+  <text x="208" y="498" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Figure 3</text>
+</svg>

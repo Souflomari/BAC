@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -44 700 544" role="img"
+     font-family="'IBM Plex Sans', system-ui, sans-serif"
+     aria-label="Un repère (x,y) avec la droite 252x+198y=36, portant la solution particulière (8,-10). Les solutions entières voisines, (-3,4) et (19,-24), sont marquées de part et d’autre, régulièrement espacées d’un pas (11,-14) : le paramètre entier t indique quel point du réseau on regarde.">
+  <title>Les solutions entières de 252x + 198y = 36 — un réseau régulier sur une droite</title>
+  <!--
+    solutions-diophantiennes-reseau.svg — StagedFigure, R7 de
+    arithmetique/lesson.md. Ordre canonique "graphe" : axes -> données ->
+    lecture (LESSON-EXPERIENCE-SPEC §2.5).
+
+    SCHÉMATIQUE, PAS À L'ÉCHELLE (demande explicite du callout : les
+    coefficients 252/198 sont trop grands pour une échelle honnête ; ce
+    qui compte est "des points entiers régulièrement espacés sur une
+    droite", pas une pente exacte). La grille et les axes sont un simple
+    repère (x,y) . Tout est à l'échelle : origine
+    (379,6 ; 169,5), 5,05 px par unité sur les deux axes, un carreau = 10
+    unités (50,5 px). La droite coupe l'axe des y en 36/198 ≈ 0,18 : elle
+    passe tout près de l'origine, sans y passer. Un pas (11, −14) fait
+    (55,6 ; 70,7) px.
+
+    step-1 : le repère (x,y), la grille, l'origine.
+    step-2 : la droite 252x+198y=36 et le point particulier (8,-10), t=0.
+    step-3 : les solutions voisines t=-1, t=1, le vecteur-pas (11,-14),
+             et la formule générale x=8+11t, y=-10-14t.
+  -->
+
+  <!-- Le cadre est ouvert de 44 px VERS LE HAUT (2026-09-04) pour donner au
+       bloc de titre sa propre bande. Auparavant titre et sous-titre
+       occupaient y=15..42, exactement là où la droite sort du cadre : la
+       continuation en pointillé traversait le titre, et le « … » qui la
+       termine était enterré dedans (recouvrement mesuré 75 %). Élargir le
+       cadre plutôt que sacrifier l'un des deux — la règle du skill. -->
+  <rect x="0" y="-44" width="700" height="544" fill="var(--figure-surface)"/>
+
+  <text x="350" y="-20" text-anchor="middle" font-size="13.5" font-weight="700"
+        fill="var(--figure-ink)">Les solutions entières de 252x + 198y = 36</text>
+  <text x="350" y="-4" text-anchor="middle" font-size="10" font-style="italic"
+        fill="var(--figure-ink-soft)">repère orthonormé — un carreau vaut 10 unités</text>
+
+  <!-- ══════════════ Étape 1 : le repère, la grille, l'origine ══════════════ -->
+  <g id="step-1">
+    <g stroke="var(--figure-grid)" stroke-width="1">
+      <line x1="76.6" y1="34" x2="76.6" y2="430"/>
+      <line x1="127.1" y1="34" x2="127.1" y2="430"/>
+      <line x1="177.6" y1="34" x2="177.6" y2="430"/>
+      <line x1="228.1" y1="34" x2="228.1" y2="430"/>
+      <line x1="278.6" y1="34" x2="278.6" y2="430"/>
+      <line x1="329.1" y1="34" x2="329.1" y2="430"/>
+      <line x1="379.6" y1="34" x2="379.6" y2="430"/>
+      <line x1="430.1" y1="34" x2="430.1" y2="430"/>
+      <line x1="480.6" y1="34" x2="480.6" y2="430"/>
+      <line x1="531.1" y1="34" x2="531.1" y2="430"/>
+      <line x1="581.6" y1="34" x2="581.6" y2="430"/>
+      <line x1="632.1" y1="34" x2="632.1" y2="430"/>
+      <line x1="60" y1="68.5" x2="670" y2="68.5"/>
+      <line x1="60" y1="119.0" x2="670" y2="119.0"/>
+      <line x1="60" y1="169.5" x2="670" y2="169.5"/>
+      <line x1="60" y1="220.0" x2="670" y2="220.0"/>
+      <line x1="60" y1="270.5" x2="670" y2="270.5"/>
+      <line x1="60" y1="321.0" x2="670" y2="321.0"/>
+      <line x1="60" y1="371.5" x2="670" y2="371.5"/>
+      <line x1="60" y1="422.0" x2="670" y2="422.0"/>
+    </g>
+
+    <line x1="60" y1="169.5" x2="670" y2="169.5" stroke="var(--figure-ink-soft)" stroke-width="1.5"/>
+    <polygon points="682,169.5 670,165.0 670,174.0" fill="var(--figure-ink-soft)"/>
+    <line x1="379.6" y1="430" x2="379.6" y2="30" stroke="var(--figure-ink-soft)" stroke-width="1.5"/>
+    <polygon points="379.6,18 375.1,30 384.1,30" fill="var(--figure-ink-soft)"/>
+    <text x="668" y="187" font-size="12" font-style="italic" fill="var(--figure-ink-soft)">x</text>
+    <text x="390" y="26" font-size="12" font-style="italic" fill="var(--figure-ink-soft)">y</text>
+    <text x="374" y="183" text-anchor="end" font-size="11" font-style="italic" fill="var(--figure-ink-soft)">O</text>
+  </g>
+
+  <!-- ══════════════ Étape 2 : la droite et la solution particulière (8,-10), t=0 ══════════════ -->
+  <g id="step-2">
+    <line x1="290.2" y1="55" x2="530.1" y2="360" stroke="var(--figure-accent)" stroke-width="2" stroke-linecap="round"/>
+    <text x="552" y="366" font-size="11.5" fill="var(--figure-accent)">252<tspan
+          font-style="italic">x</tspan> + 198<tspan font-style="italic">y</tspan> = 36</text>
+
+    <circle cx="420" cy="220" r="5.5" fill="var(--figure-accent)"/>
+    <text x="434" y="214" font-size="13" font-weight="700" fill="var(--figure-accent)">(8, &#8722;10)</text>
+    <text x="436" y="229" font-size="10.5" font-style="italic" fill="var(--figure-ink)"><tspan
+          font-style="italic">t</tspan> = 0</text>
+  </g>
+
+  <!-- ══════════════ Étape 3 : les solutions voisines et le pas (11,-14) ══════════════ -->
+  <g id="step-3">
+    <!-- continuation en pointillé, au-delà des points marqués -->
+    <line x1="262.7" y1="20" x2="290.2" y2="55" stroke="var(--figure-accent)" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <line x1="530.1" y1="360" x2="565.5" y2="405" stroke="var(--figure-accent)" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <text x="248" y="20" font-size="14" fill="var(--figure-ink-soft)">&#8230;</text>
+    <text x="570" y="416" font-size="14" fill="var(--figure-ink-soft)">&#8230;</text>
+
+    <!-- t = -1 -->
+    <circle cx="364.4" cy="149.3" r="4" fill="var(--figure-accent)"/>
+    <text x="338" y="142" text-anchor="end" font-size="12" fill="var(--figure-ink)">(&#8722;3, 4)</text>
+    <text x="352" y="161" text-anchor="end" font-size="10.5" font-style="italic" fill="var(--figure-ink)"><tspan
+          font-style="italic">t</tspan> = &#8722;1</text>
+
+    <!-- t = 1 -->
+    <circle cx="475.6" cy="290.7" r="4" fill="var(--figure-accent)"/>
+    <text x="492" y="285" font-size="12" fill="var(--figure-ink)">(19, &#8722;24)</text>
+    <text x="494" y="300" font-size="10.5" font-style="italic" fill="var(--figure-ink)"><tspan
+          font-style="italic">t</tspan> = 1</text>
+
+    <!-- vecteur-pas, entre t=0 et t=1, décalé perpendiculairement -->
+    <line x1="376" y1="254.6" x2="431.6" y2="325.3" stroke="var(--figure-accent)" stroke-width="1.4"/>
+    <polygon points="431.6,325.3 419.5,321.6 423.7,312.6" fill="var(--figure-accent)"/>
+    <text x="338" y="234" text-anchor="end" font-size="10.5" fill="var(--figure-accent)">(+11, &#8722;14)</text>
+
+    <!-- même pas, entre t=-1 et t=0, sans réétiqueter -->
+    <line x1="320.3" y1="184" x2="375.9" y2="254.7" stroke="var(--figure-accent)" stroke-width="1.4"/>
+    <polygon points="375.9,254.7 363.8,251 368,242" fill="var(--figure-accent)"/>
+
+    <rect x="200" y="450" width="300" height="30" rx="6" fill="none" stroke="var(--figure-grid)" stroke-width="1"/>
+    <text x="350" y="470" text-anchor="middle" font-size="12.5" fill="var(--figure-ink)"><tspan
+          font-style="italic">x</tspan> = 8 + 11<tspan font-style="italic">t</tspan>,  <tspan
+          font-style="italic">y</tspan> = &#8722;10 &#8722; 14<tspan font-style="italic">t</tspan>  (<tspan
+          font-style="italic">t</tspan> &#8712; &#8484;)</text>
+  </g>
+
+</svg>

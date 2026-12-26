@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 336" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : fréquence du phénotype « ailes vestigiales » en fonction du nombre de générations. Axe vertical gradué de 0 à 1 par pas de 0,1 ; axe horizontal « Générations », gradué de 5 en 5 jusqu’à 50. Une courbe part de 0,8 à l’origine et descend, d’abord très vite, puis de plus en plus lentement jusqu’à la 50e génération.">
+  <!--
+    Sujet de SVT 2022, session normale, filière SVT (NS 32F), exercice 2, document 3, page 4.
+    Courbe et graduations posées aux coordonnées vectorielles du PDF, à une échelle près.
+  -->
+  <path d="M48 270.1L48 18" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M48 10L51.8 18L44.2 18z" fill="var(--figure-ink)"/>
+  <path d="M48 270.1L548.5 270.1" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M556.5 270.1L548.5 273.9L548.5 266.3z" fill="var(--figure-ink)"/>
+  <path d="M42 270.1L48 270.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="274.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M42 247.5L48 247.5" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="252" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,1</text>
+  <path d="M42 224.9L48 224.9" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="229.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,2</text>
+  <path d="M42 202.3L48 202.3" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="206.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,3</text>
+  <path d="M42 179.7L48 179.7" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="184.2" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,4</text>
+  <path d="M42 157.1L48 157.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="161.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,5</text>
+  <path d="M42 134.4L48 134.4" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="138.9" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,6</text>
+  <path d="M42 111.8L48 111.8" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="116.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,7</text>
+  <path d="M42 89.2L48 89.2" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="93.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,8</text>
+  <path d="M42 66.6L48 66.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="71.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,9</text>
+  <path d="M42 44L48 44" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="38" y="48.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">1</text>
+  <path d="M94.5 267.1L94.5 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="94.5" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">5</text>
+  <path d="M144.6 267.1L144.6 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="144.6" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">10</text>
+  <path d="M188.4 267.1L188.4 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="188.4" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">15</text>
+  <path d="M234.7 267.1L234.7 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="234.7" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">20</text>
+  <path d="M278.9 267.1L278.9 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="278.9" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">25</text>
+  <path d="M326.2 267.1L326.2 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="326.2" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">30</text>
+  <path d="M372.3 267.1L372.3 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="372.3" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">35</text>
+  <path d="M415.1 267.1L415.1 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="415.1" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">40</text>
+  <path d="M460.4 267.1L460.4 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="460.4" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">45</text>
+  <path d="M504 267.1L504 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <text x="504" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">50</text>
+  <path d="M49.2 88.2C54.3 121.6 59.7 155.1 85.2 176.5C110.8 198 157.5 206.8 202.2 217.4C247.2 228.1 311.1 235.9 354.7 241.2C398.3 246.6 438.7 247.7 463.6 249.5C488.6 251.1 496.7 250.9 504.6 250.9" stroke="var(--figure-ink)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <text x="66" y="24" fill="var(--figure-ink)" font-size="13" font-weight="600">Fréquence du phénotype « ailes vestigiales »</text>
+  <text x="548" y="308.1" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Générations</text>
+  <text x="280" y="328" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

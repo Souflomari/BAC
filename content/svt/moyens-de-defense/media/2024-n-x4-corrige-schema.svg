@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 362" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma de synthèse du corrigé officiel : bactéries streptocoques, puis sécrétion de la streptolysine O (antigène), puis coopération cellulaire entre LT et LB, puis différenciation des lymphocytes B en plasmocytes, puis sécrétion d’antistreptolysine O (anticorps), puis formation du complexe antigène-anticorps (complexe immun). Du complexe immun, une flèche « Neutralisation » revient vers la streptolysine O.">
+  <!--
+    Corrigé officiel de SVT 2024, session normale, filière SVT (NR 32F), exercice 4, question 3.b, page 5.
+    Mêmes cadres, même texte, mêmes flèches.
+  -->
+  <rect x="6" y="10" width="130" height="60" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="71" y="36.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Bactéries</text>
+  <text x="71" y="52.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Streptocoques</text>
+  <rect x="180" y="10" width="150" height="60" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="255" y="28.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Sécrétion de la</text>
+  <text x="255" y="44.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">streptolysine O</text>
+  <text x="255" y="60.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(Antigène)</text>
+  <rect x="376" y="10" width="178" height="60" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="465" y="28.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Coopération</text>
+  <text x="465" y="44.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">cellulaire entre LT et</text>
+  <text x="465" y="60.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">LB</text>
+  <rect x="376" y="98" width="178" height="60" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="465" y="116.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Différenciation des</text>
+  <text x="465" y="132.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">lymphocytes B en</text>
+  <text x="465" y="148.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">plasmocytes</text>
+  <rect x="376" y="186" width="178" height="60" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="465" y="204.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Sécrétion</text>
+  <text x="465" y="220.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">d’antistreptolysine O</text>
+  <text x="465" y="236.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(anticorps)</text>
+  <rect x="376" y="274" width="178" height="76" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="465" y="292.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Formation du</text>
+  <text x="465" y="308.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">complexe Antigène-</text>
+  <text x="465" y="324.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Anticorps (complexe</text>
+  <text x="465" y="340.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">immun)</text>
+  <path d="M138 40L171 40" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M178 40L170 36.4L170 43.6z" fill="var(--figure-ink)"/>
+  <path d="M332 40L367 40" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M374 40L366 36.4L366 43.6z" fill="var(--figure-ink)"/>
+  <path d="M465 72L465 89" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M465 96L468.6 88L461.4 88z" fill="var(--figure-ink)"/>
+  <path d="M465 160L465 177" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M465 184L468.6 176L461.4 176z" fill="var(--figure-ink)"/>
+  <path d="M465 248L465 265" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M465 272L468.6 264L461.4 264z" fill="var(--figure-ink)"/>
+  <path d="M376 312L255 312" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M255 312L255 79" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M255 72L251.4 80L258.6 80z" fill="var(--figure-ink)"/>
+  <rect x="212" y="130" width="28" height="124" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="230.5" y="192" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600" transform="rotate(-90 230.5 192)">Neutralisation</text>
+</svg>

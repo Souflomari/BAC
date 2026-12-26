@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 206" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Tableau de variations de la fonction g. Première ligne, x : de −∞ à +∞. Deuxième ligne, g′(x) : un signe plus. Troisième ligne, g(x) : une flèche monte de −∞ à +∞.">
+  <!--
+    Sujet 2018 N (Sciences Expérimentales), Problème, Partie I : tableau de variations de g,
+    recopié du scan (mêmes lignes, mêmes valeurs). Aucune valeur intermédiaire n'y est imprimée :
+    g(0) = 0 est la question 1, elle ne se met pas dans le tableau.
+  -->
+  <path d="M8 10H492V196H8zM8 50H492M8 90H492M100 10V196" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <text x="54" y="35" fill="var(--figure-ink)" font-size="13" font-style="italic" text-anchor="middle">x</text>
+  <text x="54" y="75" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">g′</tspan>(<tspan font-style="italic">x</tspan>)</text>
+  <text x="54" y="148" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text>
+  <text x="124" y="35" fill="var(--figure-ink)" font-size="13" text-anchor="middle">−∞</text>
+  <text x="468" y="35" fill="var(--figure-ink)" font-size="13" text-anchor="middle">+∞</text>
+  <text x="296" y="75" fill="var(--figure-ink)" font-size="15" text-anchor="middle">+</text>
+  <text x="124" y="182" fill="var(--figure-ink)" font-size="13" text-anchor="middle">−∞</text>
+  <text x="468" y="112" fill="var(--figure-ink)" font-size="13" text-anchor="middle">+∞</text>
+  <path d="M146 174L446 112" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M446 112L437.2 110.1L438.7 117.3z" fill="var(--figure-ink)"/>
+</svg>

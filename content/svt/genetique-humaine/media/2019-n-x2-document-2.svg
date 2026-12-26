@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 164" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, brin transcrit. Triplets 6531 à 6536. Allèle normal : AAA, ACG, AAA, CTG, TAG, GAA. Allèle anormal : AAA, ACG, AAC, TGT, AGG, AAC. Sens de lecture : de gauche à droite.">
+  <!--
+    Sujet de SVT 2019, session normale, filière SVT (NS 32F), exercice 2, document 2, page 4.
+  -->
+  <rect x="4" y="4" width="552" height="124" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="12" y="28" fill="var(--figure-ink)" font-size="13">Numéro du triplet</text>
+  <text x="12" y="58" fill="var(--figure-ink)" font-size="13">Fragment de l’allèle normal</text>
+  <text x="12" y="86" fill="var(--figure-ink)" font-size="13">Fragment de l’allèle anormal</text>
+  <text x="228" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6531</text>
+  <text x="228" y="58" fill="var(--figure-ink)" font-size="16" text-anchor="middle">AAA</text>
+  <text x="228" y="86" fill="var(--figure-ink)" font-size="16" text-anchor="middle">AAA</text>
+  <text x="287" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6532</text>
+  <text x="287" y="58" fill="var(--figure-ink)" font-size="16" text-anchor="middle">ACG</text>
+  <text x="287" y="86" fill="var(--figure-ink)" font-size="16" text-anchor="middle">ACG</text>
+  <text x="346" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6533</text>
+  <text x="346" y="58" fill="var(--figure-ink)" font-size="16" text-anchor="middle">AAA</text>
+  <text x="346" y="86" fill="var(--figure-ink)" font-size="16" text-anchor="middle">AAC</text>
+  <text x="405" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6534</text>
+  <text x="405" y="58" fill="var(--figure-ink)" font-size="16" text-anchor="middle">CTG</text>
+  <text x="405" y="86" fill="var(--figure-ink)" font-size="16" text-anchor="middle">TGT</text>
+  <text x="464" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6535</text>
+  <text x="464" y="58" fill="var(--figure-ink)" font-size="16" text-anchor="middle">TAG</text>
+  <text x="464" y="86" fill="var(--figure-ink)" font-size="16" text-anchor="middle">AGG</text>
+  <text x="523" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6536</text>
+  <text x="523" y="58" fill="var(--figure-ink)" font-size="16" text-anchor="middle">GAA</text>
+  <text x="523" y="86" fill="var(--figure-ink)" font-size="16" text-anchor="middle">AAC</text>
+  <text x="210" y="114" fill="var(--figure-ink)" font-size="13">Sens de lecture</text>
+  <path d="M314 110L470 110" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M480 110L469 115L469 105z" fill="var(--figure-ink)"/>
+  <text x="280" y="152" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

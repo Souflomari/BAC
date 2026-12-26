@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 343.7" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : deux myogrammes. Axe vertical : tension en UA, gradué 20, 40, 60. Axe horizontal : temps en ms, gradué 0, 200, 400, 600. Sous l’axe, quatorze traits marquent les stimulations, de 0 à un peu moins de 500 ms ; deux verticales en tirets en montrent le début et la fin. Trait plein, en absence du cyanure : la tension monte, reste en plateau à environ 58 UA, puis chute vite. Trait en tirets, en présence du cyanure : même forme, plateau à environ 42 UA, puis chute un peu plus tardive.">
+  <!--
+    Sujet de SVT 2021, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 1, document 1, page 2. Le sujet est une image.
+    Courbes relevées point par point sur l’image agrandie. Les graduations du sujet ne sont pas tout à fait régulières : elles sont gardées telles quelles.
+  -->
+  <path d="M50 271.7L50 24" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M50 16L54.2 25L45.8 25z" fill="var(--figure-ink)"/>
+  <path d="M50 271.7L512.4 271.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M520.4 271.7L511.4 275.9L511.4 267.5z" fill="var(--figure-ink)"/>
+  <text x="62" y="22" fill="var(--figure-ink)" font-size="13" font-weight="600">Tension (UA)</text>
+  <path d="M44 60.3L50 60.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="40" y="64.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">60</text>
+  <path d="M44 122L50 122" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="40" y="126.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <path d="M44 196.2L50 196.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="40" y="200.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M85.2 271.7L85.2 271.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="85.2" y="288.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <path d="M200.5 271.7L200.5 265.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="200.5" y="288.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle">200</text>
+  <path d="M301.3 271.7L301.3 265.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="301.3" y="288.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle">400</text>
+  <path d="M396.5 271.7L396.5 265.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="396.5" y="288.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle">600</text>
+  <path d="M85.2 36L85.2 271.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M344.1 30L344.1 275.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M83 268.7C84.6 266.6 89.2 261 92.3 256.1C95.4 251.3 98 247.6 101.6 239.7C105.3 231.7 109.4 221.2 114 208.3C118.7 195.4 124.4 176.4 129.5 162.1C134.7 147.8 139.9 133.8 145 122.5C150.2 111.2 155.9 101.9 160.5 94.5C165.2 87 168.8 82.1 172.9 78C177.1 73.8 176 71.5 185.3 69.7C194.6 67.9 213.8 67.2 228.7 67.1C243.7 66.9 260.3 68.1 275.2 68.7C290.2 69.4 308.8 69.6 318.6 71C328.5 72.4 329.8 73.6 334.1 77C338.5 80.3 342.2 84.4 345 91.2C347.8 97.9 349.1 105.7 351.2 117.5C353.3 129.4 355.6 147 357.4 162.1C359.2 177.2 359.7 196.8 362 208.3C364.4 219.9 367.7 225.1 371.3 231.4C375 237.7 379.6 242.2 383.7 246.2C387.9 250.3 391.5 252.9 396.1 255.5C400.8 258.1 406.5 260.2 411.6 261.8C416.8 263.3 421.6 264.1 427.1 264.7C432.7 265.4 442.1 265.6 445.1 265.7" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M85.2 268.7C87.4 265.9 93.7 259.4 98.5 251.9C103.4 244.3 108.9 233.2 114 223.2C119.2 213.1 124.4 201.4 129.5 191.8C134.7 182.2 139.9 173.4 145 165.4C150.2 157.4 155.4 150 160.5 143.9C165.7 137.9 171.4 132.5 176 129.1C180.7 125.7 183.3 125 188.4 123.5C193.6 122 196.2 121 207 119.9C217.9 118.8 241.1 117.2 253.5 116.9C265.9 116.6 272.1 117.2 281.4 117.9C290.7 118.6 301.1 120 309.3 121.2C317.6 122.4 323.8 123.3 331 125.1C338.3 127 347.6 130.1 352.7 132.4C357.9 134.7 359.2 135.7 362 139C364.9 142.3 367.2 145.6 369.8 152.2C372.4 158.8 375.2 169.2 377.5 178.6C379.9 187.9 381.7 199.5 383.7 208.3C385.8 217.1 387.6 225.2 389.9 231.4C392.3 237.6 394.1 241.5 397.7 245.3C401.3 249 406.2 251.9 411.6 253.8C417.1 255.8 423 256.4 430.2 257.1C437.5 257.9 449.4 257.7 455 258.1C460.7 258.5 461.4 258.6 464.3 259.5C467.3 260.3 471.3 262.8 472.7 263.4" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5"/>
+  <path d="M83 313.7L341 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M83 304.7L83 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M102.3 304.7L102.3 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M123 304.7L123 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M142.9 304.7L142.9 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M162.4 304.7L162.4 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M181.9 304.7L181.9 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M201.5 304.7L201.5 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M221 304.7L221 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M240.2 304.7L240.2 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M259.7 304.7L259.7 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M279.9 304.7L279.9 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M300.7 304.7L300.7 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M320.8 304.7L320.8 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M341 304.7L341 313.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="211.7" y="330.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Stimulations</text>
+  <text x="451.9" y="307.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Temps (ms)</text>
+  <text x="380.6" y="89.5" fill="var(--figure-ink)" font-size="13" font-weight="600">En absence</text>
+  <text x="380.6" y="105.5" fill="var(--figure-ink)" font-size="13" font-weight="600">du cyanure</text>
+  <path d="M377.5 93.5L356.5 104.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M350.3 107.7L355.5 100.4L359.2 107.5z" fill="var(--figure-ink)"/>
+  <text x="188.4" y="167.1" fill="var(--figure-ink)" font-size="13" font-weight="600">En présence</text>
+  <text x="188.4" y="183.1" fill="var(--figure-ink)" font-size="13" font-weight="600">du cyanure</text>
+  <path d="M250.4 157.2L275.7 126.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M280.2 121.2L278.2 129.9L272 124.8z" fill="var(--figure-ink)"/>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 356" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : le canal RyR1 au repos, dans la membrane du réticulum sarcoplasmique. À gauche, chez une personne saine : les deux moitiés du canal sont jointives ; treize ions calcium dans le réticulum, aucun dans le sarcoplasme. À droite, chez une personne atteinte de myopathie : les deux moitiés du canal sont écartées et une flèche en tirets passe entre elles, du réticulum vers le sarcoplasme ; trois ions calcium dans le réticulum, douze dans le sarcoplasme.">
+  <!--
+    Sujet de SVT 2024, session de rattrapage, filière SVT (RS 32F), exercice 1, document 3, page 3.
+    Contours et ions posés d’après les tracés du PDF.
+  -->
+  <rect x="6" y="6" width="544" height="322" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="28.4" y="10" width="236.3" height="58.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <rect x="303.6" y="10" width="236.3" height="62" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <text x="146.5" y="34.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Chez une personne</text>
+  <text x="146.5" y="54.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">saine</text>
+  <text x="421.7" y="35.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Chez une personne</text>
+  <text x="421.7" y="55.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">atteinte de myopathie</text>
+  <path d="M38.9 68V253.5H253.4V68M59.4 68V226.4H233.6V68" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M322.1 72V244.9H528.7V72M340.6 72V219.8H510.2V72" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="132.4" y="216.2" width="26.9" height="45.6" fill="var(--figure-surface)"/>
+  <path d="M145.6 215.6H135.6A23.4 23.4 0 0 0 135.6 262.4H145.6z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M146.1 215.6H156.1A23.4 23.4 0 0 1 156.1 262.4H146.1z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="409.9" y="208.3" width="34.3" height="45.6" fill="var(--figure-surface)"/>
+  <path d="M423.1 207.7H413.1A23.4 23.4 0 0 0 413.1 254.5H423.1z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M431 207.7H441A23.4 23.4 0 0 1 441 254.5H431z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M427 193.4L427 266.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-dasharray="5 3" stroke-linejoin="round"/>
+  <path d="M427 273.3L423.4 265.3L430.6 265.3z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <circle cx="73.9" cy="174.3" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="101.6" cy="159.8" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="137.9" cy="171" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="136" cy="184.9" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="113.5" cy="195.4" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="99.7" cy="209.3" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="142.6" cy="198.7" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="164.3" cy="171" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="167.6" cy="187.5" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="195.4" cy="169" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="219.1" cy="178.9" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="176.2" cy="205.3" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="205.3" cy="209.3" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="376.2" cy="162.4" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="458.7" cy="153.2" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="417.8" cy="179.6" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="414.5" cy="271.3" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="426.4" cy="290.5" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="381.5" cy="308.9" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="407.2" cy="309.6" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="430.3" cy="310.3" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="450.8" cy="279.2" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="464.6" cy="264.1" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="483.1" cy="272.6" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="458.7" cy="297.1" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="475.9" cy="292.4" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="489.1" cy="301.7" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="474.5" cy="316.9" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <text x="146.5" y="90.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Réticulum</text>
+  <text x="146.5" y="108.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">sarcoplasmique</text>
+  <text x="425.7" y="93.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Réticulum</text>
+  <text x="425.7" y="110.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">sarcoplasmique</text>
+  <text x="209.9" y="147.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Ca<tspan dy="-4.5" font-size="9.6">2+</tspan></text>
+  <path d="M192.7 147.9L175 162.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M169.6 167L173.5 159.2L178.1 164.7z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <text x="28.4" y="285.2" fill="var(--figure-ink)" font-size="13" font-weight="600">Sarcoplasme</text>
+  <text x="289.1" y="285.2" fill="var(--figure-ink)" font-size="13" font-weight="600">Sarcoplasme</text>
+  <text x="218.5" y="300.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Canal RyR1</text>
+  <path d="M183.5 283.9L171.9 264.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M168.3 258.8L175.5 263.8L169.4 267.5z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <text x="278" y="348" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

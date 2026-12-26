@@ -1,0 +1,47 @@
+/* Leçon « Le génie génétique » : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous .pilote ; préfixe `gg-` : rien ne doit croiser les classes des autres leçons ;
+   couleurs : jetons seulement (aucun littéral). */
+
+/* scène : l'enzyme (un objet à part entière), les perles d'une chaîne, les zones cliquables */
+.pilote .gg-enz { fill: var(--st-fa); stroke: var(--st-a); stroke-width: 2.5; }
+.pilote .gg-bd { fill: var(--st-cell); stroke: var(--st-line); stroke-width: 1.5; }
+.pilote .gg-bd-x { fill: var(--st-fa); stroke: var(--st-a); }
+.pilote .gg-hit { fill: transparent; cursor: pointer; }
+.pilote .gg-rep-on { fill: var(--st-cell); stroke: var(--st-a); stroke-width: 3; }
+.pilote .gg-l16 { font-size: 16px; }
+.pilote .gg-l20 { font-size: 20px; }
+/* les lettres de la scène : condensées, espacées, chiffres tabulaires */
+.pilote[data-pilote="genie-genetique"] [data-pilote-scene] .mono { font-variation-settings: "wdth" 82; letter-spacing: .02em; }
+
+/* panneau : une séquence s'écrit comme les lettres de la scène, sans coupure */
+.pilote .gg-seq { font-family: var(--font-ui); font-variation-settings: "wdth" 80; font-variant-numeric: tabular-nums; letter-spacing: .07em; font-weight: 600; white-space: nowrap; }
+.pilote .gg-nw { white-space: nowrap; }
+/* ce qui suit la réponse d'un pari : un paragraphe à part */
+.pilote[data-pilote="genie-genetique"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="genie-genetique"] .apres p { margin: 0 0 6px; }
+.pilote .gg-liste { margin: 6px 0 0; padding-left: 1.5rem; list-style: decimal; }
+.pilote .gg-liste li { margin-bottom: 4px; }
+.pilote .gg-lien { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.pilote .mot-zone { scroll-margin-bottom: 96px; }
+.pilote .mot-carte svg text { font-family: var(--font-ui); }
+
+/* une rédaction ligne à ligne (Au bac) : la police de l'interface, pas celle des maths */
+.pilote .deriv .m.gg-ligne { font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.4; overflow: visible; white-space: normal; }
+.pilote .deriv li.ancien .m.gg-ligne { font-size: 0.9375rem; }
+
+/* le saut vers l'énigme, offert à qui réussit la première question */
+
+/* panneau : les contrôles manipulables (cibles >= 44 px) */
+.pilote .gg-ctl { gap: 12px; }
+.pilote .gg-bases { display: flex; flex-wrap: wrap; gap: 6px; }
+.pilote .gg-b { min-width: 44px; min-height: 44px; padding: 0 8px; margin: 0; font: 700 1.125rem/1 var(--font-ui); font-variation-settings: "wdth" 85; background: transparent; color: var(--color-text-primary); border: 1px solid var(--color-text-primary); cursor: pointer; }
+.pilote .gg-b:hover:not([disabled]) { background: var(--color-surface-container-low); }
+.pilote .gg-b[disabled] { opacity: .35; cursor: default; }
+.pilote .gg-b.fait { opacity: 1; background: var(--color-text-primary); color: var(--color-surface-base); }
+.pilote .gg-b:focus-visible, .pilote .gg-chip:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+/* les légendes du schéma : des étiquettes à choisir */
+.pilote .gg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilote .gg-chip { min-height: 44px; margin: 0; font-size: 1rem; font-weight: 600; background: transparent; color: var(--color-text-primary); border: 1px solid var(--color-text-primary); padding: 0 12px; cursor: pointer; }
+.pilote .gg-chip:hover:not([disabled]) { background: var(--color-surface-container-low); }
+.pilote .gg-chip[disabled] { opacity: .35; cursor: default; }
+.pilote .gg-chip.gg-place { text-decoration: line-through; }

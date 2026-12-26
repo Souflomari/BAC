@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 436" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : carte de gènes sur deux chromosomes de la drosophile, avec un axe des distances en cMg qui porte 0, 48, 62, 88 et 99. Chromosome 2 : couleur du corps en face de 48, forme des ailes en face de 99. Chromosome 3 : absence ou présence de la bande sur le thorax en face de 62, couleur des yeux (rouge ou brune) en face de 88.">
+  <!--
+    Sujet de SVT 2016, session normale, filière SVT (NS 32F), exercice 3, document 1, page 4.
+    Les traits de l’axe ne sont pas à l’échelle sur le sujet : écarts gardés.
+  -->
+  <path d="M73.1 21.2L73.1 320.2" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M73.1 320.2L77.6 310.2L68.6 310.2z" fill="var(--figure-ink)"/>
+  <path d="M67.6 33.1L78.7 33.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="61.6" y="37.7" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">0</text>
+  <path d="M67.6 86.5L78.7 86.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="61.6" y="91.1" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">48</text>
+  <path d="M67.6 170.2L78.7 170.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="61.6" y="174.8" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">62</text>
+  <path d="M67.6 232.8L78.7 232.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="61.6" y="237.4" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">88</text>
+  <path d="M67.6 275.5L78.7 275.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="61.6" y="280.1" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">99</text>
+  <rect x="106.3" y="31.3" width="37.7" height="122.8" rx="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.9"/>
+  <rect x="106.3" y="154.1" width="37.7" height="159.2" rx="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.9"/>
+  <rect x="106.7" y="86.5" width="36.8" height="8.3" fill="var(--figure-ink-soft)" fill-opacity=".4" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="106.7" y="269.1" width="36.8" height="8.3" fill="var(--figure-ink-soft)" fill-opacity=".4" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="283.4" y="31.3" width="37.7" height="82.8" rx="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.9"/>
+  <rect x="283.4" y="114.1" width="37.7" height="199.2" rx="6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.9"/>
+  <rect x="283.8" y="165.6" width="36.8" height="8.3" fill="var(--figure-ink-soft)" fill-opacity=".4" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="283.8" y="228.6" width="36.8" height="8.3" fill="var(--figure-ink-soft)" fill-opacity=".4" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="155.9" y="24.8" fill="var(--figure-ink)" font-size="13" font-weight="600">Loci des</text>
+  <text x="155.9" y="41.8" fill="var(--figure-ink)" font-size="13" font-weight="600">gènes</text>
+  <text x="338.1" y="24.8" fill="var(--figure-ink)" font-size="13" font-weight="600">Loci des</text>
+  <text x="338.1" y="41.8" fill="var(--figure-ink)" font-size="13" font-weight="600">gènes</text>
+  <text x="150.9" y="90.2" fill="var(--figure-ink)" font-size="13" font-weight="600">Couleur</text>
+  <text x="150.9" y="107.2" fill="var(--figure-ink)" font-size="13" font-weight="600">du corps</text>
+  <text x="150.9" y="272.3" fill="var(--figure-ink)" font-size="13" font-weight="600">Forme des</text>
+  <text x="150.9" y="289.3" fill="var(--figure-ink)" font-size="13" font-weight="600">ailes</text>
+  <text x="326.6" y="169.3" fill="var(--figure-ink)" font-size="13" font-weight="600">Absence ou présence de</text>
+  <text x="326.6" y="186.3" fill="var(--figure-ink)" font-size="13" font-weight="600">la bande sur le thorax</text>
+  <text x="326.6" y="232.8" fill="var(--figure-ink)" font-size="13" font-weight="600">Couleur des yeux</text>
+  <text x="326.6" y="249.8" fill="var(--figure-ink)" font-size="13" font-weight="600">(rouge/brune)</text>
+  <text x="6.4" y="345" fill="var(--figure-ink)" font-size="13" font-weight="600">Distance</text>
+  <text x="6.4" y="362" fill="var(--figure-ink)" font-size="13" font-weight="600">entre les</text>
+  <text x="6.4" y="379" fill="var(--figure-ink)" font-size="13" font-weight="600">gènes (cMg)</text>
+  <text x="140.8" y="345" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Chromosome 2</text>
+  <text x="315.6" y="345" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Chromosome 3</text>
+  <text x="280" y="423.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

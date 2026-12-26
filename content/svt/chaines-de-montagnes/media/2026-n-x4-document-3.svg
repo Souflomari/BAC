@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 484.4" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : trajectoire du gabbro. Axe du haut : température de 0 à 1200 degrés Celsius. Axe de gauche, vers le bas : pression jusqu’à 2500 MPa. Axe de droite : profondeur, 25, 50, 75 km. Le point Gabbro est vers 960 °C en surface, dans le domaine 1. Le trajet passe par R₁, vers 380 °C et 200 à 250 MPa ; R₂, vers 270 °C et 600 MPa ; R₃, vers 290 °C et 1580 MPa ; descend encore, puis remonte vers la surface. Domaines : 1, plagioclase, pyroxène, feldspaths ; 2, plagioclase, pyroxène, hornblende ; 3, chlorite, actinote, pyroxène ; 4, glaucophane, plagioclase ; 5, glaucophane, jadéite. À droite, la zone de fusion.">
+  <!--
+    Sujet de SVT 2026, session normale, filière SVT (NS 32F), exercice 4, document 3, page 14/13.
+    Points, tracés et graduations relevés en pixels sur le scan agrandi, puis réduits ensemble.
+  -->
+  <path d="M44 40L44 48" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="44" y="35" fill="var(--figure-ink)" font-size="12" text-anchor="middle">0</text>
+  <path d="M86.6 40L86.6 48" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="86.6" y="35" fill="var(--figure-ink)" font-size="12" text-anchor="middle">200</text>
+  <path d="M135.1 40L135.1 48" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="135.1" y="35" fill="var(--figure-ink)" font-size="12" text-anchor="middle">400</text>
+  <path d="M182.9 40L182.9 48" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="182.9" y="35" fill="var(--figure-ink)" font-size="12" text-anchor="middle">600</text>
+  <path d="M230.3 40L230.3 48" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="230.3" y="35" fill="var(--figure-ink)" font-size="12" text-anchor="middle">800</text>
+  <path d="M276.3 40L276.3 48" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="276.3" y="35" fill="var(--figure-ink)" font-size="12" text-anchor="middle">1000</text>
+  <path d="M320.4 40L320.4 48" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="320.4" y="35" fill="var(--figure-ink)" font-size="12" text-anchor="middle">1200</text>
+  <path d="M40 101L48 101" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="37" y="105.3" fill="var(--figure-ink)" font-size="12" text-anchor="end">500</text>
+  <path d="M40 149.4L48 149.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="37" y="153.8" fill="var(--figure-ink)" font-size="12" text-anchor="end">1000</text>
+  <path d="M40 197.4L48 197.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="37" y="201.7" fill="var(--figure-ink)" font-size="12" text-anchor="end">1500</text>
+  <path d="M40 245.4L48 245.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="37" y="249.7" fill="var(--figure-ink)" font-size="12" text-anchor="end">2000</text>
+  <path d="M40 293.9L48 293.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="37" y="298.2" fill="var(--figure-ink)" font-size="12" text-anchor="end">2500</text>
+  <path d="M316.4 139L324.4 139" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="327.4" y="143.3" fill="var(--figure-ink)" font-size="12">25</text>
+  <path d="M316.4 214L324.4 214" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="327.4" y="218.3" fill="var(--figure-ink)" font-size="12">50</text>
+  <path d="M316.4 290L324.4 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="327.4" y="294.3" fill="var(--figure-ink)" font-size="12">75</text>
+  <path d="M44 44L338.4 44" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M344 44L336 47.6L336 40.4Z" fill="var(--figure-ink)"/>
+  <text x="356" y="14" fill="var(--figure-ink)" font-size="12" text-anchor="end" font-weight="600">T °C</text>
+  <path d="M44 44L44 315.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M44 321.4L40.4 313.4L47.6 313.4Z" fill="var(--figure-ink)"/>
+  <path d="M320.4 44L320.4 315.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M320.4 321.4L316.8 313.4L324 313.4Z" fill="var(--figure-ink)"/>
+  <text x="4" y="335.4" fill="var(--figure-ink)" font-size="12" font-weight="600">Pression (MPa)</text>
+  <text x="356" y="335.4" fill="var(--figure-ink)" font-size="12" text-anchor="end" font-weight="600">Profondeur (Km)</text>
+  <path d="M51.4 64L123.4 268.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M276.3 44L283.6 78.2L291.7 111.5L296.1 173.2L301.2 258.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M139.6 44L150.6 97.2L163.1 149.4L161.6 192.2L158.7 268.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M202.8 44L216 92.4L235.8 161.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M62.4 93.4L123.4 96.2L150.6 136.1L160.1 148.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M150.6 136.1L123.4 161.8L96.9 192.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <text x="309.4" y="144.7" fill="var(--figure-ink)" font-size="12" text-anchor="middle" transform="rotate(-90 309.4 144.7)">Zone de fusion</text>
+  <path d="M199.1 58.2C196 58.5 187.4 58.9 180.7 59.7C174 60.5 164.8 61.8 158.7 63C152.5 64.2 148.9 65.4 144 66.8C139.1 68.2 133.9 69 129.3 71.5C124.6 74.1 119.7 77.7 116 82C112.4 86.3 109.4 92.3 107.2 97.2C105 102.1 104.1 105.1 102.8 111.5C101.5 117.8 100.1 126.8 99.1 135.2C98.1 143.6 96.8 153.6 96.9 161.8C97 170 97.8 177.4 99.9 184.6C101.9 191.8 105.6 198.5 109 205C112.5 211.5 116.2 218.7 120.4 223.5C124.7 228.4 130 233.7 134.4 234C138.8 234.3 143.3 230.4 146.9 225.4C150.5 220.5 153.8 213.3 155.7 204.5C157.7 195.8 158.5 183.2 158.7 173.2C158.8 163.2 158.2 153.7 156.5 144.7C154.7 135.7 152.3 126.8 148.4 119C144.5 111.3 138.6 104.5 132.9 98.2C127.3 91.8 121.3 86 114.6 81C107.8 76.1 100.3 73 92.5 68.7C84.7 64.4 71.7 57.6 67.5 55.4" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M213.8 58.2L199.1 58.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M151.3 64.4L161.6 58.3L162.8 67.4Z" fill="var(--figure-ink)"/>
+  <path d="M97.1 163.7L92.9 152.5L102.1 152.9Z" fill="var(--figure-ink)"/>
+  <path d="M158.4 159.9L163.4 170.7L154.2 171.1Z" fill="var(--figure-ink)"/>
+  <path d="M66 54.5L78 54.5L74.4 63Z" fill="var(--figure-ink)"/>
+  <circle cx="266.7" cy="62" r="4.6" fill="var(--figure-ink)"/>
+  <text x="271.7" y="81" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">Gabbro</text>
+  <circle cx="129.3" cy="71.5" r="4.6" fill="var(--figure-ink)"/>
+  <text x="126.3" y="63.5" fill="var(--figure-ink)" font-size="12.5" font-weight="600">R₁</text>
+  <circle cx="102.8" cy="111.5" r="4.6" fill="var(--figure-ink)"/>
+  <text x="94.8" y="116" fill="var(--figure-ink)" font-size="12.5" text-anchor="end" font-weight="600">R₂</text>
+  <circle cx="109" cy="205" r="4.6" fill="var(--figure-ink)"/>
+  <text x="113" y="195" fill="var(--figure-ink)" font-size="12.5" font-weight="600">R₃</text>
+  <circle cx="248.3" cy="104.8" r="9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="248.3" y="109.3" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">1</text>
+  <circle cx="186.6" cy="104.8" r="9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="186.6" y="109.3" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">2</text>
+  <circle cx="112.4" cy="60.1" r="9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="112.4" y="64.7" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">3</text>
+  <circle cx="123.4" cy="144.7" r="9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="123.4" y="149.2" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">4</text>
+  <circle cx="141.8" cy="184.6" r="9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="141.8" y="189.1" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">5</text>
+  <text x="4" y="357.4" fill="var(--figure-ink)" font-size="12" font-weight="600">Les domaines de stabilité de quelques</text>
+  <text x="4" y="371.4" fill="var(--figure-ink)" font-size="12" font-weight="600">associations de minéraux</text>
+  <circle cx="12" cy="385.4" r="7.3" fill="none" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="12" y="389.7" fill="var(--figure-ink)" font-size="12" text-anchor="middle">1</text>
+  <text x="26" y="389.4" fill="var(--figure-ink)" font-size="12">Plagioclase + Pyroxène + Feldspaths</text>
+  <circle cx="12" cy="402.4" r="7.3" fill="none" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="12" y="406.7" fill="var(--figure-ink)" font-size="12" text-anchor="middle">2</text>
+  <text x="26" y="406.4" fill="var(--figure-ink)" font-size="12">Plagioclase + Pyroxène + Hornblende</text>
+  <circle cx="12" cy="419.4" r="7.3" fill="none" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="12" y="423.7" fill="var(--figure-ink)" font-size="12" text-anchor="middle">3</text>
+  <text x="26" y="423.4" fill="var(--figure-ink)" font-size="12">Chlorite + Actinote + Pyroxène</text>
+  <circle cx="12" cy="436.4" r="7.3" fill="none" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="12" y="440.7" fill="var(--figure-ink)" font-size="12" text-anchor="middle">4</text>
+  <text x="26" y="440.4" fill="var(--figure-ink)" font-size="12">Glaucophane + Plagioclase</text>
+  <circle cx="12" cy="453.4" r="7.3" fill="none" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="12" y="457.7" fill="var(--figure-ink)" font-size="12" text-anchor="middle">5</text>
+  <text x="26" y="457.4" fill="var(--figure-ink)" font-size="12">Glaucophane + Jadéite</text>
+  <path d="M4 470.4L34 470.4" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M26 470.4L15 475L15 465.8Z" fill="var(--figure-ink)"/>
+  <text x="42" y="474.4" fill="var(--figure-ink)" font-size="12">Trajectoire du gabbro</text>
+  <text x="356" y="474.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Document 3</text>
+</svg>

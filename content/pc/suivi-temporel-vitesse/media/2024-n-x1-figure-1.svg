@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 464" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : courbe donnant l’avancement de la réaction, en millimoles, en fonction du temps, en heures. Elle part de l’origine, monte de moins en moins vite et tend vers un palier horizontal. Une droite (T) touche la courbe en un point marqué d’une croix et coupe l’axe vertical. Seules les valeurs 40 et 80 heures, 0,1 et 0,2 millimole sont écrites sur les axes.">
+  <!--
+    Sujet 2024 N, Exercice 1, Partie 1, figure 1 (alloschool course-422, page 2 du sujet).
+    Courbe calculée : 0,5 (1 - exp(-t/34,4)), t en heures, ajustée sur le relevé du scan (écart sous 0,004 mmol) ; (T) est sa tangente en t = 60 h, comme sur le scan.
+    Cadre 240 h sur 0,55 mmol, petites divisions 4 h et 0,01 mmol, chiffres des axes : ceux de l'original.
+  -->
+  <rect x="48" y="46" width="432" height="352" fill="var(--figure-surface)"/>
+  <path d="M55.2 46v352M62.4 46v352M69.6 46v352M76.8 46v352M84 46v352M91.2 46v352M98.4 46v352M105.6 46v352M112.8 46v352M127.2 46v352M134.4 46v352M141.6 46v352M148.8 46v352M156 46v352M163.2 46v352M170.4 46v352M177.6 46v352M184.8 46v352M199.2 46v352M206.4 46v352M213.6 46v352M220.8 46v352M228 46v352M235.2 46v352M242.4 46v352M249.6 46v352M256.8 46v352M271.2 46v352M278.4 46v352M285.6 46v352M292.8 46v352M300 46v352M307.2 46v352M314.4 46v352M321.6 46v352M328.8 46v352M343.2 46v352M350.4 46v352M357.6 46v352M364.8 46v352M372 46v352M379.2 46v352M386.4 46v352M393.6 46v352M400.8 46v352M415.2 46v352M422.4 46v352M429.6 46v352M436.8 46v352M444 46v352M451.2 46v352M458.4 46v352M465.6 46v352M472.8 46v352M48 391.6h432M48 385.2h432M48 378.8h432M48 372.4h432M48 366h432M48 359.6h432M48 353.2h432M48 346.8h432M48 340.4h432M48 327.6h432M48 321.2h432M48 314.8h432M48 308.4h432M48 302h432M48 295.6h432M48 289.2h432M48 282.8h432M48 276.4h432M48 263.6h432M48 257.2h432M48 250.8h432M48 244.4h432M48 238h432M48 231.6h432M48 225.2h432M48 218.8h432M48 212.4h432M48 199.6h432M48 193.2h432M48 186.8h432M48 180.4h432M48 174h432M48 167.6h432M48 161.2h432M48 154.8h432M48 148.4h432M48 135.6h432M48 129.2h432M48 122.8h432M48 116.4h432M48 110h432M48 103.6h432M48 97.2h432M48 90.8h432M48 84.4h432M48 71.6h432M48 65.2h432M48 58.8h432M48 52.4h432" fill="none" stroke="var(--figure-grid)" stroke-width="0.5" opacity="0.55"/>
+  <path d="M120 46v352M192 46v352M264 46v352M336 46v352M408 46v352M480 46v352M48 334h432M48 270h432M48 206h432M48 142h432M48 78h432M48 46h432v352" fill="none" stroke="var(--figure-grid)" stroke-width="1.3"/>
+  <path d="M48 398H500M48 398V22" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M506 398l-9 -4v8zM48 16l-4 9h8z" fill="var(--figure-ink)"/>
+  <path d="M120 398v5M192 398v5M48 334h-5M48 270h-5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="120" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">40</text>
+  <text x="192" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">80</text>
+  <text x="40" y="338.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,1</text>
+  <text x="40" y="274.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,2</text>
+  <text x="57" y="29" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">x</tspan> (mmol)</text>
+  <text x="520" y="392" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (h)</text>
+  <text x="42" y="412" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M48 398L53.4 371.3L59.7 342.9L65.1 320.8L71.4 297.3L77.7 276.1L84 256.9L91.2 237.3L98.4 219.8L105.6 204.2L113.7 188.7L121.8 175.2L129.9 163.3L134.4 157.3L138.9 151.7L143.4 146.6L147.9 141.7L152.4 137.3L157.8 132.3L163.2 127.8L168.6 123.6L178.5 116.9L189.3 110.7L201 105L212.7 100.4L225.3 96.3L238.8 92.7L253.2 89.6L269.4 87L286.5 84.8L304.5 83.1L325.2 81.6L347.7 80.5L372.9 79.7L402.6 79L480 78.3" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M48 231.5L253.3 46" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M151 128.9l10 10M161 128.9l-10 10" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="259.9" y="52.2" width="29.8" height="19" fill="var(--figure-surface)"/>
+  <text x="274.8" y="65.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(<tspan font-style="italic">T</tspan>)</text>
+  <text x="264" y="456" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

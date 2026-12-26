@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : proportion de LT8 spécifiques du VIH, en unités arbitraires, selon le temps en semaines après l’injection du VIH. Macaques vaccinés, lot 1, ronds pleins : presque 0 jusqu’à la semaine 1, environ 6,6 à la semaine 2, 6,5 à la semaine 3, 6,2 à la semaine 4, puis baisse jusqu’à 1,9 à la semaine 10, 3 à la semaine 14, 2,5 à la semaine 16. Macaques non vaccinés, lot 2, carrés vides : presque 0 jusqu’à la semaine 2, 1,6 à la semaine 3, 2 à la semaine 4, environ 1 à la semaine 8, 2,8 à la semaine 14, 2,6 à la semaine 16.">
+  <!--
+    Sujet de SVT 2019, session normale, filière SVT (NS 32F), exercice 4, document 2, page 6.
+    Le document est une image dans le PDF : points mesurés sur cette image. Les semaines sont espacées comme sur le sujet :
+    l'écart entre 4 et 6 est le même qu'entre 3 et 4.
+  -->
+  <text x="8" y="18" fill="var(--figure-ink)" font-size="13" font-weight="600">Proportion de LT8 spécifiques du</text>
+  <text x="8" y="35" fill="var(--figure-ink)" font-size="13" font-weight="600">VIH (U.A)</text>
+  <path d="M44 320L44 80" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M38 320L44 320" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="32" y="324.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M38 288L44 288" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="32" y="292.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">1</text>
+  <path d="M38 256L44 256" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="32" y="260.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <path d="M38 224L44 224" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="32" y="228.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">3</text>
+  <path d="M38 192L44 192" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="32" y="196.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <path d="M38 160L44 160" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="32" y="164.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">5</text>
+  <path d="M38 128L44 128" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="32" y="132.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">6</text>
+  <path d="M38 96L44 96" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="32" y="100.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">7</text>
+  <path d="M38 320L475 320" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M482 320L474 323.8L474 316.2z" fill="var(--figure-ink)"/>
+  <path d="M70 320L70 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M101 320L101 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M132 320L132 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M163 320L163 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M194 320L194 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M225 320L225 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M256 320L256 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M287 320L287 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M318 320L318 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M349 320L349 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M380 320L380 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M411 320L411 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M442 320L442 326" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="70" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <text x="101" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <text x="132" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <text x="163" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">3</text>
+  <text x="194" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">4</text>
+  <text x="225" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6</text>
+  <text x="256" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">8</text>
+  <text x="287" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">10</text>
+  <text x="318" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">12</text>
+  <text x="349" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">14</text>
+  <text x="380" y="340" fill="var(--figure-ink)" font-size="13" text-anchor="middle">16</text>
+  <path d="M70 312L101 315.2L132 107.2L163 112L194 121.6L225 198.4L256 220.8L287 259.2L318 257.6L349 224L380 240" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M70 320L101 316.8L132 316.8L163 268.8L194 257.6L225 281.6L256 288L287 281.6L318 273.6L349 230.4L380 236.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="312" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="101" cy="315.2" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="132" cy="107.2" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="163" cy="112" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="194" cy="121.6" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="225" cy="198.4" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="256" cy="220.8" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="287" cy="259.2" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="318" cy="257.6" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="349" cy="224" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <ellipse cx="380" cy="240" rx="4.6" ry="4.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="65.8" y="315.8" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="96.8" y="312.6" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="127.8" y="312.6" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="158.8" y="264.6" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="189.8" y="253.4" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="220.8" y="277.4" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="251.8" y="283.8" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="282.8" y="277.4" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="313.8" y="269.4" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="344.8" y="226.2" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="375.8" y="232.6" width="8.4" height="8.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M296 74L340 74" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <ellipse cx="318" cy="74" rx="5" ry="5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="350" y="72" fill="var(--figure-ink)" font-size="13" font-weight="600">Macaques</text>
+  <text x="350" y="89" fill="var(--figure-ink)" font-size="13" font-weight="600">vaccinés (lot 1)</text>
+  <path d="M296 120L340 120" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="313" y="115" width="10" height="10" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="350" y="118" fill="var(--figure-ink)" font-size="13" font-weight="600">Macaques non</text>
+  <text x="350" y="135" fill="var(--figure-ink)" font-size="13" font-weight="600">vaccinés (lot 2)</text>
+  <path d="M70 364L70 352" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M70 345L73.8 353L66.2 353z" fill="var(--figure-ink)"/>
+  <rect x="14" y="364" width="128" height="26" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="78" y="381.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Injection du VIH</text>
+  <text x="512" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Temps en</text>
+  <text x="512" y="375" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">semaines</text>
+  <text x="270" y="382" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

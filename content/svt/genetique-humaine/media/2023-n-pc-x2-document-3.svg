@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 228" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : fragments du brin non transcrit de deux allèles, triplets numérotés de 29 à 35, avec une flèche de sens de lecture de gauche à droite. Allèle LDLR normal : AGA-AAC-GAG-TTC-CAG-TGC-CAA. Allèle LDLR anormal : AGA-AAC-GAG-TTC-TAG-TGC-CAA.">
+  <!--
+    Sujet de SVT 2023, session normale, filière Sciences Physiques (NS 34F), exercice 2, document 3, page 4.
+    Mêmes triplets et mêmes numéros ; les titres des lignes, à gauche dans le sujet, sont mis au-dessus.
+  -->
+  <text x="14" y="24" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="700">Numéros des triplets :</text>
+  <text x="42" y="48" fill="var(--figure-ink)" font-size="15" text-anchor="middle">29</text>
+  <text x="110" y="48" fill="var(--figure-ink)" font-size="15" text-anchor="middle">30</text>
+  <text x="178" y="48" fill="var(--figure-ink)" font-size="15" text-anchor="middle">31</text>
+  <text x="246" y="48" fill="var(--figure-ink)" font-size="15" text-anchor="middle">32</text>
+  <text x="314" y="48" fill="var(--figure-ink)" font-size="15" text-anchor="middle">33</text>
+  <text x="382" y="48" fill="var(--figure-ink)" font-size="15" text-anchor="middle">34</text>
+  <text x="450" y="48" fill="var(--figure-ink)" font-size="15" text-anchor="middle">35</text>
+  <text x="14" y="82" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="700">Fragment de l’allèle LDLR normal :</text>
+  <text x="42" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">AGA</text>
+  <text x="76" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="110" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">AAC</text>
+  <text x="144" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="178" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">GAG</text>
+  <text x="212" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="246" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">TTC</text>
+  <text x="280" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="314" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">CAG</text>
+  <text x="348" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="382" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">TGC</text>
+  <text x="416" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="450" y="108" fill="var(--figure-ink)" font-size="17" text-anchor="middle">CAA</text>
+  <text x="14" y="146" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="700">Fragment de l’allèle LDLR anormal :</text>
+  <text x="42" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">AGA</text>
+  <text x="76" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="110" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">AAC</text>
+  <text x="144" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="178" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">GAG</text>
+  <text x="212" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="246" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">TTC</text>
+  <text x="280" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="314" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">TAG</text>
+  <text x="348" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="382" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">TGC</text>
+  <text x="416" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">-</text>
+  <text x="450" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">CAA</text>
+  <text x="300" y="212" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="700">Sens de lecture</text>
+  <path d="M312 207L460 207" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M470 207L459 212L459 202z" fill="var(--figure-ink)"/>
+</svg>

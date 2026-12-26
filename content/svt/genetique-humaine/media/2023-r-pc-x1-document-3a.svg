@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3, figure (a) : pourcentage de dimères de thymine en fonction du temps, de 0 à 24 h après l’arrêt du rayonnement. Axe vertical gradué 0 ; 0,05 ; 0,10. Axe horizontal gradué 0, 12, 24. Trait pointillé horizontal à 0,10 : cellules d’un individu malade. Trait en tirets, droit, qui descend de 0,10 à environ 0,025 à 24 h : cellules d’un individu sain.">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 1, document 3, figure (a), page 3.
+    Les deux tracés sont des segments du PDF : le premier horizontal, le second de 0,10 à 0,025 à 24 h.
+  -->
+  <text x="14" y="22" fill="var(--figure-ink)" font-size="13" font-weight="600">Dimères de thymine (%)</text>
+  <path d="M60 236L60 40" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M60 32L64.2 41L55.8 41z" fill="var(--figure-ink)"/>
+  <path d="M60 236L340 236" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M348 236L339 240.2L339 231.8z" fill="var(--figure-ink)"/>
+  <text x="356" y="241" fill="var(--figure-ink)" font-size="13" font-weight="600">Temps (h)</text>
+  <text x="48" y="240.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M60 236L68 236" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="48" y="145.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,05</text>
+  <path d="M60 141L68 141" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="48" y="50.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,10</text>
+  <path d="M60 46L68 46" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="60" y="254" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <path d="M60 236L60 228" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="180" y="254" fill="var(--figure-ink)" font-size="13" text-anchor="middle">12</text>
+  <path d="M180 236L180 228" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="300" y="254" fill="var(--figure-ink)" font-size="13" text-anchor="middle">24</text>
+  <path d="M300 236L300 228" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M60 46L300 46" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="2 3"/>
+  <path d="M60 46L300 188.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="9 5"/>
+  <text x="312" y="42" fill="var(--figure-ink)" font-size="13" font-weight="600">Cellules d’un</text>
+  <text x="312" y="59" fill="var(--figure-ink)" font-size="13" font-weight="600">individu malade</text>
+  <text x="312" y="170" fill="var(--figure-ink)" font-size="13" font-weight="600">Cellules d’un</text>
+  <text x="312" y="187" fill="var(--figure-ink)" font-size="13" font-weight="600">individu sain</text>
+  <text x="60" y="288" fill="var(--figure-ink)" font-size="13" font-weight="600">Figure (a)</text>
+</svg>

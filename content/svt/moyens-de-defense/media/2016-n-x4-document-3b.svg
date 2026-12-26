@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 376" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3, figure b, en deux temps. À gauche, un lymphocyte T cytotoxique touche une cellule : son récepteur T s’emboîte sur la molécule de CMHI de la cellule, qui porte un peptide viral. Des vésicules pleines de grains sont dans le lymphocyte. Une flèche mène au second temps, à droite : des vésicules s’ouvrent et laissent sortir des grains vers la cellule, avec la mention libération des perforines et de granzyme ; la cellule cible est barrée d’une croix, avec la mention mort de la cellule cible.">
+  <!--
+    Sujet de SVT 2016, session normale, filière SVT (NS 32F), exercice 4, document 3, figure (b), page 6.
+  -->
+  <ellipse cx="201.2" cy="72.2" rx="60.5" ry="62.5" fill="var(--figure-ink-soft)" fill-opacity=".12" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="203.3" cy="49.1" rx="26" ry="22.3" fill="var(--figure-ink-soft)" fill-opacity=".6" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="199.1" cy="252.8" rx="60.5" ry="63" fill="var(--figure-ink-soft)" fill-opacity=".12" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="195.7" cy="265.9" rx="26" ry="24.3" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M184.8 126.8L213.8 126.8L221.3 152.9L177.2 152.9Z" fill="var(--figure-surface)"/>
+  <path d="M184.8 126.8L213.8 126.8L221.3 152.9L177.2 152.9Z" fill="var(--figure-ink-soft)" fill-opacity=".55" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M177.2 156.7L221.3 156.7L209.6 178.9L209.6 199.9L189 199.9L189 178.9Z" fill="var(--figure-surface)"/>
+  <path d="M177.2 156.7L221.3 156.7L209.6 178.9L209.6 199.9L189 199.9L189 178.9Z" fill="var(--figure-ink-soft)" fill-opacity=".28" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="199.1" cy="154.6" rx="9" ry="11" fill="var(--figure-surface)"/>
+  <ellipse cx="199.1" cy="154.6" rx="6" ry="8" fill="var(--figure-ink)"/>
+  <ellipse cx="175.1" cy="210" rx="9.6" ry="9.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="171.4" cy="206.2" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="177.7" cy="207.9" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="175.1" cy="213.8" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="205" cy="217.6" rx="9.6" ry="9.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="201.2" cy="213.8" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="207.5" cy="215.5" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="205" cy="221.3" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="226.4" cy="212.5" rx="9.6" ry="9.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="222.6" cy="208.7" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="228.9" cy="210.4" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="226.4" cy="216.3" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="171.8" cy="232.3" rx="9.6" ry="9.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="168" cy="228.5" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="174.3" cy="230.2" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="171.8" cy="236" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="234.8" cy="232.3" rx="9.6" ry="9.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="231" cy="228.5" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="237.3" cy="230.2" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="234.8" cy="236" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="429.7" cy="72.2" rx="60.5" ry="62.5" fill="var(--figure-ink-soft)" fill-opacity=".12" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="431.8" cy="49.1" rx="26" ry="22.3" fill="var(--figure-ink-soft)" fill-opacity=".6" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="427.6" cy="252.8" rx="60.5" ry="63" fill="var(--figure-ink-soft)" fill-opacity=".12" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="424.2" cy="265.9" rx="26" ry="24.3" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M413.3 126.8L442.3 126.8L449.8 152.9L405.7 152.9Z" fill="var(--figure-surface)"/>
+  <path d="M413.3 126.8L442.3 126.8L449.8 152.9L405.7 152.9Z" fill="var(--figure-ink-soft)" fill-opacity=".55" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M405.7 156.7L449.8 156.7L438.1 178.9L438.1 199.9L417.5 199.9L417.5 178.9Z" fill="var(--figure-surface)"/>
+  <path d="M405.7 156.7L449.8 156.7L438.1 178.9L438.1 199.9L417.5 199.9L417.5 178.9Z" fill="var(--figure-ink-soft)" fill-opacity=".28" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="427.6" cy="154.6" rx="9" ry="11" fill="var(--figure-surface)"/>
+  <ellipse cx="427.6" cy="154.6" rx="6" ry="8" fill="var(--figure-ink)"/>
+  <ellipse cx="399.8" cy="225.1" rx="9.6" ry="9.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="396.1" cy="221.3" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="402.4" cy="223" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="399.8" cy="228.9" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="433.4" cy="216.7" rx="9.6" ry="9.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="429.7" cy="212.9" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="436" cy="214.6" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="433.4" cy="220.5" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="462.8" cy="231.8" rx="9.6" ry="9.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="459.1" cy="228.1" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="465.4" cy="229.7" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="462.8" cy="235.6" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <path d="M386.4 201.2C388.1 210.4 399.8 211.7 402.4 199.9C401.5 195.7 399 193.2 396.5 194" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M445.2 194C443.5 204.1 457.4 207.5 460.3 198.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M466.2 206.6C462.8 214.6 470 223 478.8 219.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="391.9" cy="132.3" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="384.3" cy="140.3" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="391.9" cy="150.8" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="384.3" cy="158.8" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="395.2" cy="169.3" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="402.8" cy="176.8" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="388.1" cy="184.4" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="399" cy="191.5" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="391.9" cy="199.1" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="476.7" cy="136.1" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="465.8" cy="147" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="469.6" cy="154.6" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="458.2" cy="165.5" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="465.8" cy="173" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="451.1" cy="180.2" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="462" cy="187.7" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="454.9" cy="195.3" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <ellipse cx="471.7" cy="213.8" rx="2" ry="2" fill="var(--figure-ink)"/>
+  <path d="M382.6 16L497.3 115.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M478.8 12.2L364.1 119.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M260.8 149.1L355.3 149.1" fill="none" stroke="var(--figure-ink)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M355.3 149.1L340.3 142.3L340.3 155.8z" fill="var(--figure-ink)"/>
+  <path d="M471.2 188.2C491 188.2 499.4 174.7 498.1 157.9C497.3 149.5 493.9 142 485.5 136.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M485.5 136.9L492.4 146.8L497.5 138.3z" fill="var(--figure-ink)"/>
+  <text x="107.5" y="97" fill="var(--figure-ink)" font-size="13" text-anchor="end">Molécule</text>
+  <text x="107.5" y="114" fill="var(--figure-ink)" font-size="13" text-anchor="end">de CMHI</text>
+  <path d="M119.3 106.7L181.4 136.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M181.4 136.1L175.7 129.4L172.7 135.9z" fill="var(--figure-ink)"/>
+  <text x="107.5" y="160" fill="var(--figure-ink)" font-size="13" text-anchor="end">peptide viral</text>
+  <path d="M119.3 155.8L194 155.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M194 155.4L186 151.8L186.1 159z" fill="var(--figure-ink)"/>
+  <text x="107.5" y="196.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">Recepteur T</text>
+  <path d="M119.3 193.2L194 176.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M194 176.4L185.4 174.6L187 181.7z" fill="var(--figure-ink)"/>
+  <text x="107.5" y="281.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">Lymphocyte T</text>
+  <text x="107.5" y="298.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">cytotoxique</text>
+  <path d="M119.3 284.8L181.4 299.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M181.4 299.9L174.5 294.5L172.8 301.5z" fill="var(--figure-ink)"/>
+  <text x="514.1" y="39.5" fill="var(--figure-ink)" font-size="13">Mort de la</text>
+  <text x="514.1" y="56.5" fill="var(--figure-ink)" font-size="13">cellule cible</text>
+  <text x="514.1" y="158.8" fill="var(--figure-ink)" font-size="13">Libération des</text>
+  <text x="514.1" y="175.8" fill="var(--figure-ink)" font-size="13">perforines +</text>
+  <text x="514.1" y="192.8" fill="var(--figure-ink)" font-size="13">granzyme</text>
+  <text x="329.3" y="365.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3, figure (b)</text>
+</svg>

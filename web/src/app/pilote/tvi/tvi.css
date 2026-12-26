@@ -1,0 +1,60 @@
+/* Leçon « Le théorème des valeurs intermédiaires » (V3) : ce qui est propre aux maths, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="tvi"] ; couleurs : jetons seulement. */
+
+/* un exposant, un indice dans le panneau ne décale pas la ligne */
+.pilote[data-pilote="tvi"] sup { line-height: 0; font-size: 0.72em; }
+.pilote[data-pilote="tvi"] sub { line-height: 0; font-size: 0.72em; }
+
+/* un bouton d'action dans le panneau (« Montre-moi », « Passer à la suite ») */
+.pilote[data-pilote="tvi"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; margin-top: 12px; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="tvi"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="tvi"] .ctl-btn:disabled { opacity: .35; cursor: default; }
+.pilote[data-pilote="tvi"] .ctl-btn[hidden] { display: none; }
+.pilote[data-pilote="tvi"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+/* « Montre-moi » attend deux essais ou vingt secondes : présent, mais invisible jusque-là */
+.pilote[data-pilote="tvi"] .tv-cache { visibility: hidden; }
+
+/* l'énoncé d'un sujet de bac, cité mot pour mot : une copie, ligne à ligne ; l'encadré « admis ici » est à part */
+.pilote[data-pilote="tvi"] .tv-copie { margin: 4px 0 12px; padding: 12px 16px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 6px; font-size: 1.0625rem; line-height: 1.45; }
+.pilote[data-pilote="tvi"] .tv-copie p { margin: 0; }
+.dark .pilote[data-pilote="tvi"] .tv-copie { background: var(--color-surface-container-high); }
+.pilote[data-pilote="tvi"] .tv-admis { margin: 0 0 14px; padding: 10px 16px; border: 1px dashed var(--color-text-secondary); font-size: 1rem; line-height: 1.45; }
+.pilote[data-pilote="tvi"] .tv-admis p { margin: 0; }
+.pilote[data-pilote="tvi"] .tv-sujet { margin: 0 0 6px; padding: 5px 14px; font-size: 1rem; line-height: 1.3; gap: 0; }
+.pilote[data-pilote="tvi"] .tv-sujet + .tv-admis { margin-bottom: 4px; padding: 3px 14px; }
+.pilote[data-pilote="tvi"] .tv-note { margin: 0 0 12px; font-size: 1rem; line-height: 1.45; }
+
+/* la fin : une ligne de résultat */
+.pilote[data-pilote="tvi"] .tv-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+
+/* la bande verticale (un intervalle d'abscisses) : un accent très léger ; un peu plus soutenu en sombre */
+.pilote[data-pilote="tvi"] .tv-zone { fill-opacity: 0.16; }
+.dark .pilote[data-pilote="tvi"] .tv-zone { fill-opacity: 0.24; }
+
+/* un texte posé sur la courbe ou sur un axe garde un halo de la couleur du fond : il se lit sans que le trait passe derrière */
+.pilote[data-pilote="tvi"] [data-pilote-scene] .tv-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 6px; stroke-linejoin: round; }
+
+/* au téléphone (390 px de large, la toile mesure 1 000 unités), le texte de la scène part de 28 unités, soit 11 px réels :
+   le noyau remonte déjà chaque texte à 11 px, mais il en rabat un dès que deux se touchent. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="tvi"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
+}
+
+/* une formule en ligne ne se coupe pas : « lim f(x) = » ne finit pas une ligne dont « −∞ » commence la suivante */
+.pilote[data-pilote="tvi"] .m:not([data-display]) { display: inline-block; white-space: nowrap; max-width: 100%; }
+
+/* l'italique de la police condensée des figures perd la hampe du f et du d : les lettres en italique passent à la serif de lecture,
+   comme dans le panneau */
+.pilote[data-pilote="tvi"] [data-pilote-scene] tspan[font-style="italic"] { font-family: var(--font-reading-serif), Georgia, serif; font-variation-settings: normal; }
+
+/* l encadre admis ici est replie : le resume dit ce qu il contient, un clic l ouvre */
+.pilote[data-pilote="tvi"] .tv-admis summary { cursor: pointer; font-weight: 700; }
+.pilote[data-pilote="tvi"] .tv-admis p { margin: 8px 0 0; }
+
+/* téléphone : la copie du bilan est une scène de texte sur un écran presque vide ; le plancher de 11 px la laissait à 9 px.
+   Quatre lignes courtes (tvi-scenes-c.js) tiennent à 44 unités, soit 17 px réels. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="tvi"] .tv-quiz .t-big2 { font-size: 44px; }
+  .pilote[data-pilote="tvi"] .tv-quiz .t-lab2 { font-size: 34px; }
+  .pilote[data-pilote="tvi"] .tv-quiz .t-sous { font-size: 32px; }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "complexes-2",
+  "lecon": "complexes",
+  "commit": "735ba9ffd0a32515993dd5dfa91679535d1e6756",
+  "rapport": "docs/revue-externe/rapports/23-secondes-relectures.md, « Nombres complexes »",
+  "usage": "mesure",
+  "preuve_commit": "Les fichiers de la leçon sont identiques entre la reprise 8a79d008 et 735ba9ff (dernier commit avant 5417b0a2 du 30 novembre, qui ne retouche que la ponctuation de quelques options non citées ; rapport commité à 8362a45c, 16 h 10) ; le moteur compte 55 clés, le nombre d’étapes annoncé par le rapport, et contient les phrases citées. Exemples : « dont le cube a … pour partie réelle » (retour-cube), « où le … change de signe » (retour-conj), « est un nombre ».",
+  "defauts": [
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "retour-cube",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le texte précise la partie réelle du cube cherché ; une seule option la possède."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "retour-conj",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le texte dit ce qui change de signe, ce qui donne la réponse."
+    },
+    {
+      "n": 3,
+      "gravite": "bloquant",
+      "cle": "retour-somme",
+      "type": "science",
+      "visible": "revelation",
+      "resume": "La suite écrit une racine cubique de complexe comme une égalité, geste compté faux au bilan."
+    },
+    {
+      "n": 4,
+      "gravite": "a-corriger",
+      "cle": "retour-cube",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "La racine cubique d’un complexe est présentée comme « un nombre » défini."
+    },
+    {
+      "n": 5,
+      "gravite": "a-corriger",
+      "cle": "retour-cube",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Formules d’une ligne coupées au bord droit, sans repère de défilement."
+    },
+    {
+      "n": 5,
+      "gravite": "a-corriger",
+      "cle": "retour-somme",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Formules d’une ligne coupées au bord droit, sans repère de défilement."
+    },
+    {
+      "n": 5,
+      "gravite": "a-corriger",
+      "cle": "bac-b",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Formules d’une ligne coupées au bord droit, sans repère de défilement."
+    },
+    {
+      "n": 5,
+      "gravite": "a-corriger",
+      "cle": "bac",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Formules d’une ligne coupées au bord droit, sans repère de défilement."
+    },
+    {
+      "n": 5,
+      "gravite": "a-corriger",
+      "cle": "formule",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Formules d’une ligne coupées au bord droit, sans repère de défilement."
+    },
+    {
+      "n": 6,
+      "gravite": "a-corriger",
+      "cle": "module",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Une racine se coupe en fin de ligne ; sa barre se lit comme un soulignement."
+    },
+    {
+      "n": 7,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Le « i » au carré, en police sans empattement : l’exposant recouvre le point."
+    },
+    {
+      "n": 8,
+      "gravite": "a-corriger",
+      "cle": "q3",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "La scène et le panneau n’écrivent pas l’équation avec la même variable."
+    },
+    {
+      "n": 9,
+      "gravite": "a-corriger",
+      "cle": "module-somme",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le triangle dont parle l’étape n’est toujours pas tracé."
+    },
+    {
+      "n": 10,
+      "gravite": "a-corriger",
+      "cle": "fois-i",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "La suite parle de vecteurs et d’un point que la figure ne dessine pas."
+    },
+    {
+      "n": 11,
+      "gravite": "a-corriger",
+      "cle": "point-z",
+      "type": "science",
+      "visible": "statique",
+      "resume": "L’axe imaginaire gradué en multiples de i suggère que la partie imaginaire contient i."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "fois-i",
+      "type": "etat-intermediaire-faux",
+      "visible": "mouvement",
+      "resume": "Une étiquette de résultat apparaît avant que le dessin correspondant soit tracé."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "fois-i-curseur",
+      "type": "etat-intermediaire-faux",
+      "visible": "mouvement",
+      "resume": "Une étiquette de résultat apparaît avant que le dessin correspondant soit tracé."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "distance",
+      "type": "etat-intermediaire-faux",
+      "visible": "mouvement",
+      "resume": "Une étiquette de résultat apparaît avant que le dessin correspondant soit tracé."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "module",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes coupées par un axe ou un tracé, ou posées sur la courbe."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "distance",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes coupées par un axe ou un tracé, ou posées sur la courbe."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "fausse",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes coupées par un axe ou un tracé, ou posées sur la courbe."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "fausse",
+      "type": "science",
+      "visible": "revelation",
+      "resume": "Des valeurs approchées sont données comme exactes."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Au téléphone, la page déborde en largeur et des textes de scène sont trop petits."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "exercice 3",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Une étiquette d’erreur à l’envers ; un leurre s’affiche mal formé."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "exercice 8",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Une étiquette d’erreur à l’envers ; un leurre s’affiche mal formé."
+    }
+  ]
+}

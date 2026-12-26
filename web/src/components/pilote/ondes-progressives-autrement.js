@@ -1,0 +1,21 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "sav-test": "Suis un seul point : le sommet de la bosse dessinée. Repère à quelle date t il se produit. Pour g, il faut que t − 2 vaille cette date-là. À quelle date t le sommet de g a-t-il donc lieu ?",
+  "ce-qui-voyage": "Tiens le bout d’une longue corde ; un ami tient l’autre bout. Tu donnes une secousse : un instant après, sa main est secouée. La corde est-elle partie vers lui ? Et ce qui a secoué sa main, qui l’a donné ?",
+  "son": "Pense à une file de voitures à l’arrêt. La dernière pousse celle de devant, qui pousse la suivante, jusqu’au bout. Chaque voiture bouge un peu, dans le sens de la file ou en travers ? L’air fait pareil quand le son passe.",
+  "celerite": "Fais comme pour une voiture entre deux bornes. Tu lis la distance entre la borne 1 et la borne 2, et le temps pour aller de l’une à l’autre. Ici, les deux bornes sont les deux photos : de combien la bosse avance-t-elle entre elles ?",
+  "deux-vitesses": "Oublie la bosse, ne regarde que le ruban : il monte, tout droit, comme un ascenseur. Écris sa hauteur en mètres, puis partage-la par la durée de sa montée.",
+  "tau": "À 4,0 m·s⁻¹, la bosse fait 4 mètres en une seconde. Le point est bien plus près que 4 mètres : lui faut-il plus ou moins d’une seconde ? Écris la distance en mètres, et cherche la part de seconde.",
+  "relation": "Pense à une émission rediffusée avec une heure de retard. À 21 h, tu vois ce qui passait à 20 h. Pour savoir ce que tu vois maintenant, tu enlèves le retard à l’heure, ou tu l’ajoutes ? M est la rediffusion, la main est le direct.",
+  "rappel": "Crie ou chuchote à un ami au bout d’un couloir : les deux sons mettent le même temps pour l’atteindre. Le geste de la main fait pareil. Garde donc seulement la distance et la célérité : combien de secondes pour ce trajet, à 4,0 m chaque seconde ?",
+  "sens": "M est un élève qui copie la main avec 0,30 s de retard. L’horloge marque 0,35 s : à quel moment du geste en est-il ? Regarde ce que la main faisait à ce moment-là : c’est ce que M fait maintenant.",
+  "montage": "Imagine un coureur et deux portes, chacune avec un chronomètre. Tu veux que l’écart entre les deux chronomètres soit exactement le temps de course d’une porte à l’autre. Où places-tu les portes par rapport au départ ?",
+  "oscillo": "Deux trains de même longueur passent devant toi. Pour savoir combien de temps les sépare, tu regardes l’avant du premier et l’avant du second, jamais l’arrière. Pose le doigt sur le début de A, et compte les divisions jusqu’au début de B.",
+  "bac": "Sur une carte, un petit trait porte « 1 km » : il ne dit pas la longueur de ta route, il sert à la mesurer. Sur cet écran, cherche ce qui joue le rôle de ce petit trait, et sers-t’en en premier.",
+  "bac2-tau": "Pose le doigt là où la salve A quitte la ligne plate. Avance, division par division, jusqu’à l’endroit où B quitte la ligne plate. Chaque pas vaut 0,5 ms : combien as-tu fait de pas ?",
+  "bac2-l": "Deux amis partent du même endroit, en sens contraires. L’un marche ℓ jusqu’à M1, l’autre marche le reste, d − ℓ, jusqu’à M2. De combien le second marche-t-il plus que le premier ? Écris cette différence, puis divise par la vitesse.",
+  "bac2-num": "Pense à une baguette de longueur d. Tu en coupes un morceau de longueur v·τ, et tu partages le reste en deux parts égales. Fais les deux gestes, dans cet ordre.",
+  "q1": "Tu lances une balle contre un mur, et elle revient dans ta main. Le chronomètre s’arrête à son retour. La distance qu’elle a parcourue est-elle celle qui te sépare du mur ? Compare avec ce qu’écrit la copie.",
+  "q2": "Prends un long ressort posé sur la table et pousse un bout, dans son axe. Les spires se serrent, puis reviennent, toujours le long de cet axe. Relis la copie, morceau par morceau, et compare chacun à ce ressort.",
+  "q3": "Mets des nombres. B a 2 s de retard sur A. À t = 10 s, B refait un geste de A : celui de t = 8 s ou celui de t = 12 s ? Regarde maintenant le signe écrit dans la copie.",
+};

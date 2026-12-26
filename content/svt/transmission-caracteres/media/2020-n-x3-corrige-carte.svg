@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 114" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Carte factorielle : un segment, le locus (D ; d) à un bout, le locus (S ; s) à l’autre, distants de 17 cMg.">
+  <!--
+    Sujet de SVT 2020, session normale, filière SVT (NS 32F), corrigé officiel (NR 32F), exercice 3, question 4, page 4.
+  -->
+  <path d="M30 92H490" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M50 84V100" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M470 84V100" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M50 50q0 -12 14 -12H248q12 0 12 -10q0 10 12 10H456q14 0 14 12" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="260" y="20" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">17cMg</text>
+  <text x="50" y="74" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(D ; d)</text>
+  <text x="470" y="74" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(S ; s)</text>
+</svg>

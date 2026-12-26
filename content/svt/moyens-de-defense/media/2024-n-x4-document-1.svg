@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 362" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : test du sérum. On ajoute des globules rouges normaux et de la streptolysine O au sérum du sujet A et au sérum du sujet B ; incubation à 37 °C pendant 15 min, puis centrifugation. Tube issu du sujet A : liquide rougi par l’hémoglobine, dépôt légendé « Membranes des globules rouges lysés ». Tube issu du sujet B : liquide incolore, dépôt légendé « Globules rouges intacts ».">
+  <!--
+    Sujet de SVT 2024, session normale, filière SVT (NS 32F), exercice 4, document 1, page 5.
+    « pendant15min » : tel qu'imprimé. Le NB du cadre est dans le texte de l'énoncé, sous la figure.
+  -->
+  <text x="270" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Ajout de</text>
+  <text x="270" y="42" fill="var(--figure-ink)" font-size="13" text-anchor="middle">globules rouges normaux</text>
+  <text x="270" y="60" fill="var(--figure-ink)" font-size="13" text-anchor="middle">et de streptolysine O</text>
+  <path d="M230 20L160 20L160 34" stroke="var(--figure-ink)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <path d="M160 24L160 41" stroke="var(--figure-ink)" stroke-width="2.4" fill="none"/>
+  <path d="M160 50L165.5 40L154.5 40z" fill="var(--figure-ink)"/>
+  <path d="M310 20L380 20L380 34" stroke="var(--figure-ink)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <path d="M380 24L380 41" stroke="var(--figure-ink)" stroke-width="2.4" fill="none"/>
+  <path d="M380 50L385.5 40L374.5 40z" fill="var(--figure-ink)"/>
+  <path d="M144 76V146A16 16 0 0 0 176 146V76z" fill="var(--figure-ink-soft)" fill-opacity=".14"/>
+  <path d="M144 62V146A16 16 0 0 0 176 146V62" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <ellipse cx="160" cy="62" rx="16" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M144 76Q160 78.5 176 76" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M364 76V146A16 16 0 0 0 396 146V76z" fill="var(--figure-ink-soft)" fill-opacity=".14"/>
+  <path d="M364 62V146A16 16 0 0 0 396 146V62" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <ellipse cx="380" cy="62" rx="16" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M364 76Q380 78.5 396 76" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <text x="72" y="102" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Sérum du</text>
+  <text x="72" y="120" fill="var(--figure-ink)" font-size="13" text-anchor="middle">sujet A</text>
+  <path d="M108 112L153 112" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M160 112L152 108.4L152 115.6z" fill="var(--figure-ink)"/>
+  <text x="468" y="102" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Sérum du</text>
+  <text x="468" y="120" fill="var(--figure-ink)" font-size="13" text-anchor="middle">sujet B</text>
+  <path d="M432 112L387 112" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M380 112L388 115.6L388 108.4z" fill="var(--figure-ink)"/>
+  <text x="270" y="136" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Incubation à 37°C</text>
+  <text x="270" y="154" fill="var(--figure-ink)" font-size="13" text-anchor="middle">pendant15min puis</text>
+  <text x="270" y="172" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Centrifugation</text>
+  <path d="M160 166C160 205 226 168 229.2 203" stroke="var(--figure-ink)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <path d="M230 212L234.6 201.5L223.6 202.5z" fill="var(--figure-ink)"/>
+  <path d="M380 166C380 205 314 168 310.8 203" stroke="var(--figure-ink)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <path d="M310 212L316.4 202.5L305.4 201.5z" fill="var(--figure-ink)"/>
+  <path d="M214 236V307Q223.6 303 230 309T246 307V236z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
+  <path d="M214 307Q223.6 303 230 309T246 307V310A16 16 0 0 1 214 310z" fill="var(--figure-ink)" fill-opacity=".65"/>
+  <path d="M214 222V310A16 16 0 0 0 246 310V222" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <ellipse cx="230" cy="222" rx="16" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M214 236Q230 238.5 246 236" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M294 307Q303.6 303 310 309T326 307V310A16 16 0 0 1 294 310z" fill="var(--figure-ink)" fill-opacity=".65"/>
+  <path d="M294 222V310A16 16 0 0 0 326 310V222" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <ellipse cx="310" cy="222" rx="16" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M294 236Q310 238.5 326 236" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <text x="92" y="246" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Liquide rougi par</text>
+  <text x="92" y="264" fill="var(--figure-ink)" font-size="13" text-anchor="middle">l’hémoglobine</text>
+  <path d="M154 250L223 250" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M230 250L222 246.4L222 253.6z" fill="var(--figure-ink)"/>
+  <text x="92" y="302" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Membranes des</text>
+  <text x="92" y="320" fill="var(--figure-ink)" font-size="13" text-anchor="middle">globules rouges lysés</text>
+  <path d="M166 314L209 314" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M216 314L208 310.4L208 317.6z" fill="var(--figure-ink)"/>
+  <text x="386" y="254" fill="var(--figure-ink)" font-size="13">Liquide incolore</text>
+  <path d="M380 250L317 250" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M310 250L318 253.6L318 246.4z" fill="var(--figure-ink)"/>
+  <text x="438" y="302" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Globules rouges</text>
+  <text x="438" y="320" fill="var(--figure-ink)" font-size="13" text-anchor="middle">intacts</text>
+  <path d="M376 314L331 314" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M324 314L332 317.6L332 310.4z" fill="var(--figure-ink)"/>
+  <text x="270" y="354" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

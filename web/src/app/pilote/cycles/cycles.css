@@ -1,0 +1,60 @@
+/* Leçon « La poussière de la fougère » : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="cycles"] ; couleurs : jetons seulement. */
+
+/* texte de scène : les noms, les précisions, les lettres d'un sujet (grands : la scène se lit à 390 px) */
+.pilote[data-pilote="cycles"] [data-pilote-scene] .cy-nom { font-size: 26px; font-weight: 600; }
+.pilote[data-pilote="cycles"] [data-pilote-scene] .cy-p { font-size: 24px; font-weight: 400; }
+.pilote[data-pilote="cycles"] [data-pilote-scene] .cy-let { font-size: 30px; font-weight: 600; }
+.pilote[data-pilote="cycles"] .cy-rep { fill: var(--st-cell); stroke: var(--st-ink); stroke-width: 2; }
+.pilote[data-pilote="cycles"] .cy-rep-on { fill: var(--st-cell); stroke: var(--st-a); stroke-width: 4.5; }
+.pilote[data-pilote="cycles"] .cy-cadre { fill: none; stroke: var(--st-line); stroke-width: 2.5; }
+
+/* les boutons du panneau : en contour, le noir plein est réservé à « Suivant » */
+.pilote[data-pilote="cycles"] .ctl-btn, .pilote[data-pilote="cycles"] .cy-pas { font: 600 1rem var(--font-ui); min-height: 48px; padding: 10px 16px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+.pilote[data-pilote="cycles"] .cy-pas { min-width: 48px; padding: 0; font-size: 1.25rem; border-width: 1px; }
+.pilote[data-pilote="cycles"] .ctl-btn:hover:not(:disabled), .pilote[data-pilote="cycles"] .cy-pas:hover { background: var(--color-surface-container-low); }
+.pilote[data-pilote="cycles"] .ctl-btn.alt { border-color: transparent; text-decoration: underline; font-weight: 400; }
+.pilote[data-pilote="cycles"] .ctl-btn:disabled { opacity: .35; cursor: default; }
+.pilote[data-pilote="cycles"] .ctl-btn[hidden] { display: none; }
+.pilote[data-pilote="cycles"] :is(.ctl-btn, .cy-pas, .cy-cur input):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* la roue à régler : la carte de la vie, le curseur entre ses deux boutons, puis « Valider » */
+.pilote[data-pilote="cycles"] .cy-carte { margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--color-text-primary); font-size: 1.0625rem; line-height: 1.45; }
+.pilote[data-pilote="cycles"] .cy-num { display: block; font-size: 0.875rem; color: var(--color-text-secondary); }
+.pilote[data-pilote="cycles"] .cy-regle { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 10px; align-items: end; margin-top: 12px; }
+.pilote[data-pilote="cycles"] .cy-cur { display: grid; gap: 2px; min-width: 0; font-size: 0.9375rem; text-align: center; }
+.pilote[data-pilote="cycles"] .cy-cur input[type="range"] { width: 100%; min-width: 0; height: 44px; accent-color: var(--color-text-primary); }
+.pilote[data-pilote="cycles"] #cyval { grid-column: 1 / -1; order: 4; }
+.pilote[data-pilote="cycles"] #cymontre { grid-column: 1 / -1; order: 5; }
+
+/* les légendes à poser : des étiquettes à choisir */
+.pilote[data-pilote="cycles"] .cy-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilote[data-pilote="cycles"] .cy-chip.ctl-btn { min-height: 44px; margin: 0; padding: 0 12px; border-width: 1px; }
+.pilote[data-pilote="cycles"] .cy-chip.cy-place { text-decoration: line-through; }
+
+/* l'énoncé, les lignes d'un corrigé, les tableaux */
+.pilote[data-pilote="cycles"] .cy-enonce { margin-top: 12px; }
+.pilote[data-pilote="cycles"] .cy-enonce p, .pilote[data-pilote="cycles"] .cy-enonce ul { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="cycles"] .cy-enonce ul { padding-left: 20px; list-style: disc; }
+.pilote[data-pilote="cycles"] .cy-enonce .cy-note { font-size: 0.9375rem; color: var(--color-text-secondary); }
+.pilote[data-pilote="cycles"] .cy-cite { margin: 10px 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="cycles"] .cy-cite p { margin: 4px 0; }
+.pilote[data-pilote="cycles"] .cy-tab { width: 100%; margin: 10px 0; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.4; }
+.pilote[data-pilote="cycles"] .cy-tab :is(th, td) { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--color-border-soft); text-align: left; vertical-align: top; }
+.pilote[data-pilote="cycles"] .cy-tab td:nth-child(2) { white-space: nowrap; }
+.pilote[data-pilote="cycles"] .cy-meth { margin: 6px 0 0; padding-left: 22px; list-style: decimal; display: grid; gap: 2px; }
+
+/* la liste à cocher, devant la feuille de l'élève */
+.pilote[data-pilote="cycles"] .cy-liste { margin: 6px 0 12px; padding: 0; list-style: none; }
+.pilote[data-pilote="cycles"] .cy-liste label { display: flex; gap: 10px; align-items: center; min-height: 40px; font-size: 1rem; line-height: 1.4; cursor: pointer; }
+.pilote[data-pilote="cycles"] .cy-liste input { flex: none; width: 20px; height: 20px; accent-color: var(--color-text-primary); }
+.pilote[data-pilote="cycles"] .cy-suite { margin: 12px 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="cycles"] .cy-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pilote[data-pilote="cycles"] .cy-trois figure { margin: 0; text-align: center; }
+.pilote[data-pilote="cycles"] .cy-trois figcaption { font-size: 0.8125rem; line-height: 1.3; overflow-wrap: anywhere; }
+
+/* les gestes, ligne à ligne : la police de l'interface, pas celle des maths */
+.pilote[data-pilote="cycles"] .deriv .m.cy-ligne { font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.4; overflow: visible; white-space: normal; }
+.pilote[data-pilote="cycles"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="cycles"] .cy-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="cycles"] .cy-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }

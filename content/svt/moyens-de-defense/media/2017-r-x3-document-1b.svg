@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 484.2" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1, figure (b), réponse secondaire, de 0 à 20 jours après l’infection. Mêmes axes que la figure (a). Virus, trait continu : 6 au départ, 3 vers 3 jours, moins de 1 à 5 jours, presque 0 après 6 jours. Lymphocytes Tc, pointillés : 0 au départ, environ 300 à 5 jours, 4500 à 10 jours, maximum d’environ 4900 vers 12 jours, 4500 à 15 jours, environ 2400 à 20 jours. Anticorps, tirets : environ 270 au départ, environ 1150 à 10 jours, 1000 à 20 jours.">
+  <!--
+    Sujet de SVT 2017, session de rattrapage, filière SVT (RS 32F), exercice 3, document 1, figure (b), page 5.
+    Courbes relevées au pixel sur l'image du sujet (814 × 524), à 0,1 près sur l'axe de gauche, 50 sur l'axe de droite.
+  -->
+  <text x="4" y="18" fill="var(--figure-ink)" font-size="13" font-weight="600">Concentration en virus</text>
+  <text x="4" y="35" fill="var(--figure-ink)" font-size="13" font-weight="600">dans le sang (UA)</text>
+  <text x="536" y="18" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Anticorps/LTc (UA)</text>
+  <path d="M62 347.7L471.4 347.7" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M62 318.6L471.4 318.6" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M62 288L471.4 288" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M62 258.9L471.4 258.9" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M62 229.1L471.4 229.1" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M62 200L471.4 200" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M62 169.5L471.4 169.5" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M62 138.9L471.4 138.9" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M62 110.5L471.4 110.5" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M62 80L471.4 80" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M163.2 80L163.2 383.2" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M267 80L267 383.2" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M368.9 80L368.9 383.2" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <text x="50" y="382.7" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0</text>
+  <path d="M62 347.7L55 347.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 347.7L478.4 347.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="352.2" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">1</text>
+  <text x="483.4" y="352.2" fill="var(--figure-ink)" font-size="13" font-weight="600">500</text>
+  <path d="M62 318.6L55 318.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 318.6L478.4 318.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="323.1" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">2</text>
+  <text x="483.4" y="323.1" fill="var(--figure-ink)" font-size="13" font-weight="600">1000</text>
+  <path d="M62 288L55 288" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 288L478.4 288" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="292.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">3</text>
+  <text x="483.4" y="292.5" fill="var(--figure-ink)" font-size="13" font-weight="600">1500</text>
+  <path d="M62 258.9L55 258.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 258.9L478.4 258.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="263.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">4</text>
+  <text x="483.4" y="263.4" fill="var(--figure-ink)" font-size="13" font-weight="600">2000</text>
+  <path d="M62 229.1L55 229.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 229.1L478.4 229.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="233.6" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">5</text>
+  <text x="483.4" y="233.6" fill="var(--figure-ink)" font-size="13" font-weight="600">2500</text>
+  <path d="M62 200L55 200" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 200L478.4 200" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="204.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">6</text>
+  <text x="483.4" y="204.5" fill="var(--figure-ink)" font-size="13" font-weight="600">3000</text>
+  <path d="M62 169.5L55 169.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 169.5L478.4 169.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="174" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">7</text>
+  <text x="483.4" y="174" fill="var(--figure-ink)" font-size="13" font-weight="600">3500</text>
+  <path d="M62 138.9L55 138.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 138.9L478.4 138.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="143.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">8</text>
+  <text x="483.4" y="143.4" fill="var(--figure-ink)" font-size="13" font-weight="600">4000</text>
+  <path d="M62 110.5L55 110.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 110.5L478.4 110.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="115" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">9</text>
+  <text x="483.4" y="115" fill="var(--figure-ink)" font-size="13" font-weight="600">4500</text>
+  <path d="M62 80L55 80" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M471.4 80L478.4 80" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="50" y="84.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">10</text>
+  <text x="483.4" y="84.5" fill="var(--figure-ink)" font-size="13" font-weight="600">5000</text>
+  <path d="M62 378.2L62 61" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M62 54L65.8 62L58.2 62z" fill="var(--figure-ink)"/>
+  <path d="M471.4 378.2L471.4 61" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M471.4 54L475.2 62L467.6 62z" fill="var(--figure-ink)"/>
+  <path d="M62 378.2L508.4 378.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M515.4 378.2L507.4 382L507.4 374.4z" fill="var(--figure-ink)"/>
+  <text x="62" y="398.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">0</text>
+  <text x="163.2" y="398.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">5</text>
+  <text x="267" y="398.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">10</text>
+  <text x="368.9" y="398.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">15</text>
+  <text x="471.4" y="398.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">20</text>
+  <text x="536" y="398.2" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Jours</text>
+  <path d="M62 199.3C64.7 199 67.4 198.6 70.1 198.6C72.4 198.6 74.7 199.8 77 201.4C79.5 203.1 82 204.8 84.5 208.5C88.2 214 92 222 95.8 229.1C101 239 106.2 249.2 111.4 259.6C116.2 269.3 121 279.5 125.8 289.4C129.7 297.7 133.7 305.6 137.6 314.3C140.3 320.3 143 327.4 145.8 333.5C148 338.6 150.3 343.9 152.6 347.7C154.9 351.5 157.2 353.6 159.5 356.2C161.4 358.3 163.2 359.6 165.1 361.9C167 364.1 168.9 368 170.8 369.7C173.2 372 175.8 373.1 178.2 373.9C181.4 375 184.5 375.4 187.6 375.4C282.2 375.4 376.8 375.4 471.4 375.4" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M62 376.1C66 375.8 69.9 375.9 73.9 375.4C80.1 374.5 86.4 373 92.6 371.8C98.9 370.6 105.1 369.6 111.4 368.3C117.6 367 123.9 365.3 130.1 364C137.4 362.5 144.7 361.6 152 359.7C155.1 359 158.2 358 161.4 356.2C163.5 355 165.5 353.2 167.6 350.5C171.4 345.6 175.1 339.2 178.9 333.5C182.4 328.1 186 324 189.5 317.1C193.7 309.1 197.8 298.7 202 288.7C206.2 278.8 210.3 268.7 214.5 257.5C217.6 249.1 220.8 240 223.9 229.8C226.6 221 229.3 209.5 232 200.7C235.5 189.2 239.1 180 242.6 168.8C246.2 157.5 249.7 144.2 253.2 133.2C254.9 128.1 256.6 123.4 258.2 120.5C261 115.8 263.7 113.2 266.4 110.5C270.5 106.4 274.7 102.9 278.9 99.9C283.5 96.5 288 93.6 292.6 91.4C296.8 89.3 301 88.1 305.1 87.1C308.7 86.2 312.2 85.7 315.8 85.7C319.5 85.7 323.2 86.3 327 87.1C331.2 88 335.3 88.9 339.5 90.7C344.7 92.9 349.9 95.8 355.1 99.2C359.3 101.9 363.5 104.6 367.6 109.1C370.8 112.5 373.9 117.7 377 122.6C382.2 130.7 387.4 139.5 392.6 148.2C397.8 156.8 403 165.8 408.2 174.4C413.5 183.1 418.7 192.2 423.9 200C428.5 206.9 433 212.9 437.6 218.4C440.3 221.7 443 224.4 445.8 226.3C448.9 228.4 452 229.5 455.1 230.5C460.5 232.3 466 233.4 471.4 234.8" fill="none" stroke="var(--figure-ink)" stroke-width="4" stroke-linejoin="round" stroke-dasharray="0.1 7" stroke-linecap="round"/>
+  <path d="M62 361.9C68 361.9 74.1 361.9 80.1 361.9C86.4 361.9 92.6 361.9 98.9 361.9C105.1 361.9 111.4 360.8 117.6 359.7C122.8 358.9 128 357.8 133.2 356.2C137.4 354.9 141.6 353.1 145.8 351.2C151 348.9 156.2 346 161.4 343.4C166.6 340.8 171.8 338.4 177 335.6C183.2 332.2 189.5 327.9 195.8 324.9C202 322 208.2 319.8 214.5 317.9C221.8 315.6 229.1 313.6 236.4 312.2C243.7 310.7 251 310 258.2 309.3C263.5 308.8 268.7 308.6 273.9 308.6C284.3 308.6 294.7 308.9 305.1 309.3C313.5 309.6 321.8 310.5 330.1 310.8C342.6 311.2 355.1 311 367.6 311.5C376 311.7 384.3 312.4 392.6 312.9C401 313.4 409.3 313.7 417.6 314.3C426 314.9 434.3 315.6 442.6 316.4C449.3 317.1 456 317.9 462.6 318.6C465.5 318.8 468.5 319 471.4 319.3" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="13 8"/>
+  <rect x="122.1" y="226.8" width="41" height="18" fill="var(--figure-surface)"/>
+  <text x="142.6" y="239.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">virus</text>
+  <rect x="69.9" y="114.5" width="85.4" height="18" fill="var(--figure-surface)"/>
+  <text x="112.6" y="127.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lymphocytes</text>
+  <rect x="103.2" y="141.9" width="18.8" height="18" fill="var(--figure-surface)"/>
+  <text x="112.6" y="154.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">T<tspan dy="4" font-size="10">C</tspan></text>
+  <rect x="307.3" y="280" width="70.6" height="18" fill="var(--figure-surface)"/>
+  <text x="342.6" y="293" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Anticorps</text>
+  <rect x="26" y="422.2" width="78" height="28" rx="5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="65" y="441.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Infection</text>
+  <path d="M62 422.2L62 411.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M62 404.2L65.8 412.2L58.2 412.2z" fill="var(--figure-ink)"/>
+  <rect x="170" y="422.2" width="170" height="28" rx="5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="255" y="441.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">réponse secondaire</text>
+  <text x="420" y="441.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">figure (b)</text>
+  <text x="270" y="472.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 470" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : courbes de la variation de la température moyenne de la terre en °C, axe gradué de moins 1 à 6, de 1900 à 2100. De 1900 à 2000, une seule courbe, qui part un peu au-dessous de 0 et arrive à 0 en 2000. De 2000 à 2100, trois courbes qui montent en s’écartant. La plus haute, scénario 3 : sans mesures de réduction des émissions de CO2. Au milieu, scénario 2 : avec des mesures moyennes de réduction des émissions de CO2. La plus basse, scénario 1 : avec des mesures importantes de réduction des émissions de CO2.">
+  <!--
+    Sujet de SVT 2024, session normale, filière Sciences Physiques (NS 34F), exercice 3, document 4, page 6.
+    Courbes posées d’après les tracés du PDF, à l’échelle de l’axe imprimé. Mesures en 2100 : scénario 3, 4,4 °C ; scénario 2, 2,5 °C ;
+    scénario 1, 1,4 °C (le corrigé lit 4,5, 2,5 et 1,5). Les légendes, à droite sur la page, sont dessous ; chaque courbe porte son numéro.
+  -->
+  <rect x="4" y="4" width="532" height="434" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="70" y="26" fill="var(--figure-ink)" font-size="13" font-weight="600">Variation de la température</text>
+  <text x="70" y="43" fill="var(--figure-ink)" font-size="13" font-weight="600">moyenne de la terre (en °C)</text>
+  <path d="M54 302L54 48" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M54 42L57.6 50L50.4 50z" fill="var(--figure-ink)"/>
+  <path d="M54 302L460 302" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M466 302L458 305.6L458 298.4z" fill="var(--figure-ink)"/>
+  <text x="472" y="306" fill="var(--figure-ink)" font-size="13" font-weight="600">Années</text>
+  <path d="M47 301.9L54 301.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="42" y="306.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">−1</text>
+  <path d="M47 271.8L54 271.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="42" y="276.3" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0</text>
+  <path d="M47 241.6L54 241.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="42" y="246.1" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">1</text>
+  <path d="M47 211.5L54 211.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="42" y="216" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">2</text>
+  <path d="M47 181.4L54 181.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="42" y="185.9" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">3</text>
+  <path d="M47 151.3L54 151.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="42" y="155.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">4</text>
+  <path d="M47 121.1L54 121.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="42" y="125.6" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">5</text>
+  <path d="M47 91L54 91" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="42" y="95.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">6</text>
+  <path d="M70.8 302L70.8 309" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="70.8" y="325" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1900</text>
+  <path d="M228.1 302L228.1 309" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="228.1" y="325" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2000</text>
+  <path d="M385.5 302L385.5 309" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="385.5" y="325" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2100</text>
+  <path d="M54 271.8L228.1 271.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 3"/>
+  <path d="M228.1 271.8L228.1 302" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 3"/>
+  <path d="M73.1 293.2C79.2 293.1 84.1 289.7 96.1 288.3C103.6 287 110.9 288.9 119 288.3C127.1 287.7 136.9 284.1 144.7 284.7C152.4 285.3 158.8 288.8 165 288.8C171.1 288.8 173.6 285.5 181.5 284.7C189.4 283.9 203.2 283.4 211.9 279.8C220.7 276.1 214.2 277.2 232.8 271.4C256.9 255.6 281.4 238 307 218.9C332.6 199.8 375.5 150.3 387.4 137.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M385.9 196.6C336.3 213.3 341.7 215.9 297.2 238.2C277.2 248.2 253.2 259.1 234.3 270.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M385.3 228.3C335.4 229 319.1 235.2 294.4 245.7C273.4 254.5 255.1 260.4 236.7 270.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M420 137.6L396 137.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M390 137.6L398 134L398 141.2z" fill="var(--figure-ink)"/>
+  <text x="426" y="142.1" fill="var(--figure-ink)" font-size="13" font-weight="600">Scénario 3</text>
+  <path d="M420 196.5L396 196.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M390 196.5L398 192.9L398 200.1z" fill="var(--figure-ink)"/>
+  <text x="426" y="201" fill="var(--figure-ink)" font-size="13" font-weight="600">Scénario 2</text>
+  <path d="M420 228.3L396 228.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M390 228.3L398 224.7L398 231.9z" fill="var(--figure-ink)"/>
+  <text x="426" y="232.8" fill="var(--figure-ink)" font-size="13" font-weight="600">Scénario 1</text>
+  <text x="20" y="350" fill="var(--figure-ink)" font-size="13">Scénario 3 : sans mesures de réduction des émissions de CO<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3">.</tspan></text>
+  <text x="20" y="369" fill="var(--figure-ink)" font-size="13">Scénario 2 : avec des mesures moyennes de réduction des</text>
+  <text x="20" y="388" fill="var(--figure-ink)" font-size="13">émissions de CO<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3">.</tspan></text>
+  <text x="20" y="407" fill="var(--figure-ink)" font-size="13">Scénario 1 : avec des mesures importantes de réduction des</text>
+  <text x="20" y="426" fill="var(--figure-ink)" font-size="13">émissions de CO<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3">.</tspan></text>
+  <text x="270" y="460" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 4</text>
+</svg>

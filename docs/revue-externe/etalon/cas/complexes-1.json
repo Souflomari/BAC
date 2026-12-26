@@ -1,0 +1,266 @@
+{
+  "id": "complexes-1",
+  "lecon": "complexes",
+  "commit": "d25292d33c03c9e68377f87a8012bd61207c7c87",
+  "rapport": "docs/revue-externe/rapports/16-relectures-pedagogiques.md, « Critique pédagogique « Nombres complexes » (2026-11-25) »",
+  "usage": "exemple",
+  "preuve_commit": "Commit de livraison ; aucun autre commit ne touche la leçon avant la reprise 8a79d008 ; les 55 clés du moteur contiennent celles du rapport, et les numéros de ligne cités concordent (l.101 « on note i ce nombre », l.338 « on note 11i = √… », l.356 « en osant calculer avec √− »).",
+  "defauts": [
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "bombelli",
+      "type": "science",
+      "visible": "statique",
+      "resume": "La leçon écrit la racine d’un négatif comme un nombre défini, puis compte faux ce même geste au bilan."
+    },
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "retour-cube",
+      "type": "science",
+      "visible": "statique",
+      "resume": "La leçon écrit la racine d’un négatif comme un nombre défini, puis compte faux ce même geste au bilan."
+    },
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "q1",
+      "type": "science",
+      "visible": "statique",
+      "resume": "La leçon écrit la racine d’un négatif comme un nombre défini, puis compte faux ce même geste au bilan."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "fois-i",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Une option porte le nom de la règle que les étapes précédentes viennent de poser."
+    },
+    {
+      "n": 3,
+      "gravite": "bloquant",
+      "cle": "bac-c",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Les deux cercles sont tracés dans un repère gradué dès le début ; on lit leur contact."
+    },
+    {
+      "n": 4,
+      "gravite": "bloquant",
+      "cle": "retour-pourquoi",
+      "type": "science",
+      "visible": "revelation",
+      "resume": "Rétroaction et indice affirment une chronologie historique non vérifiée."
+    },
+    {
+      "n": 5,
+      "gravite": "bloquant",
+      "cle": "retour-pourquoi",
+      "type": "reponse-avant-question",
+      "visible": "revelation",
+      "resume": "La suite de l’étape précédente énonce la bonne option de celle-ci."
+    },
+    {
+      "n": 6,
+      "gravite": "bloquant",
+      "cle": "exercice 11",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Pour certains tirages, un leurre donne le même ensemble de solutions que la bonne réponse."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "exercice 11",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Quand un coefficient est négatif, le signe « + » disparaît de l’équation affichée."
+    },
+    {
+      "n": 8,
+      "gravite": "bloquant",
+      "cle": "exercice 8",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Pour certains tirages, le leurre perd son « i » et s’affiche tronqué."
+    },
+    {
+      "n": 9,
+      "gravite": "a-corriger",
+      "cle": "fausse",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La courbe entière est tracée avant le pari ; ses trois intersections avec l’axe se voient."
+    },
+    {
+      "n": 10,
+      "gravite": "a-corriger",
+      "cle": "bombelli",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le texte présente déjà l’issue qui est la bonne option ; une rétroaction n’explique rien."
+    },
+    {
+      "n": 11,
+      "gravite": "a-corriger",
+      "cle": "quart",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La phrase appelle l’option « quart de tour » ; les options ne sont pas de même nature."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "conjuguees",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Un pari de prédiction pour une réponse qui découle de la définition, sans second essai."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "bac",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Pari alors que la réponse est tranchée ; la bonne option est seule à porter une formule."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "diviser",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Un leurre contredit la dérivation affichée juste au-dessus."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "sm-resoudre",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Un leurre est impossible au vu de la valeur donnée dans le texte."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "retour-conj",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Le texte affirme à tort que la formule contient un nombre de la forme 2 − i."
+    },
+    {
+      "n": 17,
+      "gravite": "a-corriger",
+      "cle": "retour-somme",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "L’énigme n’est pas refermée : le calcul qui donne 4 n’est jamais montré."
+    },
+    {
+      "n": 18,
+      "gravite": "a-corriger",
+      "cle": "module-somme",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "Rétroaction et indice renvoient à un triangle que la figure ne dessine pas."
+    },
+    {
+      "n": 19,
+      "gravite": "a-corriger",
+      "cle": "canonique",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Polynômes, racines et légende écrits à la main au lieu de venir des outils."
+    },
+    {
+      "n": 19,
+      "gravite": "a-corriger",
+      "cle": "sm-somme-produit",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Polynômes, racines et légende écrits à la main au lieu de venir des outils."
+    },
+    {
+      "n": 19,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Polynômes, racines et légende écrits à la main au lieu de venir des outils."
+    },
+    {
+      "n": 20,
+      "gravite": "a-corriger",
+      "cle": "exercice 6",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Deux options égales pour certains tirages ; la question du milieu porte sur une notion non enseignée."
+    },
+    {
+      "n": 21,
+      "gravite": "a-corriger",
+      "cle": "exercice 1",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "L’exercice teste « imaginaire pur », notion jamais définie dans la leçon."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 4",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées, dont une à l’envers."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 8",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées, dont une à l’envers."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées, dont une à l’envers."
+    },
+    {
+      "n": 23,
+      "gravite": "a-corriger",
+      "cle": "bilan",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Les renvois du bilan vers les exercices pointent vers les mauvais numéros."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "q3",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Les cartouches du quiz final nomment le piège, et l’une donne le signe de Δ."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "q1",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Les cartouches du quiz final nomment le piège, et l’une donne le signe de Δ."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "q2",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Les cartouches du quiz final nomment le piège, et l’une donne le signe de Δ."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 306" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : écran d’oscilloscope quadrillé, 10 divisions en largeur sur 8 en hauteur, sans graduation chiffrée. Deux traces horizontales portent chacune une salve d’oscillations brève et de même forme : la trace (A), en haut, commence au bord gauche de l’écran ; la trace (B), plus bas, porte sa salve plus à droite. Une double flèche marquée « div » donne la largeur d’une division.">
+  <!--
+    Sujet 2024 R, Exercice 2, figure 2. Relevé au pixel (upload-87471, page 3) : 10 divisions de 32,5 px ;
+    salve (A) de 0 à 1,1 div, salve (B) de 4 à 5,1 div ; la double flèche « div » va de 2 à 3 div.
+    L'aria-label ne donne pas l'écart entre les salves : c'est la lecture demandée.
+  -->
+  <rect x="36" y="10" width="428" height="252" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2" rx="16"/>
+  <rect x="50" y="24" width="400" height="224" fill="var(--figure-surface)"/>
+  <path d="M50 24V248M90 24V248M130 24V248M170 24V248M210 24V248M250 24V248M290 24V248M330 24V248M370 24V248M410 24V248M450 24V248M50 248H450M50 220H450M50 192H450M50 164H450M50 136H450M50 108H450M50 80H450M50 52H450M50 24H450" stroke="var(--figure-ink-soft)" stroke-width="1" fill="none"/>
+  <path d="M94 92.6H450" stroke="var(--figure-accent)" stroke-width="2.2" fill="none"/>
+  <path d="M50 92.6L50.9 77.2L51.8 65.9L52.8 61.8L53.7 65.9L54.6 77.2L55.5 92.6L56.4 108L57.3 119.3L58.2 123.4L59.2 119.3L60.1 108L61 92.6L61.9 77.2L62.8 65.9L63.8 61.8L64.7 65.9L65.6 77.2L66.5 92.6L67.4 108L68.3 119.3L69.2 123.4L70.2 119.3L71.1 108L72 92.6L72.9 77.2L73.8 65.9L74.8 61.8L75.7 65.9L76.6 77.2L77.5 92.6L78.4 108L79.3 119.3L80.2 123.4L81.2 119.3L82.1 108L83 92.6L83.9 77.2L84.8 65.9L85.8 61.8L86.7 65.9L87.6 77.2L88.5 92.6L89.4 108L90.3 119.3L91.2 123.4L92.2 119.3L93.1 108L94 92.6" stroke="var(--figure-accent)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  <rect x="97" y="71.6" width="26" height="17" fill="var(--figure-surface)"/>
+  <text x="99" y="83.6" fill="var(--figure-ink)" font-size="13">(A)</text>
+  <path d="M50 147.2H210M254 147.2H450" stroke="var(--figure-accent)" stroke-width="2.2" fill="none"/>
+  <path d="M210 147.2L210.9 131.8L211.8 120.5L212.8 116.4L213.7 120.5L214.6 131.8L215.5 147.2L216.4 162.6L217.3 173.9L218.2 178L219.2 173.9L220.1 162.6L221 147.2L221.9 131.8L222.8 120.5L223.8 116.4L224.7 120.5L225.6 131.8L226.5 147.2L227.4 162.6L228.3 173.9L229.2 178L230.2 173.9L231.1 162.6L232 147.2L232.9 131.8L233.8 120.5L234.8 116.4L235.7 120.5L236.6 131.8L237.5 147.2L238.4 162.6L239.3 173.9L240.2 178L241.2 173.9L242.1 162.6L243 147.2L243.9 131.8L244.8 120.5L245.8 116.4L246.7 120.5L247.6 131.8L248.5 147.2L249.4 162.6L250.3 173.9L251.2 178L252.2 173.9L253.1 162.6L254 147.2" stroke="var(--figure-accent)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  <rect x="257" y="126.2" width="26" height="17" fill="var(--figure-surface)"/>
+  <text x="259" y="138.2" fill="var(--figure-ink)" font-size="13">(B)</text>
+  <path d="M135.6 192L164.4 192" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M170 192L162 188.5L162 195.5z" fill="var(--figure-ink)"/>
+  <path d="M130 192L138 195.5L138 188.5z" fill="var(--figure-ink)"/>
+  <rect x="138" y="198" width="24" height="17" fill="var(--figure-surface)"/>
+  <text x="150" y="210" fill="var(--figure-ink)" font-size="13" text-anchor="middle">div</text>
+  <text x="250" y="290" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2. Figure a, en haut : quatre micropuits numérotés de 1 à 4 ; chacun contient un plasmocyte et cinq salmonelles de souche A, dessinées en traits ondulés. Après 1 heure : traits ondulés dans les micropuits 1 et 3 ; traits droits dans les micropuits 2 et 4. Figure b : micropuits 1 et 3, traits ondulés ; micropuits 2 et 4, traits droits, et salmonelles de souche B ajoutées, dessinées en tirets ondulés. Légende : traits ondulés, pleins ou en tirets, bactéries mobiles ; traits droits, bactéries immobiles.">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière SVT (RS 32F), exercice 4, document 2, page 6.
+    Schéma redessiné ; nombre, forme et place des bactéries relevés sur la page, puits par puits.
+  -->
+  <rect x="6" y="6" width="628" height="288" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <text x="622" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Figure a</text>
+  <path d="M166 46H270.4V75.6A52.2 52.7 0 0 1 166 75.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M182.2 59.7C184.8 59.9 194.4 60 197.8 60.7C201.3 61.4 200.7 63.6 202.8 63.6C204.8 63.6 207.2 60.5 210.1 60.7C213 60.9 218.3 64 219.9 64.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M233.1 63.6C234.6 63.5 239.7 63.4 241.9 62.7C244.2 61.9 244.2 60 246.8 59.2C249.5 58.5 255.8 58.4 257.6 58.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M207.7 74.4C208.7 75.2 211.2 78.7 214 78.8C216.9 79 221.8 76.2 224.8 75.4C227.8 74.6 230.8 73.4 232.2 73.9C233.5 74.5 233 78 233.1 78.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M190.5 75.4C189.5 76.2 185.3 78.4 184.6 80.3C184 82.2 184.8 84 186.6 86.7C188.4 89.4 194.1 93.9 195.4 96.5C196.7 99 196 100.5 194.4 101.9C192.9 103.2 187.5 104.3 186.1 104.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M247.3 78.3C246.3 79.7 241.7 84.5 241 86.7C240.2 88.9 241.3 89.4 242.9 91.6C244.6 93.8 249.7 97.9 250.8 99.9C251.8 101.9 251.2 102.9 249.3 103.8C247.4 104.7 241.1 105 239.5 105.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="206.4" y="84.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="217.4" cy="95.9" r="6" fill="var(--figure-surface)"/>
+  <text x="218.2" y="147.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1</text>
+  <path d="M284 46H388.4V75.6A52.2 52.7 0 0 1 284 75.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M303.1 54.8C303.8 56.2 305.2 61.5 307.5 63.1C309.9 64.8 314.5 63.4 317.3 64.6C320.2 65.8 322 68.3 324.7 70.5C327.4 72.7 332 76.6 333.5 77.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M359.9 59.2C358.2 59.6 351.4 59.9 349.2 61.2C347 62.5 348.5 65.2 346.7 67.1C344.9 68.9 339.8 71.6 338.4 72.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M342.3 80.8C343.5 80.9 346.8 82.3 349.2 81.3C351.5 80.2 354.1 75.8 356.5 74.4C359 73 361.9 72.7 363.9 73C365.8 73.2 367.5 75.4 368.3 75.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M308.5 76.4C307.4 77.2 302.4 79.6 301.6 81.3C300.9 83 302.3 84.4 304.1 86.7C305.9 89 310.9 92.8 312.4 95C313.9 97.2 314.5 98.5 312.9 99.9C311.3 101.3 304.3 102.8 302.6 103.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M365.8 79.3C365.3 80.5 362.1 84.1 362.4 86.7C362.7 89.3 366.9 92.1 367.8 95C368.7 97.9 368.8 101.4 367.8 103.8C366.8 106.3 362.9 108.7 361.9 109.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="324.4" y="84.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="335.4" cy="95.9" r="6" fill="var(--figure-surface)"/>
+  <text x="336.2" y="147.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2</text>
+  <path d="M402 46H506.4V75.6A52.2 52.7 0 0 1 402 75.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M431.9 57.3C430.9 57.7 426.9 57.7 426 59.7C425.1 61.8 425.6 66.8 426.5 69.5C427.4 72.2 431.5 73.8 431.4 75.9C431.3 78 426.9 81.2 426 82.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M448.1 51.9C447 52.5 442.6 53.8 441.7 55.3C440.8 56.9 441.2 58.8 442.7 61.2C444.1 63.6 449.1 67 450.5 69.5C451.9 72.1 452.2 74.5 451 76.4C449.8 78.3 444.5 80.1 443.2 80.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M483.3 67.1C481.8 67.4 476 67.3 474 69C472.1 70.7 473.2 75.3 471.6 77.4C469.9 79.4 465.5 80.6 464.2 81.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M414.2 81.3C415.6 82.4 420.6 85.4 422.6 88.1C424.5 90.8 424 95.5 426 97.4C428.1 99.4 432.7 97.9 434.8 99.9C437 101.9 438.1 107.7 438.8 109.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M485.3 73.4C483.8 74.1 478 75.7 476.5 77.4C474.9 79 474.2 80.9 476 83.2C477.8 85.6 485.5 89 487.3 91.6C489 94.2 488.3 96.6 486.3 98.9C484.2 101.3 476.9 104.6 475 105.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="442.4" y="84.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="453.4" cy="95.9" r="6" fill="var(--figure-surface)"/>
+  <text x="454.2" y="147.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">3</text>
+  <path d="M520 46H624.4V75.6A52.2 52.7 0 0 1 520 75.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M553.8 55.8C553 56.4 549.4 57.4 548.9 59.2C548.4 61 549.6 64.1 550.9 66.6C552.1 69 556.2 71.6 556.3 73.9C556.3 76.2 552.2 79.2 551.4 80.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M571 74.4C572.3 74.5 576.7 76.4 579.3 74.9C581.9 73.4 584.2 67.3 586.6 65.6C589.1 63.9 591.3 66.3 594 64.6C596.7 62.9 601.3 56.9 602.8 55.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M603.8 70.5C602.2 70.9 595.9 71.2 594 73C592.1 74.7 594 79.1 592.5 81.3C591 83.5 586.4 85.4 585.2 86.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M544.5 73.4C543.4 74.3 538.7 77 538.1 78.8C537.6 80.7 539.1 82.7 541.1 84.7C543 86.8 548.7 88.7 549.9 91.1C551 93.4 549.6 96.8 547.9 98.9C546.2 101 541 103 539.6 103.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M605.3 78.3C603.9 78.7 598.6 79.6 596.9 80.8C595.2 81.9 593.7 83.3 595 85.2C596.3 87.1 603.3 89.6 604.8 92.1C606.2 94.5 605.8 97.9 603.8 99.9C601.8 101.9 594.8 103.2 593 103.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="560.5" y="84.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="571.5" cy="95.9" r="6" fill="var(--figure-surface)"/>
+  <text x="572.2" y="147.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">4</text>
+  <text x="78" y="34" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Salmonelle de</text>
+  <text x="78" y="50" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">souche A</text>
+  <path d="M130 30L190 30L190 54.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M190 60L187.3 54L192.7 54z" fill="var(--figure-ink)"/>
+  <text x="134" y="74" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Milieu nutritif</text>
+  <path d="M138 70L174.6 70" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M180 70L174 72.7L174 67.3z" fill="var(--figure-ink)"/>
+  <text x="134" y="96" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Micropuits</text>
+  <path d="M138 92L164.6 92" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M170 92L164 94.7L164 89.3z" fill="var(--figure-ink)"/>
+  <text x="134" y="118" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Plasmocyte</text>
+  <path d="M138 113L202.6 113" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M208 113L202 115.7L202 110.3z" fill="var(--figure-ink)"/>
+  <text x="362" y="160" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Après</text>
+  <text x="362" y="176" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1 heure</text>
+  <path d="M396 146L396 173.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M396 182L391.9 173L400.1 173z" fill="var(--figure-ink)"/>
+  <path d="M166 188H270.4V217.6A52.2 52.7 0 0 1 166 217.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M182.2 201.7C184.8 201.9 194.4 202 197.8 202.7C201.3 203.4 200.7 205.6 202.8 205.6C204.8 205.6 207.2 202.5 210.1 202.7C213 202.9 218.3 206 219.9 206.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M233.1 205.6C234.6 205.5 239.7 205.4 241.9 204.7C244.2 203.9 244.2 202 246.8 201.2C249.5 200.5 255.8 200.4 257.6 200.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M207.7 216.4C208.7 217.2 211.2 220.7 214 220.8C216.9 221 221.8 218.2 224.8 217.4C227.8 216.6 230.8 215.4 232.2 215.9C233.5 216.5 233 220 233.1 220.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M190.5 217.4C189.5 218.2 185.3 220.4 184.6 222.3C184 224.2 184.8 226 186.6 228.7C188.4 231.4 194.1 235.9 195.4 238.5C196.7 241 196 242.5 194.4 243.9C192.9 245.2 187.5 246.3 186.1 246.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M247.3 220.3C246.3 221.7 241.7 226.5 241 228.7C240.2 230.9 241.3 231.4 242.9 233.6C244.6 235.8 249.7 239.9 250.8 241.9C251.8 243.9 251.2 244.9 249.3 245.8C247.4 246.7 241.1 247 239.5 247.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="206.4" y="226.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="217.4" cy="237.9" r="6" fill="var(--figure-surface)"/>
+  <text x="218.2" y="289.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1</text>
+  <path d="M402 188H506.4V217.6A52.2 52.7 0 0 1 402 217.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M431.9 199.3C430.9 199.7 426.9 199.7 426 201.7C425.1 203.8 425.6 208.8 426.5 211.5C427.4 214.2 431.5 215.8 431.4 217.9C431.3 220 426.9 223.2 426 224.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M448.1 193.9C447 194.5 442.6 195.8 441.7 197.3C440.8 198.9 441.2 200.8 442.7 203.2C444.1 205.6 449.1 209 450.5 211.5C451.9 214.1 452.2 216.5 451 218.4C449.8 220.3 444.5 222.1 443.2 222.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M483.3 209.1C481.8 209.4 476 209.3 474 211C472.1 212.7 473.2 217.3 471.6 219.4C469.9 221.4 465.5 222.6 464.2 223.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M414.2 223.3C415.6 224.4 420.6 227.4 422.6 230.1C424.5 232.8 424 237.5 426 239.4C428.1 241.4 432.7 239.9 434.8 241.9C437 243.9 438.1 249.7 438.8 251.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M485.3 215.4C483.8 216.1 478 217.7 476.5 219.4C474.9 221 474.2 222.9 476 225.2C477.8 227.6 485.5 231 487.3 233.6C489 236.2 488.3 238.6 486.3 240.9C484.2 243.3 476.9 246.6 475 247.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="442.4" y="226.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="453.4" cy="237.9" r="6" fill="var(--figure-surface)"/>
+  <text x="454.2" y="289.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">3</text>
+  <path d="M284 188H388.4V217.6A52.2 52.7 0 0 1 284 217.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M294.3 197.3L325.2 197.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M341.3 198.3L373.7 198.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M320.3 204.7L351.1 204.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M299.2 213L330.6 213" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M341.8 214L373.7 214" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="324.4" y="226.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="335.4" cy="237.9" r="6" fill="var(--figure-surface)"/>
+  <text x="336.2" y="289.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2</text>
+  <path d="M520 188H624.4V217.6A52.2 52.7 0 0 1 520 217.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M530.3 197.3L561.2 197.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M577.3 198.3L609.7 198.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M556.3 204.7L587.1 204.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M535.2 213L566.5 213" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M577.8 214L609.7 214" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="560.5" y="226.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="571.5" cy="237.9" r="6" fill="var(--figure-surface)"/>
+  <text x="572.2" y="289.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">4</text>
+  <rect x="6" y="302" width="628" height="150" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <text x="622" y="320" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Figure b</text>
+  <path d="M166 344H270.4V373.6A52.2 52.7 0 0 1 166 373.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M182.2 357.7C184.8 357.9 194.4 358 197.8 358.7C201.3 359.4 200.7 361.6 202.8 361.6C204.8 361.6 207.2 358.5 210.1 358.7C213 358.9 218.3 362 219.9 362.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M233.1 361.6C234.6 361.5 239.7 361.4 241.9 360.7C244.2 359.9 244.2 358 246.8 357.2C249.5 356.5 255.8 356.4 257.6 356.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M207.7 372.4C208.7 373.2 211.2 376.7 214 376.8C216.9 377 221.8 374.2 224.8 373.4C227.8 372.6 230.8 371.4 232.2 371.9C233.5 372.5 233 376 233.1 376.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M190.5 373.4C189.5 374.2 185.3 376.4 184.6 378.3C184 380.2 184.8 382 186.6 384.7C188.4 387.4 194.1 391.9 195.4 394.5C196.7 397 196 398.5 194.4 399.9C192.9 401.2 187.5 402.3 186.1 402.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M247.3 376.3C246.3 377.7 241.7 382.5 241 384.7C240.2 386.9 241.3 387.4 242.9 389.6C244.6 391.8 249.7 395.9 250.8 397.9C251.8 399.9 251.2 400.9 249.3 401.8C247.4 402.7 241.1 403 239.5 403.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="206.4" y="382.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="217.4" cy="393.9" r="6" fill="var(--figure-surface)"/>
+  <text x="218.2" y="445.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1</text>
+  <path d="M402 344H506.4V373.6A52.2 52.7 0 0 1 402 373.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M431.9 358.7C431 359.1 427.2 359.4 426.5 361.1C425.8 362.9 426.7 367.1 427.5 369.5C428.3 371.8 431.7 373.3 431.4 375.4C431.1 377.4 426.5 380.7 425.5 381.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M448.6 348.9C447.5 349.5 443.1 350.7 442.2 352.3C441.3 354 441.7 356.3 443.2 358.7C444.6 361.1 449.7 364.3 451 366.5C452.3 368.8 452.3 370.5 451 372.4C449.7 374.3 444.5 376.9 443.2 377.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M459.3 349.4C460.9 350.3 465.2 353.4 468.6 354.8C472.1 356.2 477.1 356.6 479.9 357.7C482.7 358.9 483.3 359.8 485.3 361.6C487.3 363.4 490.6 367.4 491.7 368.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M483.8 374.4C482.4 374.7 477.1 374.6 475 376.3C473 378.1 473.5 382.7 471.6 384.7C469.7 386.6 465 387.5 463.7 388.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M485.8 376.3C484.4 377 478.9 378.8 477.5 380.3C476 381.7 475.4 383 477 385.2C478.5 387.3 485.2 390.7 486.8 393C488.3 395.3 488.2 397.4 486.3 398.9C484.4 400.4 477.3 401.3 475.5 401.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="442.4" y="382.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="453.4" cy="393.9" r="6" fill="var(--figure-surface)"/>
+  <text x="454.2" y="445.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">3</text>
+  <path d="M284 344H388.4V373.6A52.2 52.7 0 0 1 284 373.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M294.3 353.3L325.2 353.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M341.3 354.3L373.7 354.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M320.3 360.7L351.1 360.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M299.2 369L330.6 369" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M341.8 370L373.7 370" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M327.1 348.4C328.9 349 334.6 351.6 337.9 351.8C341.2 352.1 343.6 349.2 346.7 349.9C349.8 350.5 354.9 354.8 356.5 355.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M301.1 362.6C299.9 363.3 294.4 364.6 293.8 366.5C293.2 368.5 296.1 371.8 297.7 374.4C299.4 377 303.6 379.5 303.6 382.2C303.6 384.9 298.7 389.2 297.7 390.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M316.3 380.8C315.2 381.3 310 382.4 309.5 384.2C309 386 311.8 389 313.4 391.5C315 394.1 319.3 396.5 319.3 399.4C319.3 402.2 314.4 407.1 313.4 408.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M363.9 380.3C362.6 381.6 356.8 385.6 356.5 388.1C356.3 390.6 360.9 393 362.4 395.4C363.9 397.9 366.5 401 365.3 402.8C364.2 404.6 357.2 405.7 355.5 406.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <rect x="324.4" y="382.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="335.4" cy="393.9" r="6" fill="var(--figure-surface)"/>
+  <text x="336.2" y="445.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2</text>
+  <path d="M520 344H624.4V373.6A52.2 52.7 0 0 1 520 373.6z" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M530.3 353.3L561.2 353.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M577.3 354.3L609.7 354.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M556.3 360.7L587.1 360.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M535.2 369L566.5 369" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M577.8 370L609.7 370" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M563.1 348.4C564.9 349 570.6 351.6 573.9 351.8C577.2 352.1 579.6 349.2 582.7 349.9C585.8 350.5 590.9 354.8 592.5 355.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M537.1 362.6C535.9 363.3 530.4 364.6 529.8 366.5C529.2 368.5 532.1 371.8 533.7 374.4C535.4 377 539.6 379.5 539.6 382.2C539.6 384.9 534.7 389.2 533.7 390.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M552.3 380.8C551.2 381.3 546 382.4 545.5 384.2C545 386 547.8 389 549.4 391.5C551 394.1 555.3 396.5 555.3 399.4C555.3 402.2 550.4 407.1 549.4 408.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M599.9 380.3C598.6 381.6 592.8 385.6 592.5 388.1C592.3 390.6 596.9 393 598.4 395.4C599.9 397.9 602.5 401 601.3 402.8C600.2 404.6 593.2 405.7 591.5 406.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <rect x="560.5" y="382.9" width="22" height="33" rx="9" fill="var(--figure-ink)"/>
+  <circle cx="571.5" cy="393.9" r="6" fill="var(--figure-surface)"/>
+  <text x="572.2" y="445.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">4</text>
+  <text x="400" y="320" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Salmonelle de souche B</text>
+  <path d="M400 325L346.8 348.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M341 351L346.1 345.3L348.7 351.1z" fill="var(--figure-ink)"/>
+  <path d="M400 325L570.8 350.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M577 351L569.6 353.1L570.5 346.9z" fill="var(--figure-ink)"/>
+  <path d="M150 466C151.3 467.3 154.3 473.7 158 474C161.7 474.3 167 469 172 468C177 467 183.3 467 188 468C192.7 469 198 473 200 474" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M150 476C151.3 477.3 154.3 483.7 158 484C161.7 484.3 167 479 172 478C177 477 183.3 477 188 478C192.7 479 198 483 200 484" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <text x="210" y="480" fill="var(--figure-ink)" font-size="13" font-weight="600">Bactéries mobiles</text>
+  <path d="M372 475L410 475" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="420" y="480" fill="var(--figure-ink)" font-size="13" font-weight="600">Bactéries immobiles</text>
+  <text x="320" y="505" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

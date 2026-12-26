@@ -1,0 +1,42 @@
+# Safari et le hors ligne (ADR 0056). À part de ci.yml, pour ne pas allonger le chemin principal : WebKit, le moteur de
+# Safari, s'installe sur la machine de GitHub et joue le site avec un profil d'iPhone.
+name: safari
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: safari-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  safari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparer
+        with: { chromium: "true", build: "true" }
+      # La version de playwright-core du projet : une autre ne trouverait pas ce navigateur.
+      - name: Installer WebKit
+        run: npx playwright@$(node -p "require('playwright-core/package.json').version") install --with-deps webkit
+      - name: Le site joué sur WebKit, profil d'iPhone (actuel, iOS 15 simulé, stockage refusé)
+        run: node scripts/safari.mjs --porte --captures /tmp/safari
+      - name: Hors ligne sur Chromium (Android)
+        if: always()
+        run: node scripts/hors-ligne.mjs --porte
+      - name: Hors ligne sur WebKit
+        if: always()
+        run: node scripts/hors-ligne.mjs --porte --moteur webkit
+      - name: Captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-captures
+          path: /tmp/safari
+          retention-days: 7
+          if-no-files-found: ignore

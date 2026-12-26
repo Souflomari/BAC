@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : contribution relative en % (axe gradué de 20 en 20 jusqu’à 100) selon la distance. Deux barres par distance, voie anaérobie puis voie aérobie. 100 m : environ 88 et 11. 200 m : environ 58 et 38. 400 m : environ 41 et 58. 800 m : environ 13 et 84. 1500 m : environ 10 et 89.">
+  <!--
+    Sujet de SVT 2023, session de rattrapage, filière SVT (RS 32F), exercice 1, document 2, page 2.
+    Hauteurs mesurées sur le scan, au pixel, entre les traits de l’axe : aucune valeur n’est imprimée sur les barres.
+  -->
+  <text x="66" y="24" fill="var(--figure-ink)" font-size="13" font-weight="600">Contribution relative en %</text>
+  <rect x="340" y="12" width="24" height="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="372" y="23" fill="var(--figure-ink)" font-size="13" font-weight="600">Voie aérobie</text>
+  <rect x="340" y="34" width="24" height="13" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="372" y="45" fill="var(--figure-ink)" font-size="13" font-weight="600">Voie anaérobie</text>
+  <path d="M62 290L62 55.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M62 48L65.6 56L58.4 56z" fill="var(--figure-ink)"/>
+  <path d="M55 249L62 249" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="50" y="253.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">20</text>
+  <path d="M55 208L62 208" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="50" y="212.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">40</text>
+  <path d="M55 167L62 167" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="50" y="171.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">60</text>
+  <path d="M55 126L62 126" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="50" y="130.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">80</text>
+  <path d="M55 85L62 85" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="50" y="89.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">100</text>
+  <rect x="98" y="109.2" width="24" height="180.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="122" y="268.3" width="24" height="21.7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="122" y="308" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">100 m</text>
+  <rect x="182" y="170.5" width="24" height="119.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="206" y="211.3" width="24" height="78.7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="206" y="308" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">200 m</text>
+  <rect x="266" y="206.4" width="24" height="83.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="290" y="171.9" width="24" height="118.1" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="290" y="308" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">400 m</text>
+  <rect x="350" y="262.5" width="24" height="27.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="374" y="118.6" width="24" height="171.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="374" y="308" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">800 m</text>
+  <rect x="434" y="268.7" width="24" height="21.3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="458" y="108" width="24" height="182" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="458" y="308" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1500 m</text>
+  <path d="M62 290L510 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="260" y="338" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

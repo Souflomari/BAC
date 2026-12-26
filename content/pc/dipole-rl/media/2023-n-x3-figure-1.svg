@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 262" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un circuit série. À gauche, un interrupteur K ouvert, puis en dessous un générateur de tension avec une flèche E vers le haut. En haut, la flèche du courant i vers la droite. À droite, une bobine marquée (b), puis en dessous un rectangle marqué R.">
+  <!--
+    Sujet 2023 N, Exercice 3, figure 1 : schéma redessiné d'après le scan (page 4).
+    K est ouvert, au-dessus du générateur, comme sur l'original. Aucune étiquette ajoutée.
+  -->
+  <path d="M110 214L110 114" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M110 78L110 40" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="110" cy="168" r="18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="110" cy="114" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="110" cy="78" r="2.8" fill="var(--figure-ink)"/>
+  <path d="M110 114L97 80" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <text x="86" y="100" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">K</tspan></text>
+  <path d="M78 196L78 148" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M78 142L82 151L74 151z" fill="var(--figure-ink)"/>
+  <text x="70" y="173" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">E</tspan></text>
+  <path d="M110 40L310 40" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M210 40L200 44.5L200 35.5z" fill="var(--figure-ink)"/>
+  <text x="205" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+  <path d="M310 40L310 62" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M310 134L310 148" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M310 192L310 214" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M310 62A9 9 0 0 1 310 80A9 9 0 0 1 310 98A9 9 0 0 1 310 116A9 9 0 0 1 310 134" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <rect x="301" y="148" width="18" height="44" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="300" y="102" fill="var(--figure-ink)" font-size="13" text-anchor="end">(b)</text>
+  <text x="330" y="175" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">R</tspan></text>
+  <path d="M110 214L310 214" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <text x="210" y="253" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

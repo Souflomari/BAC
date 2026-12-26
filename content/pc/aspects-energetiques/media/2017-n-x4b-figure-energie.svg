@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 431 370" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure : courbe de l’énergie cinétique EC du pendule, en millijoules, en fonction de l’angle thêta, en radians, sur un quadrillage. L’axe vertical porte les graduations de 2 à 14, de 2 en 2 ; l’axe horizontal, celles de −0,8 à 0,8, de 0,2 en 0,2. La courbe est une parabole tournée vers le bas, symétrique par rapport à l’axe vertical.">
+  <!--
+    Sujet 2017 N, exercice IV, partie II, seconde figure (sans numéro) — E_C = 25 (0,64 − θ²) mJ, mesurée sur le PDF
+    (docs/sujets/_incoming/pc-2017-n.md, § 6.7). Traits forts tous les 0,2 rad et 2 mJ, deux petits carreaux par division ;
+    comme sur l'original, la graduation s'arrête à 14 et le bord haut du cadre n'est pas chiffré.
+  -->
+  <rect x="30" y="40" width="336" height="300" fill="var(--figure-surface)"/>
+  <path d="M51 40V340M93 40V340M135 40V340M177 40V340M219 40V340M261 40V340M303 40V340M345 40V340M30 321.2H366M30 283.8H366M30 246.2H366M30 208.8H366M30 171.2H366M30 133.8H366M30 96.2H366M30 58.8H366" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.7" opacity="0.28"/>
+  <path d="M30 40V340M72 40V340M114 40V340M156 40V340M198 40V340M240 40V340M282 40V340M324 40V340M366 40V340M30 340H366M30 302.5H366M30 265H366M30 227.5H366M30 190H366M30 152.5H366M30 115H366M30 77.5H366M30 40H366" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M30 40H366V340H30Z" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M30 340L388 340" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M396 340L387 343.6L387 336.4Z" fill="var(--figure-ink)"/>
+  <text x="380" y="330" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">θ</tspan> (rad)</text>
+  <path d="M30.0 340.0L31.4 335.0L32.8 330.1L34.2 325.2L35.6 320.3L37.0 315.5L38.4 310.8L39.8 306.0L41.2 301.3L42.6 296.7L44.0 292.1L45.4 287.5L46.8 283.0L48.2 278.5L49.6 274.1L51.0 269.7L52.4 265.3L53.8 261.0L55.2 256.8L56.6 252.5L58.0 248.3L59.4 244.2L60.8 240.1L62.2 236.0L63.6 232.0L65.0 228.0L66.4 224.1L67.8 220.2L69.2 216.3L70.6 212.5L72.0 208.8L73.4 205.0L74.8 201.3L76.2 197.7L77.6 194.1L79.0 190.5L80.4 187.0L81.8 183.5L83.2 180.1L84.6 176.7L86.0 173.3L87.4 170.0L88.8 166.8L90.2 163.5L91.6 160.3L93.0 157.2L94.4 154.1L95.8 151.0L97.2 148.0L98.6 145.0L100.0 142.1L101.4 139.2L102.8 136.3L104.2 133.5L105.6 130.8L107.0 128.0L108.4 125.3L109.8 122.7L111.2 120.1L112.6 117.5L114.0 115.0L115.4 112.5L116.8 110.1L118.2 107.7L119.6 105.3L121.0 103.0L122.4 100.8L123.8 98.5L125.2 96.3L126.6 94.2L128.0 92.1L129.4 90.0L130.8 88.0L132.2 86.0L133.6 84.1L135.0 82.2L136.4 80.3L137.8 78.5L139.2 76.8L140.6 75.0L142.0 73.3L143.4 71.7L144.8 70.1L146.2 68.5L147.6 67.0L149.0 65.5L150.4 64.1L151.8 62.7L153.2 61.3L154.6 60.0L156.0 58.8L157.4 57.5L158.8 56.3L160.2 55.2L161.6 54.1L163.0 53.0L164.4 52.0L165.8 51.0L167.2 50.1L168.6 49.2L170.0 48.3L171.4 47.5L172.8 46.8L174.2 46.0L175.6 45.3L177.0 44.7L178.4 44.1L179.8 43.5L181.2 43.0L182.6 42.5L184.0 42.1L185.4 41.7L186.8 41.3L188.2 41.0L189.6 40.8L191.0 40.5L192.4 40.3L193.8 40.2L195.2 40.1L196.6 40.0L198.0 40.0L199.4 40.0L200.8 40.1L202.2 40.2L203.6 40.3L205.0 40.5L206.4 40.8L207.8 41.0L209.2 41.3L210.6 41.7L212.0 42.1L213.4 42.5L214.8 43.0L216.2 43.5L217.6 44.1L219.0 44.7L220.4 45.3L221.8 46.0L223.2 46.8L224.6 47.5L226.0 48.3L227.4 49.2L228.8 50.1L230.2 51.0L231.6 52.0L233.0 53.0L234.4 54.1L235.8 55.2L237.2 56.3L238.6 57.5L240.0 58.7L241.4 60.0L242.8 61.3L244.2 62.7L245.6 64.1L247.0 65.5L248.4 67.0L249.8 68.5L251.2 70.1L252.6 71.7L254.0 73.3L255.4 75.0L256.8 76.7L258.2 78.5L259.6 80.3L261.0 82.2L262.4 84.1L263.8 86.0L265.2 88.0L266.6 90.0L268.0 92.1L269.4 94.2L270.8 96.3L272.2 98.5L273.6 100.8L275.0 103.0L276.4 105.3L277.8 107.7L279.2 110.1L280.6 112.5L282.0 115.0L283.4 117.5L284.8 120.1L286.2 122.7L287.6 125.3L289.0 128.0L290.4 130.8L291.8 133.5L293.2 136.3L294.6 139.2L296.0 142.1L297.4 145.0L298.8 148.0L300.2 151.0L301.6 154.1L303.0 157.2L304.4 160.3L305.8 163.5L307.2 166.8L308.6 170.0L310.0 173.3L311.4 176.7L312.8 180.1L314.2 183.5L315.6 187.0L317.0 190.5L318.4 194.1L319.8 197.7L321.2 201.3L322.6 205.0L324.0 208.7L325.4 212.5L326.8 216.3L328.2 220.2L329.6 224.1L331.0 228.0L332.4 232.0L333.8 236.0L335.2 240.1L336.6 244.2L338.0 248.3L339.4 252.5L340.8 256.8L342.2 261.0L343.6 265.3L345.0 269.7L346.4 274.1L347.8 278.5L349.2 283.0L350.6 287.5L352.0 292.1L353.4 296.7L354.8 301.3L356.2 306.0L357.6 310.8L359.0 315.5L360.4 320.3L361.8 325.2L363.2 330.1L364.6 335.0L366.0 340.0" fill="none" stroke="var(--figure-accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M198 340L198 28" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M198 20L201.6 29L194.4 29Z" fill="var(--figure-ink)"/>
+  <text x="207" y="28" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">E</tspan><tspan dy="3" font-size="9.5">C</tspan><tspan dy="-3"> (mJ)</tspan></text>
+  <path d="M194 302.5L202 302.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="181.7" y="295" width="11.3" height="16" fill="var(--figure-surface)"/>
+  <text x="191" y="307" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <path d="M194 265L202 265" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="181.7" y="257.5" width="11.3" height="16" fill="var(--figure-surface)"/>
+  <text x="191" y="269.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <path d="M194 227.5L202 227.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="181.7" y="220" width="11.3" height="16" fill="var(--figure-surface)"/>
+  <text x="191" y="232" fill="var(--figure-ink)" font-size="13" text-anchor="end">6</text>
+  <path d="M194 190L202 190" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="181.7" y="182.5" width="11.3" height="16" fill="var(--figure-surface)"/>
+  <text x="191" y="194.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">8</text>
+  <path d="M194 152.5L202 152.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="174.4" y="145" width="18.6" height="16" fill="var(--figure-surface)"/>
+  <text x="191" y="157" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <path d="M194 115L202 115" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="174.4" y="107.5" width="18.6" height="16" fill="var(--figure-surface)"/>
+  <text x="191" y="119.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">12</text>
+  <path d="M194 77.5L202 77.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="174.4" y="70" width="18.6" height="16" fill="var(--figure-surface)"/>
+  <text x="191" y="82" fill="var(--figure-ink)" font-size="13" text-anchor="end">14</text>
+  <path d="M30 337L30 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="30" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">−0,8</text>
+  <path d="M72 337L72 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="72" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">−0,6</text>
+  <path d="M114 337L114 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="114" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">−0,4</text>
+  <path d="M156 337L156 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="156" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">−0,2</text>
+  <path d="M198 337L198 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="198" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <path d="M240 337L240 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="240" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,2</text>
+  <path d="M282 337L282 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="282" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,4</text>
+  <path d="M324 337L324 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="324" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,6</text>
+  <path d="M366 337L366 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="366" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,8</text>
+</svg>

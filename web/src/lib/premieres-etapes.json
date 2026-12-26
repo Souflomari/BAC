@@ -1,0 +1,397 @@
+{
+ "acides-bases": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">L’<span class=\"nw\"><span class=\"mot\">hélianthine</span></span> est rouge dans l’acide chlorhydrique (pH 1,0) et jaune dans la soude (pH 13,0).</p><p class=\"say\" data-a=\"-1\">Ce troisième flacon contient une solution acide, de pH 5,0.</p><p class=\"say\" data-a=\"-1\">Deux gouttes d’hélianthine dans ce flacon : quelle teinte <span class=\"nw\">prend-il</span> ?</p></div>"
+ },
+ "atome": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une lampe à filament éclaire un prisme. Sur l’écran, on voit toutes les couleurs, du violet au rouge, sans trou.</p><p class=\"say\" data-a=\"-1\">On la remplace par une lampe remplie d’hydrogène.</p></div>"
+ },
+ "biometrie": {
+  "partie": "01 — L’énigme",
+  "tag": "1903 · Johannsen",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">En 1903, Johannsen sème les graines les plus lourdes d’un lot de haricots.</p><p class=\"say\" data-a=\"-1\">Refais son geste sur un lot d’étude : le lot pèse en moyenne 64,7 cg, les graines semées 92,3 cg.</p><p class=\"say fort\" data-a=\"-1\">Que pèseront, en moyenne, les graines de leurs descendants ?</p></div>"
+ },
+ "cinetique": {
+  "partie": "01 — L’énigme",
+  "tag": "années 1860 · Harcourt et Esson",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Harcourt et Esson mélangent de l’eau oxygénée, des ions iodure et un acide. Le diiode qui se forme bleuit l’empois.</p><p class=\"say\" data-a=\"-1\">Une goutte de thiosulfate détruit aussitôt une quantité fixe de diiode : le bleu disparaît, puis revient. Ils ajoutent chaque fois la même goutte.</p></div>"
+ },
+ "climat": {
+  "partie": "01 — Une Terre à −18 °C",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Avec la seule lumière du Soleil, un calcul donne à la Terre&nbsp;−18&nbsp;°C en moyenne.</p><p class=\"say\" data-a=\"-1\">On mesure environ 15&nbsp;°C.</p><p class=\"say fort\" data-a=\"-1\">D’où viennent ces 33 degrés ?</p></div>"
+ },
+ "complexes": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">On cherche les solutions réelles de l’équation <i>x</i>³&nbsp;= 15<i>x</i>&nbsp;+ 4.</p><p class=\"say later\" data-a=\"0\">Tu peux vérifier que <i>x</i>&nbsp;= 4 en est une : 4³&nbsp;= 64 et 15&nbsp;× 4&nbsp;+ 4&nbsp;= 64.</p></div>"
+ },
+ "complexes-2": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans la leçon précédente, multiplier par i faisait tourner le point d’un quart de tour autour de O.</p><p class=\"say\" data-a=\"-1\">Multiplie maintenant <i>z</i>&nbsp;= 3&nbsp;+ 2<i>i</i> par 1&nbsp;+ <i>i</i>.</p><p class=\"say fort\" data-a=\"-1\">Où arrive le point M′ d’affixe (1&nbsp;+ <i>i</i>)<i>z</i> ?</p></div>"
+ },
+ "complexes-3": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Voici la courbe de cos <i>x</i> : une onde de période 2π, entre&nbsp;−1 et 1.</p><p class=\"say\" data-a=\"-1\">Élève chaque valeur au carré.</p><p class=\"say fort\" data-a=\"-1\">À quoi ressemble la courbe de cos²<i>x</i> : sa plus petite période, ses bornes ?</p></div>"
+ },
+ "complexes-4": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans ℝ, l’équation <span class=\"nw\"><i>x</i><sup>3</sup>&nbsp;= 1</span> n’a qu’une solution : 1.</p><p class=\"say\" data-a=\"-1\">Dans ℂ, cherche les nombres <i>z</i> tels que <span class=\"nw\"><i>z</i><sup>3</sup>&nbsp;= 1</span>.</p><p class=\"say fort\" data-a=\"-1\">Combien de solutions ?</p></div>"
+ },
+ "conditionnelles": {
+  "partie": "01 — Le test est positif",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Sur ces 100 personnes, une seule est malade, et le test la trouve.</p><p class=\"say\" data-a=\"-1\">Il se trompe 9 fois : 9 personnes saines ont aussi un test positif.</p><p class=\"say\" data-a=\"-1\">Tu es l’une des 100, prise au hasard. Ton test est positif.</p><p class=\"say fort\" data-a=\"-1\">Quelle est la probabilité que tu sois malade ?</p></div>"
+ },
+ "cycles": {
+  "partie": "01 — Une poussière à semer",
+  "tag": "Berlin, 1847",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Sous les feuilles d’une fougère, il y a une poussière brune.</p><p class=\"say\" data-a=\"-1\">Un naturaliste, <span class=\"nw\">Leszczyc-Sumi</span>ński, la sème et regarde au microscope.</p><p class=\"say fort\" data-a=\"-1\">Que donne un grain, seul, sur un sol humide ?</p></div>"
+ },
+ "dechets": {
+  "partie": "01 — Le gaz du marais",
+  "tag": "Lac Majeur, 1776",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Alessandro Volta remue la boue d’un marais avec un bâton.</p><p class=\"say\" data-a=\"-1\">Des bulles montent. Il les recueille dans un flacon.</p><p class=\"say fort\" data-a=\"-1\">Il approche une flamme du gaz : que se <span class=\"nw\">passe-t-il</span> ?</p></div>"
+ },
+ "denombrement": {
+  "partie": "01 — Les pompons de Marrakech",
+  "tag": "Marrakech, vers 1200",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À Marrakech, le mathématicien Ibn Mun’im se pose une question de pompons.</p><p class=\"say\" data-a=\"-1\">Il a des fils de dix couleurs. Chaque pompon en mêle trois différentes.</p><p class=\"say fort\" data-a=\"-1\">Combien de pompons différents <span class=\"nw\">peut-on</span> faire ?</p></div>"
+ },
+ "derivation": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Berlin, le 16 août 2009. Usain Bolt court le 100&nbsp;mètres, et bat le record du monde.</p><p class=\"say\" data-a=\"-1\">Garde le doigt sur le bouton : tu vois sa course, à sa vraie vitesse.</p></div>"
+ },
+ "dipole-rc": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un générateur, un interrupteur K à deux positions, une lampe et un condensateur vide, en série.</p><p class=\"say\" data-a=\"-1\">Entre les deux armatures du condensateur, il y a un isolant : le circuit est coupé.</p><p class=\"say\" data-a=\"-1\">Tu bascules K en position 1. La lampe…</p></div>"
+ },
+ "dipole-rl": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un générateur, un interrupteur K et deux branches en parallèle : un schéma de principe.</p><p class=\"say\" data-a=\"-1\">La lampe <i>L</i><sub>1</sub> est en série avec un conducteur ohmique ; la lampe <i>L</i><sub>2</sub>, avec une <span class=\"nw\"><span class=\"mot\">bobine</span></span> de même résistance.</p><p class=\"say\" data-a=\"-1\">Tu fermes K. Que <span class=\"nw\">voit-on</span> ?</p></div>"
+ },
+ "dosage": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans un bécher : 20,0&nbsp;mL d’une solution d’acide éthanoïque et un peu de <span class=\"nw\"><span class=\"mot\">phénolphtaléine</span>,</span> incolore.</p><p class=\"say\" data-a=\"-1\"><span class=\"nw\">Au-dessus</span>, une <span class=\"nw\"><span class=\"mot\">burette</span></span> de soude à 0,10&nbsp;mol·L⁻¹. On a déjà versé 11,95&nbsp;mL sans aucun changement.</p><p class=\"say\" data-a=\"-1\">L’ajout suivant (0,10&nbsp;mL)…</p></div>"
+ },
+ "eaux": {
+  "partie": "01 — Des tonnes de poissons morts",
+  "tag": "Moulouya, 2011",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">En 2011, la Moulouya rejette des tonnes de poissons morts sur ses rives.</p><p class=\"say\" data-a=\"-1\">En amont, un affluent reçoit les eaux d’une sucrerie et de la ville de Zaio.</p><p class=\"say fort\" data-a=\"-1\">Quelle mesure <span class=\"nw\">ferais-tu</span> en premier dans cette eau ?</p></div>"
+ },
+ "energie-ressort": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">On lâche le solide à 4&nbsp;cm de O : c’est <i>X</i><sub>m</sub>. Il s’arrête un instant à chaque bout. En O, il va le plus vite.</p><p class=\"say\" data-a=\"-1\">On s’intéresse au point situé à <span class=\"nw\">mi-chemin</span>, en <i>x</i>&nbsp;= 2&nbsp;cm.</p></div>"
+ },
+ "equations-differentielles": {
+  "partie": "01 — L’énigme et le champ",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un café est posé à 90&nbsp;°C dans une pièce à 20&nbsp;°C. Au bout de 5 minutes, il est à 62,5&nbsp;°C (modèle idéalisé : tasse très exposée, valeurs arrondies).</p><p class=\"say fort\" data-a=\"-1\">Sur ces 5 premières minutes, il a baissé en moyenne de…</p></div>"
+ },
+ "evolution-spontanee": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans 100&nbsp;mL d’eau, on verse 1,0&nbsp;mmol de chacune des quatre espèces de cette réaction.</p><p class=\"say\" data-a=\"-1\">Que se <span class=\"nw\">passe-t-il</span> dans le bécher ?</p></div>"
+ },
+ "exponentielle": {
+  "partie": "01 — L’énigme",
+  "tag": "1683",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">1683. Jacob Bernoulli étudie les <span class=\"nw\"><span class=\"mot\">intérêts composés</span> :</span> chaque intérêt versé s’ajoute au capital, et rapporte à son tour.</p><p class=\"say\" data-a=\"-1\">Prends 1, prêté à 100 % par an.</p><p class=\"say\" data-a=\"-1\">Au bout d’un an, le capital vaut 2 : un seul versement, une seule marche.</p></div>"
+ },
+ "expression-genetique": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un <span class=\"nw\"><span class=\"mot\">globule rouge</span></span> est rempli <span class=\"eg-nw\">d’<span class=\"nw\"><span class=\"mot\">hémoglobine</span>,</span></span> qui transporte l’oxygène.</p><p class=\"say later\" data-a=\"0\">Chez certains malades, le globule se déforme en faucille quand l’oxygène manque : c’est la <span class=\"eg-nw\"><span class=\"nw\"><span class=\"mot\">drépanocytose</span>.</span></span></p><p class=\"say later\" data-a=\"0\">Rigide, il bouche les petits vaisseaux (douleurs) et il est détruit trop vite <span class=\"eg-nw\">(<span class=\"nw\"><span class=\"mot\">anémie</span>)</span></span>.</p><p class=\"say later\" data-a=\"0\">D’après toi, où est la cause ?</p></div>"
+ },
+ "genetique-humaine": {
+  "partie": "01 — L’énigme",
+  "tag": "1853 · la reine Victoria",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Leopold, plus jeune fils de la reine Victoria, est le premier de sa famille à manifester l’<span class=\"nw\"><span class=\"mot\">hémophilie</span>.</span> Ses trois frères aînés ne l’ont pas.</p><p class=\"say fort\" data-a=\"-1\">D’où vient l’allèle de la maladie, chez Leopold ?</p></div>"
+ },
+ "genetique-populations": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans une population, une naissance sur 10 000 est malade : la maladie est récessive.</p><p class=\"say\" data-a=\"-1\">Les porteurs sains, A//a, ne se distinguent pas des A//A.</p><p class=\"say fort\" data-a=\"-1\">Pour un malade, combien de porteurs sains ?</p></div>"
+ },
+ "genie-genetique": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\"><i>Agrobacterium tumefaciens</i>, une bactérie du sol, entre dans une tige par une blessure : une galle pousse.</p><p class=\"say\" data-a=\"-1\">Dans les cellules de la galle, on ne trouve aucune bactérie.</p><p class=\"say fort\" data-a=\"-1\"><span class=\"nw\">Qu’est-ce</span> qui les fait se diviser sans arrêt ?</p></div>"
+ },
+ "heredite-sexe": {
+  "partie": "01 — Les mouches de Morgan",
+  "tag": "1910 · Morgan",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans un élevage de drosophiles, un mâle naît avec des yeux blancs. Thomas Morgan le croise avec ses sœurs, aux yeux rouges, et compte 1 237 mouches aux yeux rouges en F₁.</p><p class=\"say fort\" data-a=\"-1\">Que dit cette F₁ des deux allèles ?</p></div>"
+ },
+ "integration-parties": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Tu sais calculer une aire quand tu as une primitive. Ta table n’en donne aucune pour ln.</p><p class=\"say fort\" data-a=\"-1\">Sans primitive de ln, son aire…</p></div>"
+ },
+ "limites": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une cuve contient 100 L d’eau pure.</p><p class=\"say\" data-a=\"-1\">Chaque minute, on y verse 10 L d’eau salée, à 30 g/L. Rien ne sort.</p><p class=\"say fort\" data-a=\"-1\">Au bout de 40 minutes, la concentration vaut…</p></div>"
+ },
+ "ln-fonction": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Trace la courbe de ln&nbsp;sur une feuille, 1 cm par unité. À <i>x</i>&nbsp;= 10 cm, elle n’est qu’à 2,3 cm de l’axe, et elle monte de moins en moins vite.</p><p class=\"say\" data-a=\"-1\">Tu prolonges l’axe vers la droite, autant qu’il faut.</p><p class=\"say fort\" data-a=\"-1\">La hauteur de 25 cm, la courbe…</p></div>"
+ },
+ "logarithme": {
+  "partie": "01 — L’énigme",
+  "tag": "1614 · Édimbourg",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Édimbourg, 1614. John Napier regarde les astronomes de son temps se noyer dans les calculs.</p><p class=\"say\" data-a=\"-1\">Pour prédire où sera une planète, il faut multiplier des nombres comme <span class=\"nw\">ceux-ci</span>, à la main, des centaines de fois.</p><p class=\"say later\" data-a=\"0\">Une seule de ces multiplications : 49 produits de chiffres, sept lignes à décaler, des retenues partout.</p><p class=\"say later fort\" data-a=\"1\">Une erreur sur un chiffre, et la planète n’est plus là où on l’attend.</p></div>"
+ },
+ "lois-de-newton": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Les frottements sont négligeables.</p><p class=\"say\" data-a=\"-1\">Après le lâcher, on marque la position du palet toutes les 60 ms.</p></div>"
+ },
+ "lumiere": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un laser éclaire une fente de 0,30 mm : sur l’écran, une tache de 0,8 cm.</p><p class=\"say\" data-a=\"-1\">On referme la fente à 0,10 mm, trois fois moins.</p></div>"
+ },
+ "meiose": {
+  "partie": "01 — L’énigme",
+  "tag": "1883 · Van Beneden",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">1883, à Liège. Édouard Van Beneden observe la fécondation chez l’Ascaris, un ver parasite du cheval.</p><p class=\"say\" data-a=\"-1\">L’œuf fécondé porte 4 chromosomes. Les noyaux du spermatozoïde et de l’ovule sont encore séparés : on peut les compter.</p><p class=\"say fort\" data-a=\"-1\">Combien de chromosomes apporte le noyau du spermatozoïde ?</p></div>"
+ },
+ "mitose-adn": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Toutes les cellules d’un corps viennent d’une seule, l’œuf, par divisions successives.</p><p class=\"say\" data-a=\"-1\">Voici une cellule à 2<i>n</i>&nbsp;= 4 : ses 4 chromosomes vont par deux, l’un venu du père, l’autre de la mère, d’où les deux couleurs. Elle va se diviser en deux.</p><p class=\"say fort\" data-a=\"-1\">Combien de chromosomes recevra chaque cellule fille ?</p></div>"
+ },
+ "modulation": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le poste est réglé sur 540&nbsp;kHz, et il te fait entendre une voix.</p></div>"
+ },
+ "mouvement-plan": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À <i>t</i>&nbsp;= 0, une balle est lâchée, l’autre lancée à l’horizontale à 2,0&nbsp;m·s⁻¹.</p><p class=\"say\" data-a=\"-1\">On néglige l’air. On photographie les balles toutes les 0,05&nbsp;s.</p></div>"
+ },
+ "muscle": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Ferme le poing. Rouvre la main. Un muscle de ton <span class=\"nw\">avant-bras</span> vient de tirer sur tes doigts, puis de les laisser partir.</p><p class=\"say fort\" data-a=\"-1\">Pour quoi <span class=\"nw\">a-t-il</span> besoin d’<span class=\"nw\"><span class=\"mot\">ATP</span> ?</span></p></div>"
+ },
+ "noyaux": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le Soleil rayonne 3,828&nbsp;× 10<sup>26</sup> joules chaque seconde.</p><p class=\"say later\" data-a=\"0\">Il brille depuis 4,6&nbsp;milliards d’années : c’est l’âge que donne la datation radioactive des météorites.</p></div>"
+ },
+ "ondes-periodiques": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La main bat sans arrêt, toujours du même geste.</p><p class=\"say\" data-a=\"-1\">Une <span class=\"nw\"><span class=\"mot\">crête</span></span> est un sommet de la corde.</p><p class=\"say\" data-a=\"-1\">La main bat maintenant 4 fois par seconde, même corde.</p></div>"
+ },
+ "ondes-progressives": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La main donne une seule secousse : elle monte, puis redescend.</p><p class=\"say\" data-a=\"-1\">La bosse part le long de la corde.</p></div>"
+ },
+ "oscillateur-elastique": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">En orbite, une balance affiche zéro. En 1973, dans la station Skylab, on pesait les astronautes sur un siège tenu par un ressort. On chronométrait ses <span class=\"nw\">allers-retours</span>.</p><p class=\"say\" data-a=\"-1\">Imagine deux essais. Au premier, on écarte peu le siège. Au second, on l’écarte deux fois plus. Un <span class=\"nw\">aller-retour</span> complet s’appelle une oscillation.</p></div>"
+ },
+ "particule-chargee": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Voici deux couloirs de 8,0&nbsp;cm. Un électron entre dans chacun. Le premier est électrique : la force y est constante, comme un poids. Le second est magnétique.</p><p class=\"say\" data-a=\"-1\">À l’entrée, la force a la même valeur dans les deux. (Le couloir électrique est hors examen PC.)</p></div>"
+ },
+ "plans-spheres": {
+  "partie": "01 — L’orange",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une orange bien ronde a 5 cm de rayon.</p><p class=\"say\" data-a=\"-1\">Tu la coupes à 3 cm de son centre.</p></div>"
+ },
+ "primitives": {
+  "partie": "01 — L’énigme",
+  "tag": "Archimède",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au IIIᵉ siècle av. J.-C., Archimède compare ce segment de parabole, entre l’arc et la corde, au triangle inscrit de même base et de même hauteur.</p><p class=\"say fort\" data-a=\"-1\">Le segment, comparé au triangle…</p></div>"
+ },
+ "produit-vectoriel": {
+  "partie": "01 — Trois points",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Boiter, c’est avoir un pied en l’air.</p><p class=\"say\" data-a=\"-1\">Sur ce sol bosselé, la chaise à quatre pieds boite. On va poser un tabouret à trois pieds.</p></div>"
+ },
+ "radioactivite": {
+  "partie": "01 — L’énigme",
+  "tag": "1961 · Jebel Irhoud",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au <span class=\"nw\">sud-est</span> de Safi, des mineurs ont ouvert une grotte. En 1961, on y tombe par hasard sur un crâne humain, presque entier.</p><p class=\"say\" data-a=\"-1\">Quel âge lui <span class=\"nw\">donnes-tu</span> ?</p></div>"
+ },
+ "reciproque": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un réservoir cubique contient 8&nbsp;L : son côté mesure 2&nbsp;dm (1&nbsp;L&nbsp;=&nbsp;1&nbsp;dm³). On veut qu’il en contienne 9.</p><p class=\"say fort\" data-a=\"-1\">Le côté doit grandir de…</p></div>"
+ },
+ "respiration-fermentation": {
+  "partie": "01 — L’énigme",
+  "tag": "1857 · Pasteur",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">1857 : Pasteur cultive des levures dans un bouillon sucré.</p><p class=\"say\" data-a=\"-1\">Un flacon reçoit de l’air, l’autre n’en reçoit pas. Même sucre, même nombre de levures au départ.</p><p class=\"say fort\" data-a=\"-1\">Après quelques jours, où y <span class=\"nw\">a-t-il</span> le plus de levures ?</p></div>"
+ },
+ "rlc-force": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Seul, le circuit de la leçon précédente oscille à son propre rythme.</p><p class=\"say\" data-a=\"-1\">On y branche un <span class=\"nw\"><span class=\"mot\">GBF</span> :</span> il délivre une tension sinusoïdale de fréquence 50&nbsp;Hz, une autre que la sienne.</p><p class=\"say\" data-a=\"-1\">En régime permanent, le courant oscille…</p></div>"
+ },
+ "rlc-libre": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un condensateur chargé sous 6,0&nbsp;V se décharge dans une bobine de résistance négligeable.</p><p class=\"say\" data-a=\"-1\">À t&nbsp;= 0, K bascule en (2). Prédis <i>u</i><sub>C</sub>(t).</p></div>"
+ },
+ "rotation": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux cylindres ont la même masse et le même rayon. L’un est plein. L’autre est creux : toute sa matière est au bord.</p><p class=\"say\" data-a=\"-1\">Sur chacun, un fil enroulé porte la même charge de 1,0&nbsp;kg. On lâche tout au même instant.</p></div>"
+ },
+ "suites": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un comprimé chaque matin. En 24 heures, le corps en élimine la moitié de ce qu’il contient.</p><p class=\"say\" data-a=\"-1\">C’est un modèle simplifié, pas un vrai médicament.</p><p class=\"say\" data-a=\"-1\">On note <i>u</i><sub><i>n</i></sub> la quantité juste après la <i>n</i>-ième prise : <i>u</i><sub>0</sub>&nbsp;= 0 avant la première, <i>u</i><sub>1</sub>&nbsp;= 1 juste après.</p></div>"
+ },
+ "transformations-non-totales": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux flacons de même concentration, <i>C</i>&nbsp;= 1,0&nbsp;× 10<sup>−2</sup>&nbsp;mol·L⁻¹ : de l’acide chlorhydrique, et de l’acide éthanoïque, celui du vinaigre.</p><p class=\"say\" data-a=\"-1\">Chaque molécule de l’un comme de l’autre porte un proton qu’elle peut céder.</p><p class=\"say\" data-a=\"-1\">Le premier <span class=\"nw\">pH-mètre</span> affiche 2,0 (les pH de la leçon sont <span class=\"nw\"><span class=\"mot\">calculés</span>).</span> Dans l’acide éthanoïque, il affichera…</p></div>"
+ },
+ "transmission": {
+  "partie": "01 — L’énigme",
+  "tag": "1865 · Mendel",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">De 1856 à 1863, Gregor Mendel cultive des pois, puis présente ses résultats à Brno en 1865.</p><p class=\"say\" data-a=\"-1\">Il croise deux <span class=\"nw\"><span class=\"mot\">lignées pures</span> :</span> l’une donne toujours des graines lisses, l’autre toujours des graines ridées. Les graines du croisement forment la <span class=\"nw\"><span class=\"mot\">génération F1</span>.</span></p><p class=\"say fort\" data-a=\"-1\">Les graines F1 seront…</p></div>"
+ },
+ "tvi": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un randonneur monte du village au refuge, 12 km de sentier : il part à 8 h, arrive à 17 h, à son rythme.</p><p class=\"say\" data-a=\"-1\">Le lendemain, il redescend par le même sentier, de 8 h à 17 h, à un autre rythme.</p><p class=\"say fort\" data-a=\"-1\">Un endroit où il passe à la même heure les deux jours…</p></div>"
+ },
+ "variable-aleatoire": {
+  "partie": "01 — Un jeu",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">On lance un dé. Un 6 te donne 20 points.</p><p class=\"say\" data-a=\"-1\">Avec une autre face, tu perds 5 points.</p><p class=\"say fort\" data-a=\"-1\">Tu joues 600 fois. Comment <span class=\"nw\">finis-tu</span> ?</p></div>"
+ },
+ "immunite-soi": {
+  "partie": "01 — Le rein du jumeau",
+  "tag": "Boston, 23 décembre 1954",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chirurgien donne à Richard un rein de Ronald, son vrai jumeau. Richard vivra huit ans de plus.</p><p class=\"say\" data-a=\"-1\">À l’époque, le rein d’un inconnu est détruit par le corps qui le reçoit.</p><p class=\"say fort\" data-a=\"-1\">Que lit le corps, pour faire la différence ?</p></div>"
+ },
+ "arithmetique-bezout": {
+  "partie": "01 — L’astuce du 19",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Combien de fois <span class=\"nw\">faut-il</span> ajouter le chiffre barré ?</p></div>"
+ },
+ "pendules": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 60&nbsp;cm pend par son bout. À côté, trois billes pendent à trois fils.</p><p class=\"say\" data-a=\"-1\">On écarte tout du même petit angle, puis on lâche au même instant.</p></div>"
+ },
+ "structures-groupes": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Pour user un matelas également, on change sa position. Il y en a quatre : deux faces, deux bouts.</p><p class=\"say fort\" data-a=\"-1\">Répète un même geste, deux fois ou plus. <span class=\"nw\">Fais-le</span> avec deux gestes.</p></div>"
+ },
+ "satellites": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La station spatiale tourne autour de la Terre, à environ 400&nbsp;km d’altitude. À bord, un astronaute lâche un stylo : il flotte.</p></div>"
+ },
+ "piles": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une lame de zinc plonge dans une solution bleue de sulfate de cuivre. Du cuivre rouge se dépose sur le zinc, et le bleu pâlit. Cette réaction libère de l’énergie.</p></div>"
+ },
+ "geologie-chaines": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au sommet de cette montagne, tu marches sur du basalte en coussins.</p><p class=\"say\" data-a=\"-1\">Une lave ne prend cette forme ronde que si elle coule sous l’eau.</p><p class=\"say fort\" data-a=\"-1\">Comment <span class=\"nw\">est-elle</span> arrivée à 2 634&nbsp;m ?</p></div>"
+ },
+ "chute-verticale": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une goutte de pluie tombe d’un nuage, à 1500&nbsp;m. Elle tombe depuis longtemps.</p><p class=\"say fort\" data-a=\"-1\">Entre 500&nbsp;m d’altitude et le sol, sa vitesse…</p></div>"
+ },
+ "esterification": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un parfumeur mélange 1,00 mol d’acide et 1,00 mol d’alcool pour obtenir un <span class=\"nw\"><span class=\"mot\">ester</span></span> qui sent bon. Après des mois, il a 0,67 mol d’ester, et plus rien ne bouge.</p><p class=\"say\" data-a=\"-1\">Il peut chauffer, ajouter un <span class=\"nw\"><span class=\"mot\">catalyseur</span>,</span> doubler l’alcool, ou enlever l’eau à mesure qu’elle se forme.</p><p class=\"say fort\" data-a=\"-1\">Pour avoir plus d’ester à la fin, il peut…</p></div>"
+ },
+ "evolution-populations": {
+  "partie": "01 — Un atoll sans couleurs",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.</p><p class=\"say\" data-a=\"-1\">Vers 1775, un typhon n’y a laissé qu’une vingtaine de survivants.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi tant de malades aujourd’hui ?</p></div>"
+ },
+ "probabilites-sm": {
+  "partie": "01 — Trois numéros",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Tu attends trois boules : 1, 2 et 3.</p><p class=\"say\" data-a=\"-1\">On compte les tirages.</p><p class=\"say fort\" data-a=\"-1\">Combien de tirages <span class=\"nw\">faut-il</span> pour avoir plus d’une chance sur deux de les tenir toutes les trois ?</p></div>"
+ },
+ "integrales-sm": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Regarde l’aire sous la courbe de e<sup><i>t</i>²</sup>, de 0 à <i>x</i>. On l’appelle <i>F</i>(<i>x</i>).</p><p class=\"say\" data-a=\"-1\">Aucune formule ne donne <i>F</i> avec les fonctions que tu connais : c’est démontré.</p><p class=\"say fort\" data-a=\"-1\">Que <span class=\"nw\">peut-on</span> quand même connaître exactement ?</p></div>"
+ },
+ "arithmetique-fermat": {
+  "partie": "01 — Des chiffres qui reviennent",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">1&nbsp;÷ 7 ne s’arrête jamais. Les mêmes 6 chiffres reviennent sans fin : c’est le motif.</p><p class=\"say\" data-a=\"-1\">Avec un autre&nbsp;<span class=\"nw\"><span class=\"mot\">nombre premier</span>,</span> la longueur du motif peut changer.</p><p class=\"say fort\" data-a=\"-1\">Et pour 1&nbsp;÷ 41, combien de chiffres dans le motif ?</p></div>"
+ },
+ "immunite-reponse": {
+  "partie": "01 — Une molécule jamais vue",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chimiste fabrique une molécule qui n’existe pas dans la nature. Il l’attache à une protéine, puis l’injecte à une souris.</p><p class=\"say\" data-a=\"-1\">Quelques jours plus tard, la souris a des <span class=\"nw\"><span class=\"mot\">anticorps</span></span> qui s’ajustent à cette molécule.</p><p class=\"say fort\" data-a=\"-1\">D’où vient leur forme ?</p></div>"
+ },
+ "structures-corps": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans ℝ, <span class=\"nw\"><i>x</i><sup>2</sup>&nbsp;= <i>x</i></span> a deux solutions : 0 et 1.</p><p class=\"say\" data-a=\"-1\">Modulo 6, on calcule avec 0, 1, 2, 3, 4, 5, et on ne garde que le reste de la division par 6. Ainsi <span class=\"nw\">4&nbsp;× 5&nbsp;= 20 ≡ 2</span>.</p><p class=\"say fort\" data-a=\"-1\">Combien de ces six nombres sont égaux à leur carré ?</p></div>"
+ },
+ "energie-pendules": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 80&nbsp;cm pend par son bout. On la lance d’en bas, à 5&nbsp;rad·s⁻¹. Elle monte jusqu’à 71°, puis elle revient.</p><p class=\"say\" data-a=\"-1\">On la lance maintenant deux fois plus vite, à 10&nbsp;rad·s⁻¹.</p></div>"
+ },
+ "controle-evolution": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au chapitre d’avant, un parfumeur mélangeait 1,00&nbsp;mol d’acide et 1,00&nbsp;mol d’éthanol. Il s’arrêtait à 0,67&nbsp;mol d’ester.</p><p class=\"say\" data-a=\"-1\">Maintenant, il veut transformer <b>tout</b> son éthanol, sans rien mettre en excès et sans retirer l’eau.</p><p class=\"say fort\" data-a=\"-1\">Il a le droit de changer une seule chose. Il change…</p></div>"
+ },
+ "geologie-subduction": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le plancher d’un océan s’enfonce sous un continent. Loin de là, des volcans s’alignent.</p><p class=\"say\" data-a=\"-1\">En général, sous ces volcans, la plaque est arrivée vers 100&nbsp;km de profondeur.</p><p class=\"say fort\" data-a=\"-1\">Pour nourrir ces volcans, <span class=\"nw\">qu’est-ce</span> qui fond ?</p></div>"
+ },
+ "ressort-incline": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le même solide et le même ressort, montés de trois façons : à plat, sur une pente, à la verticale.</p><p class=\"say\" data-a=\"-1\">On écarte chaque solide de 3&nbsp;cm, puis on lâche. À la verticale, le poids tire le solide vers le bas.</p></div>"
+ },
+ "electrolyse": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La pile <span class=\"nw\">zinc-cuivre</span> a déjà servi : sa lame de zinc a maigri. On enlève la résistance et on branche à sa place un générateur.</p><p class=\"say fort\" data-a=\"-1\">Il pousse le courant dans l’autre sens.</p></div>"
+ },
+ "integrales-sm-2": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Pour <i>n</i>&nbsp;=&nbsp;4, on ajoute quatre nombres : <span class=\"m\" data-tex=\"\\frac{4}{16+1}+\\frac{4}{16+4}+\\frac{4}{16+9}+\\frac{4}{16+16}\" data-done=\"1\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>4</mn><mrow><mn>16</mn><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mn>4</mn><mrow><mn>16</mn><mo>+</mo><mn>4</mn></mrow></mfrac><mo>+</mo><mfrac><mn>4</mn><mrow><mn>16</mn><mo>+</mo><mn>9</mn></mrow></mfrac><mo>+</mo><mfrac><mn>4</mn><mrow><mn>16</mn><mo>+</mo><mn>16</mn></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{4}{16+1}+\\frac{4}{16+4}+\\frac{4}{16+9}+\\frac{4}{16+16}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.2484em; vertical-align: -0.4033em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.8451em;\"><span class=\"\" style=\"top: -2.655em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">16</span><span class=\"mbin mtight\">+</span><span class=\"mord mtight\">1</span></span></span></span><span class=\"\" style=\"top: -3.23em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width: 0.04em;\"></span></span><span class=\"\" style=\"top: -3.394em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">4</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.4033em;\"><span class=\"\"></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.2484em; vertical-align: -0.4033em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.8451em;\"><span class=\"\" style=\"top: -2.655em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">16</span><span class=\"mbin mtight\">+</span><span class=\"mord mtight\">4</span></span></span></span><span class=\"\" style=\"top: -3.23em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width: 0.04em;\"></span></span><span class=\"\" style=\"top: -3.394em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">4</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.4033em;\"><span class=\"\"></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.2484em; vertical-align: -0.4033em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.8451em;\"><span class=\"\" style=\"top: -2.655em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">16</span><span class=\"mbin mtight\">+</span><span class=\"mord mtight\">9</span></span></span></span><span class=\"\" style=\"top: -3.23em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width: 0.04em;\"></span></span><span class=\"\" style=\"top: -3.394em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">4</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.4033em;\"><span class=\"\"></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.2484em; vertical-align: -0.4033em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.8451em;\"><span class=\"\" style=\"top: -2.655em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">16</span><span class=\"mbin mtight\">+</span><span class=\"mord mtight\">16</span></span></span></span><span class=\"\" style=\"top: -3.23em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width: 0.04em;\"></span></span><span class=\"\" style=\"top: -3.394em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">4</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.4033em;\"><span class=\"\"></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span></span></span></span></span>.</p><p class=\"say\" data-a=\"-1\">Pour <i>n</i> quelconque, il y a <i>n</i> termes : <span class=\"m\" data-tex=\"u_n=\\frac{n}{n^2+1^2}+\\frac{n}{n^2+2^2}+\\dots+\\frac{n}{n^2+n^2}\" data-done=\"1\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><mfrac><mi>n</mi><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mi>n</mi><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mo>⋯</mo><mo>+</mo><mfrac><mi>n</mi><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">u_n=\\frac{n}{n^2+1^2}+\\frac{n}{n^2+2^2}+\\dots+\\frac{n}{n^2+n^2}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.5806em; vertical-align: -0.15em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">u</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.1514em;\"><span class=\"\" style=\"top: -2.55em; margin-left: 0em; margin-right: 0.05em;\"><span class=\"pstrut\" style=\"height: 2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">n</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.15em;\"><span class=\"\"></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right: 0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right: 0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.0987em; vertical-align: -0.4033em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.6954em;\"><span class=\"\" style=\"top: -2.655em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">n</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.7463em;\"><span class=\"\" style=\"top: -2.786em; margin-right: 0.0714em;\"><span class=\"pstrut\" style=\"height: 2.5em;\"></span><span class=\"katex-sizing reset-size3 size1 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span><span class=\"mbin mtight\">+</span><span class=\"mord mtight\"><span class=\"mord mtight\">1</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.7463em;\"><span class=\"\" style=\"top: -2.786em; margin-right: 0.0714em;\"><span class=\"pstrut\" style=\"height: 2.5em;\"></span><span class=\"katex-sizing reset-size3 size1 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span></span></span></span><span class=\"\" style=\"top: -3.23em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width: 0.04em;\"></span></span><span class=\"\" style=\"top: -3.394em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">n</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.4033em;\"><span class=\"\"></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.0987em; vertical-align: -0.4033em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.6954em;\"><span class=\"\" style=\"top: -2.655em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">n</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.7463em;\"><span class=\"\" style=\"top: -2.786em; margin-right: 0.0714em;\"><span class=\"pstrut\" style=\"height: 2.5em;\"></span><span class=\"katex-sizing reset-size3 size1 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span><span class=\"mbin mtight\">+</span><span class=\"mord mtight\"><span class=\"mord mtight\">2</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.7463em;\"><span class=\"\" style=\"top: -2.786em; margin-right: 0.0714em;\"><span class=\"pstrut\" style=\"height: 2.5em;\"></span><span class=\"katex-sizing reset-size3 size1 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span></span></span></span><span class=\"\" style=\"top: -3.23em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width: 0.04em;\"></span></span><span class=\"\" style=\"top: -3.394em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">n</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.4033em;\"><span class=\"\"></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.6667em; vertical-align: -0.0833em;\"></span><span class=\"minner\">⋯</span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right: 0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.0987em; vertical-align: -0.4033em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.6954em;\"><span class=\"\" style=\"top: -2.655em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">n</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.7463em;\"><span class=\"\" style=\"top: -2.786em; margin-right: 0.0714em;\"><span class=\"pstrut\" style=\"height: 2.5em;\"></span><span class=\"katex-sizing reset-size3 size1 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span><span class=\"mbin mtight\">+</span><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">n</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.7463em;\"><span class=\"\" style=\"top: -2.786em; margin-right: 0.0714em;\"><span class=\"pstrut\" style=\"height: 2.5em;\"></span><span class=\"katex-sizing reset-size3 size1 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span></span></span></span><span class=\"\" style=\"top: -3.23em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width: 0.04em;\"></span></span><span class=\"\" style=\"top: -3.394em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">n</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.4033em;\"><span class=\"\"></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span></span></span></span></span>.</p><p class=\"say fort\" data-a=\"-1\">Quand <i>n</i> tend vers&nbsp;+∞, chaque terme tend vers 0. Et la somme <i>u</i><sub><i>n</i></sub> ?</p></div>"
+ },
+ "immunite-aides": {
+  "partie": "01 — Le chien de Richet",
+  "tag": "Richet et Portier, 1902",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Richet et Portier étudient un poison d’anémone de mer. Ils en injectent une petite dose à un chien : il la supporte bien.</p><p class=\"say\" data-a=\"-1\">Trois semaines plus tard, ils injectent la même dose.</p><p class=\"say fort\" data-a=\"-1\">Que devient le chien ?</p></div>"
+ }
+}

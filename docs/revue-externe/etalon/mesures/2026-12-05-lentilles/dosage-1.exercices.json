@@ -1,0 +1,147 @@
+{
+ "bloquants": [
+  {
+   "cle": "exercice 5",
+   "defaut": "Cas « avant l'équivalence » : la tolérance est de 2 % alors que les données n'ont que 2 chiffres significatifs, et la correction affiche une valeur arrondie que le moteur refuse. Une réponse juste à 2 chiffres significatifs est donc notée fausse.",
+   "preuve": "Graine 139 : C_A V_A − C_B V_B = 4,5e-4 − 2,25e-4 = 2,25e-4 mol, tol {rel:0.02}. La correction affiche « 2,3 × 10^-4 », à 2,2 % : refusé ; 2,2 × 10^-4 est refusé aussi. Graine 9 : V_B = 3,8 mL (V_E/2 = 3,75 arrondi par toFixed), n = 1,85e-4. La correction affiche 1,9 × 10^-4 (2,7 %, refusé), et 1,8e-4 est refusé aussi. Même chose aux graines 49, 76, 81, 220 et 381 (script d'arrondi, 400 graines).",
+   "correction": "Porter la tolérance à rel 0,03–0,05, ou arrondir `reponse` à la précision affichée dans la correction (sig(x,2)). Prendre V_B sur une grille qui ne demande pas d'arrondir V_E/2, par exemple V_E pair ou V_B entier."
+  },
+  {
+   "cle": "exercice 11",
+   "defaut": "La valeur de la correction (2 chiffres significatifs) sort de la tolérance de 2 % : l'élève qui recopie le résultat de la correction ou qui arrondit comme les données est noté faux.",
+   "preuve": "Graine 69 : C_eq = 1,5e-2 × 25,0 / (25,0 + 7,5) = 1,1538e-2 mol·L⁻¹, tol rel 0,02. La correction affiche « 1,2 × 10^{-2} », à 4,0 % : refusé.",
+   "correction": "Tolérance rel 0,05, ou `reponse` = sig(Ceq, 2) avec la même précision dans la correction (sci(Ceq, 3) si l'on garde 2 %)."
+  },
+  {
+   "cle": "exercice 6",
+   "defaut": "En mode « tg », la figure annonce une « construction des tangentes parallèles », mais les trois segments ont une pente fixe de 0,65 et sont décalés de ±2,6 pH autour d'une droite qui passe par E. Ils ne sont pas tangents à la courbe : ils la coupent. La médiane passe par E par construction. La figure enseigne une méthode fausse, et le point E y est déjà marqué d'un disque.",
+   "preuve": "svgCourbe l. 87-91 : yM(v) = phe + 0,65(v − ve), segments yM ± 2,6, cercle en (ve, phe). Méthanoïque C_A = 2,0e-2, V_A = 10, C_B = 2,5e-2 (V_E = 8) : la droite basse moins la courbe vaut −0,07 à 6,5 mL et +0,05 à 7,0 mL (elle la coupe). La pente réelle de la courbe vaut 0,21 à V_E − 3,5 et 0,10 à V_E + 3,5, pas 0,65. Le bornage Math.max(0, Math.min(14, …)) appliqué à chaque extrémité casse le parallélisme quand pH_E + 4,9 > 14 (HSO₃⁻, pH_E ≈ 9,7).",
+   "correction": "Calculer de vraies tangentes parallèles : choisir une pente m, trouver un point de contact avant E et un après E où dpH/dV = m, puis tracer la médiane. Ne pas dessiner le disque en E, ou ne poser que la question de la méthode si la construction reste tracée."
+  }
+ ],
+ "aCorriger": [
+  {
+   "cle": "exercice 7",
+   "defaut": "Le tableau des pK_A est écrit avec frTex hors des délimiteurs $…$ : l'élève voit « {,} » tel quel.",
+   "preuve": "l. 434 : lignes = `${x.nom} (${frTex(x.pKA, 2)})`, inséré après « (sujet 2021) : » sans $. Énoncé rendu : « acide méthanoïque (3{,}75) ; acide benzoïque (4{,}20) … ».",
+   "correction": "Utiliser fr(x.pKA, 2) (virgule simple) ou entourer le nombre de $…$."
+  },
+  {
+   "cle": "exercice 9",
+   "defaut": "Même texte brut : les zones de virage (énoncé, retours des leurres, correction) passent par frTex hors des $.",
+   "preuve": "l. 522 tab, l. 533 fb « Sa zone (… ) », l. 537 correction. Rendu : « hélianthine (3{,}1–4{,}4) ; B.B.T (6{,}0–7{,}6) ; phénolphtaléine (8{,}2–10{,}0) ».",
+   "correction": "fr(x, 1) hors formule, ou $…$ autour des bornes."
+  },
+  {
+   "cle": "exercice 6",
+   "defaut": "L'axe des abscisses du SVG affiche « V_B (mL) » avec un trait bas brut. La figure n'a ni quadrillage ni graduation fine (repères tous les 5 mL et tous les 2 pH), alors qu'on demande de lire V_E à ±0,6 mL et pH_E à ±0,4.",
+   "preuve": "l. 70 xLab = \"V_B (mL)\", inséré tel quel l. 107 dans <text>. l. 94-102 : repères tous les 5 mL (pas = 5 dans les deux branches) et tous les 2 pH ; aucune ligne de grille.",
+   "correction": "Écrire V<tspan baseline-shift=\"sub\">B</tspan> (mL) et rétablir une grille de 1 mL et 1 pH."
+  },
+  {
+   "cle": "exercice 6",
+   "defaut": "En mode « der », l'indice de la question 1 donne la réponse du QCM qui suit (« comment repère-t-on V_E ? »).",
+   "preuve": "Indice q1 : « Lis l’abscisse du sommet du pic de la dérivée. » Bonne option q2 : « À l’abscisse du sommet du pic ».",
+   "correction": "Poser le QCM de méthode avant la lecture, ou donner un indice qui ne nomme pas la méthode (« où la pente de la courbe est-elle la plus forte ? »)."
+  },
+  {
+   "cle": "exercice 7",
+   "defaut": "L'énoncé ne donne qu'un seul point de mesure, pris exactement à V_E/2 : la réponse du QCM 1 est dans l'énoncé. Le titre « La demi-équivalence : lire pK_A » la donne aussi, et contient « pK_A » en texte brut (typo() ne rend pas le LaTeX).",
+   "preuve": "l. 436 : « À V_B = ${demiV} mL, on lit pH = ${pHdemi} » ; l. 425 : titre « … lire pK_A … ». Le titre passe par typo(ex.titre) dans ExercicesPilote.tsx l. 318.",
+   "correction": "Donner 3 ou 4 points (V_E/4, V_E/2, 3V_E/4…) comme dans la version précédente, et retitrer par exemple « Identifier un acide à partir de sa courbe de dosage »."
+  },
+  {
+   "cle": "exercice 7",
+   "defaut": "Les leurres du QCM « Quel est l’acide dosé ? » sont toujours les deux premiers acides du tableau, sauf la réponse. L'acide propanoïque n'est donc jamais un leurre : quand il apparaît, il est juste. Le couple serré éthanoïque (4,75) / propanoïque (4,90) n'est jamais proposé ensemble. Tous les leurres portent l'étiquette « pH_E/2 (+15) », même quand pH_E/2 ne mène pas à eux.",
+   "preuve": "l. 450 : TABLE_2021.filter(x ≠ item).slice(0, 2). g4 et g20 (réponse propanoïque) : leurres benzoïque et méthanoïque. g7 (méthanoïque, pH_E = 7,9) : pH_E/2 = 3,95, le plus proche est méthanoïque lui-même, et pourtant benzoïque et éthanoïque portent « pH_E/2 ».",
+   "correction": "Mélanger le tableau avant de prendre deux leurres, inclure toujours le pK_A voisin, et n'étiqueter « pH_E/2 » que le leurre le plus proche de pH_E/2."
+  },
+  {
+   "cle": "exercice 7",
+   "defaut": "V_E/2 est arrondi à une décimale (3,75 affiché 3,8), et la correction écrit pK_A = pH = 3,77 (ou 4,21) alors que l'option juste annonce pK_A = 3,75 (4,20) : deux valeurs de pK_A dans le même écran.",
+   "preuve": "g4 et g9 : « V_B = V_E/2 = 3,8 mL » pour V_E = 7,5. g7 : correction « pK_A = pH = 3,77 », bonne option « acide méthanoïque (pK_A = 3,75) ».",
+   "correction": "Afficher V_E/2 avec 2 décimales si nécessaire (comme decDemi dans la version suivante) et écrire « pK_A ≈ pH = … » dans la correction."
+  },
+  {
+   "cle": "exercice 5",
+   "defaut": "Plusieurs leurres portent une étiquette d'erreur qui ne correspond pas à leur retour.",
+   "preuve": "Cas 0 : « L’acide titré : il a déjà disparu » porte « HO⁻ non consommé avant E (+6) » (erreur réelle : limitant inversé). Cas 1 : « AH et A⁻ en quantités égales » porte « AH et HO⁻ ensemble à E (+7) », alors que son retour parle de demi-équivalence. Cas 2 : « Ils réagissent avec A⁻ » porte « rien ne change après E (+9) » (erreur réelle : réaction entre deux bases).",
+   "correction": "Créer les étiquettes « limitant inversé avant E », « demi-équivalence confondue avec E (AB-EQU-3) » et « réaction entre deux bases », puis les déclarer dans `erreurs`."
+  },
+  {
+   "cle": "exercice 5",
+   "defaut": "Cas « après E » : la bonne option est la seule qui porte une justification (« : il n’y a plus d’acide ») et elle est nettement plus longue. Cas « avant E » : V_B vaut toujours V_E/2, donc l'acide restant vaut toujours n₀/2, ce qui se devine sans calcul.",
+   "preuve": "Bonne option : « Ils restent libres dans le bécher : il n’y a plus d’acide » contre « Rien ne change… » et « Ils réagissent avec A⁻ ». l. 298 : VB = (T.VE / 2).toFixed(1).",
+   "correction": "Donner une forme « affirmation : raison » à chaque option. Tirer V_B dans {0,25 ; 0,3 ; 0,7 ; 0,75} × V_E, loin de V_E/2."
+  },
+  {
+   "cle": "exercice 3",
+   "defaut": "Le leurre « Les graduations du bécher » porte l'étiquette « titré et titrant échangés (+5) » alors que l'erreur est une verrerie imprécise. Au QCM 1, le retour du leurre « Dans la pipette jaugée » donne la réponse du QCM 2.",
+   "preuve": "l. 233 : erreur « titré et titrant échangés (+5) » ; l. 225 : fb « La pipette jaugée sert à prélever le volume V_A de la solution à doser. »",
+   "correction": "Étiquette « verrerie imprécise », et un retour du QCM 1 qui ne nomme pas l'instrument du QCM 2."
+  },
+  {
+   "cle": "exercice 2",
+   "defaut": "Branche ammoniac : le retour du piège K_A·K_e (« au lieu de diviser ») est faux pour cette branche, où la bonne réponse vaut 1/K_A, sans K_e. L'indice « reconnais 1/K_A » donne en outre la réponse.",
+   "preuve": "l. 198 : piège 10^(−pK_A) × 1e-14 avec fb « Tu as multiplié K_A et K_e au lieu de diviser », commun aux deux branches. Pour NH₃, K = 1/K_A = 10^9,22 ≈ 1,7 × 10^9.",
+   "correction": "Dans la branche base : un piège « K = K_A » (6,0 × 10^-10 est déjà 1/K) ou « K = K_A/K_e » avec son propre retour, et un indice qui renvoie à la définition de K_A sans écrire 1/K_A."
+  },
+  {
+   "cle": "exercice 4",
+   "defaut": "Quand V_A est donné en litres, la correction écrit V_A = 15,0 (en mL) sans montrer la conversion : ses nombres ne sont pas ceux de l'énoncé.",
+   "preuve": "Graine 9 : énoncé « V_A = 0,0150 L », correction « \\dfrac{5,0 × 10^-2 × 7,5}{15,0} ».",
+   "correction": "Si melange : écrire la conversion (V_A = 0,0150 L = 15,0 mL) dans la correction, ou garder les deux volumes en litres."
+  },
+  {
+   "cle": "exercice 10",
+   "defaut": "Cas étiquette 2025 : la bonne option dit « 0,2 % », la correction dit « 0,16 % ». Le leurre « sans connaître pK_A » affiche « pK_A » en texte brut et porte l'étiquette « égalité stricte exigée ». Tolérance de 2 % sur des données à 2 chiffres significatifs : 0,18 g est refusé pour 0,176 g.",
+   "preuve": "l. 605 « 0,2 % » / l. 610 « 0{,}16 % » ; l. 607 « pK_A » hors $. Graine 13 : C_A = 2,0e-2, V_SA = 50 mL, M = 176, m = 0,176 g ; 0,18 g est à 2,3 % : refusé.",
+   "correction": "Un seul arrondi (0,16 %), $\\mathrm{p}K_A$, une étiquette propre (« donnée inutile »), tolérance de 3 %."
+  },
+  {
+   "cle": "exercice 9",
+   "defaut": "La correction dit « de rouge de crésol », « de phénolphtaléine », au lieu de « du rouge de crésol », « de la phénolphtaléine ». Le titre demande de « justifier » mais rien n'est demandé au-delà du choix.",
+   "preuve": "l. 537 : `La zone de virage de ${bon.nom}`. Titre l. 511.",
+   "correction": "Utiliser un champ `de` par indicateur (« du rouge de crésol »…), et retirer « et justifier » ou ajouter un QCM de justification."
+  },
+  {
+   "cle": "exercice 12",
+   "defaut": "Variantes 2024 et 2025 : la correction ne donne que des valeurs (« Données du sujet 2024. ») sans expression littérale, alors que le titre promet « lecture, calcul et justification ». Le mot « masse restante » n'est pas expliqué dans l'énoncé.",
+   "preuve": "l. 704 et l. 729 ; l. 696 « Déduis la masse restante m dans le comprimé ».",
+   "correction": "Écrire C_A = C_B V_BE / V_A avec ses nombres, puis m = C_A V_SA M, et dire « masse de vitamine C contenue dans le comprimé »."
+  },
+  {
+   "cle": "exercice 8",
+   "defaut": "Les indices donnent la formule toute faite : il ne reste qu'à remplacer les valeurs.",
+   "preuve": "Indice q1 : « Utilise [AH]/[A⁻] = V_E/V_B − 1 » ; indice q2 : « La part d’acide restant vaut (V_E − V_B)/V_E ».",
+   "correction": "Indice du type : « Fais le bilan : combien d’acide reste-t-il, combien de A⁻ s’est formé, en fonction de C_B, V_B et V_E ? »"
+  },
+  {
+   "cle": "exercice 10",
+   "defaut": "L'indice de la question sur la masse donne la formule complète de la réponse.",
+   "preuve": "Indice : « Pour 1 L de (S_0), m = C_0 · 1 · M ».",
+   "correction": "Indice : « Quelle quantité de matière contient 1 L de (S_0) ? »"
+  },
+  {
+   "cle": "exercice 1",
+   "defaut": "Branche ammoniac : le leurre « ions spectateurs » est la seule option sans états physiques ((aq), (l)). Il se reconnaît à sa forme.",
+   "preuve": "l. 132 : m(\"NH_3\")+m(\"H_3O^+\")+m(\"Cl^-\") → m(\"NH_4Cl\")+m(\"H_2O\"), alors que les trois autres options portent {…}_{(aq)}.",
+   "correction": "Écrire les états dans ce leurre aussi (NH₃(aq) + H₃O⁺(aq) + Cl⁻(aq) → NH₄⁺(aq) + Cl⁻(aq) + H₂O(l))."
+  }
+ ],
+ "aDiscuter": [
+  {
+   "cle": "exercice 11",
+   "defaut": "Le volume équivalent s'appelle V_BE dans les exercices 11 et 12 et V_E dans les exercices 4 à 8 : deux notations dans la même série.",
+   "preuve": "Exercice 11 l. 628 « V_{BE} » ; exercice 4 l. 259 « V_E ».",
+   "correction": "Choisir la notation de la leçon et l'appliquer à tous les gabarits (V_BE reprend les sujets 2024 et 2025)."
+  },
+  {
+   "cle": "exercice 2",
+   "defaut": "Branche « réaction limitée » : l'énoncé donne déjà K ≈ 0,28. La question se réduit à « K < 1 », sans calcul.",
+   "preuve": "l. 173 : « Sa constante d’équilibre vaut K = 10^{pK_A2 − pK_A1} ≈ 0,28 ».",
+   "correction": "Faire calculer K (question numérique) avant de demander la conclusion."
+  }
+ ],
+ "nonVerifie": "Rien n'a été vu dans un navigateur : ni le rendu KaTeX réel des formules chimiques, ni la lisibilité des figures SVG (j'ai vérifié par le calcul que les tangentes sont fausses, pas à l'œil). Je n'ai pas comparé la notation (V_E ou V_BE, chiffres significatifs) avec celle de la leçon elle-même. La correspondance des capacités CAPD avec docs/referentiel/ n'a pas été vérifiée au-delà du vérificateur. Les valeurs des sujets (S18, S20, S24, S25) n'ont pas été comparées aux sujets originaux. Méthode utilisée : 20 à 40 tirages lus par gabarit, plus un balayage automatique de 400 graines sur l'arrondi à 2 chiffres significatifs. Le parcours complet des 300 graines pour l'égalité des leurres n'a été fait que par le vérificateur du dépôt (aucun défaut signalé). L'affichage du champ `erreurs` dans l'interface n'a pas été vérifié."
+}

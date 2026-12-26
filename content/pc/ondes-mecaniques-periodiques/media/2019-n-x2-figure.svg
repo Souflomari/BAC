@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 226" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Coupe verticale de la surface de l’eau. Le profil part du point S, à gauche, forme une crête, un creux, une crête et un creux, puis rejoint le point M, au-delà duquel la surface est plane. Au-dessus, une double flèche marquée 1,5 cm joint les verticales des deux crêtes.">
+  <!--
+    Sujet 2019 N, Exercice II, Partie 1, figure sans numéro (upload-54757, page 3). Relevé au pixel : S à 785, crêtes à 817 et 946,
+    M à 1043 px ; sinusoïde calculée sur ces points. L'aria-label ne dit pas ce que vaut la distance SM.
+  -->
+  <path d="M77 111H100M189 111H212M69 120.5H108M181 120.5H220M62 130H115M174 130H227M60 139.5H122M167 139.5H234M279 139.5H430M60 149H129M160 149H241M272 149H430M60 158.5H430M60 168H430M60 177.5H430" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-dasharray="5 3" fill="none"/>
+  <path d="M88 22V176M200 22V176" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="5 4" fill="none"/>
+  <path d="M93.6 40L194.4 40" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M200 40L192 36.5L192 43.5z" fill="var(--figure-ink)"/>
+  <path d="M88 40L96 43.5L96 36.5z" fill="var(--figure-ink)"/>
+  <text x="144" y="33" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1,5 cm</text>
+  <path d="M60 128L62.3 124.6L64.7 121.3L67 118.1L69.3 115L71.7 112.2L74 109.6L76.3 107.4L78.7 105.5L81 104L83.3 102.9L85.7 102.2L88 102L90.3 102.2L92.7 102.9L95 104L97.3 105.5L99.7 107.4L102 109.6L104.3 112.2L106.7 115L109 118.1L111.3 121.3L113.7 124.6L116 128L118.3 131.4L120.7 134.7L123 137.9L125.3 141L127.7 143.8L130 146.4L132.3 148.6L134.7 150.5L137 152L139.3 153.1L141.7 153.8L144 154L146.3 153.8L148.7 153.1L151 152L153.3 150.5L155.7 148.6L158 146.4L160.3 143.8L162.7 141L165 137.9L167.3 134.7L169.7 131.4L172 128L174.3 124.6L176.7 121.3L179 118.1L181.3 115L183.7 112.2L186 109.6L188.3 107.4L190.7 105.5L193 104L195.3 102.9L197.7 102.2L200 102L202.3 102.2L204.7 102.9L207 104L209.3 105.5L211.7 107.4L214 109.6L216.3 112.2L218.7 115L221 118.1L223.3 121.3L225.7 124.6L228 128L230.3 131.4L232.7 134.7L235 137.9L237.3 141L239.7 143.8L242 146.4L244.3 148.6L246.7 150.5L249 152L251.3 153.1L253.7 153.8L256 154L258.3 153.8L260.7 153.1L263 152L265.3 150.5L267.7 148.6L270 146.4L272.3 143.8L274.7 141L277 137.9L279.3 134.7L281.7 131.4L284 128L430 128" stroke="var(--figure-accent)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="60" cy="128" r="3.8" fill="var(--figure-ink)"/>
+  <circle cx="284" cy="128" r="3.8" fill="var(--figure-ink)"/>
+  <text x="48" y="133" fill="var(--figure-ink)" font-size="13" text-anchor="middle">S</text>
+  <text x="284" y="117" fill="var(--figure-ink)" font-size="13" text-anchor="middle">M</text>
+</svg>

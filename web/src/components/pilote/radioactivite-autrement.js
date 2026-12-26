@@ -1,0 +1,22 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "sav-test": "Pense à une classe de 14 élèves, dont 6 filles. Le nombre du haut compte toute la classe. Le nombre du bas compte les protons seuls. Combien reste-t-il d’élèves pour les neutrons ?",
+  "nz": "Tu as deux tas de jetons : trop de neutrons d’un côté, pas assez de protons de l’autre. Tu as le droit de retourner un seul jeton, pour changer son camp. Lequel retournes-tu, et dans quel sens ?",
+  "v-ecrire": "Une particule α est un petit paquet de 4 nucléons, dont 2 protons. Le noyau de plutonium perd ce paquet. Fais deux soustractions, une pour le nombre du haut, une pour celui du bas.",
+  "v-part": "Dans une salle, chaque personne lance un dé à dix faces toutes les minutes, et sort si elle fait 1. Quand la salle est à moitié vide, y a-t-il autant de lancers qu’au début ? Compte les lancers, puis prends-en un sur dix.",
+  "spontanee": "Tu veux savoir si un engrais fait pousser les tomates. Tu en mets sur un plant, il pousse. Est-ce l’engrais ? Il te manque un autre plant : pareil, au même soleil, sans engrais. Quel est ce deuxième plant, ici ?",
+  "erreur": "Prends une tablette de 100 carrés. Le premier jour, tu en manges la moitié. Le deuxième jour, la moitié de ce qui reste. Combien de carrés manges-tu le deuxième jour ? Compare avec chaque ligne de l’élève.",
+  "v-demivie": "Plie une feuille en deux, puis encore, autant de fois qu’il y a de fois 8 jours dans 32 jours. Déplie-la et compte les cases. Quelle part de la feuille représente une case ?",
+  "deltaN": "Dans une salle, chaque personne présente a une petite chance de sortir pendant la minute. Pour prévoir combien sortent, tu multiplies cette chance par un nombre de personnes : celles du début, ou celles encore dans la salle ?",
+  "x-test": "Fais-le en deux gestes. Un : recopie l’exponentielle, sans rien y changer. Deux : regarde le nombre collé devant t dans l’exposant, avec son signe, et pose-le devant. Rien d’autre ne descend.",
+  "verif": "Cache N₀ avec le doigt : c’est un nombre fixe, il attend devant. Recopie ensuite l’exponentielle telle quelle. Enfin, cherche le nombre collé devant t dans l’exposant, avec son signe : c’est lui qui passe devant.",
+  "ln2": "Il reste la moitié : l’exponentielle de λt₁/₂ vaut donc 2. Tu cherches l’exposant qui donne 2. La touche « ln » de ta calculatrice répond à cette question-là : que tapes-tu ?",
+  "v-tau": "Un seau perd de l’eau. À la date τ, il en reste 37 litres sur 100. On ne te demande pas ce qu’il y a dans le seau, mais ce qu’il y a par terre.",
+  "v-datation": "Pour chronométrer une course de 100 mètres, tu ne prends ni un calendrier ni l’âge des montagnes. Il te faut une horloge qui avance nettement en dix ans. Compare dix ans à chacune des trois demi-vies.",
+  "rappel": "Range 100 noyaux en une ligne. Après une demi-vie, barre-en la moitié. Après la deuxième, barre la moitié de ceux qui ne sont pas barrés. La question porte sur les barrés : compte-les tous.",
+  "duel": "Des coureurs font un tour en 10 minutes. Ton ami dit qu’après ce tour ils seront si fatigués qu’ils abandonneront plus vite. Pour voir la moitié abandonner, faudra-t-il alors attendre plus longtemps, ou moins longtemps ?",
+  "v-isotopes": "Dans une rangée de voitures d’un même modèle, seul le nombre de bagages change. Ici, le modèle, c’est le nombre de protons : il se lit sur la hauteur. Les bagages, ce sont les neutrons : où se lisent-ils ?",
+  "litteral": "Essaie avec des nombres. Le bois vivant fait 100, le charbon 30. Une exponentielle d’un nombre positif dépasse toujours 1. Lequel des deux rapports dépasse 1 : 30/100, ou 100/30 ?",
+  "sol": "Une bougie qui brûle en dix heures : après une seconde, sa flamme a-t-elle baissé ? Compare la seconde aux dix heures, puis 300 000 ans à 1,25 milliard d’années.",
+  "bac-lire": "Une bouteille de 4 litres se vide, dessinée sur une feuille graduée jusqu’à 5. Tu cherches quand elle est à moitié vide. Quelle hauteur surveilles-tu sur la feuille ?",
+};

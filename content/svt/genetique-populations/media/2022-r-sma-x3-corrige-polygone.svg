@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Corrigé : polygone de fréquence de la longueur de la corolle chez F3. Axe horizontal : longueur de la corolle, en millimètres, de 69 à 99. Axe vertical : fréquences, de 0 à 25. Points : 4 à 69 ; 8 à 74 ; 12 à 79 ; 20 à 84 ; 20 à 89 ; 14 à 94 ; 9 à 99.">
+  <!--
+    Corrigé officiel de SVT 2022, session de rattrapage, filière SM-A (RR 36F), exercice 3, question 3, page 4.
+    Points calculés depuis le tableau du sujet. Échelle demandée respectée : 1 cm (50 unités) pour 5 individus et entre deux centres.
+    Les ronds aux sommets sont ajoutés.
+  -->
+  <path d="M53 290L58 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="48" y="295" fill="var(--figure-ink)" font-size="14" text-anchor="end">0</text>
+  <path d="M53 240L58 240" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="48" y="245" fill="var(--figure-ink)" font-size="14" text-anchor="end">5</text>
+  <path d="M53 190L58 190" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="48" y="195" fill="var(--figure-ink)" font-size="14" text-anchor="end">10</text>
+  <path d="M53 140L58 140" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="48" y="145" fill="var(--figure-ink)" font-size="14" text-anchor="end">15</text>
+  <path d="M53 90L58 90" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="48" y="95" fill="var(--figure-ink)" font-size="14" text-anchor="end">20</text>
+  <path d="M53 40L58 40" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="48" y="45" fill="var(--figure-ink)" font-size="14" text-anchor="end">25</text>
+  <path d="M58 290L470 290" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M480 290L470 294.5L470 285.5z" fill="var(--figure-ink)"/>
+  <path d="M58 290L58 28" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M58 18L62.5 28L53.5 28z" fill="var(--figure-ink)"/>
+  <text x="72" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="start">Fréquences</text>
+  <path d="M108 290L108 296" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="108" y="312" fill="var(--figure-ink)" font-size="14" text-anchor="middle">69</text>
+  <path d="M158 290L158 296" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="158" y="312" fill="var(--figure-ink)" font-size="14" text-anchor="middle">74</text>
+  <path d="M208 290L208 296" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="208" y="312" fill="var(--figure-ink)" font-size="14" text-anchor="middle">79</text>
+  <path d="M258 290L258 296" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="258" y="312" fill="var(--figure-ink)" font-size="14" text-anchor="middle">84</text>
+  <path d="M308 290L308 296" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="308" y="312" fill="var(--figure-ink)" font-size="14" text-anchor="middle">89</text>
+  <path d="M358 290L358 296" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="358" y="312" fill="var(--figure-ink)" font-size="14" text-anchor="middle">94</text>
+  <path d="M408 290L408 296" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="408" y="312" fill="var(--figure-ink)" font-size="14" text-anchor="middle">99</text>
+  <path d="M108 250L158 210L208 170L258 90L308 90L358 150L408 200" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="108" cy="250" rx="2.8" ry="2.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="158" cy="210" rx="2.8" ry="2.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="208" cy="170" rx="2.8" ry="2.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="258" cy="90" rx="2.8" ry="2.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="308" cy="90" rx="2.8" ry="2.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="358" cy="150" rx="2.8" ry="2.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="408" cy="200" rx="2.8" ry="2.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="480" y="336" fill="var(--figure-ink)" font-size="14" text-anchor="end">Longueur de la corolle (mm)</text>
+</svg>

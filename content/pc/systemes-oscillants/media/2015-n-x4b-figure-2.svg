@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 232" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : schéma d’un ressort horizontal fixé à gauche au support A, relié à droite au solide (S) de centre G. Une tige verticale descend de (S) jusqu’à une plaque partiellement plongée dans un récipient de liquide visqueux. Un axe x horizontal, fléché vers la droite, porte l’origine O, à la verticale de G, et le vecteur unitaire i.">
+  <!--
+    Sujet 2015 N, exercice 4, deuxième partie, figure 2 — redessinée d'après le scan (p. 7). Un trait plein relie
+    A à (S) au milieu des spires, comme sur l'original.
+  -->
+  <path d="M58 14L58 72" fill="none" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <path d="M58 15l-7 7M58 22l-7 7M58 29l-7 7M58 36l-7 7M58 43l-7 7M58 50l-7 7M58 57l-7 7M58 64l-7 7" fill="none" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="66" y="24" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">A</tspan></text>
+  <path d="M58 44L250 44" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M72 44H80" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M80.0 44.0L80.7 39.9L81.8 36.0L83.2 32.7L84.9 30.1L86.8 28.5L88.8 28.0L90.7 28.5L92.6 30.1L94.3 32.7L95.7 36.0L96.8 39.9L97.5 44.0L97.8 48.1L97.8 52.0L97.4 55.3L96.8 57.9L95.9 59.5L95.0 60.0L94.1 59.5L93.2 57.9L92.6 55.3L92.2 52.0L92.2 48.1L92.5 44.0L93.2 39.9L94.3 36.0L95.7 32.7L97.4 30.1L99.3 28.5L101.2 28.0L103.2 28.5L105.1 30.1L106.8 32.7L108.2 36.0L109.3 39.9L110.0 44.0L110.3 48.1L110.3 52.0L109.9 55.3L109.3 57.9L108.4 59.5L107.5 60.0L106.6 59.5L105.7 57.9L105.1 55.3L104.7 52.0L104.7 48.1L105.0 44.0L105.7 39.9L106.8 36.0L108.2 32.7L109.9 30.1L111.8 28.5L113.8 28.0L115.7 28.5L117.6 30.1L119.3 32.7L120.7 36.0L121.8 39.9L122.5 44.0L122.8 48.1L122.8 52.0L122.4 55.3L121.8 57.9L120.9 59.5L120.0 60.0L119.1 59.5L118.2 57.9L117.6 55.3L117.2 52.0L117.2 48.1L117.5 44.0L118.2 39.9L119.3 36.0L120.7 32.7L122.4 30.1L124.3 28.5L126.2 28.0L128.2 28.5L130.1 30.1L131.8 32.7L133.2 36.0L134.3 39.9L135.0 44.0L135.3 48.1L135.3 52.0L134.9 55.3L134.3 57.9L133.4 59.5L132.5 60.0L131.6 59.5L130.7 57.9L130.1 55.3L129.7 52.0L129.7 48.1L130.0 44.0L130.7 39.9L131.8 36.0L133.2 32.7L134.9 30.1L136.8 28.5L138.8 28.0L140.7 28.5L142.6 30.1L144.3 32.7L145.7 36.0L146.8 39.9L147.5 44.0L147.8 48.1L147.8 52.0L147.4 55.3L146.8 57.9L145.9 59.5L145.0 60.0L144.1 59.5L143.2 57.9L142.6 55.3L142.2 52.0L142.2 48.1L142.5 44.0L143.2 39.9L144.3 36.0L145.7 32.7L147.4 30.1L149.3 28.5L151.2 28.0L153.2 28.5L155.1 30.1L156.8 32.7L158.2 36.0L159.3 39.9L160.0 44.0L160.3 48.1L160.3 52.0L159.9 55.3L159.3 57.9L158.4 59.5L157.5 60.0L156.6 59.5L155.7 57.9L155.1 55.3L154.7 52.0L154.7 48.1L155.0 44.0L155.7 39.9L156.8 36.0L158.2 32.7L159.9 30.1L161.8 28.5L163.8 28.0L165.7 28.5L167.6 30.1L169.3 32.7L170.7 36.0L171.8 39.9L172.5 44.0L172.8 48.1L172.8 52.0L172.4 55.3L171.8 57.9L170.9 59.5L170.0 60.0L169.1 59.5L168.2 57.9L167.6 55.3L167.2 52.0L167.2 48.1L167.5 44.0L168.2 39.9L169.3 36.0L170.7 32.7L172.4 30.1L174.3 28.5L176.2 28.0L178.2 28.5L180.1 30.1L181.8 32.7L183.2 36.0L184.3 39.9L185.0 44.0L185.3 48.1L185.3 52.0L184.9 55.3L184.3 57.9L183.4 59.5L182.5 60.0L181.6 59.5L180.7 57.9L180.1 55.3L179.7 52.0L179.7 48.1L180.0 44.0L180.7 39.9L181.8 36.0L183.2 32.7L184.9 30.1L186.8 28.5L188.8 28.0L190.7 28.5L192.6 30.1L194.3 32.7L195.7 36.0L196.8 39.9L197.5 44.0L197.8 48.1L197.8 52.0L197.4 55.3L196.8 57.9L195.9 59.5L195.0 60.0L194.1 59.5L193.2 57.9L192.6 55.3L192.2 52.0L192.2 48.1L192.5 44.0L193.2 39.9L194.3 36.0L195.7 32.7L197.4 30.1L199.3 28.5L201.2 28.0L203.2 28.5L205.1 30.1L206.8 32.7L208.2 36.0L209.3 39.9L210.0 44.0L210.3 48.1L210.3 52.0L209.9 55.3L209.3 57.9L208.4 59.5L207.5 60.0L206.6 59.5L205.7 57.9L205.1 55.3L204.7 52.0L204.7 48.1L205.0 44.0L205.7 39.9L206.8 36.0L208.2 32.7L209.9 30.1L211.8 28.5L213.7 28.0L215.7 28.5L217.6 30.1L219.3 32.7L220.7 36.0L221.8 39.9L222.5 44.0L222.8 48.1L222.8 52.0L222.4 55.3L221.8 57.9L220.9 59.5L220.0 60.0L219.1 59.5L218.2 57.9L217.6 55.3L217.2 52.0L217.2 48.1L217.5 44.0L218.2 39.9L219.3 36.0L220.7 32.7L222.4 30.1L224.3 28.5L226.2 28.0L228.2 28.5L230.1 30.1L231.8 32.7L233.2 36.0L234.3 39.9L235.0 44.0L235.3 48.1L235.3 52.0L234.9 55.3L234.3 57.9L233.4 59.5L232.5 60.0L231.6 59.5L230.7 57.9L230.1 55.3L229.7 52.0L229.7 48.1L230.0 44.0" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M230 44H238" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="250" y="26" width="24" height="36" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="262" cy="44" r="3" fill="var(--figure-ink)"/>
+  <text x="262" y="18" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(<tspan font-style="italic">S</tspan>)</text>
+  <text x="281" y="49" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">G</tspan></text>
+  <path d="M262 62L262 128" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M40 96L384 96" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M392 96L383 99.6L383 92.4Z" fill="var(--figure-ink)"/>
+  <circle cx="262" cy="96" r="2.8" fill="var(--figure-ink)"/>
+  <path d="M262 96L290 96" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M298 96L289 99.6L289 92.4Z" fill="var(--figure-ink)"/>
+  <text x="250" y="90" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">O</tspan></text>
+  <text x="288.2" y="88" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">i</tspan></text>
+  <path d="M286.8 76.2H296.2M293.2 74L296.2 76.2L293.2 78.4" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="380" y="86" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+  <rect x="166" y="148" width="192" height="24" fill="var(--figure-grid)"/>
+  <path d="M166 122V172H358V122" fill="none" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <path d="M249 134L275 126V158L249 166Z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M306 130L284.7 135.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M277 138L284.7 132.1L286.6 139.1Z" fill="var(--figure-ink)"/>
+  <text x="310" y="132" fill="var(--figure-ink)" font-size="13">Plaque</text>
+  <path d="M394 156L353.9 161" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M346 162L354.5 157.3L355.4 164.5Z" fill="var(--figure-ink)"/>
+  <text x="398" y="152" fill="var(--figure-ink)" font-size="13">Liquide</text>
+  <text x="398" y="168" fill="var(--figure-ink)" font-size="13">visqueux</text>
+  <text x="262" y="220" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

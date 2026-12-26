@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Diagramme quadrillé : numéro atomique Z en abscisse, de 81 à 84, nombre de masse A en ordonnée, de 208 à 212. Quatre nucléides sont placés : le plomb Pb et le bismuth Bi sur la ligne 212, le thallium Tl et un nucléide X, dont A et Z ne sont pas donnés, sur la ligne 208. La flèche 1 va de Pb à Bi, la flèche 2 de Bi à Tl, la flèche 3 de Tl à X.">
+  <!--
+    Sujet 2024 R, Exercice 3, diagramme sans numéro (upload-87471, page 4). Relevé au pixel : nœuds du quadrillage
+    Pb (82 ; 212), Bi (83 ; 212), Tl (81 ; 208), X (82 ; 208). Les étiquettes sont celles du sujet : A et Z de X restent des lettres.
+  -->
+  <rect x="62" y="34" width="330" height="396" fill="var(--figure-surface)"/>
+  <path d="M62 34V430M128 34V430M194 34V430M260 34V430M326 34V430M392 34V430M62 430H392M62 364H392M62 298H392M62 232H392M62 166H392M62 100H392M62 34H392" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none"/>
+  <path d="M62 430L400.4 430" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M406 430L398 426.5L398 433.5z" fill="var(--figure-ink)"/>
+  <path d="M62 430L62 21.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M62 16L58.5 24L65.5 24z" fill="var(--figure-ink)"/>
+  <text x="128" y="448" fill="var(--figure-ink)" font-size="13" text-anchor="middle">81</text>
+  <text x="194" y="448" fill="var(--figure-ink)" font-size="13" text-anchor="middle">82</text>
+  <text x="260" y="448" fill="var(--figure-ink)" font-size="13" text-anchor="middle">83</text>
+  <text x="326" y="448" fill="var(--figure-ink)" font-size="13" text-anchor="middle">84</text>
+  <text x="54" y="368" fill="var(--figure-ink)" font-size="13" text-anchor="end">208</text>
+  <text x="54" y="302" fill="var(--figure-ink)" font-size="13" text-anchor="end">209</text>
+  <text x="54" y="236" fill="var(--figure-ink)" font-size="13" text-anchor="end">210</text>
+  <text x="54" y="170" fill="var(--figure-ink)" font-size="13" text-anchor="end">211</text>
+  <text x="54" y="104" fill="var(--figure-ink)" font-size="13" text-anchor="end">212</text>
+  <text x="52" y="26" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">A</tspan></text>
+  <text x="400" y="450" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">Z</tspan></text>
+  <path d="M194 100L250.9 100" stroke="var(--figure-accent)" stroke-width="2.6" fill="none"/>
+  <path d="M260 100L247 95L247 105z" fill="var(--figure-accent)"/>
+  <path d="M260 100L132.1 355.9" stroke="var(--figure-accent)" stroke-width="2.6" fill="none"/>
+  <path d="M128 364L138.3 354.6L129.3 350.1z" fill="var(--figure-accent)"/>
+  <path d="M128 364L184.9 364" stroke="var(--figure-accent)" stroke-width="2.6" fill="none"/>
+  <path d="M194 364L181 359L181 369z" fill="var(--figure-accent)"/>
+  <circle cx="194" cy="100" r="3.6" fill="var(--figure-ink)"/>
+  <circle cx="260" cy="100" r="3.6" fill="var(--figure-ink)"/>
+  <circle cx="128" cy="364" r="3.6" fill="var(--figure-ink)"/>
+  <circle cx="194" cy="364" r="3.6" fill="var(--figure-ink)"/>
+  <rect x="138" y="70" width="48" height="25" fill="var(--figure-surface)"/>
+  <text x="162" y="80" fill="var(--figure-ink)" font-size="10" text-anchor="end">212</text>
+  <text x="162" y="92" fill="var(--figure-ink)" font-size="10" text-anchor="end">82</text>
+  <text x="164" y="87" fill="var(--figure-ink)" font-size="16">Pb</text>
+  <rect x="264" y="70" width="44" height="25" fill="var(--figure-surface)"/>
+  <text x="288" y="80" fill="var(--figure-ink)" font-size="10" text-anchor="end">212</text>
+  <text x="288" y="92" fill="var(--figure-ink)" font-size="10" text-anchor="end">83</text>
+  <text x="290" y="87" fill="var(--figure-ink)" font-size="16">Bi</text>
+  <rect x="74" y="333" width="44" height="25" fill="var(--figure-surface)"/>
+  <text x="98" y="343" fill="var(--figure-ink)" font-size="10" text-anchor="end">208</text>
+  <text x="98" y="355" fill="var(--figure-ink)" font-size="10" text-anchor="end">81</text>
+  <text x="100" y="350" fill="var(--figure-ink)" font-size="16">Tl</text>
+  <rect x="205" y="333" width="28" height="25" fill="var(--figure-surface)"/>
+  <text x="216" y="343" fill="var(--figure-ink)" font-size="10" text-anchor="end"><tspan font-style="italic">A</tspan></text>
+  <text x="216" y="355" fill="var(--figure-ink)" font-size="10" text-anchor="end"><tspan font-style="italic">Z</tspan></text>
+  <text x="218" y="350" fill="var(--figure-ink)" font-size="16">X</text>
+  <text x="227" y="91" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(1)</text>
+  <rect x="231" y="194.3" width="22" height="17" fill="var(--figure-surface)"/>
+  <text x="233" y="206.3" fill="var(--figure-ink)" font-size="13">(2)</text>
+  <text x="161" y="383" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(3)</text>
+</svg>

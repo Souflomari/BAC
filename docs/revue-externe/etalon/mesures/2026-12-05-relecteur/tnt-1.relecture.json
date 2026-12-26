@@ -1,0 +1,243 @@
+{
+ "bloquants": [
+  {
+   "cle": "couples-eq",
+   "defaut": "La réponse est donnée par l'étape précédente. Dans eau-base, la dérivation écrit CH₃COOH ⇄ CH₃COO⁻ + H⁺ avec la légende « le couple de l'acide », puis « l'eau capte le proton : couple H₃O⁺/H₂O ». La question suivante demande « Les deux couples de cette réaction sont… », et la bonne option recopie ces deux couples.",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:158 (deriv de eau-base) et :165-170 ; capture /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/10-eau-base-avant.png, puis /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/11-couples-eq-avant.png",
+   "correction": "Retirer « le couple de l'acide » et « couple H₃O⁺/H₂O » des légendes de eau-base (ne laisser que les demi-équations), ou poser couples-eq avant ces légendes."
+  },
+  {
+   "cle": "tableau",
+   "defaut": "Avant la question « x_max = ? », le tableau de la scène affiche n₀(AH) = 1,0 × 10⁻³ et « excès » sous H₂O. La dérivation écrit n₀(AH) = C V = 1,0 × 10⁻³ mol et le texte dit « L'eau, le solvant, est en excès ». Le leurre « on ne peut pas : il faudrait la quantité d'eau » est contredit par l'écran. L'autre leurre nomme sa propre erreur : « 1,0 mol : V a été laissé en mL ». Il ne reste que la bonne réponse.",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:181-188 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/13-tableau-avant.png",
+   "correction": "Ne pas afficher n₀ ni « excès » avant la question ; écrire les leurres sans leur diagnostic (« 1,0 mol ») et mettre le diagnostic dans la rétroaction."
+  },
+  {
+   "cle": "tau-def",
+   "defaut": "La bonne option de l'étape précédente (comparer) dit déjà « x_f < x_max : 4 % seulement de l'acide a réagi », et sa rétroaction dit « x_f vaut 4 % de x_max ». La question tau-def « τ = x_f/x_max = ? » a pour réponse « 0,040, soit 4,0 % » : le rapport a déjà été donné. Calcul refait : 3,98 × 10⁻⁵ / 1,0 × 10⁻³ = 0,040 (la clé est juste).",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:206 et :214 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/16-comparer-avant.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/17-tau-def-avant.png",
+   "correction": "Retirer « 4 % » de l'option et de la rétroaction de comparer : sa bonne option devient « x_f < x_max : la réaction s'est arrêtée avant d'épuiser AH »."
+  },
+  {
+   "cle": "tau-formule",
+   "defaut": "La question demande τ pour l'acide chlorhydrique à pH 2,0. Le leurre « on ne peut pas : le volume V manque » est contredit par la ligne juste au-dessus (« V se simplifie »). Le leurre « τ = 1,0 × 10⁻², la valeur de 10⁻ᵖᴴ » nomme son erreur. L'étape si-totale vient de dire qu'une réaction totale donne pH 2,0, « exactement l'acide chlorhydrique ». Il ne reste que τ = 1.",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:192 et :222-226 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/18-tau-formule-avant.png",
+   "correction": "Poser la question sur un cas neuf (par exemple C = 1,0 × 10⁻² et pH = 2,5) et retirer « la valeur de 10⁻ᵖᴴ » du leurre."
+  },
+  {
+   "cle": "palier",
+   "defaut": "Le texte dit « en moyenne 4 molécules sur 100 ont cédé leur proton », et la bonne option recopie « 0,04 : 4 molécules sur 100 ». Les deux leurres s'annoncent : « 4 : le nombre de molécules » et « 0,96 : la part des AH restés ».",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:267-271 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/26-palier-avant.png",
+   "correction": "Écrire les options en nombres seuls (0,04 ; 4 ; 0,96) et faire lire le palier sur le graphe plutôt que dans le texte."
+  },
+  {
+   "cle": "double-fleche",
+   "defaut": "Le texte de l'étape dit « Les deux réactions ont lieu en même temps. Comment écrire l'équation ? ». La bonne option est « avec ⇄ : les deux réactions ont lieu en même temps », mot pour mot.",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:289-291 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/29-double-fleche-avant.png",
+   "correction": "Retirer la phrase du texte (la révélation de vitesses l'a établie) et donner à la bonne option une formulation qui ne recopie pas l'écran."
+  },
+  {
+   "cle": "double-fleche",
+   "defaut": "Notation fausse à l'écran. Dans l'équation de la scène, les numéros de sens « 1 » et « 2 » sont empilés à droite de ⇄, devant CH₃COO⁻. On lit « CH₃COOH + H₂O ⇄ ½ CH₃COO⁻ + H₃O⁺ », un coefficient un demi. Ce rendu reste affiché aux étapes equilibre, catalyseur et vitesse-avancement.",
+   "preuve": "web/src/components/pilote/transformations-non-totales-scenes-b.js:117 (eq1/eq2 en x = 528, ancre « start », à droite de la flèche placée en x = 500) ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/29-double-fleche-revelation-bande.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/30-equilibre-avant.png",
+   "correction": "Placer « 1 » au-dessus et « 2 » au-dessous de la flèche, centrés en x = 500, comme dans la formule KaTeX de l'après."
+  },
+  {
+   "cle": "equilibre",
+   "defaut": "Le texte de la question commence par « Le compte ne change plus : le système est dans un état d'équilibre », puis demande « ce qui ne change plus, c'est… ». La bonne option, « la quantité de chaque espèce », est cette phrase reformulée. C'est aussi la seule option sans justification.",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:297-299 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/30-equilibre-avant.png",
+   "correction": "Retirer « Le compte ne change plus » du texte et équilibrer la forme des options."
+  },
+  {
+   "cle": "dilution-calc",
+   "defaut": "La révélation de dilution-pari affiche « τ passe de 0,04 à environ 0,12 », et la scène montre pH 3,92. La question suivante demande τ avec ce même pH, et la réponse est 0,12. Calcul refait : 10⁻³·⁹² / 1,0 × 10⁻³ = 0,120 (la clé est juste ; le leurre 1,2 × 10⁻² correspond bien à C = 10⁻²).",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:351 et :356-359 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/37-dilution-pari-apres.png",
+   "correction": "Dans l'après de dilution-pari, dire seulement que le compte monte jusqu'à environ 12 sur 100, sans la valeur de τ, ou placer dilution-calc avant la loupe."
+  },
+  {
+   "cle": "dilution-pourquoi",
+   "defaut": "Les trois rétroactions du pari dilution-pari, quelle que soit l'option choisie, disent « A⁻ et H₃O⁺ se rencontrent moins souvent : le retour ralentit ». La bonne option de dilution-pourquoi reprend cette phrase. C'est aussi la seule option qui décrit un mécanisme (F1/F3).",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:353-355 et :365 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/37-dilution-pari-apres.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/39-dilution-pourquoi-avant.png",
+   "correction": "Retirer l'explication des rétroactions du pari (qui disent seulement si τ augmente) et la garder pour la question."
+  },
+  {
+   "cle": "bac-2a",
+   "defaut": "La ligne « en cours » affiche « C_A V − x » sous CH₃COOH, et la ligne finale affiche déjà x_f dans les autres colonnes. Seule la case cherchée est cachée. La réponse « C_A V − x_f » est une substitution lue sur la figure ; le candidat aveugle l'a trouvée « sûr ».",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:407 (AV cases:12, cache:8) ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/46-bac-2a-avant.png",
+   "correction": "Cacher la ligne « en cours » et la ligne finale entières : l'élève construit le tableau, comme le sujet le demande."
+  },
+  {
+   "cle": "bac-2b",
+   "defaut": "L'énoncé cité à l'étape précédente dit « montrer que α = 1 − τ ». Seule la bonne option commence par « α = 1 − τ ». C'est le cas noté bac-L : on choisit par correspondance avec l'énoncé. Calcul refait : τ = 10⁻³·⁰⁵ / 5 × 10⁻² = 1,78 × 10⁻², α = 0,982 (la clé est juste).",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:408 et :419-422 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/47-bac-2b-avant.png",
+   "correction": "Demander seulement la valeur numérique de α, avec des leurres en nombres seuls (0,982 ; 0,018 ; 0,999)."
+  },
+  {
+   "cle": "q2",
+   "defaut": "Avant la question « laquelle est une base selon Brønsted ? », la scène affiche en grand « CH₃COO⁻ est une base » et dessous « au sens de Brønsted ».",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:51 (QUIZ[1].big) et :433-436 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/49-q2-avant.png",
+   "correction": "Afficher avant la question l'erreur de copie (par exemple « H₃O⁺ est une base »), et la phrase juste seulement à la révélation."
+  },
+  {
+   "cle": "q3",
+   "defaut": "La scène affiche « τ = 0,0132 » et « on trouve une fraction, le sujet écrit un pourcentage ». L'après de tau-def a dit « 0,040 et 4,0 % sont la même valeur ». La bonne option, « la même valeur : 0,0132 = 1,32 % », est la seule à porter des nombres, et ce sont les deux nombres de l'écran. Calcul refait : 10⁻²·⁸⁸ / 0,10 = 0,0132 (la clé est juste).",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:52 (QUIZ[2].sub) et :441-443 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/50-q3-avant.png",
+   "correction": "Retirer le sous-titre de la scène avant la réponse et écrire les options sans nombres (« la même valeur », « cent fois trop petit », « une valeur en mol »)."
+  }
+ ],
+ "aCorriger": [
+  {
+   "cle": "tableau",
+   "defaut": "L'étiquette de la question est cassée. « x_max = ? » s'affiche « x » à gauche, « max » flottant au milieu, « = ? » à droite. Même défaut aux étapes xf (« x  f  = ? »), tau-formule (« Acide chlorhydrique, C = 1,0 × 10  −2  mol·L⁻¹ … τ  = ? ») et bac-2b (« Donc  α  = ? et sa valeur ? »), sur ordinateur comme sur téléphone. Cause : .pari-k est en display:flex avec justify-content: space-between, et ix() découpe le libellé en <i> et <sub>.",
+   "preuve": "web/src/app/pilote/logarithme/pilote.css:139 ; moteur :456 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/13-tableau-avant.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/15-xf-avant.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/18-tau-formule-avant.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/relecture/faux/bac-2b-faux1.png",
+   "correction": "Envelopper le libellé dans un <span> (un seul enfant flex à gauche, « second essai » à droite)."
+  },
+  {
+   "cle": "bronsted",
+   "defaut": "L'étiquette est en avance sur le dessin. Dans la révélation, à 0,9 s, les étiquettes sont déjà NH₄⁺ et HO⁻ alors que le proton est encore en vol entre les deux molécules. Même saut dans eau-base (CH₃COO⁻ et H₃O⁺ affichés pendant le vol, image 4/6) et dans inverse (AH et H₂O affichés pendant le vol).",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/07-bronsted-revelation-bande.png (image 4/6), /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/10-eau-base-revelation-bande.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/23-inverse-revelation-bande.png ; mkPaire dans transformations-non-totales-scenes-b.js",
+   "correction": "Changer les noms et l'aspect des molécules seulement quand le proton est arrivé sur la molécule qui le capte."
+  },
+  {
+   "cle": "deux-flacons",
+   "defaut": "L'étiquette « 100 mL » du premier bécher sort du cadre : on lit « 00 mL » au bord gauche, aux étapes deux-flacons et ecart, sur ordinateur comme sur téléphone.",
+   "preuve": "web/src/components/pilote/transformations-non-totales-scenes-a.js:33 et :77 (bécher en translate(190 380), étiquette en x −124, ancre « end ») ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/04-deux-flacons-avant.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-390/04-deux-flacons-avant.png",
+   "correction": "Décaler les deux flacons vers la droite, ou ne pas afficher « 100 mL » en mode deux flacons."
+  },
+  {
+   "cle": "premiers-tics",
+   "defaut": "La scène reste figée si l'élève clique « Tic suivant » pendant l'animation d'entrée. Chaque clic appelle ctx.stop(), ce qui arrête le seq {graph:1}. Résultat : pas de graphe, alors que le texte dit « regarde le compte » ; la vignette de l'étape inverse reste à demi-opaque derrière la grille ; la grille reste centrée. 2,8 s après le cinquième clic, l'état n'a pas bougé. Dans le paquet, la scène affiche « tic 2 · 3 A⁻ sur 100 » quand le panneau dit « Tic 5 sur 5 ».",
+   "preuve": "moteur :256 (seq graph:1) et :514 (ctx.stop() au clic) ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/relecture/faux/tics-2800ms.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/24-premiers-tics-fin.png",
+   "correction": "Poser graph:1 et vign:0 dans le set de l'étape (pas dans un seq), ou terminer le seq avant de jouer un tic."
+  },
+  {
+   "cle": "attendre",
+   "defaut": "Si l'élève choisit « monte jusqu'à 100 », la même phrase s'affiche deux fois de suite : « Plus il y a de A⁻ et de H₃O⁺, plus ils se rencontrent : le retour finit par compenser l'aller. »",
+   "preuve": "web/src/components/pilote/transformations-non-totales-moteur.js:261 et :263 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/25-attendre-apres.png",
+   "correction": "Donner à cette option une rétroaction propre (son erreur : « chaque AH finira par céder »)."
+  },
+  {
+   "cle": "palier",
+   "defaut": "Le nombre du texte diffère de la figure. Le texte et la courbe lisse disent « en moyenne 4 sur 100 », mais les points visibles de la série (tics 10 à 30) valent 2 à 5 et leur moyenne est 2,9 ; sur la capture, la plupart des points sont sous la ligne des 4 %.",
+   "preuve": "moyenne de SERIE.n[10..30] = 2,90 (calcul sur transformations-non-totales-outils.js, graine 2929) ; moteur :267 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/27-qui-avant.png",
+   "correction": "Dire « autour de 4 » en s'appuyant sur la courbe lisse, ou choisir une graine dont la série tourne autour de 4."
+  },
+  {
+   "cle": "equilibre",
+   "defaut": "L'étiquette « état d'équilibre » est tracée sur une ligne horizontale à la hauteur 8,2 du graphe, alors que le palier est à 4. Elle se lit comme une valeur, et la ligne barre l'étiquette « 4 % ».",
+   "preuve": "web/src/components/pilote/transformations-non-totales-scenes-b.js:143-145 (Y(8.2)) ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/30-equilibre-avant.png",
+   "correction": "Marquer l'équilibre par une accolade ou une bande sur le palier lui-même, et placer l'étiquette sans croiser « 4 % »."
+  },
+  {
+   "cle": "transfert",
+   "defaut": "La réponse a déjà été donnée. Le texte de l'étape loupe, juste avant, dit « Deux espèces vont apparaître : l'ion A⁻ et l'ion H₃O⁺ ». L'étape eau-base a écrit H₂O + H⁺ ⇄ H₃O⁺. Le leurre « une molécule d'eau, inchangée » contredit la question (« qui a capté le proton »).",
+   "preuve": "moteur :240 et :242-246 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/22-transfert-avant.png",
+   "correction": "Retirer « l'ion H₃O⁺ » du texte de loupe, ou remplacer la question par une question neuve sur la loupe."
+  },
+  {
+   "cle": "si-totale",
+   "defaut": "Le leurre « 1,0 × 10⁻², la valeur de C » s'annonce : il dit lui-même qu'il donne C et non un pH. La réponse « 2,0 » est aussi le pH du flacon d'acide chlorhydrique de l'énigme, ce qui la rappelle directement.",
+   "preuve": "moteur :192-194 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/14-si-totale-avant.png",
+   "correction": "Écrire les options en nombres seuls (2,0 ; −2,0 ; 1,0 × 10⁻²)."
+  },
+  {
+   "cle": "hcl-zoom",
+   "defaut": "Le texte donne « dont τ = 1 », puis demande combien d'ions Cl⁻ sur 100 : la réponse 100 est la même donnée réécrite. L'option juste ajoute « on écrit → », la conclusion attendue.",
+   "preuve": "moteur :304-306 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/31-hcl-zoom-avant.png",
+   "correction": "Ne pas donner τ : rappeler le pH de 2,0 pour C = 1,0 × 10⁻² et laisser l'élève conclure."
+  },
+  {
+   "cle": "quasi-totale",
+   "defaut": "Le texte cite « τ ≈ 0,99 » et la bonne option est la seule à porter ce nombre. Le leurre « avec ⇄, τ reste forcément loin de 1 » est contredit par l'écran (0,99, barre presque pleine). Sur le fond, l'étape limitee compte faux « 90 %, c'est presque tout » avec la rétroaction « Totale veut dire τ = 1, pas τ proche de 1 » ; ici τ ≈ 0,99 est « pratiquement totale » et validé. Aucun seuil n'est donné à l'élève. Calcul refait : K = 10⁴·⁴, τ = √K/(1+√K) = 0,994.",
+   "preuve": "moteur :233 et :333-337 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/35-quasi-totale-avant.png",
+   "correction": "Retirer « τ ≈ 0,99 » de l'option, et écrire dans limitee comme ici la convention du bac (τ ≈ 1 à la précision des données : on dit totale)."
+  },
+  {
+   "cle": "bac-ed",
+   "defaut": "La copie de la scène écrit « x_max = C_a V x_f = [H₃O⁺]_f V = 10⁻ᵖᴴ V » : les espaces qui séparaient les deux égalités sont écrasés par le SVG. On lit une égalité unique x_max = C_a V x_f. Cette ligne reste visible à bac-conclure.",
+   "preuve": "web/src/components/pilote/transformations-non-totales-outils.js:231 (six espaces) ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/44-bac-ed-fin.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/45-bac-conclure-avant.png",
+   "correction": "Séparer les deux égalités par « ; » ou les mettre sur deux lignes."
+  },
+  {
+   "cle": "bac-ed",
+   "defaut": "Sur téléphone, la deuxième formule KaTeX du panneau (« x_max = C_a V    x_f = [H₃O⁺]_f V = 10⁻ᵖᴴ V ») déborde à droite et se coupe sur « V ». Le texte de la copie dans la scène fait environ 7 px.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-390/44-bac-ed-fin.png ; moteur :396",
+   "correction": "Couper la formule en deux lignes (x_max puis x_f)."
+  },
+  {
+   "cle": "bac-conclure",
+   "defaut": "La bonne option « τ < 1 : la transformation est limitée (non totale) » fait 50 caractères, les leurres environ 30. C'est la seule qui donne un critère, et elle reprend mot pour mot la définition affichée dans l'après de limitee. Le leurre « la réaction est lente » a déjà été réfuté deux fois (double-fleche, vitesse-avancement).",
+   "preuve": "moteur :236 et :401-404 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/45-bac-conclure-avant.png",
+   "correction": "Donner aux trois options la même forme « τ … : la transformation est … », par exemple « τ ≈ 0 : elle n'a pas lieu » ou « τ < 1 : elle est totale »."
+  },
+  {
+   "cle": "q1",
+   "defaut": "La bonne option est la seule chiffrée et la seule justifiée. Le titre « Piège n° 1 des copies » écarte d'emblée le leurre « aucune » (il y a donc une erreur). Le leurre « elle a oublié V » a été réfuté trois fois (tau-formule, bac, bac-ed). Calcul refait : 5 × 10⁻² / 7,9 × 10⁻⁴ = 63 et 7,94 × 10⁻⁴ / 5 × 10⁻² = 1,6 × 10⁻² (justes).",
+   "preuve": "moteur :427-431 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/48-q1-avant.png",
+   "correction": "Retirer la valeur corrigée de l'option juste et donner aux leurres une erreur encore vivante (C oubliée, pourcentage)."
+  },
+  {
+   "cle": "eau-base",
+   "defaut": "Les deux demi-équations sont affichées avant la question « L'équation de la réaction ? », dont « l'eau capte le proton ». La question se réduit à les additionner. Le leurre « CH₃COOH → CH₃COO⁻ + H⁺ » est la première ligne de la dérivation, que l'écran présente comme « le couple de l'acide ».",
+   "preuve": "moteur :158-164 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/10-eau-base-avant.png",
+   "correction": "Ne montrer que la demi-équation de l'acide, poser la question, et révéler la seconde demi-équation dans l'après."
+  }
+ ],
+ "aDiscuter": [
+  {
+   "cle": "ecart",
+   "defaut": "La bonne option est la seule approximation (« environ 25 fois moins »). Les leurres 1,4 et 1,7 sont des erreurs réelles. Calcul refait : 10¹·⁴ = 25,1 (juste).",
+   "preuve": "moteur :125-128 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/05-ecart-avant.png",
+   "correction": "Écrire « environ » dans les trois options, ou dans aucune."
+  },
+  {
+   "cle": "comparer",
+   "defaut": "La bonne option est la seule chiffrée (« 4 % »). Le leurre « x_f = x_max, à la précision du pH-mètre près » est contredit par les nombres affichés (facteur 25).",
+   "preuve": "moteur :204-208 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/16-comparer-avant.png",
+   "correction": "Voir le point bloquant tau-def : retirer « 4 % » règle les deux."
+  },
+  {
+   "cle": "tau-def",
+   "defaut": "Dans la scène barres, l'étiquette « 4,0 × 10⁻⁵ mol » est posée au sommet d'une boîte pointillée haute comme x_max. On peut lire que x_f atteint la hauteur de x_max ; seule la bande rouge du bas représente x_f.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/17-tau-def-avant.png ; transformations-non-totales-scenes-c.js",
+   "correction": "Placer l'étiquette de x_f au-dessus de la bande rouge."
+  },
+  {
+   "cle": "catalyseur",
+   "defaut": "La question est en oui/non, avec deux « oui » et un seul « non ». La bonne réponse est l'option isolée, et elle est justifiée.",
+   "preuve": "moteur :321-324 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/33-catalyseur-avant.png",
+   "correction": "Poser une question ouverte sur l'effet (« τ devient… : plus grand, le même, plus petit »)."
+  },
+  {
+   "cle": "limitee",
+   "defaut": "La bonne option est la seule qui donne le critère τ < 1. Le leurre « impossible : limitée veut dire presque rien » ne correspond guère à une confusion réelle.",
+   "preuve": "moteur :231-234 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/20-limitee-avant.png",
+   "correction": "Écrire trois options sans critère, ou trois avec un critère."
+  },
+  {
+   "cle": "dilution-pari",
+   "defaut": "Le texte dit « bocal dix fois plus grand », mais la loupe agrandie est à peine plus grande (environ 1,15 fois de côté).",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/37-dilution-pari-apres.png",
+   "correction": "Dire « dix fois plus de volume (non dessiné à l'échelle) » ou espacer davantage la grille."
+  },
+  {
+   "cle": "tableau",
+   "defaut": "À l'entrée, la scène de l'ammoniac et le tableau se fondent l'un dans l'autre : les titres « L'ammoniac dans l'eau » et « Le tableau d'avancement » se superposent sur la première image.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/13-tableau-entree-bande.png (image 1/6)",
+   "correction": "Faire disparaître l'ancienne scène avant d'afficher la nouvelle."
+  },
+  {
+   "cle": "page",
+   "defaut": "Sur téléphone, les textes de scène (tableau, copie du bac, axes) font environ 7 à 9 px réels.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-390/13-tableau-avant.png, /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-390/44-bac-ed-fin.png",
+   "correction": "Agrandir les tailles de texte de ces scènes en dessous de 640 px."
+  },
+  {
+   "cle": "bac-eq",
+   "defaut": "La question reprend celle de eau-base avec un autre acide, et les mêmes leurres. L'équation juste de l'acide éthanoïque, avec ⇄, est affichée depuis double-fleche. C'est un exercice de révision ; le candidat aveugle l'a jugé « sûr ».",
+   "preuve": "moteur :386-391 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/captures-1280/43-bac-eq-avant.png",
+   "correction": "Garder la question, mais avec un leurre neuf propre au sujet (par exemple la flèche simple →)."
+  }
+ ],
+ "nonVerifie": "J'ai refait tous les calculs chiffrés avec les fonctions de transformations-non-totales-outils.js : aucune clé fausse. Valeurs : n = 1,0 × 10⁻³ mol ; [H₃O⁺] = 1,0 × 10⁻³ ; 10¹·⁴ = 25 ; x_f = 4,0 × 10⁻⁵ ; τ = 0,040 ; τ(HCl) = 1 ; rappel 0,10 ; 0,994 ; 0,120 ; 1,6 × 10⁻² et 63 ; α = 0,982 ; 0,0132.\n\nSur les pistes du candidat aveugle :\n- Je les confirme pour couples-eq, tableau, tau-def, tau-formule, palier, double-fleche, equilibre, dilution-calc, dilution-pourquoi, bac-2a, bac-2b, q2 et q3 (bloquants), et pour si-totale, transfert, hcl-zoom, quasi-totale, bac-conclure, q1 et eau-base (à corriger).\n- Je les écarte, ou les garde en « à discuter », pour sav-test, sav-ph, ecart, acide, couple, ampholyte, xf (le candidat s'y est trompé), comparer, limitee, inverse, rappel, catalyseur, vitesse-avancement, sens, retour-ph (au hasard) et bac-eq.\n\nEssais faux : faits sur couples-eq, tau-def, palier, equilibre, dilution-calc, retour-ph et bac-2b (indice, second essai, révélation après deux erreurs). Ils fonctionnent ; je n'ai regardé en détail que les captures de couples-eq, equilibre, bac-2b et dilution-calc.\n\nNon vérifié :\n- les rétroactions fausses des autres étapes ;\n- les rappels de pari (rappelEnigme, rappelDilution) pour les autres choix ;\n- le curseur pH en main propre (seule la capture de fin du paquet) ;\n- l'étape fin et son profil ;\n- la page d'exercices ;\n- le bouton « passer » de sav-test ;\n- le thème sombre à 1280 et le thème clair à 390 ;\n- les largeurs intermédiaires ;\n- les fiches de mots (exactitude historique Brønsted, Lowry, Sørensen) ;\n- la conformité des citations de sujets (2012, 2020, 2021, 2022, 2023) aux documents sources.\n\nLes captures téléphone ne sont pas toutes regardées : seulement deux-flacons, tableau, equilibre et bac-ed. Le chevauchement des boutons sur le panneau, dans les captures pleine page à 390, ressemble à un artefact de capture ; je ne l'ai pas compté.\n\nMes scripts et captures sont dans /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/tnt-1/relecture (faux/ pour les mauvaises réponses et les tics). Le serveur du port 3392 est arrêté par son numéro de processus (19145). La copie de travail est propre."
+}
