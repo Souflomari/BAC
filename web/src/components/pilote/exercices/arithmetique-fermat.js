@@ -241,7 +241,7 @@ export const EXERCICES = [
           { tex: `1\\equiv x^{${p - 1}}=x\\times x^{${p - 2}}\\equiv ${a}x\\ [${p}]`, r: `$${p}$ est premier et ne divise pas $x$ : théorème de Fermat.` },
           { tex: `${a}\\times ${b}=${a * b}\\equiv 1\\ [${p}]`, r: `$${b}$ est l’inverse de $${a}$, donc $x\\equiv ${b}\\ [${p}]$.` },
           { tex: `x\\equiv x^{${q}}\\equiv ${c}\\ [${q}]`, r: `$${q}$ est premier : $x^{${q}}\\equiv x\\ [${q}]$ pour tout entier $x$.` },
-          { tex: `${p}k+${b}\\equiv ${c}\\ [${q}],\\quad ${p % q === 1 ? "" : `${p % q}k\\equiv ${mod(c - b, q)}\\ [${q}],\\quad `}k\\equiv ${(x - b) / p}\\ [${q}]`, r: `On écrit $x={${p}k+${b}}$, et on cherche $k$ modulo $${q}$.` },
+          { tex: `{${p}k+${b}\\equiv ${c}\\ [${q}]},\\quad ${p % q === 1 ? "" : `{${p % q}k\\equiv ${mod(c - b, q)}\\ [${q}]},\\quad `}{k\\equiv ${(x - b) / p}\\ [${q}]}`, r: `On écrit $x={${p}k+${b}}$, et on cherche $k$ modulo $${q}$.` },
           { tex: `${x}=${p}\\times ${(x - b) / p}+${b}=${q}\\times ${(x - c) / q}+${c}`, r: "Cette solution a les deux bons restes." },
           { tex: `S=\\{${x}+${p * q}k\\ /\\ k\\in\\mathbb{Z}\\}`, r: `$${p}$ et $${q}$ divisent $x-${x}$, et $${p}\\wedge ${q}=1$ : donc $${p * q}$ divise $x-${x}$.` },
           { tex: `${b}\\times ${b}^{${p - 2}}=${b}^{${p - 1}}\\equiv 1\\ [${p}]`, r: `Réciproquement, soit $x$ dans $S$. L’inverse de $${b}$ est $${a}$, donc $x^{${p - 2}}\\equiv ${a}\\ [${p}]$. Et $x^{${q}}\\equiv x\\equiv ${c}\\ [${q}]$.` },

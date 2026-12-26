@@ -187,7 +187,7 @@ Calculatrice interdite en 2017, 2020 et 2021. En 2020, question 2, le sujet impr
 
 **Dans `pilotes.ts`** : `{ cle: "arithmetique-fermat", matiere: "maths", chapitre: "arithmetique", titre: "Nombres premiers et théorème de Fermat", filieres: ["sm-a", "sm-b"] }`.
 
-**Fiches** : `nombre-premier`, `decomposition`, `ppcm`, `premiers-entre-eux`, `congruence`, `gauss`, `inverse-modulo`, `factorielle`, `fermat`, `reciproque`.
+**Fiches** : `nombre-premier`, `ppcm`, `premiers-entre-eux`, `congruence`, `gauss`, `inverse-modulo`, `fermat`.
 
 ## 9. Ce que la révision du 25 décembre a changé
 
@@ -199,3 +199,14 @@ Calculatrice interdite en 2017, 2020 et 2021. En 2020, question 2, le sujet impr
 - **Retiré** : `euler-641` (aucune capacité), la division de 1 par 17, « Presque tous les sujets commencent ainsi » (faux : seul 2020 s'ouvre par ce geste), le compte des solutions modulo un nombre composé (G7).
 - **Non suivi** : 2023 normale, 2 pour `bac-redige` (proposé par l'un des deux critiques) : `litteral` en mène presque toute la preuve ; 2017 normale demande plus de gestes, et sa fin lit une décomposition.
   `rappel` reste une question à choix : la règle A8 mesure un « Vérifie ». Deux exposants : une étape, pas de gabarit.
+
+## 10. Ce que l'écriture et les relectures du 26 décembre ont changé
+
+Le code fait foi pour les options et les nombres. Écarts avec les étapes décrites plus haut :
+
+- **Options sans indice** : `ppcm` demande la règle, pas le nombre ; `seul-lineaire` et `seul-fin` s'arrêtent avant le résultat ; `seul-ensemble` demande la ligne de Fermat (11⁴², 11⁴³ ou 43¹¹) ; `seul-47` n'a plus de leurre démenti par la scène ; `forme-p` compare a^p et a.
+- **Preuve de Fermat** : `produit` simplifie par 6!, et laisse le pourquoi à `preuve-generale`. `retour-periode` écrit 10⁴⁰ = (10^d)^q × 10^r.
+- **Conditions écrites** : `deux-exposants` dit pourquoi 11 ne divise pas x ; `reduire` dit « quand p ne divise pas a ».
+- **Horloge** : dans `melange`, trois pions passent à l'intérieur du cercle, sinon des pions se cachent en route ; `reduire` montre un tour, puis les 4 derniers pas.
+- **Exercices** : les tirages où une erreur connue donne la bonne réponse sont écartés ; aucune puissance à calculer ne dépasse 700.
+- **Laissé** : dans `premiers-entre-eux`, l'option juste reste « Ses multiples » (« Les multiples de 13 » répéterait le 13 écrit à l'écran) ; le titre des horloges reste centré sur la scène ; la taille des exposants des scènes et la phrase « La réponse : … » viennent du noyau commun.
