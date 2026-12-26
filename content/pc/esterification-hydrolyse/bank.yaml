@@ -725,7 +725,7 @@ entries:
       - id: q2
         numero: "2-2"
         stem: |-
-          **(0,75 pt)** Déterminer pour chaque expérience la valeur du temps de demi-réaction $t_{1/2}$. En déduire la réaction la plus rapide.
+          **(0,75 pt)** Déterminer pour chaque expérience, la valeur du temps de demi-réaction $t_{1/2}$. En déduire la réaction la plus rapide.
         reasoning: |-
           $t_{1/2}$ est défini, au chapitre 5 de la notion Suivi temporel d'une transformation — vitesse de réaction, comme l'instant où l'avancement atteint la moitié de son plateau observé : $x(t_{1/2}) = x_{plateau}/2$. C'est le plateau RÉELLEMENT atteint par CHAQUE courbe qui sert de référence — pas la valeur commune $n_0 = 0{,}3\ \text{mol}$ — puisqu'une des deux réactions, on va le voir à la question 2.3, ne va pas jusqu'au bout.
 
@@ -746,7 +746,7 @@ entries:
       - id: q3
         numero: "2-3"
         stem: |-
-          **(0,75 pt)** Déterminer pour chaque expérience le taux d'avancement final de la réaction. En déduire laquelle des deux réactions chimiques est totale.
+          **(0,75 pt)** Déterminer pour chaque expérience, le taux d'avancement final de la réaction. En déduire laquelle des deux réactions chimiques est totale.
         reasoning: |-
           $\tau_f = x_f/x_{max}$, avec $x_{max} = n_0 = 0{,}3\ \text{mol}$ commun aux deux expériences (les deux réactifs sont introduits en quantités égales, stœchiométrie $1{:}1$ dans les deux cas), et $x_f$ le plateau réellement lu sur chaque courbe.
 
