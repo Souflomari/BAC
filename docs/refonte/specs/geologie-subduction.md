@@ -223,3 +223,9 @@ sujet dans son exercice ; dans la figure de la leçon, garder « grenat + jadéi
 - Les isothermes remontent sous l'arc, comme dans le document 1 de 2022 N : sans cela, la figure donnait raison au leurre de l'anomalie négative.
 - Les minéraux changent dès 16 km dans le modèle : la plaque perd son eau tout au long de la descente.
 - Limite gardée : loin de la plaque, le modèle (500 °C à 40 km) traverse les domaines du glaucophane et du grenat entre 16 et 44 km. La vraie croûte y est plus chaude. Le tracé en pointillé, qui le montrait, est ôté.
+
+**Relecture au navigateur**
+- `retour` montre d'abord l'océan qui se ferme et son volcan, puis les continents soudés : le texte parle de « ces volcans ».
+- Dans une chaîne, un maillon en trop choisi trop tôt reçoit l'indice de l'étape en cours : son propre retour donnait la suite.
+- `bac26-trajet` : un second nom de métamorphisme est proposé, l'élève choisit. `anomalies` et `eau-monte` ne soufflent plus leur réponse.
+- Les chaînes, les noms du schéma et la descente finis survivent à un rechargement de la page.

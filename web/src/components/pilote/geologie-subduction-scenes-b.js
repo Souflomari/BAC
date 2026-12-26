@@ -7,7 +7,7 @@
 import { clamp, lerp, f1, fr, DOMAINES, SOLIDUS, LOIN, loin, interp, trajet, pression, TABLES, LAMES, BAC17, BAC26 } from "./geologie-subduction-outils.js";
 
 export function scenesGraphes(ctx, O, { FIN = [] }) {
-  const { E, scene } = ctx, { fx, setFx, titre, show, coupe, bloc, trait } = O;
+  const { E, scene } = ctx, { repere, fx, setFx, titre, show, coupe, bloc, trait } = O;
 
   /** un repère, la température en haut ; rend les deux échelles */
   function repereP(g, { x0 = 120, x1 = 900, y0 = 180, y1 = 670, tx, tv, gy, uy, dy = 0, droite, ud, ux = "température (°C)" }) {
@@ -15,7 +15,7 @@ export function scenesGraphes(ctx, O, { FIN = [] }) {
     E("line", { x1: x0, y1: y0, x2: x1, y2: y0, class: "k-ink", "stroke-width": 4 }, g); E("line", { x1: x0, y1: y0, x2: x0, y2: y1, class: "k-ink", "stroke-width": 4 }, g);
     tv.forEach((v) => { E("line", { x1: X(v), y1: y0, x2: X(v), y2: y1, class: "k-line", "stroke-width": 2 }, g); fx(g, X(v), y0 - 14, String(v), "ge-p s-ink", "middle"); });
     gy[2].forEach((v) => { E("line", { x1: x0, y1: Y(v), x2: x1, y2: Y(v), class: "k-line", "stroke-width": 2 }, g); fx(g, x0 - 12, Y(v) + 11, fr(v, dy), "ge-p s-ink", "end"); });
-    fx(g, x1, y0 - 52, ux, "ge-p s-ink", "end"); fx(g, 8, y0 - 52, uy, "ge-p s-ink");
+    fx(g, x1, y0 - 60, ux, "ge-p s-ink", "end"); fx(g, 8, y0 - 60, uy, "ge-p s-ink");
     if (droite) { E("line", { x1, y1: y0, x2: x1, y2: y1, class: "k-ink", "stroke-width": 4 }, g); droite.forEach(([v, y]) => { E("line", { x1, y1: Y(y), x2: x1 + 10, y2: Y(y), class: "k-ink", "stroke-width": 4 }, g); fx(g, x1 + 16, Y(y) + 11, String(v), "ge-p s-ink"); }); if (ud) fx(g, 992, y1 + 34, ud, "ge-p s-ink", "end"); }
     return { X, Y };
   }
@@ -33,7 +33,7 @@ export function scenesGraphes(ctx, O, { FIN = [] }) {
         const c = G("pt"), R = (this.R = repereP(c, { tx: [0, 800], tv: [0, 200, 400, 600, 800], gy: [0, 2.2, [0, 0.5, 1, 1.5, 2]], dy: 1, uy: "pression (GPa)", droite: [20, 40, 60].map((k) => [k, pression(k)]), ud: "profondeur (km)" }));
         this.dom = E("g", {}, c); this.noms = E("g", {}, c); this.fac = E("g", {}, c);
         DOMAINES.forEach((d) => { E("path", { d: poly(d.pts, R), class: "ge-dom k-ink", "stroke-width": 4, "stroke-linejoin": "round" }, this.dom); const [x, y] = [R.X(d.lab[0]), R.Y(d.lab[1])], M = d.k === "vert" ? ["plagioclase", "+ chlorite + actinote"] : [d.mine[0], `+ ${d.mine[1]}`]; M.forEach((t, i) => fx(this.noms, x, y + (i ? 32 : -4), t, "ge-p s-ink", "middle"));
-          const [fxx, fyy] = { vert: [R.X(560), R.Y(0.2)], bleu: [R.X(100), R.Y(1.25)], eclo: [R.X(575), R.Y(1.7)] }[d.k]; fx(this.fac, d.k === "bleu" ? R.X(20) : fxx, fyy, d.facies, "ge-n s-ink", "start"); });
+          if (d.k === "vert") fx(this.fac, R.X(270), R.Y(0.2), d.facies, "ge-n s-ink", "middle"); else { const [a, b, x2, y2] = d.k === "bleu" ? [125, 1.72, 180, 0.82] : [655, 0.85, 505, 1.2]; repere(this.fac, R.X(a), R.Y(b), R.X(x2), R.Y(y2), d.facies); } });
         // les mêmes noms, à droite du dessin, quand trois roches occupent les domaines
         this.nd = E("g", {}, c); [[["plagioclase,", "chlorite,", "actinote"], 0.25, 300, 0.12], [["plagioclase,", "glaucophane"], 0.82, 400, 0.72], [["grenat,", "jadéite"], 1.72, 500, 1.45]].forEach(([M, P, tx, ty]) => { const x = R.X(568), y = R.Y(P); trait(this.nd, `M${f1(x - 8)} ${f1(y)} L${f1(R.X(tx))} ${f1(R.Y(ty))}`, "k-ink", 3); E("circle", { cx: R.X(tx), cy: R.Y(ty), r: 6, class: "s-ink" }, this.nd); M.forEach((t, i) => fx(this.nd, x, y + 11 + (i - (M.length - 1) / 2) * 36, t, "ge-p s-ink", "start")); });
         this.bas = trait(c, `M${R.X(0)} ${R.Y(0.49)} H${R.X(338)}`, "k-a", 7);
@@ -57,13 +57,13 @@ export function scenesGraphes(ctx, O, { FIN = [] }) {
           trait(c, douce(Q.eau, R), "k-ink", 5); trait(c, douce(Q.sec, R), "k-ink", 5); const n = j ? ["3", "4"] : ["1", "2"]; [[Q.eau, n[0], -6], [Q.sec, n[1], 6]].forEach(([L, t]) => { const [km, T] = L[L.length - 1]; E("circle", { cx: R.X(T), cy: R.Y(km) + 10, r: 22, class: "s-bg k-ink", "stroke-width": 4 }, c); fx(c, R.X(T), R.Y(km) + 21, t, "ge-n s-ink", "middle"); });
           Q.D.forEach(([t, P, [a, b]]) => { const h = E("path", { d: poly(P, R), class: "ge-dom2 k-ink", "stroke-width": 4, "stroke-dasharray": "9 6" }, c); this.D17[t] = E("path", { d: poly(P, R), class: "nofill k-a", "stroke-width": 7 }, c); fx(c, R.X(a), R.Y(b) + 11, t, "ge-n s-ink", "middle"); });
           fx(c, R.X(j ? 420 : 350), R.Y(j ? 40 : 60), "S", "ge-n s-ink", "middle"); fx(c, R.X(j ? 1230 : 1600), R.Y(j ? 20 : 30), "S+L", "ge-n s-ink", "middle"); });
-        fx(c, 6, 700, "en haut : °C ; à gauche : km", "ge-p s-ink"); fx(c, 994, 700, "S : solide ; L : liquide", "ge-p s-ink", "end");
+        fx(c, 6, 664, "en haut : °C ; à gauche : km", "ge-p s-ink"); fx(c, 994, 664, "S : solide ; L : liquide", "ge-p s-ink", "end"); fx(c, 500, 702, "un cercle : une courbe ; des tirets : un domaine", "ge-p s-ink", "middle");
       }
       { // 2026 normale, document 3
         const c = G("bac26"), R = repereP(c, { x0: 130, x1: 900, tx: [0, 1050], tv: [0, 200, 400, 600, 800, 1000], gy: [0, 2100, [0, 500, 1000, 1500, 2000]], uy: "pression (MPa)" });
-        BAC26.bornes.forEach((P) => trait(c, poly(P, R, false), "k-dim", 4, "9 8")); BAC26.noms.forEach(([t, a, b]) => fx(c, R.X(a), R.Y(b) + 11, t, "ge-p s-dim", "middle"));
+        BAC26.bornes.forEach((P) => trait(c, poly(P.map(([a, b]) => [a, Math.min(b, 2090)]), R, false), "k-dim", 4, "9 8")); BAC26.noms.forEach(([t, a, b]) => fx(c, R.X(a), R.Y(b) + 11, t, "ge-p s-dim", "middle"));
         trait(c, douce(BAC26.voie.map(([a, b]) => [b, a]), R), "ge-halo", 14); trait(c, douce(BAC26.voie.map(([a, b]) => [b, a]), R), "k-ink", 7); 
-        BAC26.R.forEach(([t, a, b], i) => { E("circle", { cx: R.X(a), cy: R.Y(b), r: 14, class: "s-ink" }, c); const [dx, dy, an] = [[0, 50, "middle"], [22, 46, "start"], [-24, 12, "end"], [26, 12, "start"]][i]; fx(c, R.X(a) + dx, R.Y(b) + dy, t, "ge-g s-ink", an); });
+        BAC26.R.forEach(([t, a, b], i) => { E("circle", { cx: R.X(a), cy: R.Y(b), r: 14, class: "s-ink" }, c); const [dx, dy, an] = [[44, 50, "end"], [22, 46, "start"], [-24, 12, "end"], [26, 12, "start"]][i]; fx(c, R.X(a) + dx, R.Y(b) + dy, t, "ge-g s-ink", an); });
       }
     },
     render() {
@@ -71,7 +71,7 @@ export function scenesGraphes(ctx, O, { FIN = [] }) {
       show(this.dom, p.dom); show(this.noms, p.dom * (1 - p.ro) * (1 - clamp(p.rr, 0, 1))); this.rr.forEach((x, i) => show(x, clamp(p.rr - i, 0, 1))); show(this.nd, clamp(p.rr, 0, 1)); show(this.fac, p.nom); show(this.bas, p.bas);
       const x = R.X(p.T), y = R.Y(p.P); show(this.pt, p.pt); this.pt.setAttribute("cx", f1(x)); this.pt.setAttribute("cy", f1(y)); show(this.gd, p.g); this.gh.setAttribute("d", `M${R.X(0)} ${f1(y)} H${f1(x)}`); this.gv.setAttribute("d", `M${f1(x)} ${R.Y(0)} V${f1(y)}`);
       show(this.ro, p.ro); { const L = []; for (let i = 0; i <= 40; i++) { const q = trajet((p.s * i) / 40); L.push(`${f1(R.X(q.T))} ${f1(R.Y(q.P))}`); } this.tr.setAttribute("d", `M${L.join(" L")}`); this.tr2.setAttribute("d", `M${L.join(" L")}`); const q = trajet(p.s), xl = R.X(loin(q.km)), yy = R.Y(q.P); this.pq.setAttribute("cx", f1(R.X(q.T))); this.pq.setAttribute("cy", f1(yy)); this.lo.setAttribute("cx", f1(xl)); this.lo.setAttribute("cy", f1(yy)); this.pl.setAttribute("x", f1(Math.min(xl - 10, 760))); this.pl.setAttribute("y", f1(yy + 56)); }
-      show(this.sec, p.sec); show(this.ls, p.sec); show(this.eau, p.h > 0.01 ? 1 : 0); show(this.le, clamp(p.h * 2 - 1, 0, 1)); { const L = SOLIDUS.eau.map(([k, t]) => [k, lerp(interp(SOLIDUS.sec, k), t, p.h)]); this.eau.setAttribute("d", douce(L, S)); this.le.setAttribute("x", f1(S.X(1330))); this.le.setAttribute("y", f1(S.Y(200))); this.le.setAttribute("text-anchor", "end"); }
+      show(this.sec, p.sec); show(this.ls, p.sec); show(this.eau, p.h > 0.01 ? 1 : 0); show(this.le, clamp(p.h * 2 - 1, 0, 1)); { const L = SOLIDUS.eau.map(([k, t]) => [k, lerp(interp(SOLIDUS.sec, k), t, p.h)]); this.eau.setAttribute("d", douce(L, S)); this.le.setAttribute("x", f1(S.X(945))); this.le.setAttribute("y", f1(S.Y(30))); this.le.setAttribute("text-anchor", "end"); }
       show(this.geo, p.geo); show(this.lg, p.geo); show(this.z, p.z); show(this.p2, p.pt); show(this.sol, p.leg); show(this.liq, p.leg);
       for (const k in this.D17) show(this.D17[k], String(Math.round(p.n)) === k ? 1 : 0);
     },
