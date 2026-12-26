@@ -36,8 +36,8 @@ export function RessortInclinePilote({ premiere }: { premiere?: PremiereEtape })
             fréquente a sa question.
           </li>
           <li>
-            <b>Les sujets du bac.</b> SM 2024, 2017, 2025 et 2018. La notion est aussi au programme PC. Le saut à
-            l’élastique va plus loin&#8239;: en PC, tu peux le passer.
+            <b>Les sujets du bac.</b> SM 2024, 2017, 2025 et 2018. La notion est aussi au programme PC. Dans les
+            sujets que nous avons lus, le saut à l’élastique n’est tombé qu’en SM&#8239;: en PC, tu peux le passer.
           </li>
         </>
       }

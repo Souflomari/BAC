@@ -5,7 +5,7 @@ export const AUTREMENT = {
   "sav-pente": "Imagine deux cas extrêmes. Pente plate : le solide ne glisse pas. Pente verticale : tout le poids tire. Pour chaque angle, 0° puis 90°, calcule sinus et cosinus. Lequel raconte cette histoire ?",
   "equilibre": "Prends des nombres faciles. Le poids vaut 6 N, et le ressort tire de 2 N à chaque centimètre. De combien de centimètres faut-il l’allonger pour tenir le solide ? Quelle opération as-tu faite ?",
   "allongement": "Prends une règle dans ta tête. Au repos, le ressort a gagné 10 cm. Tu descends encore de 3 cm. Combien a-t-il gagné en tout ? Refais ce petit calcul avec les lettres.",
-  "ed": "Fais la liste des mains invisibles qui touchent le solide. Combien sont-elles ? Vers où tire chacune ? Une main dans le sens de l’axe compte en plus, l’autre en moins. Le ressort, lui, compte tout son allongement.",
+  "ed": "Imagine des mains invisibles qui tirent sur le solide. Combien sont-elles ? Vers où tire chacune ? Une main dans le sens de l’axe compte en plus, l’autre en moins. Le ressort, lui, compte tout son allongement.",
   "pourquoi": "Pense à une balance avec 2 kg sur chaque plateau. Tu ajoutes un petit poids d’un côté. Les 2 kg sont toujours là, des deux côtés : ont-ils une influence sur le sens où elle penche ? Cherche ces deux « 2 kg » dans notre calcul.",
   "pente": "Pousse un chariot sur une rampe presque plate, puis sur une rampe très raide. Où faut-il pousser le plus ? Pour *α* tout petit, laquelle des trois réponses devient presque nulle ?",
   "ressort-en-bas": "Assieds-toi sur un matelas à ressorts. Ils sont sous toi, et ils te portent. Dans quel état sont-ils ? Compare avec une balançoire accrochée au-dessus de toi.",

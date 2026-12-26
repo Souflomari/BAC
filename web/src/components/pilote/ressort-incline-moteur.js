@@ -35,7 +35,7 @@ return monterLecon(root, (ctx) => {
 
   const FIN = [
     ["Au repos : *K*·Δ*ℓ*_{0} = *m*·*g*", "sur une pente : *m*·*g*·sin *α*"],
-    ["Allongement = Δ*ℓ*_{0} + *z*", "ce n’est plus l’écart ; le signe dépend de l’axe"],
+    ["Allongement = Δ*ℓ*_{0} + *z*", "ce n’est plus l’écart ; le signe dépend de l’axe et de la place du ressort"],
     ["Somme des forces = −*K*·*z*", "ce n’est pas la force du ressort seule"],
     ["*T*_{0} = 2π·√(*m*/*K*)", "à plat, sur une pente, à la verticale"],
     ["Ressort en bas de la pente : comprimé", "son allongement est négatif"],
@@ -77,7 +77,7 @@ return monterLecon(root, (ctx) => {
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", pe: 0, pp: 0, so: 0, ref: 0, rep: 0, rv: 0, rw: 0, ...o });
   const FIG4 = { al: AL, bas: 1, dl: S24.dl, ang: 1, mg: S24.m * G, k: S24.K, axe: 1 }, CADRE = [131, 3, 788, 632];
   const PENTE = { al: AL, dl: DLP, ang: 1 }, BAS = { al: AL, bas: 1, dl: -DLP, ang: 1 };
-  const sms = "Tombé en SM", loin = "SM · plus loin que PC";
+  const sms = "Tombé en SM", loin = "Tombé en SM · pas vu en PC";
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
   const calcul = (o) => ({ ctl: "calc", need: () => !!(S.calc[o.cle] && S.calc[o.cle].ok), needLabel: "Calcule d’abord", ...o });
 
@@ -96,7 +96,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 0. L'énigme ===== */
     { cle: "trois-pari", beat: 0, scene: "mobile", set: R({ dispo: "trois", tit: "Trois montages", sub: "même solide, même ressort, aucun frottement" }),
-      text: ["Le même solide et le même ressort, montés de trois façons : à plat, sur une pente, à la verticale.", `On écarte chaque solide de ${fr(ZM, 0)} cm, puis on lâche. À la verticale, le poids tire sur le ressort.`],
+      text: ["Le même solide et le même ressort, montés de trois façons : à plat, sur une pente, à la verticale.", `On écarte chaque solide de ${fr(ZM, 0)} cm, puis on lâche. À la verticale, le poids tire le solide vers le bas.`],
       pari: {
         label: "Comparée au montage à plat, l’oscillation verticale est…", tranche: "pourquoi",
         ...BET([
@@ -109,7 +109,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 1. Ce qu'il faut savoir ===== */
     { cle: "sav-pente", beat: 1, scene: "mobile", set: R({ ...PENTE, P: 1, tit: "Un solide sur une pente", sub: `*m* = ${gr(M)} · *α* = ${AL}° · *g* = ${G} N·kg^{−1}` }), sujet: "la part du poids le long d’une pente",
-      text: ["Avant de répondre, un rappel. Sur une pente, une partie seulement du poids tire le solide vers le bas de la pente.", `Le poids de ce solide vaut ${fr(P, 1)} N. La pente fait ${AL}° avec l’horizontale.`],
+      text: ["Avant de répondre, un rappel. Le poids est vertical. On cherche ce qui, dans ce poids, tire le solide le long de la pente.", `Le poids de ce solide vaut ${fr(P, 1)} N. La pente fait ${AL}° avec l’horizontale.`],
       verifie: {
         label: "Le long de la pente, le poids tire avec…",
         reveal: [{ p: { Px: 1 }, d: 800 }],
@@ -162,7 +162,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>À plat, l’écart et l’allongement étaient le même nombre. Ici, non.</p><p>La formule reste vraie au-dessus de O : *z* est alors négatif.</p>" },
       } },
     { cle: "ed", beat: 2, scene: "mobile", set: R({ z: ZM, axe: 1, ec: 1, P: 1, T: 1, tit: "La deuxième loi de Newton", sub: "projetée sur l’axe, vers le bas" }), sujet: "projeter la deuxième loi de Newton",
-      text: ["On écrit la deuxième loi de Newton : *P⃗* + *F⃗* = *m*·*a⃗*. Puis on la projette sur l’axe, orienté vers le bas. *z̈* est l’accélération."],
+      text: ["On écrit la deuxième loi de Newton : *P⃗* + *F⃗* = *m*·*a⃗*. Puis on la projette sur l’axe, orienté vers le bas. *z̈* est la coordonnée de l’accélération."],
       pari: {
         label: "*m*·*z̈* = ?",
         ...VF([
@@ -179,7 +179,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { osc: 1, chrono: 1 }, d: 1 }, { p: { av: 1 }, d: 5200, w: 200 }],
         ...VF([
           ["compensé, à tout instant, par un terme constant", true, "Oui : *m*·*g* et *K*·Δ*ℓ*_{0} ne changent jamais, et ils s’annulent partout."],
-          ["compensé par *F⃗*, au repos seulement", false, "*F⃗* change pendant le mouvement, mais son morceau *K*·Δ*ℓ*_{0} ne change pas.", "Dans le calcul, *m*·*g* − *K*·Δ*ℓ*_{0} dépend-il de *z* ?"],
+          ["compensé par *F⃗*, au repos seulement", false, "*F⃗* compense le poids en O, c’est vrai. Mais *g* disparaît pour tout *z* : dans *F⃗*, le morceau *K*·Δ*ℓ*_{0} ne change pas.", "Dans le calcul, *m*·*g* − *K*·Δ*ℓ*_{0} dépend-il de *z* ?"],
           ["très petit à côté de *K*·*z*, donc négligé", false, `Ici, le poids vaut ${fr(P, 1)} N et *K*·*z* ne dépasse pas ${fr((K * ZM) / 100, 1)} N. On n’a rien négligé.`, "Compare les valeurs : le poids, puis *K*·*z* quand *z* = 3 cm."],
         ]),
         apres: { tex: [[tx`T_0=2\pi\sqrt{\dfrac{m}{K}}`, "T₀ = 2π·√(m/K)"]], html: `<p>L’énigme est résolue : les trois solides battent ensemble, en ${fr(T0, 2)} s. La solution est aussi celle du montage à plat : *z*(*t*) = *Z*_{m}·cos(2π*t*/*T*_{0} + *φ*).</p>` },
@@ -194,7 +194,7 @@ return monterLecon(root, (ctx) => {
         label: "Δ*ℓ*_{0} = ?",
         reveal: [{ p: { P: 1, T: 1, R: 1, vide: 0, eq: 0 }, d: 900 }],
         ...VF([
-          ["*m*·*g*·sin *α*/*K*", true, "Oui : le long de la pente, seule cette part du poids tire sur le ressort."],
+          ["*m*·*g*·sin *α*/*K*", true, "Oui : le long de la pente, le ressort compense seulement cette part du poids."],
           ["*m*·*g*·cos *α*/*K*", false, "Cette part du poids appuie sur la pente. C’est *R⃗* qui la compense.", "Sur une pente très faible, le ressort s’allonge-t-il beaucoup ?"],
           ["*m*·*g*/*K*", false, "C’est le cas vertical. Sur la pente, *R⃗* porte une partie du poids.", "Le long de la pente, le poids tire-t-il en entier ?"],
         ]),
@@ -239,7 +239,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 4. Deux énergies potentielles ===== */
     { cle: "cuvette-haute", beat: 4, scene: "courbe", set: C("cuvettes", { pe: 1, pp: 1, rep: 1, tit: "Le montage vertical", sub: "deux énergies potentielles, selon *z*" }),
-      text: ["À la verticale, deux énergies potentielles changent : *E*_{pe}, celle du ressort, et *E*_{pp}, celle du poids.", "À plat, la cuvette était la plus basse là où la somme des forces est nulle."],
+      text: ["À la verticale, deux énergies potentielles changent : *E*_{pe}, celle du ressort, et *E*_{pp}, celle du poids.", "Quand le solide descend, l’une augmente et l’autre diminue."],
       pari: {
         label: "La somme *E*_{pe} + *E*_{pp} est la plus basse…",
         reveal: [{ p: { so: 1 }, d: 1100 }],
@@ -280,7 +280,7 @@ return monterLecon(root, (ctx) => {
       pari: {
         label: "*E*_{p} = *E*_{pe} + *E*_{pp} = ?",
         ...VF([
-          ["½·*K*·(*z*² + Δ*ℓ*_{0}²)", true, "Oui : *K*·Δ*ℓ*_{0}·*z* et *m*·*g*·*z* se compensent."],
+          ["½·*K*·(*z*² + Δ*ℓ*_{0}²)", true, "Oui : *K*·Δ*ℓ*_{0}·*z* et *m*·*g*·*z* se compensent. Ce n’est plus *E*_{pe} seule, c’est la somme."],
           ["½·*K*·(*z*² + Δ*ℓ*_{0}²) + 2*m*·*g*·*z*", false, "Tu as ajouté *m*·*g*·*z*. Ici, *E*_{pp} porte un signe moins.", "Quel est le signe de *E*_{pp} dans la deuxième ligne ?"],
           ["½·*K*·(*z* + Δ*ℓ*_{0})²", false, "C’est *E*_{pe} seule. Il manque l’énergie du poids.", "As-tu ajouté la deuxième ligne ?"],
         ]),
@@ -337,7 +337,7 @@ return monterLecon(root, (ctx) => {
     calcul({ cle: "sm24-c", beat: 5, scene: "courbe", tag: sms, set: C("sm24", { tit: "SM 2024 N, la figure 5", sub: "la vitesse *v*_{x} de G" }), sujet: "tirer l’amplitude d’une courbe de vitesse",
       text: ["« La solution de l'équation différentielle s'écrit sous la forme : <span class=\"nw\">x(t) = X_{m}.cos(2π/T₀ t + φ)</span> ».", `Question 2-2 (${pts(S24.bareme.q22)} pt) : « Trouver la valeur de X_{m} , de φ et celle de K . »`, "Lis sur la figure la vitesse la plus grande et la période. Calcule X_{m}."] }),
     { cle: "sm24-d", beat: 5, scene: "courbe", tag: sms, set: C("sm24", { tit: "SM 2024 N, la figure 5", sub: "que se passe-t-il à *t* = 0 ?" }), sujet: "trouver φ sur une courbe de vitesse",
-      text: ["On dérive x(t) : *v*_{x}(*t*) = −V_{m}·sin(2π*t*/T₀ + φ), avec V_{m} la vitesse la plus grande.", "À *t* = 0, la figure donne V_{m}/2, et la courbe descend."],
+      text: ["On dérive x(t) : *v*_{x}(*t*) = −V_{max}·sin(2π*t*/T₀ + φ), avec V_{max} la vitesse la plus grande.", "À *t* = 0, la figure donne V_{max}/2, et la courbe descend."],
       pari: {
         label: "φ = ?",
         reveal: [{ p: { rw: 1 }, d: 700 }],
@@ -351,7 +351,7 @@ return monterLecon(root, (ctx) => {
     calcul({ cle: "sm24-e", beat: 5, scene: "mobile", cadreToile: CADRE, tag: sms, set: R({ ...FIG4, tit: "SM 2024 N, l’énergie", sub: `K = ${fr(S24.K, 0)} N.m^{−1} · X_{m} = ${fr(S24.X, 1)} cm` }), sujet: "calculer une énergie mécanique avec deux énergies potentielles",
       text: [`E_{pe} est nulle quand le ressort est « non déformé », E_{pp} est nulle en O. La question 2-4-1 (${pts(S24.bareme.q241)} pt) fait montrer l’expression de E_{m}. Commence par ces deux lignes, puis développe.`, `Question 2-4-2 (${pts(S24.bareme.q242)} pt) : « Calculer la valeur de E_{m} . » Calcule d’abord Δl₀.`],
       tex: [[tx`E_{pe}=\tfrac12 K(\Delta l_0-x)^2\ ;\ E_{pp}=-m g x\sin\alpha`, "E_pe = ½·K·(Δl₀ − x)² ; E_pp = −m·g·x·sin α"], [tx`E_m=\tfrac12 m\left(\tfrac{dx}{dt}\right)^2+\tfrac12 K(x^2+\Delta l_0^{\,2})`, "E_m = ½·m·(dx/dt)² + ½·K·(x² + Δl₀²)"]] }),
-    calcul({ cle: "sm17", beat: 5, scene: "courbe", tag: sms, set: C("sm17", { tit: "SM 2017 R, la figure 4", sub: "un ressort vertical, le solide posé dessus" }), sujet: "tirer K d’une cuvette soulevée",
+    calcul({ cle: "sm17", beat: 5, scene: "courbe", tag: sms, set: C("sm17", { tit: "SM 2017 R, la figure 4", sub: "un ressort vertical, le solide fixé au-dessus" }), sujet: "tirer K d’une cuvette soulevée",
       text: ["Le ressort est vertical, sous le solide. L’axe *z* descend, O est l’équilibre. E_{pe} est nulle quand le ressort n’est pas déformé, E_{pp} est nulle en O.", `Question 2-3-1 (${pts(S17.bareme)} pt) : « Trouver la valeur de Δℓ₀ et celle de K . »`, "Commence par K. L’axe vertical ne part pas de zéro."] }),
     { cle: "sm25-a", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 20, cote: 2, tit: "SM 2025 N, le saut", sub: "la corde agit comme un ressort" }), sujet: "l’allongement quand l’origine est ailleurs",
       html: () => passer("bac-redige"),
@@ -465,24 +465,24 @@ return monterLecon(root, (ctx) => {
       pieges: [[P2 * (MES.m / MES_K), "Tu as oublié la racine carrée : *T*_{0} = 2π·√(*m*/*K*)."], [T0, `C’est la période de l’ancien ressort, avec *K* = ${fr(K, 0)} ${uk}. Celui-ci s’allonge moins : calcule sa raideur.`], [P2 * Math.sqrt(MES_K / MES.m), "Tu as retourné la fraction sous la racine : c’est *m*/*K*."], [Math.sqrt(MES.m / MES_K), "Il manque 2π."], [MES_K, "C’est la raideur *K*. Il reste à calculer la période."]],
       sinon: "Trouve d’abord *K* avec l’équilibre, Δ*ℓ*_{0} en mètres. Puis utilise *T*_{0} = 2π·√(*m*/*K*)." },
     "sm24-c": { nom: "X_{m}", unite: "cm", ex: "3,5", val: S24.X, p: { rv: 1 },
-      bon: `La vitesse la plus grande est V_{m} = 2 × 0,158 = ${fr(S24.V, 3)} m.s⁻¹, et T₀ = ${fr(S24.T, 1)} s. V_{m} = 2π·X_{m}/T₀, donc X_{m} = ${fr(S24.V, 3)} × ${fr(S24.T, 1)}/(2π) = 0,020 m = <b>${fr(S24.X, 1)} cm</b>. Et K = 4π²·m/T₀² = 40 × 0,1/0,16 = ${fr(S24.K, 0)} ${uk}.`,
-      pieges: [[S24.X / 2, "Tu as pris la vitesse à *t* = 0. La courbe monte deux fois plus haut."], [100 * S24.V * S24.T, "Il manque la division par 2π."], [100 * S24.V, "C’est la vitesse la plus grande. Il reste à passer à l’amplitude avec la période."], [(100 * S24.V * P2) / S24.T, "Tu as multiplié par 2π/T₀. Il faut diviser : V_{m} = (2π/T₀)·X_{m}."], [S24.X * 2, "Relis la période : c’est la durée entre deux passages par zéro dans le même sens."]],
-      sinon: "Lis V_{m} et T₀ sur la figure. Puis V_{m} = (2π/T₀)·X_{m} : isole X_{m}." },
+      bon: `La vitesse la plus grande est V_{max} = 2 × 0,158 = ${fr(S24.V, 3)} m.s⁻¹, et T₀ = ${fr(S24.T, 1)} s. V_{max} = 2π·X_{m}/T₀, donc X_{m} = ${fr(S24.V, 3)} × ${fr(S24.T, 1)}/(2π) = 0,020 m = <b>${fr(S24.X, 1)} cm</b>. Et K = 4π²·m/T₀² = 40 × 0,1/0,16 = ${fr(S24.K, 0)} ${uk}.`,
+      pieges: [[S24.X / 2, "Vérifie tes deux lectures. La vitesse à *t* = 0 n’est pas la plus grande, et 0,2 s n’est qu’une demi-période."], [100 * S24.V * S24.T, "Il manque la division par 2π."], [100 * S24.V, "C’est la vitesse la plus grande. Il reste à passer à l’amplitude avec la période."], [(100 * S24.V * P2) / S24.T, "Tu as multiplié par 2π/T₀. Il faut diviser : V_{max} = (2π/T₀)·X_{m}."], [S24.X * 2, "Relis la période : c’est la durée entre deux passages par zéro dans le même sens."]],
+      sinon: "Lis V_{max} et T₀ sur la figure. Puis V_{max} = (2π/T₀)·X_{m} : isole X_{m}." },
     "sm24-e": { nom: "E_{m}", unite: "mJ", ex: "35", val: 10, p: {},
       bon: `Δl₀ = −0,1 × 10 × 0,5/25 = −0,020 m. Au bout de la course, la vitesse est nulle et x = X_{m} : E_{m} = ½ × 25 × (0,02² + 0,02²) = 0,010 J = <b>10 mJ</b>.`,
-      pieges: [[5, "Tu as oublié un des deux termes : il faut X_{m}² <b>et</b> Δl₀²."], [20, "Le facteur ½ est oublié."], [0, "Δl₀ est négatif, mais il est au carré : les deux termes s’ajoutent."], [50, "Tu as utilisé sin α = 1 dans Δl₀ : le poids entier. Il faut m·g·sin α."]],
+      pieges: [[5, "Tu as oublié un des deux termes : il faut X_{m}² <b>et</b> Δl₀²."], [20, "Vérifie deux choses : le facteur ½, et sin α (pas cos α) dans Δl₀."], [0, "Δl₀ est négatif, mais il est au carré : les deux termes s’ajoutent."], [25, "Tu as utilisé sin α = 1 dans Δl₀ : le poids entier. Il faut m·g·sin α."]],
       sinon: "Calcule Δl₀ en mètres. Puis prends le bout de la course : la vitesse y est nulle, et x = X_{m}." },
     "sm17": { nom: "K", unite: "N.m⁻¹", ex: "35", val: S17.K, p: { rv: 1 },
       bon: `En z = 2 cm, E_{p} dépasse le fond de la cuvette de ${S17.bord} − ${S17.bas} = 10 mJ. Donc ½·K·z² = 0,010 J, et K = 2 × 0,010/0,02² = <b>${fr(S17.K, 0)} N.m⁻¹</b>. Le fond vaut ½·K·Δℓ₀² = 40 mJ, donc |Δℓ₀| = ${fr(-S17.dl, 1)} cm. Le ressort est comprimé : Δℓ₀ = ${fr(S17.dl, 1)} cm.`,
       pieges: [[S17.fBas, "Tu as pris les 50 mJ en entier. Retire le fond de la cuvette : 40 mJ viennent de Δℓ₀."], [S17.fDemi, "Le facteur ½ est oublié : ½·K·z² = 10 mJ."], [200, "Tu as pris le fond de la cuvette. Ce qui dépend de z, c’est ce qui dépasse du fond."], [75, "L’axe vertical commence à 35 mJ, mais le fond de la cuvette est à 40 mJ."], [S17.K / 4, "Compte z depuis O, pas d’un bord à l’autre."], [1, "z doit être au carré, et en mètres."]],
       sinon: "E_{p} = ½·K·z² + constante. Lis de combien la courbe monte entre z = 0 et z = 2 cm, puis isole K." },
-    "sm25-c": { nom: "d", unite: "m", ex: "28", val: S25.d, p: { d: S25.d },
-      bon: `m.g/K = ${fr(S25.p, 2)} m et m.v₀²/K = ${fr((S25.m * S25.v0 ** 2) / S25.K, 0)} m², donc d = <b>${fr(S25.d, 1)} m</b>. La tête descend jusqu’à ℓ₀ + d + L = ${fr(S25.l0, 0)} + ${fr(S25.d, 1)} + ${fr(S25.L, 1)} = ${fr(S25.tot, 1)} m. C’est plus que h = ${fr(S25.h, 0)} m : la personne atteint le sol.`,
-      pieges: [[2 * S25.p, "Tu as oublié le terme avec v₀."], [S25.fSans, "Tu as oublié la pesanteur : les termes avec m.g/K."], [S25.d - S25.p, "Il manque le premier terme, m.g/K, devant la racine."], [S25.p + Math.sqrt(S25.p + (S25.m * S25.v0 ** 2) / S25.K), "Sous la racine, m.g/K doit être au carré."], [S25.p * S25.p + (S25.m * S25.v0 ** 2) / S25.K + S25.p, "Tu as oublié la racine carrée."]],
+    "sm25-c": { nom: "d", unite: "m", ex: "28", rel: 0.015, val: S25.d, p: { d: S25.dMax },
+      bon: `m.g/K = ${fr(S25.p, 2)} m et m.v₀²/K = ${fr((S25.m * S25.v0 ** 2) / S25.K, 0)} m², donc d = <b>${fr(S25.d, 1)} m</b>. La tête descendrait jusqu’à ℓ₀ + d + L = ${fr(S25.l0, 0)} + ${fr(S25.d, 1)} + ${fr(S25.L, 2)} = ${fr(S25.tot, 1)} m. C’est plus que h = ${fr(S25.h, 0)} m : la personne atteint le sol.`,
+      pieges: [[2 * S25.p, "Il manque un terme : soit celui avec v₀, sous la racine, soit m.g/K, devant la racine."], [S25.fSans, "Tu as oublié la pesanteur : les termes avec m.g/K."], [S25.p + Math.sqrt(S25.p + (S25.m * S25.v0 ** 2) / S25.K), "Sous la racine, m.g/K doit être au carré."], [S25.p * S25.p + (S25.m * S25.v0 ** 2) / S25.K + S25.p, "Tu as oublié la racine carrée."]],
       sinon: "Calcule m.g/K, puis m.v₀²/K. Ensuite, la racine de (m.g/K)² + m.v₀²/K." },
-    "sm25-d": { nom: "K", unite: "N.m⁻¹", ex: "28", val: S25.Kmin, p: { d: S25.dMax },
-      bon: `Le plus grand allongement permis : d = h − ℓ₀ − L = ${fr(S25.h, 0)} − ${fr(S25.l0, 0)} − ${fr(S25.L, 1)} = ${fr(S25.dMax, 1)} m. Alors K = m·(v₀² + 2g·d)/d² = <b>${fr(S25.Kmin, 1)} N.m⁻¹</b>. Une corde plus raide s’allonge moins : c’est bien un minimum.`,
-      pieges: [[S25.fPes, "Tu as oublié la pesanteur : le terme 2m·g·d."], [S25.fV0, "Tu as oublié la vitesse de départ : le terme m·v₀²."], [Kd(S25.h - S25.l0), "Tu as oublié la taille L : c’est la tête qui touche en premier."], [Kd(S25.h - S25.l0 - S25.L / 2), "La tête est à L des pieds, pas à L/2."], [(S25.m * S25.g) / S25.dMax, "Tu as écrit l’équilibre du poids. Au point le plus bas, la personne n’est pas à l’équilibre : elle repart."]],
+    "sm25-d": { nom: "K", unite: "N.m⁻¹", ex: "28", rel: 0.015, val: S25.Kmin, p: { d: S25.dMax },
+      bon: `Le plus grand allongement permis : d = h − ℓ₀ − L = ${fr(S25.h, 0)} − ${fr(S25.l0, 0)} − ${fr(S25.L, 2)} = ${fr(S25.dMax, 1)} m. Alors K = m·(v₀² + 2g·d)/d² = <b>${fr(S25.Kmin, 1)} N.m⁻¹</b>. Une corde plus raide s’allonge moins : c’est bien un minimum.`,
+      pieges: [[S25.fPes, "Tu as oublié la pesanteur : le terme 2m·g·d."], [S25.fV0, "Tu as oublié la vitesse de départ : le terme m·v₀²."], [Kd(S25.h - S25.l0), "Tu as oublié la taille L : c’est la tête qui touche en premier."], [S25.K, "Avec 50 N.m⁻¹, la personne atteint le sol : c’est la question précédente. Vérifie aussi ton d : la tête est à L des pieds, pas à L/2."], [(S25.m * S25.g) / S25.dMax, "Tu as écrit l’équilibre du poids. Au point le plus bas, la personne n’est pas à l’équilibre : elle repart."]],
       sinon: "Trouve d avec h, ℓ₀ et L. Puis isole K dans m·v₀² = K·d² − 2m·g·d." },
   };
   STEPS.forEach((st) => { const c = CALC[st.cle]; if (c && Object.keys(c.p).length) st.etats = [{ p: c.p }]; });
@@ -543,8 +543,8 @@ return monterLecon(root, (ctx) => {
         const tester = () => {
           const v = lireNombre(inp.value.replace(/\s*(cm|mJ|m|s|N[·.\s/]?m?.*)\s*$/i, ""));
           if (!Number.isFinite(v)) { fb.innerHTML = ctx.html(pct(ix(`Écris seulement un nombre, en ${c.unite}. Par exemple ${c.ex}.`))); return; }
-          if (proche(v, c.val, { rel: 0.03 })) { e.ok = true; e.val = inp.value; ctx.memoriser(); dire(`Oui. ${c.bon}`); fini(anime); $("#next").focus(); }
-          else { e.essais++; ctx.memoriser(); const dix = Math.log10(Math.abs(v / c.val)), n10 = Math.round(dix), p = v > 0 && n10 && Math.abs(dix - n10) < 0.013 ? [0, "Tes chiffres sont bons, pas la puissance de dix. Reprends les unités."] : c.pieges.filter(([x]) => proche(v, x, { rel: 0.03 })).sort((a, b) => Math.abs(v - a[0]) - Math.abs(v - b[0]))[0]; dire(`<b>Pas tout à fait.</b> ${p ? p[1] : c.sinon}`); }
+          if (proche(v, c.val, { rel: c.rel || 0.03 })) { e.ok = true; e.val = inp.value; ctx.memoriser(); dire(`Oui. ${c.bon}`); fini(anime); $("#next").focus(); }
+          else { e.essais++; ctx.memoriser(); const dix = Math.log10(Math.abs(v / c.val)), n10 = Math.round(dix), p = v > 0 && n10 && Math.abs(dix - n10) < 0.013 ? [0, "Tes chiffres sont bons, pas la puissance de dix. Reprends les unités."] : c.pieges.filter(([x]) => proche(v, x, { rel: c.rel || 0.03 })).sort((a, b) => Math.abs(v - a[0]) - Math.abs(v - b[0]))[0]; dire(`<b>Pas tout à fait.</b> ${p ? p[1] : c.sinon}`); }
           ctx.voir(fb);
         };
         ok.addEventListener("click", tester);

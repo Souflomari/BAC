@@ -97,7 +97,7 @@
  "ressort-incline": {
   "partie": "01 — L’énigme",
   "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le même solide et le même ressort, montés de trois façons : à plat, sur une pente, à la verticale.</p><p class=\"say\" data-a=\"-1\">On écarte chaque solide de 3&nbsp;cm, puis on lâche. À la verticale, le poids tire sur le ressort.</p></div>"
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le même solide et le même ressort, montés de trois façons : à plat, sur une pente, à la verticale.</p><p class=\"say\" data-a=\"-1\">On écarte chaque solide de 3&nbsp;cm, puis on lâche. À la verticale, le poids tire le solide vers le bas.</p></div>"
  },
  "equations-differentielles": {
   "partie": "01 — L’énigme et le champ",
