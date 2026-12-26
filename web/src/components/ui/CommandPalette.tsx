@@ -120,6 +120,7 @@ const MOTS_LECON: Record<string, string> = {
   climat: "effet de serre CO2 méthane réchauffement pergélisol ozone CFC pluies acides nucléaire radioactivité déchets énergies renouvelables",
   "geologie-chaines": "géologie montagnes tectonique plaques pli anticlinal synclinal faille inverse normale chevauchement nappe de charriage klippe fenêtre ophiolite obduction subduction collision suture Rif Himalaya Alpes",
   "geologie-subduction": "géologie subduction Bénioff isotherme anomalie thermique métamorphisme schiste vert schiste bleu éclogite glaucophane jadéite grenat faciès pression température péridotite solidus géotherme fusion partielle magma andésite granodiorite prisme d’accrétion",
+  "geologie-granites": "géologie granite collision métamorphisme thermodynamique contact thermique schiste micaschiste gneiss migmatite anatexie schistosité foliation andalousite disthène sillimanite auréole cornéenne granite intrusif fusion partielle zones de Barrow",
   "genetique-humaine": "génétique pedigree",
   "genetique-populations": "génétique populations",
   "evolution-populations": "sélection naturelle dérive génétique mutation migration goulot d’étranglement effet fondateur espèce interfécondité facteurs de variation",
