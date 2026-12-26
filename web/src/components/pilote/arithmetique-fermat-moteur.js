@@ -19,9 +19,23 @@ import { scenesAf } from "./arithmetique-fermat-scenes";
 
 /* *x* en italique et ^{…} en exposant, partout dans les textes ; ni les scènes (elles ont leur propre écriture) ni les formules */
 const HORS = new Set(["set", "p", "seq", "etats", "cle", "scene"]);
+// une relation courte ne se coupe pas ; dans une longue chaîne, on va à la ligne avant le deuxième signe = ou ≡, jamais avant le premier
+const SIGNE = /^[≡=<≤>≥]$/, MOT = /[A-Za-zÀ-ÿ]{2,}|^[àày]$/;
+const lier = (m) => {
+  const T = m.split(" "), nu = (t) => t.replace(/[*^{}]/g, "");
+  const fin = (t) => MOT.test(nu(t)) || /[.,;:!?»«]$/.test(t);
+  let i = 0; const sep = T.map(() => " ");
+  while (i < T.length) {
+    if (MOT.test(nu(T[i]))) { i++; continue; }
+    let j = i; while (j + 1 < T.length && !fin(T[j]) && !MOT.test(nu(T[j + 1]))) j++;
+    const run = T.slice(i, j + 1), court = run.map(nu).join(" ").length <= 24; let vus = 0;
+    for (let k = i; k < j; k++) { if (SIGNE.test(T[k + 1])) { vus++; if (court || vus === 1) sep[k] = "\u00A0"; } else if (SIGNE.test(T[k])) sep[k] = "\u00A0"; }
+    i = j + 1;
+  }
+  return T.map((t, k) => t + (k < T.length - 1 ? sep[k] : "")).join("");
+};
 const ital = (o) => {
-  // une formule ne se coupe pas autour d’un signe : elle va à la ligne avant = ou ≡
-  if (typeof o === "string") return o.split(/(<[^>]+>)/).map((m, i) => (i % 2 ? m : m.replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>").replace(/ ([×∧∈+−]) /g, "\u00A0$1\u00A0").replace(/([≡=]) /g, "$1\u00A0").replace(/ \[/g, "\u00A0["))).join("");
+  if (typeof o === "string") return o.split(/(<[^>]+>)/).map((m, i) => (i % 2 ? m : lier(m).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>").replace(/ ([×∧∈+−]) /g, "\u00A0$1\u00A0").replace(/([≡=]) /g, "$1\u00A0").replace(/ \[/g, "\u00A0["))).join("");
   if (Array.isArray(o)) return o.map(ital);
   if (o && typeof o === "object") { for (const k of Object.keys(o)) if (!HORS.has(k) && k !== "tex") o[k] = ital(o[k]); return o; }
   return o;
@@ -52,7 +66,7 @@ const BET = (t) => ({ opts: t.map(([x, fb, v]) => (v ? { t: x, fb, vrai: true } 
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 // l'état de base de chaque scène : rien ne reste de l'étape d'avant
 const L0 = { L: [], n: 0, ti: "", su: "" };
-const H0 = { md: "7", S: [], f: 0, k: 0, pi: 0, P: [], a: 3, m: 0, L: [], n: 0, ti: "", su: "" };
+const H0 = { md: "7", S: [], f: 0, k: 0, pi: 0, P: [], a: 3, m: 0, z: 0, L: [], n: 0, ti: "", su: "" };
 const cite = (...L) => `<blockquote class="af-cite">${L.map((x) => `<p>${x}</p>`).join("")}</blockquote>`;
 const enonce = (...L) => ty(`<p class="af-src">Le sujet :</p>${cite(...L)}`);
 const TAG20 = "Sciences mathématiques, 2020 normale", TAG21 = "Sciences mathématiques, 2021 normale", TAG17 = "Sciences mathématiques, 2017 normale";
@@ -86,7 +100,7 @@ const STEPS = [
 /* ===== 2. les nombres premiers ===== */
 { cle: "test", beat: 2, scene: "lignes", d: 1, set: { ...L0, L: ["Si 211 = *ab* avec 1 < *a* ≤ *b*, alors *a*² ≤ 211.", "!13² = 169 ≤ 211, mais 17² = 289 > 211.", "2, 3, 5, 7, 11, 13 : aucun ne divise 211.", "!211 est premier."], n: 1, ti: "211 est-il premier ?", su: "" }, ctl: "calc",
   text: ["Un [[nombre-premier|nombre premier]] a exactement deux diviseurs positifs : 1 et lui-même.", "Pour tester 211, on essaie les nombres premiers dans l’ordre : 2, 3, 5… Mais pas jusqu’à 211.", { t: "Quel est le dernier nombre premier à essayer ?", fort: true }] },
-{ cle: "cinq-essais", beat: 2, scene: "lignes", d: 1, set: { ...L0, L: ["3 : premier", "5 : premier", "17 : premier", "257 : premier", "65 537 : premier", "4 294 967 297 : ?", "!= 641 × 6 700 417"], n: 6, ti: "Six nombres de la même forme", su: "2^{1} + 1, 2^{2} + 1, 2^{4} + 1, 2^{8} + 1, 2^{16} + 1, 2^{32} + 1" },
+{ cle: "cinq-essais", beat: 2, scene: "lignes", d: 1, set: { ...L0, L: ["3 : premier", "5 : premier", "17 : premier", "257 : premier", "65 537 : premier", "4 294 967 297", "!= 641 × 6 700 417"], n: 6, ti: "Six nombres de la même forme", su: "2^{1} + 1, 2^{2} + 1, 2^{4} + 1, 2^{8} + 1, 2^{16} + 1, 2^{32} + 1" },
   text: ["Vers 1640, Pierre de Fermat étudie cette liste. Les cinq premiers nombres sont premiers.", { t: "À ton avis, et le sixième ?", fort: true }],
   pari: { reveal: [{ p: { n: 7 }, d: 900 }], apres: { html: "En 1732, Euler trouve un diviseur : 641. <b>Cinq cas ne prouvent rien</b> sur le sixième. Il faut une preuve, ou un diviseur." }, ...BET([
     ["Il est premier, comme les autres", "Fermat le croyait aussi, et il disait ne pas savoir le prouver. 641 le divise."],
@@ -94,7 +108,7 @@ const STEPS = [
     ["On ne peut pas le savoir", "On peut : il suffit de trouver un diviseur. Ici, 641."]]) } },
 { cle: "decomposer", beat: 2, scene: "lignes", d: 1, set: { ...L0, L: ["504 = 2 × 252", "252 = 2 × 126", "126 = 2 × 63", "63 = 3 × 3 × 7", "!504 = 2^{3} × 3^{2} × 7"], n: 0, ti: "Décomposer 504", su: "En produit de nombres premiers" }, ctl: "calc",
   text: ["On divise par 2 tant qu’on peut, puis par 3, puis par 5, et ainsi de suite.", { t: "Dans la décomposition de 504, quel est l’exposant de 2 ?", fort: true }] },
-{ cle: "diviseur", beat: 2, scene: "lignes", d: 1, sujet: "lire un diviseur", set: { ...L0, L: ["504 = 2^{3} × 3^{2} × 7", "36 = 2^{2} × 3^{2}", "48 = 2^{4} × 3", "54 = 2 × 3^{3}"], n: 1, ti: "Les briques de 504", su: "Trois 2, deux 3, un 7" },
+{ cle: "diviseur", beat: 2, scene: "lignes", d: 1, sujet: "lire un diviseur", set: { ...L0, L: ["504 = 2^{3} × 3^{2} × 7", "!36 = 2^{2} × 3^{2}", "48 = 2^{4} × 3", "54 = 2 × 3^{3}"], n: 1, ti: "Les briques de 504", su: "Trois 2, deux 3, un 7" },
   text: ["Un diviseur de 504 se construit avec ses briques : trois 2, deux 3, un 7. Rien d’autre.", { t: "Sans poser de division, lequel divise 504 ?", fort: true }],
   pari: { reveal: [{ p: { n: 4 }, d: 1400 }], ...VF([
     ["36", true, "Oui : 36 = 2^{2} × 3^{2}. Il faut deux 2 et deux 3, et 504 les a."],
@@ -144,9 +158,9 @@ const STEPS = [
     ["*k* divise *b*", false, "Avec *a* = 2, *b* = 3, *N* = 36 : *k* = 18 ne divise pas 3.", "Teste *a* = 2, *b* = 3, *N* = 36."]]) } },
 
 /* ===== 4. le théorème de Fermat ===== */
-{ cle: "melange", beat: 4, scene: "horloge", d: 1, set: { ...H0, P: [1, 2, 3, 4, 5, 6], L: ["1 → 3", "2 → 6", "3 → 9 ≡ 2", "4 → 12 ≡ 5", "5 → 15 ≡ 1", "6 → 18 ≡ 4"], ti: "Six pions, modulo 7", su: "Chaque pion part sur le triple de son nombre" },
+{ cle: "melange", beat: 4, scene: "horloge", d: 1, set: { ...H0, P: [1, 2, 3, 4, 5, 6], L: ["1 → 3", "2 → 6", "3 → 9 ≡ 2", "4 → 12 ≡ 5", "5 → 15 ≡ 1", "6 → 18 ≡ 4"], ti: "Six pions, modulo 7", su: "Chaque pion va sur le triple de son nombre" },
   text: ["Une horloge à 7 cases : 8 retombe sur 1, 9 retombe sur 2.", "Chaque pion va sur le triple de son nombre.", { t: "Quelles cases seront occupées à l’arrivée ?", fort: true }],
-  pari: { reveal: [{ p: { m: 1, n: 6 }, d: 2600 }], apres: { html: "Aucun pion sur 0, aucun doublon. Multiplier par 3 a seulement changé l’ordre." }, ...BET([
+  pari: { reveal: [{ p: { m: 1 }, d: 4200 }, { p: { n: 6 }, d: 1500 }], apres: { html: "Aucun pion sur 0, aucun doublon. Multiplier par 3 a seulement changé l’ordre." }, ...BET([
     ["Les six mêmes cases", "Oui : 3, 6, 2, 5, 1, 4. Les mêmes nombres, dans un autre ordre.", 1],
     ["Les cases 3 et 6 seulement", "3 × 3 = 9 tombe sur 2. Modulo 7, le triple d’un nombre ne tombe pas toujours sur 3 ou 6."],
     ["Quatre cases, avec des doublons", "Regarde la liste : 3, 6, 2, 5, 1, 4. Six arrivées différentes."]]) } },
@@ -156,14 +170,14 @@ const STEPS = [
     ["*p* divise *x* − *y*", true, "Oui : *p* est premier et ne divise pas *a*. Et le seul multiple de *p* entre −*p* et *p* est 0."],
     ["*p* divise *x* + *y*", false, "Le produit contient *x* − *y*, pas *x* + *y*.", "Quels sont les deux facteurs du produit ?"],
     ["*p* divise *x* et *y*", false, "*x* et *y* sont entre 1 et *p* − 1 : *p* n’en divise aucun.", "Quels sont les deux facteurs du produit ?"]]) } },
-{ cle: "produit", beat: 4, scene: "copie", d: 1, sujet: "la ligne qui donne 3⁶", set: { ...L0, L: ["Mêmes cases, même produit, modulo 7 :", "(3×1)(3×2)(3×3)(3×4)(3×5)(3×6) ≡ 6!", "Les 3 à gauche : 3^{6} × 6! ≡ 6! [7]", "!7 ne divise pas 6!, donc 3^{6} ≡ 1 [7]"], n: 3, ti: "On multiplie les six cases", su: "6! = 1 × 2 × 3 × 4 × 5 × 6" },
+{ cle: "produit", beat: 4, scene: "copie", d: 1, sujet: "la ligne qui donne 3⁶", set: { ...L0, L: ["Mêmes cases, même produit, modulo 7 :", "(3×1)(3×2)(3×3)(3×4)(3×5)(3×6) ≡ 6!", "Les 3 à gauche : 3^{6} × 6! ≡ 6! [7]", "!On simplifie par 6! : 3^{6} ≡ 1 [7]"], n: 3, ti: "On multiplie les six cases", su: "6! = 1 × 2 × 3 × 4 × 5 × 6" },
   text: ["Les six cases sont les mêmes. Leur produit est donc le même.", { t: `3^{6} × 6! ≡ 6! [7]. Quelle est la ligne suivante ?`, fort: true }],
   pari: { reveal: [{ p: { n: 4 }, d: 900 }], apres: { html: "Contrôle : 3^{6} = 729 = 7 × 104 + 1." }, ...VF([
-    ["3^{6} ≡ 1 [7]", true, "Oui : 7 ne divise aucun facteur de 6!, donc 7 ∧ 6! = 1. On peut simplifier."],
+    ["3^{6} ≡ 1 [7]", true, "Oui : on simplifie par 6!. Reste à dire pourquoi on en a le droit : c’est l’étape suivante."],
     ["3^{6} ≡ 0 [7]", false, "Tu as soustrait 6!. Mais 6! multiplie 3^{6} : on simplifie, on ne soustrait pas.", "À droite, 6! est aussi 1 × 6!."],
     ["3^{6} ≡ 6! [7]", false, "En simplifiant par 6! à gauche, tu dois le faire aussi à droite.", "À droite, 6! est aussi 1 × 6!."]]) } },
 { cle: "preuve-generale", beat: 4, scene: "copie", d: 1, sujet: "la preuve avec *a* et *p*", set: { ...L0, L: ["*p* est premier et ne divise pas *a*.", "Mêmes cases, donc même produit :", "*a*^{*p*−1} × (*p* − 1)! ≡ (*p* − 1)! [*p*]", "!*p* ne divise aucun facteur de (*p* − 1)!", "!donc *p* ∧ (*p* − 1)! = 1 : on simplifie.", "!*a*^{*p*−1} ≡ 1 [*p*]"], n: 3, ti: "La même preuve, en lettres", su: "(*p* − 1)! = 1 × 2 × … × (*p* − 1)" },
-  text: ["On remplace 3 par *a*, et 7 par *p*. Rien d’autre ne change.", { t: "Pourquoi a-t-on le droit de simplifier par (*p* − 1)! ?", fort: true }],
+  text: ["On remplace 3 par *a*, et 7 par *p*. La ligne à simplifier est la même.", { t: "Pourquoi a-t-on le droit de simplifier par (*p* − 1)! ?", fort: true }],
   pari: { reveal: [{ p: { n: 6 }, d: 1800 }], ...VF([
     ["*p* ne divise aucun des facteurs 1, 2, …, *p* − 1", true, "Oui : ils sont tous plus petits que *p*. Et un premier qui divise un produit divise un facteur."],
     ["*p* ne divise pas *a*, et *a* n’est pas nul", false, "C’est l’hypothèse sur *a*. Ici, on enlève (*p* − 1)!, pas *a*.", "Que faut-il savoir du nombre qu’on enlève ?"],
@@ -175,22 +189,22 @@ const STEPS = [
     ["26^{12} ≡ 1 [13]", false, "13 divise 26 : la puissance est congrue à 0.", "Vérifie les deux conditions, une par une."],
     ["5^{8} ≡ 1 [9]", false, "9 n’est pas premier. En fait, 5^{8} ≡ 7 [9].", "Vérifie les deux conditions, une par une."]]) } },
 { cle: "forme-p", beat: 4, scene: "copie", d: 1, sujet: "la forme sans condition sur *a*", set: { ...L0, L: ["Si *p* ne divise pas *a* : *a*^{*p*−1} ≡ 1 [*p*].", "On multiplie par *a* : *a*^{*p*} ≡ *a* [*p*].", "Si *p* divise *a* :", "!*a* ≡ 0 et *a*^{*p*} ≡ 0, donc *a*^{*p*} ≡ *a* [*p*]."], n: 3, ti: "Une seconde forme", su: "*p* est premier" },
-  text: ["En multipliant par *a*, on obtient *a*^{*p*} ≡ *a* [*p*]. Reste le cas où *p* divise *a*.", { t: "Dans ce cas, à quoi *a*^{*p*} est-il congru modulo *p* ?", fort: true }],
+  text: ["En multipliant par *a*, on obtient *a*^{*p*} ≡ *a* [*p*]. Reste le cas où *p* divise *a*.", { t: "Dans ce cas, que valent *a*^{*p*} et *a* modulo *p* ?", fort: true }],
   pari: { reveal: [{ p: { n: 4 }, d: 900 }], apres: { html: "<b>*p* premier : *a*^{*p*} ≡ *a* [*p*] pour tout entier *a*.</b> Une seule condition à écrire." }, ...VF([
-    ["À 0, et *a* aussi", true, "Oui : *p* divise *a* et ses puissances. Les deux côtés sont congrus à 0 : la forme est encore vraie."],
-    ["À 1, mais pas *a*", false, "*p* divise *a*, donc *p* divise toutes ses puissances : elles sont congrues à 0.", "Teste *p* = 3 et *a* = 6."],
-    ["À 1, et *a* aussi", false, "Si *p* divise *a*, alors *a* ≡ 0.", "Teste *p* = 3 et *a* = 6."]]) } },
+    ["*a*^{*p*} ≡ 0 et *a* ≡ 0", true, "Oui : *p* divise *a* et ses puissances. Les deux côtés sont congrus à 0 : la forme est encore vraie."],
+    ["*a*^{*p*} ≡ 1 et *a* ≡ 0", false, "*p* divise *a*, donc *p* divise toutes ses puissances : elles sont congrues à 0.", "Teste *p* = 3 et *a* = 6."],
+    ["*a*^{*p*} ≡ 1 et *a* ≡ 1", false, "Si *p* divise *a*, alors *a* ≡ 0.", "Teste *p* = 3 et *a* = 6."]]) } },
 { cle: "restes", beat: 4, scene: "horloge", d: 1, set: { ...H0, md: "13", S: TOUR10, f: 3, k: 3, pi: 1, L: ["10 × 1 = 10", "10 × 10 ≡ 9", "10 × 9 ≡ 12", "!10 × 12 ≡ 3", "!10 × 3 ≡ 4", "!10 × 4 ≡ 1"], n: 3, ti: "Les restes de 1 ÷ 13", su: "On part de 1, on multiplie par 10" }, ctl: "calc",
   text: ["Retour à l’énigme. Quand tu poses 1 ÷ 13, tu abaisses un 0 : le reste est multiplié par 10, puis réduit modulo 13.", "Les restes sont 1, 10, 9, 12…", { t: "Quel est le reste suivant ?", fort: true }] },
-{ cle: "retour-periode", beat: 4, scene: "copie", d: 1, sujet: "la longueur du motif", set: { ...L0, L: ["Après *k* chiffres, le reste est 10^{*k*} modulo 41.", "Fermat : 10^{40} ≡ 1 [41].", "*d* : le plus petit exposant > 0 avec 10^{*d*} ≡ 1.", "40 = *dq* + *r*, donc 10^{*r*} ≡ 1, avec *r* < *d*.", "!Donc *r* = 0 : *d* divise 40."], n: 4, ti: "Le motif de 1 ÷ 41", su: "*d* : la longueur du motif" },
-  text: ["Le motif recommence quand le reste revient à 1. Sa longueur est donc le plus petit *d* > 0 avec 10^{*d*} ≡ 1 [41].", { t: "Quel fait oblige le reste *r* à être nul ?", fort: true }],
-  pari: { reveal: [{ p: { n: 5 }, d: 900 }], apres: { html: "<b>*d* divise 40.</b> Ni 6 ni 7 ne divise 40 : il reste 5. Et en effet, 10^{5} = 41 × 2439 + 1. De même, 6 divise 12 pour 13, et 3 divise 36 pour 37." }, ...VF([
+{ cle: "retour-periode", beat: 4, scene: "copie", d: 1, sujet: "la longueur du motif", set: { ...L0, L: ["Après *k* chiffres, le reste est 10^{*k*} modulo 41.", "Fermat : 10^{40} ≡ 1 [41].", "*d* : le plus petit exposant > 0 avec 10^{*d*} ≡ 1.", "40 = *dq* + *r*, avec *r* < *d*.", "10^{40} = (10^{*d*})^{*q*} × 10^{*r*}, donc 10^{*r*} ≡ 1.", "!Donc *r* = 0 : *d* divise 40."], n: 5, ti: "Le motif de 1 ÷ 41", su: "*d* : la longueur du motif" },
+  text: ["Le motif recommence quand le reste revient à 1. Sa longueur est donc le plus petit *d* > 0 avec 10^{*d*} ≡ 1 [41].", { t: "Quel fait oblige le reste *r* à être nul ?", fort: true }],
+  pari: { reveal: [{ p: { n: 6 }, d: 900 }], apres: { html: "<b>*d* divise 40.</b> Ni 6 ni 7 ne divise 40 : il reste 5. Et en effet, 10^{5} = 41 × 2439 + 1. De même, 6 divise 12 pour 13, et 3 divise 36 pour 37." }, ...VF([
     ["Un motif plus court est impossible", true, "Oui : sinon, on aurait 10^{*r*} ≡ 1 avec 0 < *r* < *d*. Or *d* est le plus petit."],
     ["Un module premier ne se divise pas", false, "C’est vrai, et cela a servi pour Fermat. Mais *r* se compare à *d*.", "Compare *r* et *d*. Que sait-on de *d* ?"],
     ["Un reste est plus petit que le module", false, "C’est vrai, mais cela ne dit rien de *r*.", "Compare *r* et *d*. Que sait-on de *d* ?"]]) } },
 
 /* ===== 5. s'en servir ===== */
-{ cle: "reduire", beat: 5, scene: "horloge", d: 1, set: { ...H0, md: "13", S: TOUR2, pi: 1, L: ["Un tour : 12 pas", "100 = 12 × 8 + 4", "8 tours, puis 4 pas", "2^{100} ≡ 2^{4} ≡ 3"], n: 0, ti: "Les puissances de 2, modulo 13", su: "Un pas : on multiplie par 2" }, ctl: "calc",
+{ cle: "reduire", beat: 5, scene: "horloge", d: 1, set: { ...H0, md: "13", S: TOUR2, pi: 1, L: ["Un tour : 12 pas", "100 = 12 × 8 + 4", "Après 8 tours : 1", "!4 pas de plus : 3", "!2^{100} ≡ 3 [13]"], n: 0, ti: "Les puissances de 2, modulo 13", su: "Un pas : on multiplie par 2" }, ctl: "calc",
   text: ["Le pion part de 1. À chaque pas, il est multiplié par 2. Où est-il après 100 pas ?", "Fermat t’évite les 100 multiplications.", { t: "Quel est le reste de 2^{100} dans la division par 13 ?", fort: true }] },
 { cle: "supposer", beat: 5, scene: "copie", d: 1, sujet: "commencer une preuve par l’absurde", set: { ...L0, L: ["(*x*, *y*) entiers, avec 5*x*² − 11*y* = 3.", "!Supposons que 11 divise *x*.", "!Alors 11 divise 5*x*² − 11*y*, donc 11 divise 3.", "!C’est faux : 11 ne divise pas *x*."], n: 1, ti: "Montrer que 11 ne divise pas *x*", su: "" },
   text: ["On ne connaît pas *x*. On ne peut donc pas vérifier directement.", { t: "Quelle première ligne écris-tu ?", fort: true }],
@@ -211,11 +225,11 @@ const STEPS = [
     ["7 divise *y* − 1 et *y* + 1", false, "Il diviserait aussi leur différence, 2.", "Teste *y* = 6 : que valent *y* − 1 et *y* + 1 ?"],
     ["7 divise seulement *y* − 1", false, "Tu perds des solutions : 6² = 36 ≡ 1 [7], et 7 ne divise pas 5.", "Teste *y* = 6 : que valent *y* − 1 et *y* + 1 ?"]]) } },
 { cle: "moitie", beat: 5, scene: "copie", d: 1, sujet: "la moitié de l’exposant de Fermat", set: { ...L0, L: ["*p* est premier, impair, et ne divise pas *a*.", "*p* − 1 est pair : (*p* − 1)/2 est un entier.", "On pose *y* = *a*^{(*p*−1)/2}.", "!*y*² = *a*^{*p*−1} ≡ 1 [*p*]", "!Donc *y* ≡ 1 ou *y* ≡ −1 [*p*]."], n: 3, ti: "Avec *p* en lettre", su: "" },
-  text: ["Au bac, *p* est souvent une lettre. Les idées restent les mêmes.", { t: `On pose *y* = ${M("a^{\\frac{p-1}{2}}", "a puissance (p − 1)/2")}. Que vaut *y*² ?`, fort: true }],
+  text: ["Au bac, *p* est souvent une lettre. Les idées restent les mêmes.", { t: "On pose *y* = *a*^{(*p*−1)/2}. Que vaut *y*² ?", fort: true }],
   pari: { reveal: [{ p: { n: 5 }, d: 1500 }], apres: { tex: [["a^{\\frac{p-1}{2}}\\equiv 1\\ [p]\\ \\text{ ou }\\ a^{\\frac{p-1}{2}}\\equiv -1\\ [p]", "a puissance (p − 1)/2 est congru à 1 ou à −1 modulo p"]], html: "C’est l’étape précédente, avec *p* à la place de 7." }, ...VF([
     [M("a^{p-1}", "a puissance p − 1"), true, "Oui : élever au carré double l’exposant. Et Fermat donne *y*² ≡ 1 [*p*]."],
-    [M("a^{\\frac{(p-1)^2}{4}}", "a puissance (p − 1)²/4"), false, "Tu as mis l’exposant au carré. (*a*^{3})² = *a*^{6}, pas *a*^{9}.", "Teste *p* = 7 : que vaut (*a*^{3})² ?"],
-    [M("a^{\\frac{p+3}{2}}", "a puissance (p + 3)/2"), false, "Tu as ajouté 2 à l’exposant. (*a*^{3})² = *a*^{6}, pas *a*^{5}.", "Teste *p* = 7 : que vaut (*a*^{3})² ?"]]) } },
+    ["*a*^{(*p*−1)²/4}", false, "Tu as mis l’exposant au carré. (*a*^{3})² = *a*^{6}, pas *a*^{9}.", "Teste *p* = 7 : que vaut (*a*^{3})² ?"],
+    ["*a*^{(*p*+3)/2}", false, "Tu as ajouté 2 à l’exposant. (*a*^{3})² = *a*^{6}, pas *a*^{5}.", "Teste *p* = 7 : que vaut (*a*^{3})² ?"]]) } },
 { cle: "aucune", beat: 5, scene: "copie", d: 1, set: { ...L0, L: ["Supposons *x*² ≡ 3 [7].", "7 ne divise pas *x* : sinon, 7 diviserait 3.", "Fermat : *x*^{6} ≡ 1 [7].", "!Or *x*^{6} = (*x*²)^{3} ≡ 27 ≡ 6 [7].", "!1 ≡ 6 [7] est faux : aucune solution."], n: 3, ti: "Existe-t-il *x* avec *x*² ≡ 3 [7] ?", su: "" }, ctl: "calc",
   text: ["Fermat donne une valeur de *x*^{6}. Calcule *x*^{6} d’une seconde façon, à partir de *x*² ≡ 3.", { t: "Quel reste, entre 0 et 6, trouves-tu ainsi ?", fort: true }] },
 { cle: "litteral", beat: 5, scene: "copie", d: 1, sujet: "la même preuve, avec *p* en lettre", set: { ...L0, L: ["*p* est premier, impair, différent de 5.", "Supposons *x*² ≡ 5 [*p*].", "*p* ne divise pas *x* : sinon, *p* diviserait 5.", "!(*x*²)^{(*p*−1)/2} ≡ 5^{(*p*−1)/2} [*p*]", "!À gauche, *x*^{*p*−1} ≡ 1 [*p*].", "!Donc 5^{(*p*−1)/2} ≡ 1 [*p*]."], n: 3, ti: "La même idée, avec *p*", su: "" },
@@ -286,23 +300,23 @@ const STEPS = [
   html: () => enonce(E21_2, E21_21, `b) (0,5) Montrer que : ${nw(M("4x\\equiv 1\\ [43]", "4x ≡ 1 [43]"))}, en déduire que : ${nw(M("x\\equiv 11\\ [43]", "x ≡ 11 [43]"))}`),
   text: ["Tu connais *x*^{41} et *x*^{42} modulo 43.", { t: "Quelle ligne les relie ?", fort: true }],
   pari: { reveal: [{ p: { n: 5 }, d: 2000 }], ...VF([
-    ["*x*^{42} = *x* × *x*^{41} ≡ 4*x* [43]", true, "Oui : un facteur *x* de plus. Et *x*^{42} ≡ 1, donc 4*x* ≡ 1."],
-    ["*x*^{42} = *x* + *x*^{41} ≡ *x* + 4 [43]", false, "Augmenter l’exposant de 1, c’est multiplier par *x*, pas ajouter *x*.", "Combien de facteurs *x* dans *x*^{42} ?"],
-    ["*x*^{42} = 42 × *x* ≡ −*x* [43]", false, "42 est l’exposant, pas un facteur.", "Combien de facteurs *x* dans *x*^{42} ?"]]) } },
+    ["*x*^{42} = *x* × *x*^{41}", true, "Oui : un facteur *x* de plus. Donc *x*^{42} ≡ 4*x*. Et *x*^{42} ≡ 1, donc 4*x* ≡ 1."],
+    ["*x*^{42} = *x* + *x*^{41}", false, "Augmenter l’exposant de 1, c’est multiplier par *x*, pas ajouter *x*.", "Combien de facteurs *x* dans *x*^{42} ?"],
+    ["*x*^{42} = 42 × *x*", false, "42 est l’exposant, pas un facteur.", "Combien de facteurs *x* dans *x*^{42} ?"]]) } },
 { cle: "seul-ensemble", beat: 8, scene: "copie", d: 1, tag: TAG21, sujet: "la réciproque, seul", set: { ...L0, L: ["Si *x* est une solution, alors *x* ≡ 11 [43].", "Réciproquement, soit *x* ≡ 11 [43].", "!11 × 11^{41} = 11^{42} ≡ 1 ≡ 11 × 4 [43]", "!11 ∧ 43 = 1 : on simplifie, 11^{41} ≡ 4.", "!Donc *x*^{41} ≡ 11^{41} ≡ 4 [43]."], n: 2, ti: "Partie II, question 2", su: "" },
   html: () => enonce(E21_2, `2. (0,5) Donner l’ensemble des solutions dans ${Z} de l’équation ${F}`),
-  text: ["Il reste à vérifier que 11^{41} ≡ 4 [43]. Pas question de calculer 11^{41}.", { t: "Quelle ligne permet de le prouver ?", fort: true }],
+  text: ["Il reste à vérifier que 11^{41} ≡ 4 [43]. Pas question de calculer 11^{41}.", { t: "Quelle ligne de Fermat utilises-tu ?", fort: true }],
   pari: { reveal: [{ p: { n: 5 }, d: 1800 }], apres: { tex: [["S=\\{11+43k\\ /\\ k\\in\\mathbb{Z}\\}", "S = {11 + 43k / k ∈ ℤ}"]] }, ...VF([
-    ["11 × 11^{41} ≡ 1 ≡ 11 × 4 [43]", true, "Oui : Fermat donne 11^{42} ≡ 1, et 11 × 4 = 44 ≡ 1. On simplifie par 11."],
-    ["11^{41} ≡ 11 × 41 ≡ 21 [43]", false, "41 est l’exposant, pas un facteur.", "Quelle puissance de 11 Fermat te donne-t-il ?"],
-    ["11^{41} ≡ 1 [43], donc *x*^{41} ≡ 1", false, "Fermat donne 11^{42} ≡ 1, pas 11^{41} ≡ 1.", "Quelle puissance de 11 Fermat te donne-t-il ?"]]) } },
+    ["11^{42} ≡ 1 [43]", true, "Oui : 11^{42} = 11 × 11^{41}. Or 11 × 4 = 44 ≡ 1 aussi. On simplifie par 11."],
+    ["11^{43} ≡ 1 [43]", false, "L’exposant 43 rend 11, pas 1 : c’est la seconde forme.", "Quel exposant donne 1, quand le module est 43 ?"],
+    ["43^{11} ≡ 1 [43]", false, "43 divise 43 : cette puissance est congrue à 0. Le module et le nombre du bas sont échangés.", "Quel nombre est élevé à une puissance, dans l’équation ?"]]) } },
 { cle: "seul-47", beat: 8, scene: "copie", d: 1, tag: TAG21, sujet: "le second module, seul", set: { ...L0, L: ["*x*^{41} ≡ 4 [43], donc *x* ≡ 11 [43] (partie II).", "*x*^{47} ≡ 10 [47]", "!47 est premier, donc *x*^{47} ≡ *x* [47].", "!Donc *x* ≡ 10 [47]."], n: 2, ti: "Partie III, question 1 a)", su: "" },
   html: () => enonce(E21_3, E21_31, `a) (0,5) Montrer que ${M("x", "x")} est solution du système ${M("(S')", "(S′)")} : ${M("\\begin{cases} x\\equiv 11\\ [43] \\\\ x\\equiv 10\\ [47] \\end{cases}", "x ≡ 11 [43] et x ≡ 10 [47]")}`),
   text: ["La première ligne vient de la partie II. Regarde l’exposant de la seconde.", { t: "Que donne Fermat, pour tout entier *x* ?", fort: true }],
   pari: { reveal: [{ p: { n: 4 }, d: 1400 }], apres: { html: "L’autre voie est juste aussi : 47 ne divise pas *x* (sinon 47 diviserait 10), donc *x*^{46} ≡ 1, puis *x*^{47} ≡ *x*." }, ...VF([
     ["*x*^{47} ≡ *x* [47]", true, "Oui : c’est la seconde forme, *a*^{*p*} ≡ *a* [*p*]. Elle n’a pas de condition sur *x*."],
-    ["*x*^{47} ≡ 1 [47]", false, "C’est *x*^{46} qui est congru à 1, et seulement si 47 ne divise pas *x*.", "Quel exposant donne 1 ? Et un facteur de plus ?"],
-    ["*x*^{47} ≡ 0 [47]", false, "47 est l’exposant, pas un facteur : *x* = 1 donne 1.", "Quel exposant donne 1 ? Et un facteur de plus ?"]]) } },
+    ["*x*^{46} ≡ 1 [47]", false, "Pas pour tout *x* : si 47 divise *x*, cette puissance est congrue à 0.", "Teste *x* = 47 dans chaque ligne."],
+    ["*x*^{46} ≡ *x* [47]", false, "Il manque un facteur *x* : c’est l’exposant 47 qui rend *x*.", "Quand 47 ne divise pas *x*, que vaut *x*^{46} ?"]]) } },
 { cle: "seul-527", beat: 8, scene: "copie", d: 1, tag: TAG21, sujet: "réunir les deux modules, seul", set: { ...L0, L: ["*x* ≡ 11 [43] et *x* ≡ 10 [47]", "527 = 43 × 12 + 11 = 47 × 11 + 10", "!43 et 47 divisent donc *x* − 527.", "!43 ∧ 47 = 1, donc 43 × 47 divise *x* − 527.", "!43 × 47 = 2021 : *x* ≡ 527 [2021]."], n: 2, ti: "Partie III, question 1 b)", su: "" },
   html: () => enonce(E21_3, E21_31, `b) (0,5) En déduire que : ${nw(M("x\\equiv 527\\ [2021]", "x ≡ 527 [2021]"))} (On pourra utiliser la partie I)`),
   text: ["2021 = 43 × 47. Divise 527 par 43, puis par 47.", { t: "Que montres-tu d’abord ?", fort: true }],
@@ -314,10 +328,10 @@ const STEPS = [
   html: () => enonce(E21_3, `2. (0,5) Donner l’ensemble des solutions dans ${Z} du système ${SS}`),
   text: ["Reste à remettre *x* dans (*S*).", { t: "Que donne la première équation ?", fort: true }],
   pari: { reveal: [{ p: { n: 5 }, d: 1700 }], apres: { tex: [["S=\\{527+2021k\\ /\\ k\\in\\mathbb{Z}\\}", "S = {527 + 2021k / k ∈ ℤ}"]] }, ...VF([
-    ["*x*^{41} ≡ 11^{41} ≡ 4 [43]", true, "Oui : tu l’as prouvé à la partie II."],
-    ["*x*^{41} ≡ 41 × 11 ≡ 21 [43]", false, "41 est l’exposant, pas un facteur.", "Remplace *x* par son reste modulo 43, sans toucher à l’exposant."],
-    ["*x*^{41} ≡ 10^{41} ≡ 4 [43]", false, "10 est le reste modulo 47. Modulo 43, le reste de *x* est 11.", "Remplace *x* par son reste modulo 43, sans toucher à l’exposant."]]) } },
-{ cle: "bac-redige", beat: 8, scene: "copie", d: 1, tag: TAG17, sujet: "rédiger une preuve avec Fermat", set: { ...L0, L: ["Si *p* divise *y*, *p* divise 2017 : faux.", "!Donc *y*^{*p*−1} ≡ 1 [*p*] (Fermat).", "!Or *px* ≡ 0, donc 2017 ≡ 1 [*p*].", "*p* divise 2016, et *p* ≥ 5 : *p* = 7."], n: 0, ti: "Exercice 3, question 1", su: "" },
+    ["*x*^{41} ≡ 11^{41} [43]", true, "Oui. Et 11^{41} ≡ 4 [43] : tu l’as prouvé à la partie II."],
+    ["*x*^{41} ≡ 41 × 11 [43]", false, "41 est l’exposant, pas un facteur.", "Remplace *x* par son reste modulo 43, sans toucher à l’exposant."],
+    ["*x*^{41} ≡ 10^{41} [43]", false, "10 est le reste modulo 47. Modulo 43, le reste de *x* est 11.", "Remplace *x* par son reste modulo 43, sans toucher à l’exposant."]]) } },
+{ cle: "bac-redige", beat: 8, scene: "copie", d: 1, tag: TAG17, sujet: "rédiger une preuve avec Fermat", set: { ...L0, L: ["2017 est premier : *p* ne divise pas *y*.", "!Donc *y*^{*p*−1} ≡ 1 [*p*] (Fermat).", "!Or *px* ≡ 0, donc 2017 ≡ 1 [*p*].", "!*p* divise 2016, et *p* ≥ 5 : *p* = 7."], n: 0, ti: "Exercice 3, question 1", su: "" },
   text: ["Une question neuve, à rédiger seul. On a trouvé, au a) : *p* < 2017."],
   html: () => enonce(`On admet que ${M("2017", "2017")} est un nombre premier, et que ${nw(M("2016=2^5\\,3^2\\,7", "2016 = 2⁵ 3² 7"))}`, `Soit ${P_} <b>un nombre premier supérieur ou égal à 5</b>`, `1. Soit le couple ${M("(x,y)", "(x, y)")} de ${NN} tel que : ${nw(M("px+y^{p-1}=2017", "px + y puissance (p − 1) = 2017"))}`,
     `b) (0,5) Montrer que : ${P_} ne divise pas ${M("y", "y")}`, `c) (0,75) Montrer que : ${nw(M("y^{p-1}\\equiv 1\\ [p]", "y puissance (p − 1) ≡ 1 [p]"))} et en déduire que ${P_} divise ${M("2016", "2016")}`, `d) (0,5) Montrer que : ${nw(M("p=7", "p = 7"))}`),
@@ -350,13 +364,13 @@ const CALC = {
     pieges: [[216, "216 = 2^{3} × 3^{3}. Mais 540 n’a que deux 2, et 504 n’a que deux 3."], [7560, "C’est un multiple commun. Un diviseur commun ne dépasse pas 504."], [6, "6 divise bien les deux, mais chacun a au moins deux 2 et deux 3."], [12, "12 divise bien les deux, mais ils ont encore un 3 en commun."], [18, "18 divise bien les deux, mais ils ont encore un 2 en commun."]], sinon: "Combien de 2 les deux nombres possèdent-ils ? Combien de 3 ? Multiplie." },
   restes: { nom: "reste suivant", val: V.reste, p: { f: 6, k: 6, n: 6 }, bon: "120 = 13 × 9 + 3. On continue : 4, puis 1, et tout recommence, après 6 chiffres. <b>Après *k* chiffres, le reste est 10^{*k*} modulo 13.</b>",
     pieges: [[120, "120 est le bon produit. Il reste à le réduire modulo 13."], [9, "9 est le quotient, donc le chiffre qu’on écrit. On cherche le reste."], [4, "4 vient un pas plus loin."], [1, "Le tour n’est pas encore fini."]], sinon: "Multiplie 12 par 10, puis divise par 13. Quel est le reste ?" },
-  reduire: { nom: "reste", val: V.reduire, p: { f: 16, k: 16, n: 4 }, bon: "Fermat : 2^{12} ≡ 1 [13]. Donc 2^{100} = (2^{12})^{8} × 2^{4} ≡ 16 ≡ 3 [13]. <b>Quand *p* ne divise pas *a*, l’exposant de *a* se réduit modulo *p* − 1.</b>",
+  reduire: { nom: "reste", val: V.reduire, p: { f: 12, k: 16, z: 1, n: 5 }, film: [[{ f: 12, k: 12 }, 7000], [{ n: 3 }, 1800], [{ z: 1 }, 500], [{ k: 16 }, 2600], [{ n: 5 }, 1200]], bon: "Fermat : 2^{12} ≡ 1 [13]. Donc 2^{100} = (2^{12})^{8} × 2^{4} ≡ 16 ≡ 3 [13]. <b>Quand *p* ne divise pas *a*, l’exposant de *a* se réduit modulo *p* − 1.</b>",
     pieges: [[1, "2^{12} ≡ 1, mais 100 n’est pas un multiple de 12. Il reste des pas à faire."], [5, "Tu as peut-être divisé 100 par 13. Le pion fait un tour en 12 pas, pas en 13."], [16, "16 est juste, mais ce n’est pas un reste : 16 est plus grand que 13."], [4, "4 est le nombre de pas qui restent. Fais-les : 1, 2, 4…"]], sinon: "Fermat dit au bout de combien de pas le pion revient à 1. Combien de pas restent après les tours complets ?" },
   aucune: { nom: "*x*^{6} modulo 7", val: V.aucune, p: { n: 5 }, bon: "*x*^{6} = (*x*²)^{3} ≡ 3^{3} = 27 ≡ 6 [7]. Or Fermat donnait 1. <b>Une puissance, deux valeurs : il n’y a aucune solution.</b>",
     pieges: [[1, "C’est la valeur que donne Fermat. Calcule-la autrement, à partir de *x*² ≡ 3."], [27, "27 est juste. Réduis-le modulo 7."], [2, "Tu as calculé 3² : c’est *x*^{4}. Combien de *x*² dans *x*^{6} ?"], [3, "3 est la valeur de *x*². Combien de *x*² dans *x*^{6} ?"], [-1, "−1 ≡ 6 [7], c’est juste. Écris-le entre 0 et 6."]], sinon: "*x*^{6} = *x*² × *x*² × *x*². Remplace chaque *x*² par 3, puis réduis modulo 7." },
   systeme: { nom: "*x*", val: V.systeme, p: { n: 5 }, bon: "17 = 5 × 3 + 2 et 17 = 7 × 2 + 3. Les deux conditions sont remplies.",
     pieges: [[3, "Si tu as trouvé *k* = 3, il reste à calculer *x* = 5*k* + 2."], [12, "12 ≡ 2 [5], mais 12 ≡ 5 [7]."], [10, "10 ≡ 3 [7], mais 10 ≡ 0 [5]."], [52, "52 convient. Mais il y a une solution plus petite."], [-18, "−18 convient. Mais on cherche une solution positive."]], sinon: "5*k* + 2 ≡ 3 [7], donc 5*k* ≡ 1 [7]. Trouve *k*, puis *x* = 5*k* + 2." },
-  "bac-cube": { nom: "On multiplie par", val: V.inv7, p: { n: 4 }, bon: "2 × 7 = 14 ≡ 1 [13] : 2 est l’[[inverse-modulo|inverse]] de 7 modulo 13. Il reste *x*^{3} ≡ 10 [13].",
+  "bac-cube": { nom: "entier", val: V.inv7, p: { n: 4 }, bon: "2 × 7 = 14 ≡ 1 [13] : 2 est l’[[inverse-modulo|inverse]] de 7 modulo 13. Il reste *x*^{3} ≡ 10 [13].",
     pieges: [[7, "7 × 7 = 49 ≡ 10 [13] : il reste un facteur devant *x*^{3}."], [14, "14 est le produit 2 × 7. Par quoi as-tu multiplié 7 ?"], [11, "7 × 11 = 77 ≡ −1 [13]. Le signe est à revoir."], [10, "10 est la valeur de *x*^{3} à la fin. On cherche le nombre qui transforme 7 en 1."]], sinon: "Cherche *u* tel que 7*u* ≡ 1 [13]. Essaie *u* = 1, 2, 3…" },
 };
 STEPS.forEach((st) => { if (st.ctl === "calc") { st.need = () => !!(S.calc[st.cle] && S.calc[st.cle].ok); st.needLabel = "Calcule d’abord"; st.etats = [{ p: CALC[st.cle].p }]; } });
@@ -412,7 +426,7 @@ const CTL = {
       const fini = () => { inp.disabled = true; [ok, voir].forEach((b) => { b.disabled = b.hidden = true; }); ctx.majNav(); };
       poser(st, c.ok ? C.p : {});
       if (c.ok) { Object.assign(sc.p, st.base); sc.render(); inp.value = c.val; dire(C.bon); fini(); } // reprise après rechargement : la scène aussi
-      const gagne = () => { poser(st, C.p); ctx.memoriser(); fini(); ctx.stop(); ctx.tween(sc, { ...st.base }, C.p.f ? 4200 : 400 + 450 * Math.abs(C.p.n - BASES[st.cle].n)); };
+      const gagne = () => { poser(st, C.p); ctx.memoriser(); fini(); ctx.stop(); if (C.film) { (async () => { for (const [p, d] of C.film) { if (!inp.isConnected) return; await ctx.tween(sc, p, d); } })(); return; } ctx.tween(sc, { ...st.base }, C.p.f ? 4200 : 400 + 450 * Math.abs(C.p.n - BASES[st.cle].n)); };
       inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
       const tester = () => {
         const v = lireNombre(inp.value);

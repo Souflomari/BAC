@@ -6,13 +6,15 @@
  *   `horloge` la figure-clé (copie adaptée de `plan`, complexes-4-scenes-b.js : un cercle, des points nommés, des segments
  *             fléchés) : `md` les cases, de 0 à md − 1 (un texte : il ne se mélange pas d'une étape à l'autre) ; `S` la suite des
  *             restes, `f` combien de flèches sont tracées ; `k` la place du pion sur cette suite (après un tour, il continue),
- *             `pi` sa présence ; `P` les pions de départ, `m` 0 à 1 : chacun glisse vers `a` fois son nombre ;
+ *             `pi` sa présence ; `P` les pions de départ, `m` 0 à 1 : chacun glisse vers `a` fois son nombre ; `z` estompe les flèches après la quatrième ;
  *             `L`, `n` : des lignes à droite.
  *   `lignes`, `copie` des lignes dévoilées une à une (copies adaptées de arithmetique-bezout-scenes-b.js) : L les lignes, n combien
  *             sont écrites ; une ligne qui commence par « ! » est mise en valeur.
  *   `end`     le bilan.
  * Avant une réponse, f, m et n s'arrêtent avant ce qu'on cherche.
  */
+/** les six pions, modulo 7 : tous tournent dans le même sens ; les trois derniers passent à l’intérieur du cercle, sinon des pions se cachent en route */
+const CREUX = [0, 0, 0, 180, 120, 120];
 const RANGS = 7, CX = 300, CY = 396, R = 200;
 export function scenesAf(ctx, O) {
   const { E, clamp, lerp, show, scene } = ctx;
@@ -20,7 +22,7 @@ export function scenesAf(ctx, O) {
   const f1 = (v) => v.toFixed(1), u01 = (v) => clamp(v, 0, 1);
 
   scene("horloge", {
-    p: { md: "7", S: [], f: 0, k: 0, pi: 0, P: [], a: 3, m: 0, L: [], n: 0, ti: "", su: "" },
+    p: { md: "7", S: [], f: 0, k: 0, pi: 0, P: [], a: 3, m: 0, z: 0, L: [], n: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g, "", "");
       E("circle", { cx: CX, cy: CY, r: R, class: "k-dim nofill", "stroke-width": 2.5 }, g);
@@ -40,7 +42,7 @@ export function scenesAf(ctx, O) {
         q.c.setAttribute("cx", f1(x)); q.c.setAttribute("cy", f1(y)); q.t.setAttribute("x", f1(u)); q.t.setAttribute("y", f1(v + 12)); setFx(q.t, String(i));
       });
       this.A.forEach((a, i) => {
-        const t = i + 1 < S.length ? u01(p.f - i) : 0; [a.l, a.h].forEach((e) => show(e, t > 0.02 ? 1 : 0)); if (t <= 0.02) return;
+        const t = i + 1 < S.length ? u01(p.f - i) : 0; [a.l, a.h].forEach((e) => show(e, t > 0.02 ? (i < 4 ? 1 : 1 - 0.85 * u01(p.z)) : 0)); if (t <= 0.02) return;
         const [x0, y0] = this.ou(S[i], N), [x1, y1] = this.ou(S[i + 1], N), D = Math.hypot(x1 - x0, y1 - y0) || 1, c = (x1 - x0) / D, s = (y1 - y0) / D;
         const b = lerp(12, D - 12, t), X = x0 + c * b, Y = y0 + s * b, z = Math.max(12, b - 12);
         a.l.setAttribute("x1", f1(x0 + c * 12)); a.l.setAttribute("y1", f1(y0 + s * 12)); a.l.setAttribute("x2", f1(x0 + c * z)); a.l.setAttribute("y2", f1(y0 + s * z));
@@ -48,8 +50,8 @@ export function scenesAf(ctx, O) {
       });
       this.P.forEach((q, i) => {
         const v = p.P[i], on = v != null; show(q.G, on ? 1 : 0); if (!on) return;
-        const [x0, y0] = this.ou(v, N), [x1, y1] = this.ou((v * p.a) % N, N), m = u01(p.m);
-        q.G.setAttribute("transform", `translate(${f1(lerp(x0, x1, m))} ${f1(lerp(y0, y1, m))})`); setFx(q.t, String(v));
+        const m = u01(p.m), pas = (((v * (p.a - 1)) % N) + N) % N, [x, y] = this.ou(v + pas * m, N, R - CREUX[i] * Math.sin(Math.PI * m));
+        q.G.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); setFx(q.t, String(v));
       });
       const T = S.length - 1; show(this.pion, T > 0 ? u01(p.pi) : 0);
       if (T > 0) { const k = Math.max(0, p.k), i = Math.floor(k), [x0, y0] = this.ou(S[i % T], N), [x1, y1] = this.ou(S[(i % T) + 1], N); this.pion.setAttribute("cx", f1(lerp(x0, x1, k - i))); this.pion.setAttribute("cy", f1(lerp(y0, y1, k - i))); }
@@ -82,7 +84,7 @@ export function scenesAf(ctx, O) {
     p: { n: 0 },
     build(g) {
       fx(g, 70, 92, "Ce que tu sais faire", "s-ink af-f", "start", 38);
-      const I = [["Décomposer", "diviseurs, PGCD, PPCM : on lit les exposants"], ["Appliquer Fermat", "deux conditions à écrire, puis *a*^{*p*−1} ≡ 1 [*p*]"],
+      const I = [["Décomposer", "diviseurs, PGCD, PPCM : on lit les exposants"], ["Appliquer Fermat", "deux conditions à écrire, puis la congruence"],
         ["Prouver qu’il n’y a pas de solution", "une puissance, deux valeurs, une contradiction"], ["Réunir deux modules", "*m* ∧ *n* = 1 : modulo *m* et *n*, donc modulo *mn*"]];
       this.it = I.map(([a, b], i) => { const G = E("g", {}, g), y = 172 + i * 108; fx(G, 70, y, String(i + 1), "s-a af-f", "start", 40); fx(G, 124, y, a, "s-ink af-f", "start", 36); fx(G, 124, y + 42, b, "s-dim af-p", "start", 31); return G; });
     },

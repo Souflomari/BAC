@@ -36,6 +36,12 @@ const val = (F) => F.reduce((m, [p, e]) => m * p ** e, 1);
 const suite = (...T) => T.map(String).filter((x, i, A) => i === 0 || x !== A[i - 1]).join("\\equiv ");
 const cherche = (N, bon) => [...Array(N).keys()].filter(bon);
 
+/** une formule courte ne se coupe pas en fin de ligne : on la met entre accolades (la longueur se compte sans les commandes) */
+const longueur = (t) => t.replace(/\\[a-zA-Z]+ ?/g, "x").replace(/[{}^\\]/g, "").length;
+const lier = (s) => (typeof s === "string" ? s.replace(/\$([^$]+)\$/g, (m, t) => (/^\{.*\}$/.test(t) || /cases|\\\\/.test(t) || !/[=<>+]|\\(equiv|times|wedge|le)/.test(t) || longueur(t) > 26 ? m : `$\{${t}}$`)) : s);
+const lierTout = (t) => ({ ...t, enonce: lier(t.enonce), questions: t.questions.map((q) => ({ ...q, q: lier(q.q), indice: lier(q.indice),
+  ...(q.options ? { options: q.options.map((o) => ({ ...o, t: lier(o.t), fb: lier(o.fb) })) } : { pieges: q.pieges.map((p) => ({ ...p, fb: lier(p.fb) })) }) })), correction: t.correction.map((l) => ({ ...l, r: lier(l.r) })) });
+
 export const EXERCICES = [
   /* 1 — tester un nombre */
   {
@@ -72,7 +78,7 @@ export const EXERCICES = [
       const nb = sur(nbDiviseurs(A), cherche(A + 1, (x) => x > 0 && A % x === 0).length), G = sur(pgcd(A, B), 2 ** Math.min(a, c) * 3 ** Math.min(b, d)), G3 = sur(pgcd(G, K), 2 ** Math.min(a, c, e) * 3 ** Math.min(b, d, f));
       const q2 = Math.min(q, r), r2 = Math.max(q, r), F = (x, y) => [[2, x], [3, y], [q2, 1], [r2, 1]], bon = F(Math.max(a, c), Math.max(b, d)); sur(val(bon), ppcm(A, B));
       return {
-        enonce: `<p>On donne $A=${A}$, $B=${forme(FB)}$ et $C=${forme(FC)}$. Commence par décomposer $A$.</p>`,
+        enonce: `<p>On donne $A=${A}$, $B=${forme(FB)}$ et $C=${forme(FC)}$.</p><p>Commence par décomposer $A$.</p>`,
         questions: [
           entier("Combien $A$ a-t-il de diviseurs positifs ?", nb, [[a * b, "L’exposant $0$ compte aussi : ajoute $1$ à chaque exposant.", E.zero], [a + b + 4, "Pour chaque choix du premier exposant, tous les autres choix sont possibles : on multiplie.", E.ajoute], [nb - 1, "$1$ et $A$ comptent tous les deux.", E.bords], [nb - 2, "$1$ et $A$ comptent tous les deux.", E.bords]], "Pour chaque facteur premier, combien d’exposants sont possibles ?"),
           entier("Calcule $A\\wedge B$.", G, [[2 ** Math.max(a, c) * 3 ** Math.max(b, d), "Tu as pris les plus grands exposants. Un diviseur commun doit tenir dans les deux nombres.", E.pgcd], [val(bon), "C’est un multiple commun, pas un diviseur commun.", E.pgcd], [G3, "C’est le plus grand diviseur commun des trois nombres. Ici, on ne regarde que $A$ et $B$.", E.trop]], "Quels facteurs premiers les deux nombres ont-ils ? Combien de fois chacun ?"),
@@ -181,7 +187,7 @@ export const EXERCICES = [
         questions: [
           qcm(h, `Pourquoi $${p}$ ne divise-t-il pas $x$ ?`, `Sinon, $${p}$ diviserait $${c}$`, [[`Sinon, $${p}$ diviserait $${k}$`, `$${k}$ est l’exposant. Si $${p}$ divise $x$, alors $x^{${k}}\\equiv 0$.`, E.contradiction], [`Sinon, $${p}$ diviserait $${p - 1}$`, `$${p - 1}$ est l’exposant de Fermat, qu’on ne peut pas encore utiliser.`, E.contradiction]], `Si $${p}$ divise $x$, que devient $x^{${k}}$ modulo $${p}$ ?`),
           entier(`À quelle puissance élèves-tu $x^{${k}}$ pour obtenir l’exposant de Fermat ?`, e, [[p - 1, `Tu obtiens $x$ à la puissance $${k * (p - 1)}$. Les exposants se multiplient.`, E.puissance], [p - 1 - k, "Les exposants se multiplient, ils ne s’ajoutent pas.", E.puissance], [k, `$${k}\\times ${k}=${k * k}$. Quel exposant veux-tu ?`, E.puissance], [p, "L’exposant de Fermat est le nombre premier moins $1$.", E.puissance]], "Quel exposant Fermat donne-t-il ici ? Les exposants se multiplient."),
-          entier(`Fermat donne $1$ pour $x^{${p - 1}}$. En partant de $x^{${k}}\\equiv ${c}$, quel reste trouves-tu pour cette même puissance, dans la division par $${p}$ ?`, v, [[1, `C’est la valeur de Fermat. Calcule-la avec $x^{${k}}\\equiv ${c}$.`, E.connue], [c, `C’est la valeur de $x^{${k}}$. Élève-la aussi à la bonne puissance.`, E.connue], [v - p, `C’est congru, mais un reste est entre $0$ et $${p - 1}$.`, E.signe], [mod(c * e, p), "Tu as multiplié par l’exposant. Il faut élever à la puissance.", E.fact], [c ** e, `Le calcul est bon. Il reste à diviser ce nombre par $${p}$.`, E.reduit]], `Élève $${c}$ à la même puissance, puis réduis modulo $${p}$.`),
+          entier(`Fermat donne $1$ pour la puissance que tu viens d’obtenir. En partant de $x^{${k}}\\equiv ${c}$, quel reste trouves-tu pour elle, dans la division par $${p}$ ?`, v, [[1, `C’est la valeur de Fermat. Calcule-la avec $x^{${k}}\\equiv ${c}$.`, E.connue], [c, `C’est la valeur de $x^{${k}}$. Élève-la aussi à la bonne puissance.`, E.connue], [v - p, `C’est congru, mais un reste est entre $0$ et $${p - 1}$.`, E.signe], [mod(c * e, p), "Tu as multiplié par l’exposant. Il faut élever à la puissance.", E.fact], [c ** e, `Le calcul est bon. Il reste à diviser ce nombre par $${p}$.`, E.reduit]], `Élève $${c}$ à la même puissance, puis réduis modulo $${p}$.`),
         ],
         correction: [
           { tex: `${p}\\mid x\\ \\Rightarrow\\ 0\\equiv ${c}\\ [${p}]`, r: `C’est faux. Donc $${p}$ ne divise pas $x$.` },
@@ -258,7 +264,7 @@ export const EXERCICES = [
           qcm(h, `On suppose que $p-1={${k}m}$, avec $m$ entier. À partir de $x^{${k}}$, à quoi $x^{p-1}$ est-il congru modulo $p$ ?`, `$${c}^{m}$`, [[`$${c}m$`, "$m$ est un exposant : on élève à la puissance, on ne multiplie pas.", E.fact], [`$${c}+m$`, "$m$ est un exposant : on élève à la puissance, on n’ajoute pas.", E.plus]], `$x^{${k}}\\equiv ${c}\\ [p]$. Et $x^{${k}m}$, c’est $x^{${k}}$ à quelle puissance ?`),
           deux ? qcm(h, "$q$ est un autre nombre premier. $p$ et $q$ divisent un entier $N$. Quelle raison permet de dire que $pq$ divise $N$ ?", "$p\\wedge q=1$", [["$p\\wedge N=1$", "$p$ divise $N$ : c’est impossible.", E.raison], ["$pq\\le N$", "La taille ne dit rien des facteurs communs. Avec $4$ et $6$, qui divisent $36$ : $24\\le 36$, mais $24$ ne divise pas $36$.", E.raison]], "Quelle est la condition du résultat sur deux diviseurs ?")
             : qcm(h, "$q$ est un autre nombre premier, et $r$ un entier que $p$ ne divise pas. On sait que $r^{p-1}\\equiv 1\\ [p]$. Que fais-tu pour obtenir $r^{(p-1)(q-1)}\\equiv 1\\ [p]$ ?", "J’élève à la puissance $q-1$", [["J’élève à la puissance $q$", "Tu obtiens $r^{q(p-1)}$ : ce n’est pas l’exposant demandé.", E.puissance], ["Je multiplie par $r^{q-1}$", "Les exposants s’ajoutent : tu obtiens $r^{(p-1)+(q-1)}$.", E.plus]], "Que vaut l’exposant de $(r^2)^3$ ?"),
-          entier(`On sait que $\{z^{${u}}\\equiv 1\\ [${p}]}$ et $\{z^{${p - 1}}\\equiv 1\\ [${p}]}$. Pour obtenir $z$ seul, on calcule de deux façons une puissance dont l’exposant est un multiple de $${u}$ et dépasse de $1$ un multiple de $${p - 1}$. Quel est le plus petit exposant possible ?`, M, [[u * (p - 1), `C’est un multiple de $${p - 1}$ : il ne dépasse pas de $1$ un multiple de $${p - 1}$.`, E.plus], [u + p - 1, `Ce n’est pas un multiple de $${u}$.`, E.plus], [s, `C’est le nombre de fois qu’on prend $${u}$. On demande l’exposant.`, E.puissance], [p, `$${p}=${p - 1}+1$, mais ce n’est pas un multiple de $${u}$.`, E.plus]], `Écris les multiples de $${u}$, et regarde leur reste dans la division par $${p - 1}$.`),
+          entier(`On sait que $\{z^{${u}}\\equiv 1\\ [${p}]}$ et $\{z^{${p - 1}}\\equiv 1\\ [${p}]}$. On cherche un exposant $n$, avec $n>1$. $n$ est un multiple de $${u}$, et $n-1$ est un multiple de $${p - 1}$. Quel est le plus petit $n$ ?`, M, [[u * (p - 1), `C’est un multiple de $${p - 1}$ : il ne dépasse pas de $1$ un multiple de $${p - 1}$.`, E.plus], [u + p - 1, `Ce n’est pas un multiple de $${u}$.`, E.plus], [s, `C’est le nombre de fois qu’on prend $${u}$. On demande $n$.`, E.puissance], [p, `$${p}=${p - 1}+1$, mais ce n’est pas un multiple de $${u}$.`, E.plus]], `Écris les multiples de $${u}$, et regarde leur reste dans la division par $${p - 1}$.`),
         ],
         correction: [
           { tex: `p\\mid x\\ \\Rightarrow\\ p\\mid x^{${k}}+py=${c}`, r: `C’est faux : $p$ est plus grand que $${c}$, il ne le divise pas.` },
@@ -270,4 +276,4 @@ export const EXERCICES = [
       };
     },
   },
-];
+].map((e) => ({ ...e, gen: (h) => lierTout(e.gen(h)) }));
