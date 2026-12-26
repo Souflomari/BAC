@@ -358,5 +358,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans ℝ, <span class=\"nw\"><i>x</i><sup>2</sup>&nbsp;= <i>x</i></span> a deux solutions : 0 et 1.</p><p class=\"say\" data-a=\"-1\">Modulo 6, on calcule avec 0, 1, 2, 3, 4, 5, et on ne garde que le reste de la division par 6. Ainsi <span class=\"nw\">4&nbsp;× 5&nbsp;= 20 ≡ 2</span>.</p><p class=\"say fort\" data-a=\"-1\">Combien de ces six nombres sont égaux à leur carré ?</p></div>"
+ },
+ "immunite-aides": {
+  "partie": "01 — Le chien de Richet",
+  "tag": "Richet et Portier, 1902",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Richet et Portier veulent protéger un chien contre un poison d’anémone de mer. Ils lui en injectent une petite dose : il la supporte bien.</p><p class=\"say\" data-a=\"-1\">Trois semaines plus tard, ils injectent la même dose.</p><p class=\"say fort\" data-a=\"-1\">Que devient le chien ?</p></div>"
  }
 }
