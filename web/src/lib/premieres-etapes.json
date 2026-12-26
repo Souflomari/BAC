@@ -369,6 +369,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au chapitre d’avant, un parfumeur mélangeait 1,00&nbsp;mol d’acide et 1,00&nbsp;mol d’éthanol. Il s’arrêtait à 0,67&nbsp;mol d’ester.</p><p class=\"say\" data-a=\"-1\">Maintenant, il veut transformer <b>tout</b> son éthanol, sans rien mettre en excès et sans retirer l’eau.</p><p class=\"say fort\" data-a=\"-1\">Il a le droit de changer une seule chose. Il change…</p></div>"
  },
+ "geologie-granites": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux massifs de granite : mêmes minéraux, mêmes gros cristaux.</p><p class=\"say\" data-a=\"-1\">Le premier a un bord net, et une ceinture de roches très dures. Le second n’a pas de bord : le gneiss devient granite peu à peu.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi leurs bords <span class=\"nw\">sont-ils</span> si différents ?</p></div>"
+ },
  "geologie-subduction": {
   "partie": "01 — L’énigme",
   "tag": "",
