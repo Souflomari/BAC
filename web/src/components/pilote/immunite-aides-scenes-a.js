@@ -82,7 +82,7 @@ export function scenesA(ctx, O) {
       const p = this.p, r = clamp(p.r, 0, 1), s = r * r * (3 - 2 * r), T = (i) => clamp(p.n - i, 0, 1); this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0);
       show(this.pq, 1 - r * 2); show(this.pn, r * 2 - 1); this.ma.forEach((x, i) => show(x, T(i))); show(this.ca, T(0));
       const v = T(1) * 0.55 + T(2) * 0.45; this.cg.forEach((c, i) => { const [a, b] = GR[i], x0 = 230 + a * 1.05, y0 = 290 + b * 1.05, x1 = 420 + ((i * 37) % 170), y1 = 215 + ((i * 53) % 150); c.setAttribute("cx", f1(lerp(x0, x1, v))); c.setAttribute("cy", f1(lerp(y0, y1, v))); }); show(this.ch, T(1) * 2 - 1);
-      const e = T(3) * 52; this.cv[0].setAttribute("d", `M660 ${f1(252 - e)} L980 ${f1(252 - e)}`); this.cv[1].setAttribute("d", `M660 ${f1(328 + e)} L980 ${f1(328 + e)}`); if (T(3) > 0) this.cv[0].setAttribute("stroke-dasharray", `${f1(60 - 24 * T(3))} ${f1(14 * T(3))}`); else this.cv[0].removeAttribute("stroke-dasharray"); show(this.cl, T(3) * 2 - 1);
+      const e = T(3) * 52; this.cv[0].setAttribute("d", `M660 ${f1(252 - e)} L980 ${f1(252 - e)}`); this.cv[1].setAttribute("d", `M660 ${f1(328 + e)} L980 ${f1(328 + e)}`); this.cv.forEach((c) => { if (T(3) > 0) c.setAttribute("stroke-dasharray", `${f1(60 - 24 * T(3))} ${f1(14 * T(3))}`); else c.removeAttribute("stroke-dasharray"); }); show(this.cl, T(3) * 2 - 1);
       show(this.aq, 1 - r * 4); show(this.ac, r * 4); const q = clamp(r * 2 - 1, 0, 1); this.ac.setAttribute("transform", `translate(${f1(lerp(145, 625, q))} ${f1(lerp(385, 400, q))})`); show(this.at, Math.min(r * 4, (0.55 - r) * 20)); show(this.an, r * 5 - 4);
       this.cy.forEach((x, i) => show(x, T(i))); show(this.lq, 1 - s * 2); show(this.lt, s * 2 - 1);
     },
