@@ -338,5 +338,10 @@
   "partie": "01 — Trois numéros",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Tu attends trois boules : 1, 2 et 3.</p><p class=\"say\" data-a=\"-1\">On compte les tirages.</p><p class=\"say fort\" data-a=\"-1\">Combien de tirages <span class=\"nw\">faut-il</span> pour avoir plus d’une chance sur deux de les tenir toutes les trois ?</p></div>"
+ },
+ "controle-evolution": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au chapitre d’avant, un parfumeur mélangeait 1,00 mol d’acide et 1,00 mol d’éthanol. Il s’arrêtait à 0,67 mol d’ester.</p><p class=\"say\" data-a=\"-1\">Maintenant, il veut transformer <b>tout</b> son éthanol, sans rien mettre en excès et sans retirer l’eau.</p><p class=\"say fort\" data-a=\"-1\">Il a le droit de changer une seule chose. Il change…</p></div>"
  }
 }

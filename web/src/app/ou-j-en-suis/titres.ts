@@ -57,6 +57,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "chute-verticale": "La chute verticale",
   rotation: "La rotation",
   esterification: "Estérification et hydrolyse",
+  "controle-evolution": "Contrôler l’évolution d’un système",
   satellites: "Satellites et planètes",
   atome: "L’atome et Newton",
   "immunite-soi": "Le soi, le non-soi et la première défense",

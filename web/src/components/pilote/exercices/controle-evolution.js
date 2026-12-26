@@ -186,25 +186,25 @@ export const EXERCICES = [
     titre: "Un ion du savon",
     niveau: 1,
     capacites: CAP(7),
-    erreurs: ["tête et chaîne échangées", "ion pris d’un seul bloc"],
+    erreurs: ["tête et queue échangées", "ion pris d’un seul bloc"],
     gen(h) {
       const c = h.pick([12, 14, 16, 18]), ind = String(c - 2).replace(/\d/g, (d) => "₀₁₂₃₄₅₆₇₈₉"[+d]);
-      const phile = h.int(0, 1) === 0, tete = "le groupe –CO–O⁻", chaine = `la chaîne CH₃–(CH₂)${ind}–`;
+      const phile = h.int(0, 1) === 0, tete = "la tête", chaine = "la queue";
       const cas = h.pick([
-        { q: "Autour d’une goutte d’huile dans l’eau, comment l’ion se place-t-il ?", ok: "la chaîne dans l’huile", non: "le groupe –CO–O⁻ dans l’huile", bloc: "tout l’ion dans l’huile", r: "La chaîne se mêle à l’huile, le groupe chargé reste dans l’eau." },
-        { q: "À la surface de l’eau, quelle partie sort dans l’air ?", ok: "la chaîne", non: "le groupe –CO–O⁻", bloc: "tout l’ion", r: "La chaîne fuit l’eau et sort dans l’air, le groupe chargé reste dans l’eau." },
+        { q: "Autour d’une goutte d’huile dans l’eau, comment l’ion se place-t-il ?", ok: "la queue dans l’huile", non: "la tête dans l’huile", bloc: "tout l’ion dans l’huile", r: "La queue se mêle à l’huile, le groupe chargé reste dans l’eau." },
+        { q: "À la surface de l’eau, quelle partie sort dans l’air ?", ok: "la queue", non: "la tête", bloc: "l’ion tout entier", r: "La queue fuit l’eau et sort dans l’air, le groupe chargé reste dans l’eau." },
       ]);
       return {
-        enonce: `Un savon contient l’ion <b>CH₃–(CH₂)${ind}–CO–O⁻</b>.`,
+        enonce: `Un savon contient l’ion <b>CH₃–(CH₂)${ind}–CO–O⁻</b>. On appelle « tête » le groupe –CO–O⁻, et « queue » la longue chaîne de carbones.`,
         questions: [
           { type: "qcm", q: `Quelle est sa partie ${phile ? "hydrophile" : "hydrophobe"} ?`, options: opt(h, { t: phile ? tete : chaine }, [
-            { t: phile ? chaine : tete, fb: "Hydrophile : attiré par l’eau. L’eau attire les charges, pas les longues chaînes de carbone.", erreur: "tête et chaîne échangées" },
+            { t: phile ? chaine : tete, fb: "Hydrophile : attiré par l’eau. L’eau attire les charges, pas les longues chaînes de carbone.", erreur: "tête et queue échangées" },
             { t: "l’ion tout entier", fb: "L’ion a deux bouts opposés : un seul porte la charge.", erreur: "ion pris d’un seul bloc" }]) },
           { type: "qcm", q: cas.q, options: opt(h, { t: cas.ok }, [
-            { t: cas.non, fb: "Le groupe chargé est attiré par l’eau : il y reste.", erreur: "tête et chaîne échangées" },
+            { t: cas.non, fb: "Le groupe chargé est attiré par l’eau : il y reste.", erreur: "tête et queue échangées" },
             { t: cas.bloc, fb: "Les deux bouts n’aiment pas le même milieu.", erreur: "ion pris d’un seul bloc" }]) },
         ],
-        correction: [{ t: "Le groupe –CO–O⁻ porte la charge : il est hydrophile. La longue chaîne est hydrophobe." }, { t: cas.r }],
+        correction: [{ t: "Le groupe –CO–O⁻ porte la charge : il est hydrophile. La queue, une longue chaîne de carbones, est hydrophobe." }, { t: cas.r }],
       };
     },
   },
@@ -279,11 +279,11 @@ export const EXERCICES = [
               { t: `la courbe ${nomB}`, ok: true },
               { t: `la courbe ${nomA}`, fb: "Avec l’anhydride, la réaction est totale : l’avancement final atteint la quantité de départ.", erreur: "courbe attribuée à la vitesse seule" },
               { t: "l’une ou l’autre", fb: "Les deux paliers diffèrent : un seul correspond à une réaction totale.", erreur: "courbe attribuée à la vitesse seule" }]) },
-            { type: "nombre", q: `Lis le temps de demi-réaction sur la courbe ${cible}, en min.`, reponse: t, tol: TL, unite: "min", indice: "Lis le palier, prends sa moitié, puis descends sur l’axe du temps.", pieges: pieges(t, TL, [
+            { type: "nombre", q: `Lis le temps de demi-réaction de l’expérience avec ${surAnh ? "l’anhydride" : "l’acide"}, en min.`, reponse: t, tol: TL, unite: "min", indice: "Lis le palier, prends sa moitié, puis descends sur l’axe du temps.", pieges: pieges(t, TL, [
               { v: tmax / 2, fb: "C’est l’avancement final qu’on divise par deux, pas la durée.", erreur: "moitié de la durée au lieu de la moitié du palier" },
               { v: autre, fb: "C’est la valeur de l’autre courbe.", erreur: "palier de l’autre courbe" },
               { v: faux, fb: "Tu as pris la moitié du palier de l’autre courbe.", erreur: "palier de l’autre courbe" }]) },
-            { type: "nombre", q: `Calcule le taux d’avancement final pour la courbe ${nomA}.`, reponse: xa / n0, tol: { rel: 0.03 }, pieges: pieges(xa / n0, { rel: 0.03 }, [
+            { type: "nombre", q: "Calcule le taux d’avancement final de l’expérience avec l’acide.", reponse: xa / n0, tol: { rel: 0.03 }, pieges: pieges(xa / n0, { rel: 0.03 }, [
               { v: xa, fb: "C’est l’avancement final, en mol. Divise-le par l’avancement maximal.", erreur: "avancement pris pour le taux" },
               { v: 1, fb: "Le palier de cette courbe est plus bas que la quantité de départ.", erreur: "réaction crue totale" },
               { v: n0 / xa, fb: "Le rapport est renversé : un taux ne dépasse pas 1.", erreur: "avancement pris pour le taux" }]) },

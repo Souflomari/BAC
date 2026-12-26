@@ -63,6 +63,7 @@ import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
 import { ENERGIE_RESSORT } from "./energie-ressort";
 import { ROTATION } from "./rotation";
 import { ESTERIFICATION } from "./esterification";
+import { CONTROLE_EVOLUTION } from "./controle-evolution";
 import { SATELLITES } from "./satellites";
 import { ATOME } from "./atome";
 import { IMMUNITE_SOI } from "./immunite-soi";
@@ -134,6 +135,7 @@ export const LECONS: CatalogueLecon[] = [
   ENERGIE_RESSORT,
   ROTATION,
   ESTERIFICATION,
+  CONTROLE_EVOLUTION,
   SATELLITES,
   ATOME,
   IMMUNITE_SOI,

@@ -580,6 +580,7 @@ entries:
 
           **Le piège de cette question.** L'énoncé demande les formules **semi-développées** : écrire l'équation générale $R-COOH + R'-OH \rightleftharpoons R-COO-R' + H_2O$ sans remplacer $R$ et $R'$ par $\text{C}_6\text{H}_5-$ et $\text{C}_2\text{H}_5-$ ne répond pas à la consigne.
       - id: q3
+        revoir: pilote/controle-evolution
         stem: |-
           **2-3.** (1 pt) On obtient à la fin de la réaction une quantité de masse $m_e = 2{,}25\ \text{g}$ de benzoate d'éthyle. Calculer le rendement de cette réaction.
         reasoning: |-
@@ -618,6 +619,7 @@ entries:
           - math: '\boxed{r = 0{,}75 = 75{,}00\ \%}'
             note: "Valeur ronde : cohérente avec l'excès d'éthanol (chapitre 6), au-dessus des 66,7 pourcent de l'estérification simple (chapitre 4)."
       - id: q4
+        revoir: pilote/controle-evolution
         stem: |-
           **2-4.** (0,5 pt) Pour améliorer le rendement de synthèse de benzoate d'éthyle, on remplace l'acide benzoïque par un autre réactif. Donner le nom de ce réactif et écrire da formule semi-développée.
         reasoning: |-
@@ -715,6 +717,7 @@ entries:
       [[figure:2017-n-x1c-figure]]
     questions:
       - id: q1
+        revoir: pilote/controle-evolution
         numero: "2-1"
         stem: |-
           **(0,5 pt)** Quel est l'intérêt d'un chauffage à reflux ?
@@ -723,6 +726,7 @@ entries:
 
           **Le piège de cette question.** Répondre « pour obtenir plus d'ester » : c'est précisément l'idée que le chapitre 5 démonte par le test des deux flacons (avec et sans chauffage/catalyseur), qui atteignent la même composition finale à des vitesses différentes. Le reflux et le catalyseur achètent du temps, jamais de l'ester en plus — c'est tout l'intérêt de comparer ici deux réactifs différents (acide contre anhydride) pour changer réellement le rendement, question 2.3 et 2.4.
       - id: q2
+        revoir: pilote/controle-evolution
         numero: "2-2"
         stem: |-
           **(0,75 pt)** Déterminer pour chaque expérience, la valeur du temps de demi-réaction $t_{1/2}$. En déduire la réaction la plus rapide.
@@ -744,6 +748,7 @@ entries:
           - math: '\boxed{t_{1/2}(2) < t_{1/2}(1) : \text{la deuxième expérience (anhydride) est la plus rapide}}'
             note: "Un temps de demi-réaction plus petit signifie un état final atteint plus vite (chapitre 5, Suivi temporel)."
       - id: q3
+        revoir: pilote/controle-evolution
         numero: "2-3"
         stem: |-
           **(0,75 pt)** Déterminer pour chaque expérience, le taux d'avancement final de la réaction. En déduire laquelle des deux réactions chimiques est totale.
@@ -765,6 +770,7 @@ entries:
           - math: '\boxed{\tau_f(2) \approx 1 \implies \text{réaction de l’anhydride TOTALE} \qquad \tau_f(1) \approx 0{,}67 \implies \text{estérification LIMITÉE}}'
             note: "Conclusion demandée par l'énoncé."
       - id: q4
+        revoir: pilote/controle-evolution
         numero: "2-4"
         stem: |-
           **(0,75 pt)** En utilisant les formules semi-développées, écrire l'équation de la réaction chimique qui se produit lors de la deuxième expérience.

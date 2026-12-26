@@ -215,6 +215,7 @@ entries:
       [[figure:2025-n-x1b-figure]]
     questions:
       - id: q1
+        revoir: pilote/esterification
         stem: |-
           **2-1.** (0,75 pt) Écrire, en utilisant les formules semi-développées, l'équation modélisant la réaction d'estérification qui se produit. Donner le nom de l'ester $(E)$ formé.
         reasoning: |-
@@ -232,6 +233,7 @@ entries:
 
           **Le piège nommé de cette question.** Écrire une flèche simple au lieu d'une double flèche — en confondant cette estérification ordinaire (acide éthanoïque + alcool, limitée) avec la voie de l'anhydride du chapitre 2 de ce chapitre (rapide et totale, elle). Rien dans cet énoncé ne mentionne un anhydride : les trois expériences utilisent bien l'acide éthanoïque lui-même.
       - id: q2
+        revoir: pilote/controle-evolution
         stem: |-
           **2-2.** (0,5 pt) Indiquer, en justifiant, la courbe correspondant à l'expérience $(3)$.
         reasoning: |-
@@ -253,6 +255,7 @@ entries:
 
           **Le piège nommé de cette question.** Ne pas comparer les trois expériences d'un bloc, sur la seule impression que « il y a un catalyseur donc c'est forcément la courbe la plus rapide ». C'est vrai ICI, mais seulement parce que le raisonnement toutes-choses-égales-par-ailleurs, mené sur les DEUX paires d'expériences qui ne diffèrent chacune que par un seul facteur, le confirme — pas parce qu'un catalyseur serait visuellement reconnaissable sur un graphe.
       - id: q3
+        revoir: pilote/controle-evolution
         stem: |-
           **2-3.** (0,75 pt) Répondre, en justifiant, par vrai ou faux à l'affirmation suivante : « La valeur de l'avancement final $x_f$ de la réaction sera la même pour les trois conditions expérimentales ».
         reasoning: |-
@@ -270,6 +273,7 @@ entries:
 
           **Le piège nommé de cette question.** Confondre « la température et le catalyseur accélèrent la réaction » avec « ils changent forcément où elle finit ». Ce sont deux affirmations indépendantes : un facteur cinétique peut très bien accélérer sans jamais déplacer l'état final — c'est exactement le cas ici, pour les deux facteurs en jeu, et c'est ce résultat qu'il faut savoir démontrer, pas seulement réciter.
       - id: q4
+        revoir: pilote/cinetique
         stem: |-
           **2-4.** (0,75 pt) Déterminer graphiquement $t_{1/2}$ le temps de demi-réaction correspondant à l'expérience $(2)$.
         reasoning: |-
@@ -294,6 +298,7 @@ entries:
           - math: '\boxed{t_{1/2}(2) \approx 90\ \text{min}}'
             note: "Abscisse, lue sur la courbe (b), du point d'ordonnée 66,5 mmol."
       - id: q5
+        revoir: pilote/esterification
         stem: |-
           **2-5.** (0,5 pt) Calculer le rendement de la réaction pour le cas de l'expérience $(3)$.
         reasoning: |-

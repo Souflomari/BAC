@@ -28,7 +28,7 @@ scenesB(ctx, O);
 
 const BEATS = [
   { name: 'L’énigme', court: 'Énigme' }, { name: 'Ce qu’il faut savoir', court: 'Savoir' }, { name: 'L’anhydride d’acide', court: 'Anhydride' },
-  { name: 'Avec une base : le savon', court: 'Savon' }, { name: 'Le catalyseur', court: 'Catalyseur' }, { name: 'Au laboratoire', court: 'Labo' },
+  { name: 'Avec une base : le savon', court: 'Savon' }, { name: 'Le catalyseur', court: 'Catalyse' }, { name: 'Au laboratoire', court: 'Labo' },
   { name: 'Au bac', court: 'Au bac' }, { name: 'Bilan', court: 'Bilan' }];
 
 /* ---------- raccourcis ---------- */
@@ -90,6 +90,10 @@ const CALC = {
   },
 };
 
+// dans ces retours tapés à la main, une valeur ne se sépare ni de son unité ni de son signe
+const INS = (t) => t.replace(/ ([:;?!»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (mol|min|g)\b/g, '$1\u00a0$2');
+for (const C of Object.values(CALC)) { C.bon = INS(C.bon); C.sinon = INS(C.sinon); C.pieges = C.pieges.map(([v, t]) => [v, INS(t)]); }
+
 const CTL = {
   calc: {
     html: (st) => { const C = CALC[st.cle]; return `<div class="ctl"><label class="saisie"><span>${C.nom} =</span><input id="cin" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="par exemple ${C.ex}">${C.unite ? `<span class="unite">${C.unite}</span>` : ''}</label><div class="ctl-btns"><button type="button" class="ctl-btn" id="cok" disabled>Vérifier</button><button type="button" class="ctl-btn alt" id="cvoir">Voir le calcul</button></div></div><p class="ctl-note" id="cfb" aria-live="polite"></p>`; },
@@ -132,7 +136,7 @@ const CTL = {
 
 const STEPS = [
 /* ===== 0. l'énigme ===== */
-{ cle: 'reactif-pari', beat: 0, scene: 'courbe', set: EVO({ ac: 1, pal: 1, tit: 'Le ballon du parfumeur', sub: `${n1} mol d’acide + ${n1} mol d’éthanol` }),
+{ cle: 'reactif-pari', beat: 0, scene: 'courbe', set: EVO({ ac: 1, pal: 1, tit: 'Le ballon du parfumeur', sub: `${n1} mol de chaque réactif` }),
   text: [`Au chapitre d’avant, un parfumeur mélangeait ${n1} mol d’acide et ${n1} mol d’éthanol. Il s’arrêtait à ${ne} mol d’ester.`,
     'Maintenant, il veut transformer <b>tout</b> son éthanol, sans rien mettre en excès et sans retirer l’eau.',
     { t: 'Il a le droit de changer une seule chose. Il change…', fort: true }],
@@ -171,7 +175,7 @@ const STEPS = [
     ['CH₃–CO–O–CH₂–CH₃ + H₂O', false, 'Il manque deux carbones à droite : la seconde moitié de l’anhydride a disparu.', 'Compte les carbones à gauche, puis à droite.'],
     ['2 CH₃–CO–O–CH₂–CH₃ + H₂O', false, 'Deux esters demandent deux molécules d’éthanol. Ici, il n’y en a qu’une.', 'Combien de groupes CH₂–CH₃ y a-t-il à gauche ?']]),
     apres: { html: '<p class="small">Compte les atomes : 6 carbones, 12 hydrogènes et 4 oxygènes de chaque côté.</p>' } } },
-{ cle: 'anhydride-pari', beat: 2, scene: 'courbe', set: EVO({ ac: 1, gh: 1, pal: 1, tit: 'On remplace l’acide', sub: `${n1} mol d’anhydride + ${n1} mol d’éthanol` }), sujet: 'jusqu’où va la réaction avec un anhydride',
+{ cle: 'anhydride-pari', beat: 2, scene: 'courbe', set: EVO({ ac: 1, gh: 1, pal: 1, tit: 'On remplace l’acide', sub: `${n1} mol de chaque réactif` }), sujet: 'jusqu’où va la réaction avec un anhydride',
   text: [`Le parfumeur mélange ${n1} mol d’anhydride éthanoïque et ${n1} mol d’éthanol. En tirets, sa courbe avec l’acide.`, 'La nouvelle courbe…'],
   pari: { apresScene: true, reveal: [{ p: { an: 1 }, d: 2400 }], ...BET([
     [`s’arrête aussi à ${ne} mol`, 'Pari noté. Regarde où la nouvelle courbe s’arrête.'],
@@ -189,7 +193,7 @@ const STEPS = [
   text: [`On fait réagir ${fr(RDT.nAl, 2)} mol d’éthanol et ${fr(RDT.nAn, 2)} mol d’anhydride. Après purification, on pèse l’ester : ${fr(RDT.nE, 3)} mol.`, 'Calcule le [[rendement]] <i>r</i>.'] },
 
 /* ===== 3. avec une base : le savon ===== */
-{ cle: 'base-pari', beat: 3, scene: 'courbe', set: EVO({ hy: 1, pal: 1, tit: 'On part de l’ester', sub: `${n1} mol d’ester, puis de l’eau ou de la soude` }), sujet: 'jusqu’où va l’hydrolyse avec une base',
+{ cle: 'base-pari', beat: 3, scene: 'courbe', set: EVO({ hy: 1, pal: 1, tit: 'On part de l’ester', sub: `${n1} mol au départ` }), sujet: 'jusqu’où va l’hydrolyse avec une base',
   text: [`On part de ${n1} mol d’ester. Avec ${n1} mol d’eau, un tiers seulement réagit : c’est la courbe en tirets.`, 'On remplace l’eau par une solution de soude, avec assez d’ions HO⁻. L’ester…'],
   pari: { apresScene: true, reveal: [{ p: { sa: 1 }, d: 2400 }], ...BET([
     ['perd encore un tiers, pas plus', 'Pari noté. Regarde où descend la nouvelle courbe.'],
@@ -249,7 +253,7 @@ const STEPS = [
     ['est la même', 'Pari noté. Regarde la masse.', 1],
     ['a augmenté', 'Pari noté. Regarde la masse.']]),
     apres: { html: '<p class="small">Le platine est un [[catalyseur]] : il accélère la réaction, et on le retrouve à la fin. Il n’est donc ni un réactif, ni un produit : on l’écrit <b>au-dessus de la flèche</b>.</p>' } } },
-{ cle: 'cat-double', beat: 4, scene: 'courbe', set: EVO({ jeu: 'doses', tit: 'L’acide avec l’éthanol, catalysés', sub: 'une dose d’acide sulfurique, puis deux' }), sujet: 'doubler la dose de catalyseur',
+{ cle: 'cat-double', beat: 4, scene: 'courbe', set: EVO({ jeu: 'doses', tit: 'L’acide avec l’éthanol, catalysés', sub: 'une dose, puis deux' }), sujet: 'doubler la dose de catalyseur',
   text: [`Retour à l’acide et à l’éthanol, ${n1} mol de chaque. En tirets : avec quelques gouttes d’acide sulfurique.`, 'On met deux fois plus d’acide sulfurique. Ce qui change, c’est…'],
   verifie: { reveal: [{ p: { c2: 1 }, d: 2400 }], ...VF([
     ['la durée seulement', true, `Oui : on arrive un peu plus tôt, toujours à ${ne} mol.`],
@@ -276,7 +280,8 @@ const STEPS = [
   verifie: { ...REV, ...VF([
     ['les vapeurs sortent par le haut', true, 'Oui : sans eau froide, rien ne les rend liquides. Le ballon se vide.'],
     ['la pression monte dans le ballon', false, 'Le montage est ouvert en haut : les vapeurs peuvent sortir. La pression ne monte pas.', 'Le haut du réfrigérant est-il fermé ?'],
-    ['le mélange cesse de bouillir', false, 'C’est le chauffe-ballon qui fait bouillir. L’eau du réfrigérant ne touche pas le mélange.', 'Quelle partie du montage chauffe le mélange ?']]) } },
+    ['le mélange cesse de bouillir', false, 'C’est le chauffe-ballon qui fait bouillir. L’eau du réfrigérant ne touche pas le mélange.', 'Quelle partie du montage chauffe le mélange ?']]),
+    apres: { html: '<p class="small">PC 2017, normale, 2.1 : « Quel est l’intérêt d’un chauffage à reflux ? » (0,5) Rédigé : « Il accélère la réaction. Les vapeurs condensées retombent : on ne perd ni réactif ni produit. »</p>' } } },
 { cle: 'montage-choix', beat: 5, scene: 'schema', set: sch('montages', 'Deux montages'), sujet: 'choisir un montage pour séparer deux liquides',
   text: [`Après la réaction, on a deux liquides mélangés : l’ester bout à ${TEB.ester} °C, l’acide à ${TEB.acide} °C. On veut les séparer.`, 'On choisit…'],
   verifie: { ...REV, ...VF([
@@ -312,10 +317,10 @@ const STEPS = [
     ['les deux, d’un seul coup, ensemble', false, 'Toute la chaleur sortirait en même temps. On verse peu à peu.', 'Vaut-il mieux dégager la chaleur d’un coup, ou petit à petit ?']]) } },
 
 /* ===== 6. au bac ===== */
-{ cle: 'bac17-demi', beat: 6, scene: 'courbe', set: SUJ('b17', 'l’avancement au cours du temps'), ctl: 'calc', needLabel: 'Lis d’abord', sujet: 'lire un temps de demi-réaction',
+{ cle: 'bac17-demi', beat: 6, scene: 'courbe', set: SUJ('b17', 'deux expériences'), ctl: 'calc', needLabel: 'Lis d’abord', sujet: 'lire un temps de demi-réaction',
   text: ['2.2 : « Déterminer pour chaque expérience, la valeur du temps de demi-réaction <i>t</i><sub>1/2</sub>. En déduire la réaction la plus rapide. » (0,75)', 'Commence par la première expérience, courbe (1).'],
-  html: () => '<p class="ce-cit">PC 2017, normale. Première expérience : 0,3 mol d’éthanol, 0,3 mol d’acide butanoïque, « quelques gouttes d’acide sulfurique concentré ; puis on chauffe à reflux le mélange. » Deuxième expérience : 0,3 mol d’anhydride butanoïque et 0,3 mol d’éthanol, chauffés à reflux.</p><p class="small">2.1 : « Quel est l’intérêt d’un chauffage à reflux ? » (0,5) Rédigé : il accélère la réaction, et les vapeurs condensées retombent : on ne perd ni réactif ni produit.</p>' },
-{ cle: 'bac17-tau', beat: 6, scene: 'courbe', set: SUJ('b17', 'l’avancement au cours du temps', { lect: 1 }), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'le taux d’avancement final',
+  html: () => '<p class="small">Courbe (1) : acide butanoïque et éthanol, avec un catalyseur. Courbe (2) : anhydride butanoïque et éthanol. 0,3 mol de chaque réactif, à reflux.</p>' },
+{ cle: 'bac17-tau', beat: 6, scene: 'courbe', set: SUJ('b17', 'deux expériences', { lect: 1 }), ctl: 'calc', needLabel: 'Calcule d’abord', sujet: 'le taux d’avancement final',
   text: ['2.3 : « Déterminer pour chaque expérience, le taux d’avancement final de la réaction. En déduire laquelle des deux réactions chimiques est totale. » (0,75)', `On part de ${fr(B17.n0, 1)} mol de chaque réactif. Calcule le taux de la première expérience.`] },
 { cle: 'bac17-eq', beat: 6, scene: 'mol', set: md('b17'), sujet: 'l’équation d’un anhydride au bac',
   text: ['2.4 : « En utilisant les formules semi-développées, écrire l’équation de la réaction chimique qui se produit lors de la deuxième expérience. » (0,75)', 'Pour aller vite, on note R = CH₃–CH₂–CH₂. On complète par…'],
@@ -333,13 +338,13 @@ const STEPS = [
     ['la deuxième : rapide et totale', true, `Oui : un anhydride réagit vite, et jusqu’au bout. Les ${P(100 - B10.r)} % qui manquent sont des pertes, pas une réaction qui s’arrête.`],
     ['la première : lente donc complète', false, 'Lente ne veut pas dire complète : avec l’acide, la réaction est limitée.', 'Compare les deux rendements.'],
     ['les deux : même catalyseur utilisé', false, 'Le catalyseur est le même, mais il ne fixe pas le rendement. Le réactif a changé.', 'Qu’est-ce qui diffère entre les deux expériences ?']]) } },
-{ cle: 'bac25-vf', beat: 6, scene: 'courbe', set: SUJ('b25', 'trois expériences, trois courbes'), sujet: 'avancement final et conditions expérimentales',
+{ cle: 'bac25-vf', beat: 6, scene: 'courbe', set: SUJ('b25', 'trois expériences'), sujet: 'avancement final et conditions expérimentales',
   text: ['2-3 : « Répondre, en justifiant, par vrai ou faux à l’affirmation suivante: "La valeur de l’avancement final <i>x</i><sub>f</sub> de la réaction sera la même pour les trois conditions expérimentales". » (0,75 pt)'],
-  html: () => '<p class="ce-cit">PC 2025, normale. Le même mélange, 0,200 mol d’acide éthanoïque et 0,200 mol de propan-1-ol : (1) à la température θ₁ ; (2) à θ₂, plus haute ; (3) à θ₂, « avec ajout de quelques gouttes d’acide sulfurique concentré ».</p>',
+  html: () => '<p class="small">Le même mélange trois fois : (1) à θ₁ ; (2) à θ₂, plus haute ; (3) à θ₂, avec un catalyseur.</p>',
   verifie: { reveal: [{ p: { fin: 1 }, d: 900 }], ...VF([
     ['vrai : seule la durée change', true, 'Oui : ni le catalyseur ni, pour cette réaction, la température ne déplacent le palier.'],
-    ['faux : les courbes finissent à trois hauteurs', false, 'Les courbes (b) et (c) sont coupées par le cadre : elles montent encore. Ce ne sont pas des paliers.', 'Au bord droit, chaque courbe est-elle devenue plate ?'],
-    ['faux : le catalyseur augmente le rendement', false, 'Le catalyseur fait arriver plus tôt, au même palier.', 'Qu’a changé la double dose de catalyseur : la durée, ou le palier ?']]),
+    ['faux : trois hauteurs finales', false, 'Les courbes (b) et (c) sont coupées par le cadre : elles montent encore. Ce ne sont pas des paliers.', 'Au bord droit, chaque courbe est-elle devenue plate ?'],
+    ['faux : (3) donnera plus d’ester', false, 'Le catalyseur fait arriver plus tôt, au même palier.', 'Qu’a changé la double dose de catalyseur : la durée, ou le palier ?']]),
     apres: { html: '<p class="small">Rédigé : « Vrai. Les quantités de départ sont les mêmes. La température et le catalyseur changent la vitesse. <i>K</i> ne dépend pas du catalyseur, et presque pas de la température pour une estérification : <i>x</i><sub>f</sub> est le même. »</p>' } } },
 { cle: 'bac-redige', beat: 6, scene: 'carte', set: md('b15'), sujet: 'rendement et changement de réactif, rédigés',
   text: ['PC 2015, normale. « On obtient à la fin de la réaction une quantité de masse <i>m</i><sub>e</sub> = 2,25 g de benzoate d’éthyle. Calculer le rendement de cette réaction. » (1 pt)',
@@ -358,7 +363,7 @@ const STEPS = [
 { cle: 'retour', beat: 7, scene: 'carte', set: md('retour'), sujet: 'choisir le réactif qui mène au bout',
   text: [`Dernière question. Un laboratoire a ${n1} mol d’un ester rare et veut en récupérer tout l’alcool.`, 'Il fait réagir l’ester avec…'],
   verifie: { ...VF([
-    [`une solution avec ${n1} mol de HO⁻`, true, 'Oui : la saponification est totale. L’ester disparaît, tout l’alcool est libéré.'],
+    ['assez de soude, chauffée à reflux', true, 'Oui : la saponification est totale. L’ester disparaît, tout l’alcool est libéré.'],
     ['de l’eau et de l’acide sulfurique', false, 'Avec l’eau, l’hydrolyse est limitée. Le catalyseur fait arriver plus tôt au même palier.', 'Le catalyseur change-t-il l’endroit où l’hydrolyse s’arrête ?'],
     ['de l’eau, chauffée à reflux', false, 'Le reflux fait gagner du temps, sans pertes. Mais avec l’eau, l’hydrolyse reste limitée.', 'Quand l’eau coupe l’ester, l’acide formé peut-il encore refaire de l’ester ?']]),
     apres: { html: '<p class="small">La même idée, dans les deux sens : pour aller au bout, on choisit un réactif qui empêche le retour.</p>' } } },
@@ -397,6 +402,7 @@ function profileHTML() {
 }
 
 STEPS.forEach((st) => {
+  if (typeof st.html === 'function' && st.cle !== 'fin') { const h = st.html; st.html = () => INS(h()); }
   if (st.ctl === 'calc') { st.need = () => !!(S.calc[st.cle] && S.calc[st.cle].ok); st.etats = [{ p: CALC[st.cle].p }]; }
   if (st.ctl === 'soude') { st.need = () => S.ohOk; st.etats = [{ p: { b: 0.1 } }, { p: { b: 0.7 } }, { p: { b: OH_MAX } }]; }
 });
