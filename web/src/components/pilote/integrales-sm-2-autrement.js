@@ -1,0 +1,23 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "gauche": "Pense à une clôture droite, avec quatre panneaux. Numérote les poteaux à partir de 0. Chaque panneau est attaché à son poteau de gauche. Quel numéro porte le poteau du premier panneau ? Et celui du dernier ?",
+  "gendarmes": "Tu cherches une personne dans une rue. On te dit : « elle est entre la gare et 5 km plus loin ». Puis : « entre la gare et 5 mètres plus loin ». Quelle phrase te permet de la trouver ? Que doit faire le majorant quand *n* grandit ?",
+  "lire-u": "Prends un cas simple : *n* = 10 et *k* = 5. Le terme vaut 10/125 = 0,08. La largeur est 1/10. Calcule la hauteur, puis essaie chaque réponse avec ces deux nombres.",
+  "indices": "Une recette coûte 2 dirhams par personne en moyenne. On divise la dépense de *n* personnes par *n* + 1 au lieu de *n*. Pour 10 personnes, l’erreur se voit. Et pour un million ?",
+  "intervalle": "Imagine un marcheur. Il part de la borne 1 km et fait *n* pas, chacun de 2/*n* km. Quelle distance a-t-il parcourue en tout ? Quelle borne lit-il à l’arrivée ?",
+  "rappel": "Essaie avec *n* = 2 : les termes sont 1/3 et 1/4. Écris 1/3 comme 1/2 fois un nombre, puis 1/4 comme 1/2 fois un nombre. Les nombres trouvés sont les hauteurs en *x* = 1/2 et en *x* = 1. Quelle fonction a ces hauteurs ?",
+  "suite-sens": "Prends la moitié d’un gâteau, puis la moitié de cette moitié. As-tu plus ou moins de gâteau ? Multiplier par un nombre entre 0 et 1 fait toujours la même chose. Que devient alors l’aire sous la courbe ?",
+  "suite-borne": "Pour coincer un ballon au sol, il faut une planche au-dessus, et la planche doit descendre jusqu’au sol. Une planche fixe ne suffit pas. Calcule l’intégrale de chaque proposition de 0 à 1. Laquelle descend jusqu’à 0 ?",
+  "tranche": "Prends une température qui baisse, de 20 °C à midi à 15 °C à 13 h. Entre quelles valeurs est la moyenne de cette heure ? La tranche a pour largeur 1 : son aire est la hauteur moyenne.",
+  "bac-geste": "Prends ta calculatrice. Compare e^{0,1} − 1 et 0,1, puis e^{0,01} − 1 et 0,01. Que remarques-tu ? Où retrouves-tu ces deux nombres dans les sommes de l’exercice ?",
+  "bac-copie": "Un médicament est prévu pour les personnes de 12 à 60 ans. Avant de le donner, que vérifies-tu ? Dire « elle a plus de 12 ans » suffit-il ? Fais la même chose avec le résultat 3-b et le nombre qu’on y met.",
+  "bac-tranche": "Tu descends un escalier d’une marche à l’autre. Entre les deux, à quel moment es-tu le plus bas ? φ descend de la même façon sur la bande. Pour minorer, on compare avec le point le plus bas.",
+  "bac-majorer": "Remplace *n* par 10. Chaque carré vaut 0,1 × 0,1 × φ(*k*/10). La somme des 0,1 × φ(*k*/10) est une aire de rectangles, sous la courbe : elle est au plus 1. Quel facteur 0,1 n’as-tu pas encore utilisé ?",
+  "pas-beta": "Prends une fonction constante, égale à 1. Alors *S*_{*n*} vaut exactement 1, pour tout *n*. L’intégrale de 1 sur [0 ; β] vaut β. Quelle réponse donne bien 1 ?",
+  "seul-somme": "Prends *n* = 10 et *k* = 5. Alors *k*/*n* = 0,5 et 2*k*/*n* = 1 : le terme est √(1 + e). Remplace *x* par 0,5 dans chaque réponse. Laquelle donne ce nombre, sans avoir besoin de *n* ?",
+  "seul-justifier": "Un théorème est comme une machine : il démarre si une condition est remplie. Ici, la machine transforme une somme en intégrale. Relis l’étape du théorème : quel mot y était écrit en gras ?",
+  "seul-telescope": "Tu descends un escalier. Tu notes chaque fois la hauteur perdue : du palier 0 au palier 1, puis du 1 au 2, et ainsi de suite. Il y a *n* descentes. En tout, tu as perdu la différence entre deux paliers seulement. Lesquels ?",
+  "seul-limite-l": "Ton compte en banque ne fait que monter. Il commence à 100 dirhams. Que peux-tu dire du montant final, sans le connaître ? Quel est ici le montant de départ de la suite ?",
+  "q1": "Calcule *v*_{4} : 0,5 + 0,71 + 0,87 + 1, soit environ 3,1. Calcule ensuite *v*_{9} de la même façon. Compare les deux nombres. Que se passe-t-il quand on ajoute toujours plus de termes de cette taille ?",
+  "q2": "Prends *n* = 4 : 1/16 + 2/16 + 3/16 + 4/16 = 10/16. Prends *n* = 10 : 55/100. Prends *n* = 100 : 5050/10 000. Vers quel nombre vont ces fractions ?",
+};

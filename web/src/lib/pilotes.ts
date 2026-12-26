@@ -34,6 +34,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "primitives", matiere: "maths", chapitre: "calcul-integral", titre: "Primitives et calcul intégral" },
   { cle: "integration-parties", matiere: "maths", chapitre: "calcul-integral", titre: "Intégration par parties et applications" },
   { cle: "integrales-sm", matiere: "maths", chapitre: "calcul-integral", titre: "Fonctions définies par une intégrale", filieres: ["sm-a", "sm-b"] },
+  { cle: "integrales-sm-2", matiere: "maths", chapitre: "calcul-integral", titre: "Sommes de Riemann et suites d’intégrales", filieres: ["sm-a", "sm-b"] },
   { cle: "equations-differentielles", matiere: "maths", chapitre: "equations-differentielles", titre: "Équations différentielles" },
   { cle: "complexes", matiere: "maths", chapitre: "nombres-complexes-1", titre: "Forme algébrique et équations" },
   { cle: "complexes-2", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Tourner et agrandir" },

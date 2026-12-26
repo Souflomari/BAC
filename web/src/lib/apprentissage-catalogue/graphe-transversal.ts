@@ -79,6 +79,7 @@ export const MATIERES: Record<string, Matiere> = {
   pendules: "physique",
   piles: "physique",
   "integrales-sm": "maths",
+  "integrales-sm-2": "maths",
   "ondes-progressives": "physique",
   "ondes-periodiques": "physique",
   modulation: "physique",
@@ -237,6 +238,7 @@ const SRC_PEN = "docs/refonte/specs/pendules.md §5";
 const PIL = (...n: number[]) => n.flatMap((k) => [`pc-pc 2.3.2.${k}`, `pc-sm 2.3.2.${k}`, `pc-svt 2.3.7.${k}`]);
 const SRC_PIL = "docs/refonte/specs/piles.md §5";
 const SRC_ISF = "docs/refonte/specs/integrales-sm.md §5";
+const SRC_RS2 = "docs/refonte/specs/integrales-sm-2.md §5";
 const SRC_HS = "docs/refonte/specs/codominance-letal-sexe.md §7 et §11";
 
 export const CONCEPTIONS: Conception[] = [
@@ -2005,6 +2007,20 @@ export const CONCEPTIONS: Conception[] = [
   { id: "isf.dx-en-dt", lecon: "integrales-sm", libelle: "dx remplacé par dt tel quel dans un changement de variable", capacites: ["maths-sm 1.4.1"], etapes: ["change-dt", "seul-change"], exercices: [["integrales-sm", "isf-changer", "dx remplacé par dt tel quel"]], source: SRC_ISF },
   { id: "isf.sens-perdu", lecon: "integrales-sm", libelle: "le signe de dt ou l’ordre des bornes perdu avec t = a − x", capacites: ["maths-sm 1.4.1"], etapes: ["change-moins"], exercices: [["integrales-sm", "isf-changer", "signe de dt ou ordre des bornes"]], source: SRC_ISF },
   { id: "isf.hypothese-sur-F", lecon: "integrales-sm", libelle: "l’hypothèse de continuité posée sur F au lieu de f", capacites: ["maths-sm 1.4.7"], etapes: ["bac-geste"], exercices: [["integrales-sm", "isf-rediger", "hypothèse posée sur F"]], source: SRC_ISF },
+  // ── sommes de Riemann et suites d’intégrales ──
+  { id: "rs2.terme-a-terme", lecon: "integrales-sm-2", libelle: "chaque terme tend vers 0, donc la somme aussi", capacites: ["maths-sm 1.4.6"], etapes: ["enigme", "sans-facteur", "indices", "bac-geste"], exercices: [["integrales-sm-2", "rs-directe", "limite des termes prise pour celle de la somme"], ["integrales-sm-2", "rs-cachee", "limite des termes prise pour celle de la somme"], ["integrales-sm-2", "rs-rediger", "limite des termes prise pour celle de la somme"]], source: SRC_RS2 },
+  { id: "rs2.largeur-oubliee", lecon: "integrales-sm-2", libelle: "la largeur du rectangle oubliée : une somme de hauteurs prise pour une aire", capacites: ["maths-sm 1.4.6", "maths-sm 1.4.7"], etapes: ["sans-facteur"], exercices: [["integrales-sm-2", "rs-rectangles", "largeur 1/n oubliée"], ["integrales-sm-2", "rs-cachee", "largeur 1/n oubliée"], ["integrales-sm-2", "rs-tranche", "largeur de la tranche oubliée"]], source: SRC_RS2 },
+  { id: "rs2.f-mal-lue", lecon: "integrales-sm-2", libelle: "la fonction mal reconnue dans la somme : k ou n laissé à la place de k/n", capacites: ["maths-sm 1.4.6"], etapes: ["lire-u", "rappel", "seul-somme", "q2"], exercices: [["integrales-sm-2", "rs-rectangles", "hauteur lue en k, pas en k/n"], ["integrales-sm-2", "rs-directe", "fonction mal reconnue"], ["integrales-sm-2", "rs-cachee", "fonction mal reconnue"], ["integrales-sm-2", "rs-rediger", "fonction mal reconnue"]], source: SRC_RS2 },
+  { id: "rs2.bords-inverses", lecon: "integrales-sm-2", libelle: "le bord haut et le bord bas d’une bande inversés", capacites: ["maths-sm 1.4.4", "maths-sm 1.4.6", "maths-sm 1.4.7"], etapes: ["rectangles", "tranche", "bac-tranche"], exercices: [["integrales-sm-2", "rs-rectangles", "bord haut et bord bas inversés"], ["integrales-sm-2", "rs-rectangles", "hauteur lue à l’autre bord"], ["integrales-sm-2", "rs-tranche", "bord haut et bord bas inversés"]], source: SRC_RS2 },
+  { id: "rs2.terme-en-trop", lecon: "integrales-sm-2", libelle: "un terme de trop ou de moins dans une somme", capacites: ["maths-sm 1.4.6", "maths-sm 1.4.7"], etapes: ["gauche", "seul-telescope"], exercices: [], source: SRC_RS2 },
+  { id: "rs2.majorant-inutile", lecon: "integrales-sm-2", libelle: "un majorant qui ne tend pas vers la limite jugé suffisant, ou l’écart pris pour la suite", capacites: ["maths-sm 1.4.6", "maths-sm 1.4.7"], etapes: ["gendarmes", "suite-borne"], exercices: [["integrales-sm-2", "rs-suite", "majorant qui ne tend pas vers 0"], ["integrales-sm-2", "rs-rediger", "écart pris pour la suite"]], source: SRC_RS2 },
+  { id: "rs2.facteur-change-limite", lecon: "integrales-sm-2", libelle: "1/(n + 1) au lieu de 1/n : la limite jugée différente", capacites: ["maths-sm 1.4.6"], etapes: ["indices"], exercices: [], source: SRC_RS2 },
+  { id: "rs2.segment-mal-lu", lecon: "integrales-sm-2", libelle: "le segment ou le pas d’une somme de Riemann mal lus", capacites: ["maths-sm 1.4.6"], etapes: ["intervalle", "pas-beta"], exercices: [["integrales-sm-2", "rs-segment", "départ du segment oublié"], ["integrales-sm-2", "rs-segment", "pas du segment mal lu"], ["integrales-sm-2", "rs-segment", "facteur non accordé au pas"]], source: SRC_RS2 },
+  { id: "rs2.hauteur-pour-aire", lecon: "integrales-sm-2", libelle: "la hauteur en un point prise pour l’aire", capacites: ["maths-sm 1.4.6", "maths-sm 1.4.7"], etapes: ["suite", "q1", "q2"], exercices: [["integrales-sm-2", "rs-directe", "hauteur au bout prise pour l’aire"], ["integrales-sm-2", "rs-cachee", "hauteur au bout prise pour l’aire"], ["integrales-sm-2", "rs-rediger", "hauteur au bout prise pour l’aire"]], source: SRC_RS2 },
+  { id: "rs2.exposants-compares", lecon: "integrales-sm-2", libelle: "n et n + 1 comparés, au lieu des fonctions sous l’intégrale", capacites: ["maths-sm 1.4.7"], etapes: ["suite-sens"], exercices: [["integrales-sm-2", "rs-suite", "exposants comparés au lieu des fonctions"]], source: SRC_RS2 },
+  { id: "rs2.remplace-sans-integrer", lecon: "integrales-sm-2", libelle: "t remplacé par la borne, sans intégrer", capacites: ["maths-sm 1.4.4"], etapes: [], exercices: [["integrales-sm-2", "rs-approcher", "t remplacé sans intégrer"]], source: SRC_RS2 },
+  { id: "rs2.rayon-mal-lu", lecon: "integrales-sm-2", libelle: "autour de l’axe des ordonnées, le rayon, son carré ou les bornes mal lus", capacites: ["maths-sm 1.4.3"], etapes: ["volume-oy"], exercices: [["integrales-sm-2", "rs-volume", "carré du rayon oublié"], ["integrales-sm-2", "rs-volume", "bornes de x gardées pour y"], ["integrales-sm-2", "rs-volume", "rotation autour de l’autre axe"]], source: SRC_RS2 },
+  { id: "rs2.continuite-absente", lecon: "integrales-sm-2", libelle: "la continuité de f absente de la copie", capacites: ["maths-sm 1.4.6"], etapes: ["seul-justifier"], exercices: [["integrales-sm-2", "rs-rediger", "hypothèse de continuité absente"]], source: SRC_RS2 },
 ];
 
 const P = "proposition à relire" as const;

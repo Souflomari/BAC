@@ -65,6 +65,7 @@ export const TITRES_LECONS: Record<string, string> = {
   pendules: "Les pendules",
   piles: "Les piles",
   "integrales-sm": "Fonctions définies par une intégrale",
+  "integrales-sm-2": "Sommes de Riemann et suites d’intégrales",
   dechets: "Les ordures ménagères",
   "arithmetique-bezout": "Diviser, Bézout, Gauss",
   "arithmetique-fermat": "Nombres premiers et théorème de Fermat",

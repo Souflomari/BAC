@@ -48,6 +48,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 25 | Chaînes de montagnes et déformations | `geologie-chaines` | `antigravity/relecture-geologie-chaines` | à faire | | |
 | 26 | La chute verticale | `chute-verticale` | `antigravity/relecture-chute-verticale` | à faire | | |
 | 16 | Fonctions définies par une intégrale (SM) | `integrales-sm` | `antigravity/relecture-integrales-sm` | à faire | | |
+| 16 | Sommes de Riemann et suites d’intégrales (SM) | `integrales-sm-2` | `antigravity/relecture-integrales-sm-2` | à faire | | |
 | 15 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
 | 15 | La réponse immunitaire spécifique | `immunite-reponse` | `antigravity/relecture-immunite-reponse` | à faire | | |
 | 15 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |

@@ -71,6 +71,7 @@ import { EXERCICES as pendules } from "./pendules.js";
 import { EXERCICES as piles } from "./piles.js";
 import { EXERCICES as evolutionPopulations } from "./evolution-populations.js";
 import { EXERCICES as integralesSm } from "./integrales-sm.js";
+import { EXERCICES as integralesSm2 } from "./integrales-sm-2.js";
 import { EXERCICES as dechets } from "./dechets.js";
 import { EXERCICES as arithmetiqueBezout } from "./arithmetique-bezout.js";
 import { EXERCICES as arithmetiqueFermat } from "./arithmetique-fermat.js";
@@ -145,6 +146,7 @@ export const CATALOGUE = {
   piles,
   "evolution-populations": evolutionPopulations,
   "integrales-sm": integralesSm,
+  "integrales-sm-2": integralesSm2,
   dechets,
   "arithmetique-bezout": arithmetiqueBezout,
   "arithmetique-fermat": arithmetiqueFermat,
