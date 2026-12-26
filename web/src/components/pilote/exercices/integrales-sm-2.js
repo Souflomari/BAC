@@ -253,7 +253,7 @@ export const EXERCICES = [
       return {
         enonce: `<p>Pour tout entier $n\\geq 1$, on pose :</p>$$I_n=${int(0, 1, `${G.t}\\,dx`)}$$`,
         questions: [
-          { type: "qcm", q: `On écrit $I_{n+1}-I_n=${int(0, 1, `x^n(x-1)\\,g(x)\\,dx`)}$, avec $g(x)=${G.g}>0$. Quelle ligne est juste ?`, options: h.melange([
+          { type: "qcm", q: `On pose $g(x)=${G.g}$ : $g$ est positive sur $[0,1]$. On trouve ${"$"}{I_{n+1}-I_n=${int(0, 1, `x^n(x-1)\\,g(x)\\,dx`)}}$. Quelle ligne est juste ?`, options: h.melange([
             { t: "$x-1\\le 0$, donc $(I_n)$ est décroissante", ok: true, fb: "Oui : sur $[0,1]$, $x^n\\ge0$, $g(x)>0$ et $x-1\\le0$. La différence est négative ou nulle." },
             { t: "$x^n\\ge 0$, donc $(I_n)$ est croissante", fb: "Il y a un autre facteur : quel est le signe de $x-1$ sur $[0,1]$ ?", erreur: ER.exposant },
             { t: "$x-1\\le 0$, donc $(I_n)$ est croissante", fb: "Une fonction négative a une intégrale négative, de 0 à 1. Donc $I_{n+1}\\le I_n$.", erreur: ER.ordre },
@@ -397,7 +397,7 @@ export const EXERCICES = [
       const lignes = [
         `$f:x\\mapsto ${F.x}$ est continue sur $[0,1]$.`,
         `Donc $u_n$ tend vers $${I}$.`,
-        `Pour tout $n\\geq 1$, $0\\le w_n-u_n\\le\\dfrac{${c}}{n}$.`,
+        `Pour tout $n\\geq 1$, ${"$"}{0\\le w_n-u_n\\le\\dfrac{${c}}{n}}$.`,
         "Donc $w_n-u_n$ tend vers 0, par le théorème des gendarmes.",
         `Donc $w_n=u_n+(w_n-u_n)$ tend vers $${I}$.`,
       ];
@@ -413,7 +413,7 @@ export const EXERCICES = [
           { t: `$w_n$ a pour limite celle de $u_n$, plus ${c}`, fb: `$\\dfrac{${c}}{n}$ tend vers 0, pas vers $${c}$.`, erreur: ER.ecart }],
       };
       return {
-        enonce: `<p>On note $f(x)=${F.x}$. Pour $n\\geq 1$, on pose $u_n=\\dfrac1n${S(F.kn)}$. Une autre suite $(w_n)$ vérifie $0\\le w_n-u_n\\le\\dfrac{${c}}{n}$ pour tout $n\\geq 1$ (résultat admis). On cherche la limite de $w_n$. Voici une copie, avec une ligne effacée :</p>${LI(lignes.map((x, i) => (i === trou - 1 ? "<b>…</b>" : trou !== 5 && i === 4 ? "Donc $w_n=u_n+(w_n-u_n)$ a la même limite que $u_n$." : x)))}`,
+        enonce: `<p>On note $f(x)=${F.x}$. Pour ${"$"}{n\\geq 1}$, on pose $u_n=\\dfrac1n${S(F.kn)}$. Une autre suite $(w_n)$ vérifie ${"$"}{0\\le w_n-u_n\\le\\dfrac{${c}}{n}}$ pour tout $n\\geq 1$ (résultat admis). On cherche la limite de $w_n$. Voici une copie, avec une ligne effacée :</p>${LI(lignes.map((x, i) => (i === trou - 1 ? "<b>…</b>" : trou !== 5 && i === 4 ? "Donc $w_n=u_n+(w_n-u_n)$ a la même limite que $u_n$." : x)))}`,
         questions: [{ type: "qcm", q: `Que faut-il écrire à la ligne ${trou} ?`, options: h.melange(opts[trou]) }, num(F.I, { q: "Calcule la limite de $w_n$, au centième.", indice: "C’est l’intégrale de $f$ sur $[0,1]$.", pieges: pieges(F.I, [
           { v: 0, fb: "C’est la limite de $w_n-u_n$. Ajoute celle de $u_n$.", erreur: ER.ecart },
           { v: F.I + c, fb: `$\\dfrac{${c}}{n}$ tend vers 0, pas vers $${c}$.`, erreur: ER.ecart },
