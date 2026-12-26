@@ -14,6 +14,7 @@
  *          io les ions de la solution ; im leur mouvement ; dep le dépôt, sur la cathode ; bu les bulles (anode),
  *          bc les bulles (cathode) ; nm anode et cathode ; e1 les noms E₁ et E₂ ; met le métal des électrodes ;
  *          sol la solution ; ion ('Sn' ou 'eau') ; cpt le compteur de charge ; gn le nombre d’électrons comptés ;
+ *          fi deux flèches, le trajet des ions ; ut la tension du générateur ; rs une résistance dans le circuit ;
  *          mince 0 → 1 l’anode en cuivre maigrit et la cathode s’épaissit.
  * Les électrons restent dans les métaux, les ions dans la solution.
  */
@@ -68,7 +69,7 @@ export function scenesA(ctx, O) {
     p: {
       jeu: "cuve", gen: 0, dz: 0, el: 0, u: 0, an: 0, sg: 1,
       pos: "g", ci: 0, io: 0, im: 0, dep: 0, bu: 0, bc: 0, nm: 0, e1: 0, met: "graphite", sol: "", ion: "Sn", cpt: "", gn: 0, gs: 0,
-      mince: 0, sr: 0, tit: "", sub: "",
+      mince: 0, sr: 0, fi: 0, ut: "", rs: 0, tit: "", sub: "",
     },
     build(g) {
       this.ti = titre(g, "", "");
@@ -120,14 +121,18 @@ export function scenesA(ctx, O) {
       this.mT = [lab(C, EG - 36, 300, "", "el-s s-ink", "end", 25), lab(C, ED + 36, 300, "", "el-s s-ink", "start", 25)];
       this.eT = [lab(C, EG - 46, 300, "E_{1}", "el-g s-ink", "end", 28), lab(C, ED + 46, 300, "E_{2}", "el-g s-ink", "start", 28)];
       this.G = generateur(C, 500, 200, 42);
+      this.utT = lab(C, 500, 266, "", "el-g s-ink", "middle", 28);
+      this.rsG = E("rect", { x: 580, y: 180, width: 76, height: 40, class: "s-bg k-ink", "stroke-width": 4 }, C);
       this.solT = lab(C, 500, 590, "", "el-s s-ink", "middle", 26);
-      this.cptT = lab(C, 500, 290, "", "el-g s-a", "middle", 30);
+      this.cptT = lab(C, 500, 304, "", "el-g s-a", "middle", 30);
       // les électrons : de l’anode à la cathode, par les fils et le générateur
       this.cEls = Array.from({ length: 6 }, () => charge(C, 13));
       this.cElF = fleche(C, 330, 162, 410, 162); this.cElT = lab(C, 312, 170, "e^{−}", "el-g s-ink", "end", 28);
       this.cCiF = fleche(C, 670, 162, 590, 162, true); this.cCiT = lab(C, 688, 170, "*I*", "el-g s-a", "start", 28);
       // les ions de la solution
       this.ions = ["cat", "cat", "cat", "an", "an", "an"].map((k, i) => ({ k, i, t: lab(C, 0, k === "cat" ? 432 + (i % 2) * 32 : 506 + (i % 2) * 34, "", k === "cat" ? "el-s s-a" : "el-s s-ink", "middle", 26) }));
+      // la trace de leur trajet : elle reste une fois le mouvement fini
+      this.fiC = fleche(C, 440, 383, 560, 383, true); this.fiA = fleche(C, 560, 568, 440, 568);
       // les bulles
       this.bul = [0, 1].map(() => Array.from({ length: 7 }, () => rond(C, 0, 0, 9, "s-bg k-ink")));
       this.bulT = [lab(C, 0, 370, "", "el-g s-ink", "middle", 28), lab(C, 0, 370, "", "el-g s-ink", "middle", 28)];
@@ -152,7 +157,7 @@ export function scenesA(ctx, O) {
         const nb = [6, 3, 2][i];
         const g2 = E("g", {}, S);
         const dots = Array.from({ length: nb }, (_, k) => rond(g2, x - 50 + (k % 3) * 50, 576 + Math.floor(k / 3) * 46, 17, "f-a k-a"));
-        const t = lab(g2, x, 668, `${nb} ${["Ag", "Cu", "Cr"][i]}`, "el-g s-a", "middle", 30);
+        const t = lab(g2, x, 676, `${nb} ${["Ag", "Cu", "Cr"][i]}`, "el-g s-a", "middle", 30);
         return g2;
       });
       this.sTt = lab(S, 500, 712, "pour 6 électrons passés", "el-s s-c", "middle", 25);
@@ -200,7 +205,7 @@ export function scenesA(ctx, O) {
       pose(this.pElF, sens > 0 ? 325 : 405, sens > 0 ? 405 : 325);
       show(this.anG, clamp(p.an, 0, 1));
       setFx(this.zz, dz > 0.5 ? "elle s’épaissit" : dz < -0.5 ? "elle maigrit" : "");
-      show(this.zz, clamp(Math.abs(dz) * 2 - 1, 0, 1));
+      show(this.zz, Math.abs(dz) > 0.5 ? 1 : 0);
     },
 
     cuveR() {
@@ -214,7 +219,7 @@ export function scenesA(ctx, O) {
         r.setAttribute("x", (x - w / 2).toFixed(1)); r.setAttribute("width", w.toFixed(1));
         r.setAttribute("class", `${cuivre || (p.met === "or" && i === 0) ? "f-a" : "s-ink"} k-ink`);
       });
-      this.mT.forEach((t, i) => setFx(t, p.met === "or" ? ["plaque de cuivre", "graphite"][i] : cuivre ? ((i ? ED : EG) === anX ? "Cu impur" : "Cu") : ""));
+      this.mT.forEach((t, i) => setFx(t, p.met === "or" ? ["plaque de cuivre", "graphite"][i] : cuivre ? ((i ? ED : EG) === anX ? "Cu impur" : "Cu") : p.met === "cle" && !i ? "clé" : ""));
       show(this.eT[0], p.e1); show(this.eT[1], p.e1);
       // le dépôt sur la cathode
       const dep = clamp(p.dep, 0, 1), dw = 48 + 56 * dep;
@@ -222,8 +227,9 @@ export function scenesA(ctx, O) {
       show(this.depR, dep > 0.02 ? 1 : 0);
       this.depT.setAttribute("x", caX < 500 ? caX - dw / 2 - 12 : caX + dw / 2 + 12);
       this.depT.setAttribute("text-anchor", caX < 500 ? "end" : "start");
-      setFx(this.depT, p.ion === "Sn" && dep > 0.5 ? "Sn" : ""); show(this.depT, clamp(dep * 2 - 1, 0, 1));
+      setFx(this.depT, dep > 0.5 && ["Sn", "Au", "Ni"].includes(p.ion) ? p.ion : ""); show(this.depT, dep > 0.5 ? 1 : 0);
       setFx(this.solT, p.sol); setFx(this.cptT, p.cpt); show(this.cptT, p.cpt ? 1 : 0);
+      setFx(this.utT, p.ut); show(this.utT, p.ut ? 1 : 0); show(this.rsG, clamp(p.rs, 0, 1));
       // les électrons : le long du fil, de l’anode à la cathode
       const sens = posD ? -1 : 1;
       const C1 = chemin([[EG, 330], [EG, 200], [ED, 200], [ED, 330]]);
@@ -247,6 +253,9 @@ export function scenesA(ctx, O) {
         o.t.setAttribute("x", x.toFixed(1));
         show(o.t, p.io * clamp(Math.min(x - x0, x0 + L - x) / 24 + 0.35, 0, 1));
       });
+      const fi = clamp(p.fi, 0, 1);
+      show(this.fiC, fi); show(this.fiA, fi);
+      pose(this.fiC, vc > 0 ? 440 : 560, vc > 0 ? 560 : 440); pose(this.fiA, vc > 0 ? 560 : 440, vc > 0 ? 440 : 560);
       // les bulles montent le long de l’électrode
       [[anX, clamp(p.bu, 0, 1), 0], [caX, clamp(p.bc, 0, 1), 1]].forEach(([x, o, k]) => {
         const cote = x < 500 ? -1 : 1;
@@ -260,7 +269,7 @@ export function scenesA(ctx, O) {
         show(this.bulT[k], clamp(o * 2 - 1, 0, 1));
       });
       // anode et cathode, sous chaque électrode
-      const nm = clamp(p.nm, 0, 1);
+      const nm = p.gs > 0 ? 0 : clamp(p.nm, 0, 1);          // le compte des électrons prend leur place
       [EG, ED].forEach((x, i) => {
         const an = x === anX;
         setFx(this.nmG[i], an ? "oxydation" : "réduction"); setFx(this.nmB[i], an ? "anode" : "cathode");

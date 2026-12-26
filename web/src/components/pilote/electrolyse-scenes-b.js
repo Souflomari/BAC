@@ -73,7 +73,7 @@ export function scenesB(ctx, O) {
     },
     tp: {
       tit: "Mesurer *F*", sub: "mesures construites pour la leçon",
-      L: [[`cuivre : *I* = ${fr(TP.I, 2)} A, Δ*t* = ${TP.min} min`, "d"], [`dépôt : *m* = ${fr(TP.m, 3)} g`, "d"], [`*F* = *Q*/(2·*n*) ≈ ${sciF(TP.F, 1)} ${CMOL}`, "d"], ["on recommence avec de l’argent, sous 12 V", "s"]],
+      L: [[`cuivre : *I* = ${fr(TP.I, 2)} A, Δ*t* = ${TP.min} min`, "d"], [`dépôt : *m* = ${fr(TP.m, 3)} g`, "d"], [`*F* = *Q*/(2·*n*) ≈ ${sciF(TP.F, 1)} ${CMOL}`, "d"], ["puis avec de l’argent, sous 12 V", "s"]],
       R: [["*F* ne change pas", "g"]],
     },
     recharge: {
@@ -83,7 +83,7 @@ export function scenesB(ctx, O) {
     },
     s2022n: {
       tit: "Au bac : le chromage", sub: "sujet 2022, session normale (filière PC)",
-      L: [["plaque en acier + électrode en graphite", "d"], ["solution de chlorure de chrome III", "d"], ["graphite : dégagement de dioxygène", "d"], ["plaque : dépôt de chrome", "d"], [`*I* = ${C22.I} A ;  1F = ${C22.F} C.mol^{−1}`, "d"], [`*M*(Cr) = ${C22.M} g.mol^{−1}`, "d"]],
+      L: [["plaque en acier, électrode en graphite", "d"], ["solution de chlorure de chrome III", "d"], ["graphite : dégagement de dioxygène", "d"], ["plaque : dépôt de chrome", "d"], [`*I* = ${C22.I} A ;  1F = ${C22.F} C.mol^{−1}`, "d"], [`*M*(Cr) = ${C22.M} g.mol^{−1}`, "d"]],
       R: [["plaque : réduction, cathode", "g"], [`*m*(Cr) ≈ ${fr(C22.m, 1)} g`, "g"]],
     },
     s2022n2: {
@@ -103,12 +103,12 @@ export function scenesB(ctx, O) {
     },
     s2011: {
       tit: "Au bac : l’argenture", sub: "sujet 2011, session normale (filière PC)",
-      L: [[`pour obtenir *m*(Ag) : *n*(Ag) = ${sciF(N11.ne, 1)} mol`, "d"], ["(S_{1}) : *C*_{1} = 1,8.10^{−2} mol.L^{−1}", "d"], ["(S_{2}) : *C*_{2} = 3.10^{−2} mol.L^{−1}", "d"], [`chacune : *V* = ${fr(N11.V, 1)} L`, "d"]],
+      L: [[`*n*(Ag) = ${sciF(N11.ne, 1)} mol`, "d"], ["(S_{1}) : *C*_{1} = 1,8.10^{−2} mol.L^{−1}", "d"], ["(S_{2}) : *C*_{2} = 3.10^{−2} mol.L^{−1}", "d"], [`chacune : *V* = ${fr(N11.V, 1)} L`, "d"]],
       R: [[`(S_{1}) : ${sciF(N11.n1, 1)} mol < ${sciF(N11.ne, 1)} mol`, "d"], [`(S_{2}) : ${sciF(N11.n2, 1)} mol > ${sciF(N11.ne, 1)} mol`, "g"]],
     },
     s2015: {
       tit: "Au bac : le sel", sub: "sujet 2015, session normale (filière PC)",
-      L: [["solution concentrée de chlorure de sodium", "d"], ["anode :  2 Cl^{−} ⇄ Cl_{2} + 2 e^{−}", "d"], [`*I* = ${S15.I} A ;  Δ*t* = ${S15.min} min`, "d"], ["ℱ = 9,65.10^{4} C.mol^{−1}", "d"], [`*V*_{m} = ${fr(S15.Vm, 1)} L.mol^{−1}`, "d"]],
+      L: [["chlorure de sodium concentré", "d"], ["anode :  2 Cl^{−} ⇄ Cl_{2} + 2 e^{−}", "d"], [`*I* = ${S15.I} A ;  Δ*t* = ${S15.min} min`, "d"], ["ℱ = 9,65.10^{4} C.mol^{−1}", "d"], [`*V*_{m} = ${fr(S15.Vm, 1)} L.mol^{−1}`, "d"]],
       R: [[`*V*(Cl_{2}) ≈ ${fr(S15.V, 2)} L`, "g"]],
     },
     s2018: {

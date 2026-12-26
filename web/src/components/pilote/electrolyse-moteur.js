@@ -50,7 +50,7 @@ export function monterPilote(root) {
     /* ---------- états de scène ---------- */
     const CI = (o) => ({
       jeu: "cuve", gen: 0, dz: 0, el: 0, u: 0, an: 0, sg: 1, pos: "g", ci: 0, io: 0, im: 0, dep: 0, bu: 0, bc: 0, nm: 0, e1: 0,
-      met: "graphite", sol: "", ion: "Sn", cpt: "", gn: 0, gs: 0, mince: 0, sr: 0, tit: "", sub: "", ...o,
+      met: "graphite", sol: "", ion: "Sn", cpt: "", gn: 0, gs: 0, mince: 0, sr: 0, fi: 0, ut: "", rs: 0, tit: "", sub: "", ...o,
     });
     const PI = (o) => CI({ jeu: "pile", ...o });
     const AX = (o) => ({ lg: 16, kv: 1, qv: 1, depart: 0, tit: "", sub: "", ...o });
@@ -204,7 +204,7 @@ export function monterPilote(root) {
         seq: [], sujet: "le déplacement des ions dans la solution",
         text: ["La solution contient des ions Sn²⁺ et Cl⁻."],
         verifie: {
-          label: "Les ions Sn²⁺ vont vers…", reveal: [{ p: { im: 1, u: 2 }, d: 2600 }],
+          label: "Les ions Sn²⁺ vont vers…", reveal: [{ p: { im: 1, u: 2 }, d: 2600 }, { p: { fi: 1, sol: "" }, d: 400 }],
           apres: { html: "<p>Les ions Cl⁻ vont vers l’anode. <b>Électrons dans les fils, ions dans la solution :</b> le circuit est fermé.</p>" },
           ...VF([
             ["la cathode", true, "Oui : les cations vont vers la cathode, où les électrons arrivent."],
@@ -339,10 +339,10 @@ export function monterPilote(root) {
       },
       {
         cle: "rappel", beat: 4, scene: "circuit",
-        set: CI({ met: "cle", sg: 0, sol: "ions Ni^{2+}", tit: "De mémoire", sub: "un objet à couvrir de nickel" }), sujet: "brancher l’objet à couvrir d’un métal",
+        set: CI({ met: "cle", ion: "Ni", sg: 0, sol: "ions Ni^{2+}", tit: "De mémoire", sub: "un objet à couvrir de nickel" }), sujet: "brancher l’objet à couvrir d’un métal",
         text: ["Sans la leçon sous les yeux : on veut couvrir de nickel une clé, dans une solution d’ions Ni²⁺."],
         verifie: {
-          label: "On relie la clé…", reveal: [{ p: { sg: 1, pos: "d" }, d: 500 }, { p: { nm: 1, dep: 0.5 }, d: 900 }],
+          label: "On relie la clé…", reveal: [{ p: { sg: 1, pos: "d" }, d: 500 }, { p: { nm: 1, dep: 0.6 }, d: 900 }],
           apres: { html: "<p>La clé capte les ions Ni²⁺ : réduction, cathode, borne −. La voilà nickelée.</p>" },
           ...VF([
             ["à la borne − : c’est la cathode", true, "Oui : des ions Ni²⁺ captent des électrons sur la clé."],
@@ -356,9 +356,9 @@ export function monterPilote(root) {
       {
         cle: "compter", beat: 5, scene: "circuit",
         set: CI({ sol: CHL, el: 1, ci: 1, io: 1, pos: "g", gs: 1, tit: "Compte avec la cathode", sub: "chlorure d’étain II" }),
-        etats: [{ p: { gn: GESTE.ne, dep: 0.7, u: 1 } }],
+        etats: [{ p: { gn: GESTE.ne, dep: 0.7, u: GESTE.ne / 6 } }],
         ctl: "compter", needLabel: "Tiens le bouton",
-        text: ["La cathode reçoit des électrons. Tiens le bouton : regarde ce que deviennent les ions Sn²⁺."],
+        text: ["La cathode reçoit des électrons. Tiens le bouton : regarde ce qui se forme sur elle."],
       },
       {
         cle: "relation", beat: 5, scene: "bac", set: BC("relation"), sujet: "relier la masse à l’intensité et à la durée",
@@ -405,10 +405,10 @@ export function monterPilote(root) {
       },
       {
         cle: "tension-pari", beat: 5, scene: "circuit",
-        set: CI({ sol: CHL, el: 1, ci: 1, io: 1, tit: "Deux tensions", sub: "6 V puis 12 V, même I, même durée" }),
-        text: ["Même intensité, même durée. La seule différence : un générateur de 12 V au lieu de 6 V, avec une résistance en plus."],
+        set: CI({ sol: CHL, el: 1, ci: 1, io: 1, ut: "6 V", dep: 0.8, cpt: `${mSn} g`, tit: "Deux tensions", sub: "d’abord 6 V" }),
+        text: [`Sous 6 V, on a recueilli ${mSn} g d’étain. On recommence sous 12 V, avec une résistance en plus : même intensité, même durée.`],
         pari: {
-          label: "La masse d’étain…", reveal: [{ p: { dep: 0.8, cpt: `${mSn} g chaque fois`, u: 1 }, d: 1800 }],
+          label: "La masse d’étain…", reveal: [{ p: { ut: "12 V", sub: "puis 12 V, avec une résistance", rs: 1, dep: 0, cpt: "" }, d: 500 }, { p: { dep: 0.8, u: 1 }, d: 1800 }, { p: { cpt: `encore ${mSn} g` }, d: 200 }],
           apres: { html: `<p>Ce qui compte les électrons, c’est <i>I</i>·Δ<i>t</i>. La tension n’y figure pas.</p>` },
           ...BET([
             ["est deux fois plus grande", "La tension ne compte pas les électrons : regarde la masse."],
@@ -489,7 +489,7 @@ export function monterPilote(root) {
           ...VF([
             ["les ions Sn²⁺ ont manqué", true, "Oui : la cuve contient moins d’ions que le calcul n’en demande."],
             [`${mSn} g d’étain est déposé`, false, "La formule compte les électrons, pas les ions présents. Compare avec ce que la cuve contient.", "Combien de moles d’ions Sn²⁺ y a-t-il dans la cuve ?"],
-            ["le générateur en a fourni", false, "Le générateur donne des électrons, jamais de la matière.", "D’où viennent les ions qui se déposent ?"],
+            ["le générateur a fourni des ions", false, "Le générateur donne des électrons, jamais de la matière.", "D’où viennent les ions qui se déposent ?"],
           ]),
         },
       },
@@ -518,7 +518,7 @@ export function monterPilote(root) {
           apres: { html: "<p>L’anode rend à la solution ce que la cathode lui prend. On purifie ainsi le cuivre.</p>" },
           ...BET([
             ["diminue peu à peu", "La cathode prend des ions, mais l’anode en redonne."],
-            ["ne change pas", "Une lame maigrit, l’autre grossit : ce que l’une prend, l’autre le donne.", 1],
+            ["reste la même", "Une lame maigrit, l’autre grossit : ce que l’une prend, l’autre le donne.", 1],
             ["augmente peu à peu", "L’anode donne des ions, mais la cathode les reprend."],
           ]),
         },
@@ -598,7 +598,7 @@ export function monterPilote(root) {
           "« Au cours de cette électrolyse, on observe un dépôt métallique d’or sur la plaque du cuivre et un dégagement gazeux de dichlore Cl₂(g) au niveau de l’électrode de graphite. »",
           "« 1. Faire un schéma du dispositif expérimental utilisé pour cette électrolyse, en précisant l’anode et le sens du courant dans le circuit extérieur de l’électrolyseur. » (0,75 pt)"),
         verifie: {
-          label: "On relie…", reveal: [{ p: { sg: 1, ci: 1, el: 1 }, d: 600 }, { p: { nm: 1, dep: 0.5, bu: 1, u: 1 }, d: 1600 }],
+          label: "On relie…", reveal: [{ p: { sg: 1, ci: 1, el: 1 }, d: 600 }, { p: { nm: 1, dep: 0.6, bu: 1, u: 1 }, d: 1600 }],
           apres: { html: "<p>Le schéma complet : l’anode en graphite à la borne +, la plaque à la borne −, <i>I</i> qui sort de la borne +, l’or sur la cathode, le dichlore à l’anode.</p>" },
           ...VF([
             ["la plaque à −, le graphite à +", true, "Oui : l’or se dépose sur la plaque (réduction, cathode)."],
@@ -796,7 +796,8 @@ export function monterPilote(root) {
         html: () => `<div class="ctl-btns tenir"><button type="button" class="ctl-btn" id="tenir"><span>${TIENS}</span></button><button type="button" class="ctl-btn alt" id="pas">Deux électrons de plus</button><button type="button" class="ctl-btn alt" id="refais" hidden disabled>Recommencer</button></div><p class="ctl-note" id="tfb" aria-live="polite"></p>`,
         init(st) {
           const sc = scenes[st.scene], b = $("#tenir"), p = $("#pas"), rf = $("#refais"), fb = $("#tfb"), N = GESTE.ne;
-          const poser = (n) => { sc.p.gn = n; sc.p.dep = (0.7 * Math.floor(n / 2)) / GESTE.atomes; sc.p.u = n / 8; sc.render(); };
+          // un électron qui arrive : tout le rang avance d’un intervalle (il y en a 6), sans saut
+          const poser = (n) => { sc.p.gn = Math.floor(n); sc.p.dep = (0.7 * Math.floor(n / 2)) / GESTE.atomes; sc.p.u = n / 6; sc.render(); };
           const sync = (tenu) => {
             const n = S.cpt[st.cle] || 0, fini = n >= N;
             b.hidden = false; b.disabled = fini && !tenu; b.firstElementChild.textContent = fini ? (tenu ? "Relâche" : "C’est fait") : TIENS;
@@ -804,18 +805,28 @@ export function monterPilote(root) {
             fb.innerHTML = fini ? `<b>${GESTE.atomes} atomes d’étain pour ${N} électrons</b> : chaque ion Sn²⁺ a capté 2 électrons.` : n >= 2 ? `${Math.floor(n / 2)} atome${n >= 4 ? "s" : ""} d’étain pour ${n} électrons.` : "";
             ctx.majNav();
           };
-          if (S.cpt[st.cle]) poser(Math.floor(S.cpt[st.cle]));
-          let acc = S.cpt[st.cle] || 0;
-          const avancer = (n) => { acc = Math.min(N, n); const e = Math.floor(acc); if (e !== Math.floor(S.cpt[st.cle] || 0)) { S.cpt[st.cle] = e; poser(e); sync(true); } return acc < N; };
-          geste = tenir(b, {
+          let acc = S.cpt[st.cle] || 0, vu = acc, glis = 0;           // vu : ce que la scène montre
+          if (acc) { ctx.stop(); Object.assign(sc.p, st.base); poser(acc); }
+          const compte = (tenu) => { const e = Math.floor(acc); if (e !== (S.cpt[st.cle] || 0)) { S.cpt[st.cle] = e; sync(tenu); } };
+          const avancer = (n) => { acc = vu = Math.min(N, n); poser(vu); compte(true); return acc < N; };
+          const figer = () => { cancelAnimationFrame(glis); vu = acc; };
+          const glisser = () => {
+            cancelAnimationFrame(glis);
+            if (RM && RM.matches) { vu = acc; poser(vu); return; }
+            let t = performance.now();
+            const pas = (now) => { vu = Math.min(acc, vu + Math.min(64, Math.max(0, now - t)) / 400); t = now; poser(vu); if (vu < acc) glis = requestAnimationFrame(pas); };
+            glis = requestAnimationFrame(pas);
+          };
+          const g = tenir(b, {
             RM, bref: 800,
-            debut() { ctx.stop(); acc = S.cpt[st.cle] || 0; },
-            image(dt) { return avancer(acc + dt / 300); },
+            debut() { ctx.stop(); figer(); },
+            image(dt) { return avancer(acc + dt / 400); },
             fin() { sync(true); ctx.memoriser(); },
             lache() { sync(false); const n = $("#next"); if (b.disabled && n && !n.disabled) { n.focus({ preventScroll: true }); ctx.voir(b, fb); } },
           });
-          p.addEventListener("click", () => { ctx.stop(); acc = S.cpt[st.cle] || 0; avancer(acc + 2); sync(false); ctx.memoriser(); if ((S.cpt[st.cle] || 0) >= N) { const n = $("#next"); n && n.focus({ preventScroll: true }); } });
-          rf.addEventListener("click", () => { ctx.stop(); acc = 0; S.cpt[st.cle] = 0; poser(0); sync(false); ctx.memoriser(); b.focus(); });
+          geste = { stop() { cancelAnimationFrame(glis); g.stop(); } };
+          p.addEventListener("click", () => { ctx.stop(); acc = Math.min(N, Math.floor(acc) + 2); compte(false); glisser(); ctx.memoriser(); if ((S.cpt[st.cle] || 0) >= N) { const n = $("#next"); n && n.focus({ preventScroll: true }); } });
+          rf.addEventListener("click", () => { ctx.stop(); acc = 0; figer(); S.cpt[st.cle] = 0; poser(0); sync(false); ctx.memoriser(); b.focus(); });
           sync(false);
         },
       },
