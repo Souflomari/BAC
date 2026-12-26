@@ -70,6 +70,7 @@ import { EXERCICES as satellites } from "./satellites.js";
 import { EXERCICES as atome } from "./atome.js";
 import { EXERCICES as immuniteSoi } from "./immunite-soi.js";
 import { EXERCICES as immuniteReponse } from "./immunite-reponse.js";
+import { EXERCICES as immuniteAides } from "./immunite-aides.js";
 import { EXERCICES as pendules } from "./pendules.js";
 import { EXERCICES as piles } from "./piles.js";
 import { EXERCICES as electrolyse } from "./electrolyse.js";
@@ -150,6 +151,7 @@ export const CATALOGUE = {
   atome,
   "immunite-soi": immuniteSoi,
   "immunite-reponse": immuniteReponse,
+  "immunite-aides": immuniteAides,
   pendules,
   piles,
   electrolyse,

@@ -78,6 +78,7 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   atome: () => import("./atome").then((m) => m.ATOME),
   "immunite-soi": () => import("./immunite-soi").then((m) => m.IMMUNITE_SOI),
   "immunite-reponse": () => import("./immunite-reponse").then((m) => m.IMMUNITE_REPONSE),
+  "immunite-aides": () => import("./immunite-aides").then((m) => m.IMMUNITE_AIDES),
   pendules: () => import("./pendules").then((m) => m.PENDULES),
   piles: () => import("./piles").then((m) => m.PILES),
   electrolyse: () => import("./electrolyse").then((m) => m.ELECTROLYSE),

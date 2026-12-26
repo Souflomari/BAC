@@ -758,7 +758,7 @@ entries:
       [[figure:2019-n-x4-document-1]]
     questions:
       - id: "1"
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-aides
         stem: |-
           **1.** En vous basant sur le document 1, **décrivez** l'évolution du nombre des lymphocytes T4 et de la charge virale, puis **déduisez** l'effet de l'infection par le VIH sur la réponse immunitaire. **(1.25pts)**
         corrige_officiel: |-
@@ -824,7 +824,7 @@ entries:
 
           **L'oubli fréquent :** la question s'arrête aux **trois premières semaines**. Ne décris pas toute la courbe.
       - id: "3"
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-aides
         stem: |-
           - On mesure la charge virale chez les macaques des deux lots après 8 et 24 semaines de l'exposition au virus. Les résultats des mesures sont présentés dans le document 3.
 
@@ -1485,7 +1485,7 @@ entries:
           **Le piège :** choisir a. Le complément peut venir se fixer **ensuite**, sur un complexe déjà formé. Il ne le forme pas.
       - id: II-4
         points: 0.5
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-aides
         stem: |-
           **4. Au cours de la phase de la sensibilisation allergique :**
 
@@ -1548,7 +1548,7 @@ entries:
           Les lymphocytes **B** deviennent des **plasmocytes**, et les plasmocytes sécrètent les anticorps.
       - id: III-4
         points: 0.25
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-aides
         stem: |-
           **4** Le VIH se fixe sur les lymphocytes T₄ après reconnaissance entre la protéine gp₁₂₀ et le récepteur CD₈.
         corrige_officiel: |-
@@ -1625,7 +1625,7 @@ entries:
           **Le piège :** choisir c. Le complément peut se fixer **ensuite**, sur un complexe déjà formé. Il ne le forme pas.
       - id: I-2
         points: 0.5
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-aides
         stem: |-
           **2 – La sérothérapie est un moyen de soutien du système immunitaire qui assure au corps:**
 
@@ -1745,7 +1745,7 @@ entries:
           L'**histamine** fait autre chose : elle dilate les vaisseaux dans l'inflammation et dans l'allergie. La phrase est fausse.
       - id: III-d
         points: 0.25
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-aides
         stem: |-
           **d.** La phase de sensibilisation allergique consiste en la fixation des anticorps spécifiques de l'allergène sur les membranes des mastocytes et des basophiles.
         corrige_officiel: |-
@@ -1759,7 +1759,7 @@ entries:
           La phrase décrit le premier temps : elle est vraie.
       - id: IV-1
         points: 0.5
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-aides
         stem: |-
           **IV.** En vous basant sur vos connaissances, **répondez** aux questions suivantes :
 
@@ -1774,7 +1774,7 @@ entries:
           **Le piège :** écrire « avoir le SIDA ». Une personne séropositive est infectée, mais elle peut rester des années sans la maladie.
       - id: IV-2
         points: 0.5
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-aides
         stem: |-
           **2.** Citez deux mécanismes différents de destruction des lymphocytes T4 suite à une infection par le VIH. **(0.5 pt)**
         corrige_officiel: |-

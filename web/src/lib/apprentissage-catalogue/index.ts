@@ -71,6 +71,7 @@ import { SATELLITES } from "./satellites";
 import { ATOME } from "./atome";
 import { IMMUNITE_SOI } from "./immunite-soi";
 import { IMMUNITE_REPONSE } from "./immunite-reponse";
+import { IMMUNITE_AIDES } from "./immunite-aides";
 import { PENDULES } from "./pendules";
 import { PILES } from "./piles";
 import { ELECTROLYSE } from "./electrolyse";
@@ -152,6 +153,7 @@ export const LECONS: CatalogueLecon[] = [
   ATOME,
   IMMUNITE_SOI,
   IMMUNITE_REPONSE,
+  IMMUNITE_AIDES,
   ARITHMETIQUE_BEZOUT,
   ARITHMETIQUE_FERMAT,
   PENDULES,

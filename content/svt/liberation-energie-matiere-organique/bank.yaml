@@ -29,7 +29,7 @@ entries:
     questions:
       - id: I-a
         points: 0.5
-        revoir: svt/dysfonctionnements-immunitaires
+        revoir: pilote/immunite-aides
         stem: |-
           **I. Définissez** les notions suivantes **: (1 pt)**
 
