@@ -86,7 +86,7 @@ export function scenesA(ctx, O) {
     m.sp.setAttribute("d", boucles(l, o.r)); m.sp.style.opacity = 1 - 0.5 * ou(o.T);
     m.rc.setAttribute("x", l); m.rc.setAttribute("width", o.b); m.rc.setAttribute("y", -o.h / 2); m.rc.setAttribute("height", o.h);
     m.pt.setAttribute("cx", l + o.b / 2);
-    m.ca.setAttribute("x", 6); m.ca.setAttribute("y", -o.h / 2 - 2); m.ca.setAttribute("width", Math.max(10, l - 14)); m.ca.setAttribute("height", o.h);
+    m.ca.setAttribute("x", 0); m.ca.setAttribute("y", -o.h / 2 - 2); m.ca.setAttribute("width", Math.max(10, l)); m.ca.setAttribute("height", o.h);
     m.ca.style.opacity = o.cache > 0.5 ? 1 : 0; const mc = at(l / 2); setT(m.cq, mc[0], mc[1] + 10); m.cq.style.opacity = o.cache > 0.5 ? 1 : 0;
     // la pente (ou la tige) et l'angle
     const tige = o.tige > 0.5, q = tige ? 0 : -o.h / 2, p0 = at(0, q), p1 = at(o.long, q);
@@ -128,8 +128,8 @@ export function scenesA(ctx, O) {
     const FP = o.mg, FT = (o.k * (o.dl + (bas ? -o.z : o.z))) / 100;                 // T > 0 : le ressort tire vers son attache
     const pose = (F, vx, vy, k, dx, dy, min = 24) => { const X = vx * k * o.uN, Y = vy * k * o.uN; F.f.set(g[0], g[1], g[0] + X, g[1] + Y); F.f.g.style.opacity = k > 0.01 ? 1 : 0; setT(F.t, g[0] + X + dx, g[1] + Y + dy); F.t.style.opacity = Math.hypot(X, Y) > min ? ou(k * 2 - 1) : 0; };
     pose(m.P, 0, FP, ou(o.P), 14, 2);
-    pose(m.T, -u[0] * FT, -u[1] * FT, ou(o.T), vert ? 14 : (FT < 0 ? 4 : 30), vert ? 20 : (FT < 0 ? 0 : 68));
-    pose(m.R, n[0] * FP * Math.cos(a), n[1] * FP * Math.cos(a), ou(o.R), -44, 6);
+    pose(m.T, -u[0] * FT, -u[1] * FT, ou(o.T), vert ? 32 : (FT < 0 ? 4 : -32), vert ? 20 : (FT < 0 ? 0 : -34));
+    pose(m.R, n[0] * FP * Math.cos(a), n[1] * FP * Math.cos(a), ou(o.R), o.tige > 0.5 ? 12 : -44, 6);
     pose(m.X, d[0] * FP * Math.sin(a), d[1] * FP * Math.sin(a), ou(o.Px), -34, -14);
     // la somme, à côté du solide, à la même échelle : sa longueur suit l'écart
     const so = FP * Math.sin(a) - (bas ? -FT : FT), S0 = vert ? [g[0] + o.h / 2 + 46, g[1]] : at(l + o.b / 2, o.h / 2 + 40), k = so * o.uN * 2 * ou(o.S);
@@ -168,9 +168,9 @@ export function scenesA(ctx, O) {
     /* SM 2025 N, figure 3 : le pont, la corde, la personne tête en bas, le sol. Les longueurs sont à l'échelle, sauf la personne, agrandie. */
     saut: {
       build(g, s) {
-        const r = (s.sa = {}); r.Y = (m) => 140 + 4.9 * m; r.sol = r.Y(S25.h - S25.L) + 49;   // la personne est dessinée haute de 49 : sa tête touche le sol pour le vrai d
+        const r = (s.sa = {}); r.Y = (m) => 166 + 4.9 * m; r.sol = r.Y(S25.h - S25.L) + 49;   // la personne est dessinée haute de 49 : sa tête touche le sol pour le vrai d
         const X = 430;
-        E("path", { d: `M250 140H610M250 104H610` + [0, 1, 2, 3, 4, 5, 6].map((i) => `M${256 + i * 58} 104V140`).join(""), class: "k-ink nofill", "stroke-width": 4 }, g);
+        E("path", { d: `M250 166H610M250 130H610` + [0, 1, 2, 3, 4, 5, 6].map((i) => `M${256 + i * 58} 130V166`).join(""), class: "k-ink nofill", "stroke-width": 4 }, g);
         E("path", { d: `M120 ${r.sol}H880` + Array.from({ length: 18 }, (_, i) => `M${136 + i * 42} ${r.sol}l-14 14`).join(""), class: "k-ink nofill", "stroke-width": 3.5 }, g);
         lab(g, 872, r.sol - 14, "sol", "nw-l s-ink", "end");
         r.sp = E("path", { class: "k-ink nofill", "stroke-width": 3, "stroke-linejoin": "round" }, g);
@@ -180,12 +180,17 @@ export function scenesA(ctx, O) {
         r.v = L(g, "k-dim", 2.5, 300, r.Y(S25.l0), 700, r.Y(S25.l0), { "stroke-dasharray": "4 8" });
         const cote = (x, a, b, n, cl) => { const f = fleche(g, cl, 3.5), h = fleche(g, cl, 3.5), t = lab(g, x + 16, 0, n, `nw-g ${cl === "a" ? "s-a" : "s-ink"}`, "start"); return { set(a, b, o) { const m = (a + b) / 2; f.set(x, m, x, a); h.set(x, m, x, b); setT(t, x + 16, m + 11); f.g.style.opacity = h.g.style.opacity = t.style.opacity = o; } }; };
         r.c0 = cote(620, 0, 0, "ℓ_{0} = 60 m", "ink"); r.cd = cote(620, 0, 0, "*d*", "a"); r.ch = cote(210, 0, 0, "h", "ink"); r.X = X;
+        const o0 = r.Y(S25.l0); r.ax = E("g", {}, g);                // l'origine de l'axe : le bout de la corde à vide
+        fleche(r.ax, "dim", 3).set(780, o0, 780, o0 + 200); E("circle", { cx: 780, cy: o0, r: 5, class: "s-dim" }, r.ax); L(r.ax, "k-dim", 2.5, 700, o0, 780, o0, { "stroke-dasharray": "4 8" });
+        lab(r.ax, 796, o0 + 8, "O", "nw-l s-ink", "start"); lab(r.ax, 796, o0 + 204, "*z*", "nw-l s-ink", "start");
+        r.vz = L(r.ax, "k-dim", 2.5, 0, 0, 0, 0, { "stroke-dasharray": "4 8" }); r.fz = fleche(r.ax, "a", 4); r.lz = lab(r.ax, 0, 0, "*z*", "nw-g s-a", "start");
       },
       render(s) {
         const p = s.p, r = s.sa, l = S25.l0 + p.d, y = r.Y(l);
-        r.sp.setAttribute("d", boucles(y - 140, 13, 8, 15)); r.sp.setAttribute("transform", `translate(${r.X} 140) rotate(90)`);
+        r.sp.setAttribute("d", boucles(y - 166, 13, 8, 15)); r.sp.setAttribute("transform", `translate(${r.X} 166) rotate(90)`);
         r.h.setAttribute("transform", `translate(${r.X} ${y.toFixed(1)})`);
-        const o = ou(p.cote); r.v.style.opacity = o; r.c0.set(140, r.Y(S25.l0), o); r.ch.set(140, r.sol, o); r.cd.set(r.Y(S25.l0), y, p.d > 6 && p.cote < 1.5 ? o : 0);
+        const o = ou(p.cote); r.v.style.opacity = o; r.c0.set(166, r.Y(S25.l0), o); r.ch.set(166, r.sol, o); r.cd.set(r.Y(S25.l0), y, p.d > 6 && p.cote < 1.5 ? o : 0);
+        r.ax.style.opacity = p.cote > 1.5 ? 1 : 0; const yG = y + 18, o0 = r.Y(S25.l0); setL(r.vz, r.X + 70, yG, 780, yG); r.fz.set(780, o0, 780, yG); setT(r.lz, 796, (o0 + yG) / 2 + 12);
       },
     },
   };

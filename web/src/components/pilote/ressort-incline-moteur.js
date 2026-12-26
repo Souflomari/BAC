@@ -78,7 +78,7 @@ return monterLecon(root, (ctx) => {
   const FIG4 = { al: AL, bas: 1, dl: S24.dl, ang: 1, mg: S24.m * G, k: S24.K, axe: 1 }, CADRE = [131, 3, 788, 632];
   const PENTE = { al: AL, dl: DLP, ang: 1 }, BAS = { al: AL, bas: 1, dl: -DLP, ang: 1 };
   const sms = "Tombé en SM", loin = "Tombé en SM · pas vu en PC";
-  const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
+  const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Tu es en PC ? Passer ce sujet →</button>`;
   const calcul = (o) => ({ ctl: "calc", need: () => !!(S.calc[o.cle] && S.calc[o.cle].ok), needLabel: "Calcule d’abord", ...o });
 
   /* ---------- les 7 parties ---------- */
@@ -178,7 +178,7 @@ return monterLecon(root, (ctx) => {
         label: "*g* a disparu parce que le poids est…",
         reveal: [{ p: { osc: 1, chrono: 1 }, d: 1 }, { p: { av: 1 }, d: 5200, w: 200 }],
         ...VF([
-          ["compensé, à tout instant, par un terme constant", true, "Oui : *m*·*g* et *K*·Δ*ℓ*_{0} ne changent jamais, et ils s’annulent partout."],
+          ["compensé par un terme constant", true, "Oui : *m*·*g* et *K*·Δ*ℓ*_{0} ne changent jamais, et ils s’annulent partout."],
           ["compensé par *F⃗*, au repos seulement", false, "*F⃗* compense le poids en O, c’est vrai. Mais *g* disparaît pour tout *z* : dans *F⃗*, le morceau *K*·Δ*ℓ*_{0} ne change pas.", "Dans le calcul, *m*·*g* − *K*·Δ*ℓ*_{0} dépend-il de *z* ?"],
           ["très petit à côté de *K*·*z*, donc négligé", false, `Ici, le poids vaut ${fr(P, 1)} N et *K*·*z* ne dépasse pas ${fr((K * ZM) / 100, 1)} N. On n’a rien négligé.`, "Compare les valeurs : le poids, puis *K*·*z* quand *z* = 3 cm."],
         ]),
@@ -198,9 +198,9 @@ return monterLecon(root, (ctx) => {
           ["*m*·*g*·cos *α*/*K*", false, "Cette part du poids appuie sur la pente. C’est *R⃗* qui la compense.", "Sur une pente très faible, le ressort s’allonge-t-il beaucoup ?"],
           ["*m*·*g*/*K*", false, "C’est le cas vertical. Sur la pente, *R⃗* porte une partie du poids.", "Le long de la pente, le poids tire-t-il en entier ?"],
         ]),
-        apres: { html: `<p>Avec notre solide et *α* = ${AL}°, Δ*ℓ*_{0} = ${fr(DLP, 1)} cm. La suite du calcul ne change pas : *K*·Δ*ℓ*_{0} compense *m*·*g*·sin *α*, et il reste −*K*·*x*.</p>` },
+        apres: { html: `<p>Avec notre solide et *α* = ${AL}°, Δ*ℓ*_{0} = ${fr(DLP, 1)} cm. La suite du calcul ne change pas : *K*·Δ*ℓ*_{0} compense *m*·*g*·sin *α*, et il reste −*K*·*x*, où *x* est l’écart le long de la pente.</p>` },
       } },
-    { cle: "ressort-en-bas", beat: 3, scene: "mobile", set: R({ ...BAS, cache: 1, tit: "Le ressort est fixé en bas", sub: "un carton le cache · le solide est au repos" }), sujet: "l’état d’un ressort placé sous le solide",
+    { cle: "ressort-en-bas", beat: 3, scene: "mobile", set: R({ ...BAS, cache: 1, tit: "Le ressort est fixé en bas", sub: "le solide est au repos" }), sujet: "l’état d’un ressort placé sous le solide",
       text: ["Même solide, même pente. Cette fois, le ressort est fixé en bas de la pente, sous le solide. Un carton le cache."],
       pari: {
         label: "Au repos, ce ressort est…",
@@ -298,7 +298,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Les deux formules diffèrent d’une constante. La vitesse calculée est la même. SM 2015 et SM 2018, sessions normales, font ce choix : lis toujours les deux états de référence.</p>" },
       } },
-    { cle: "rappel", beat: 4, scene: "mobile", set: R({ ...PENTE, tit: "Une pause", sub: "sans revenir en arrière" }), sujet: "calculer un allongement sur une pente",
+    { cle: "rappel", beat: 4, scene: "mobile", set: R({ ...PENTE, tit: "Une autre pente", sub: "le solide est au repos" }), sujet: "calculer un allongement sur une pente",
       text: ["De mémoire, sans relire la leçon.", `Un solide de ${gr(RAP.m)} est au repos sur une pente de ${RAP.a}°, sans frottement. Le ressort est fixé en haut : *K* = ${fr(RAP.K, 0)} ${uk}. On prend *g* = ${G} N·kg⁻¹.`],
       verifie: {
         label: "Δ*ℓ*_{0} = ?",
@@ -316,7 +316,7 @@ return monterLecon(root, (ctx) => {
         label: "Ton premier geste : écrire…",
         reveal: [{ p: { P: 1, T: 1, R: 1 }, d: 900 }],
         ...VF([
-          ["l’équilibre des forces, selon la pente", true, "Oui : la question parle du repos, et d’un allongement."],
+          ["la somme des forces nulle, selon la pente", true, "Oui : la question parle du repos, et d’un allongement."],
           ["la deuxième loi, pour *x* quelconque", false, "Elle servira à la question 2-1, quand le solide bouge.", "La question porte sur quel moment : le repos, ou le mouvement ?"],
           ["la conservation de l’énergie mécanique", false, "Elle donne une vitesse. Ici, rien ne bouge.", "La question porte sur quel moment : le repos, ou le mouvement ?"],
         ]),
@@ -349,7 +349,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: `<p>Pourquoi ce signe ? *v*_{x} diminue, donc *ẍ* est négatif. Or *ẍ* = −(K/m)·*x* : *x*(0) est positif.</p><p>La résultante de la question 2-3 est donc −${fr(S24.F, 2)}·cos(5π*t* − π/6)·*i⃗*, en newtons.</p>` },
       } },
     calcul({ cle: "sm24-e", beat: 5, scene: "mobile", cadreToile: CADRE, tag: sms, set: R({ ...FIG4, tit: "SM 2024 N, l’énergie", sub: `K = ${fr(S24.K, 0)} N.m^{−1} · X_{m} = ${fr(S24.X, 1)} cm` }), sujet: "calculer une énergie mécanique avec deux énergies potentielles",
-      text: [`E_{pe} est nulle quand le ressort est « non déformé », E_{pp} est nulle en O. La question 2-4-1 (${pts(S24.bareme.q241)} pt) fait montrer l’expression de E_{m}. Commence par ces deux lignes, puis développe.`, `Question 2-4-2 (${pts(S24.bareme.q242)} pt) : « Calculer la valeur de E_{m} . » Calcule d’abord Δl₀.`],
+      text: [`E_{pe} est nulle quand le ressort est « non déformé », E_{pp} est nulle en O. La question <span class="nw">2-4-1</span> (${pts(S24.bareme.q241)} pt) fait montrer l’expression de E_{m} : on part de E_{pe} et E_{pp}, puis on développe.`, `Question <span class="nw">2-4-2</span> (${pts(S24.bareme.q242)} pt) : « Calculer la valeur de E_{m} . » Calcule d’abord Δl₀.`],
       tex: [[tx`E_{pe}=\tfrac12 K(\Delta l_0-x)^2\ ;\ E_{pp}=-m g x\sin\alpha`, "E_pe = ½·K·(Δl₀ − x)² ; E_pp = −m·g·x·sin α"], [tx`E_m=\tfrac12 m\left(\tfrac{dx}{dt}\right)^2+\tfrac12 K(x^2+\Delta l_0^{\,2})`, "E_m = ½·m·(dx/dt)² + ½·K·(x² + Δl₀²)"]] }),
     calcul({ cle: "sm17", beat: 5, scene: "courbe", tag: sms, set: C("sm17", { tit: "SM 2017 R, la figure 4", sub: "un ressort vertical, le solide fixé au-dessus" }), sujet: "tirer K d’une cuvette soulevée",
       text: ["Le ressort est vertical, sous le solide. L’axe *z* descend, O est l’équilibre. E_{pe} est nulle quand le ressort n’est pas déformé, E_{pp} est nulle en O.", `Question 2-3-1 (${pts(S17.bareme)} pt) : « Trouver la valeur de Δℓ₀ et celle de K . »`, "Commence par K. L’axe vertical ne part pas de zéro."] }),
@@ -385,12 +385,12 @@ return monterLecon(root, (ctx) => {
     calcul({ cle: "sm25-d", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 0, cote: 1, tit: "SM 2025 N, le saut", sub: "h = 102 m · m = 70 kg · L = 1,70 m · g = 9,8 m.s^{−2}" }), sujet: "la raideur minimale pour un saut sûr",
       saut: "bac-redige",
       text: [`Question 2-3 (${pts(S25.bareme.q23)} pt) : « Déterminer la valeur minimale de la raideur K qui permet un saut sécurisé. »`, "Cas limite : la tête frôle le sol. Trouve d’abord le plus grand d possible, puis reprends <span class=\"nw\">m·v₀² = K·d² − 2m·g·d</span>, avec v₀ = 20 m.s⁻¹."] }),
-    { cle: "bac-redige", beat: 5, scene: "mobile", cadreToile: CADRE, tag: sms, set: R({ al: 32, tige: 1, dl: (100 * P * Math.sin((32 * Math.PI) / 180)) / K, axe: 1, ang: 1, tit: "SM 2018 N, un solide sur une tige", sub: "la tige est fixée en P, sans frottement" }), sujet: "rédiger l’équilibre et l’équation (sujet 2018)",
-      text: ["SM 2018, session normale. Le solide (S) « peut glisser sans frottement sur une tige (T) inclinée d'un angle α par rapport à la verticale ». À l’équilibre, G est en O.",
+    { cle: "bac-redige", beat: 5, scene: "mobile", cadreToile: CADRE, tag: sms, set: R({ al: 32, tige: 1, dl: (100 * P * Math.sin((32 * Math.PI) / 180)) / K, axe: 1, ang: 1, tit: "SM 2018 N, un solide sur une tige", sub: "la tige est fixée en haut, sans frottement" }), sujet: "rédiger l’équilibre et l’équation (sujet 2018)",
+      text: ["Le solide (S) « peut glisser sans frottement sur une tige (T) inclinée d'un angle α par rapport à la verticale ». À l’équilibre, G est en O.",
         `Question 1 (${pts(S18.bareme[0])} pt) : « Exprimer ℓ_{e} , la longueur du ressort à l'équilibre, en fonction de ℓ₀ , m, K , α et g l'intensité de la pesanteur. »`,
         `Question 2-1 (${pts(S18.bareme[1])} pt) : « Etablir, en appliquant la deuxième loi de Newton, l'équation différentielle vérifiée par l'abscisse x(t) . »`],
-      etats: [{ p: { P: 1, T: 1, R: 1, axe: 0 } }],
-      redige: { sur: 0.75, p: { P: 1, T: 1, R: 1, axe: 0 }, consigne: "Prends une feuille. Écris les deux réponses comme au bac. Ensuite, on compare.",
+      etats: [{ p: { P: 1, T: 1, R: 1 } }],
+      redige: { sur: 0.75, p: { P: 1, T: 1, R: 1 }, consigne: "Écris les deux réponses, puis compare.",
         indices: ["Regarde bien d’où l’angle α est compté sur la figure. Quelle part du poids tire le long de la tige ?", "Pour la question 2-1, écris l’allongement en *x*, puis utilise ta relation de l’équilibre."],
         lignes: [
           { t: "J’ai projeté l’équilibre sur la tige, avec cos α : <span class=\"ri-nc\">ℓ_{e} = ℓ₀ + m·g·cos α/K.</span>", p: 0.25 },
@@ -474,7 +474,7 @@ return monterLecon(root, (ctx) => {
       sinon: "Calcule Δl₀ en mètres. Puis prends le bout de la course : la vitesse y est nulle, et x = X_{m}." },
     "sm17": { nom: "K", unite: "N.m⁻¹", ex: "35", val: S17.K, p: { rv: 1 },
       bon: `En z = 2 cm, E_{p} dépasse le fond de la cuvette de ${S17.bord} − ${S17.bas} = 10 mJ. Donc ½·K·z² = 0,010 J, et K = 2 × 0,010/0,02² = <b>${fr(S17.K, 0)} N.m⁻¹</b>. Le fond vaut ½·K·Δℓ₀² = 40 mJ, donc |Δℓ₀| = ${fr(-S17.dl, 1)} cm. Le ressort est comprimé : Δℓ₀ = ${fr(S17.dl, 1)} cm.`,
-      pieges: [[S17.fBas, "Tu as pris les 50 mJ en entier. Retire le fond de la cuvette : 40 mJ viennent de Δℓ₀."], [S17.fDemi, "Le facteur ½ est oublié : ½·K·z² = 10 mJ."], [200, "Tu as pris le fond de la cuvette. Ce qui dépend de z, c’est ce qui dépasse du fond."], [75, "L’axe vertical commence à 35 mJ, mais le fond de la cuvette est à 40 mJ."], [S17.K / 4, "Compte z depuis O, pas d’un bord à l’autre."], [1, "z doit être au carré, et en mètres."]],
+      pieges: [[S17.fBas, "Tu as pris les 50 mJ en entier. Retire le fond de la cuvette : 40 mJ viennent de Δℓ₀."], [S17.fDemi, "Le facteur ½ est oublié : ½·K·z² = 10 mJ."], [200, "Tu as pris le fond de la cuvette. Ce qui dépend de z, c’est ce qui dépasse du fond."], [45, "Compte les graduations : le fond de la cuvette est à 40 mJ, pas à 41."], [75, "L’axe vertical commence à 35 mJ, mais le fond de la cuvette est à 40 mJ."], [S17.K / 4, "Compte z depuis O, pas d’un bord à l’autre."], [1, "z doit être au carré, et en mètres."]],
       sinon: "E_{p} = ½·K·z² + constante. Lis de combien la courbe monte entre z = 0 et z = 2 cm, puis isole K." },
     "sm25-c": { nom: "d", unite: "m", ex: "28", rel: 0.015, val: S25.d, p: { d: S25.dMax },
       bon: `m.g/K = ${fr(S25.p, 2)} m et m.v₀²/K = ${fr((S25.m * S25.v0 ** 2) / S25.K, 0)} m², donc d = <b>${fr(S25.d, 1)} m</b>. La tête descendrait jusqu’à ℓ₀ + d + L = ${fr(S25.l0, 0)} + ${fr(S25.d, 1)} + ${fr(S25.L, 2)} = ${fr(S25.tot, 1)} m. C’est plus que h = ${fr(S25.h, 0)} m : la personne atteint le sol.`,
@@ -536,7 +536,7 @@ return monterLecon(root, (ctx) => {
         const inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene];
         const dire = (t) => { fb.innerHTML = ctx.html(pct(ix(t))); ctx.renderMath(fb); };
         // ctx.stop() coupe l'arrivée de la figure : on repose d'abord toutes les valeurs de l'étape
-        const fini = (d) => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); Object.assign(sc.p, st.pre, d ? {} : c.p); sc.render(); if (d) ctx.tween(sc, c.p, d); ctx.majNav(); };
+        const fini = (d) => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; root.querySelectorAll(".saut").forEach((b) => { b.hidden = true; }); ctx.stop(); Object.assign(sc.p, st.pre, d ? {} : c.p); sc.render(); if (d) ctx.tween(sc, c.p, d); ctx.majNav(); };
         const anime = c.p.d ? 1600 : 0;
         if (e.ok) { inp.value = e.val; dire(c.bon); fini(0); }
         inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });

@@ -10,7 +10,7 @@ export const AUTREMENT = {
   "pente": "Pousse un chariot sur une rampe presque plate, puis sur une rampe très raide. Où faut-il pousser le plus ? Pour *α* tout petit, laquelle des trois réponses devient presque nulle ?",
   "ressort-en-bas": "Assieds-toi sur un matelas à ressorts. Ils sont sous toi, et ils te portent. Dans quel état sont-ils ? Compare avec une balançoire accrochée au-dessus de toi.",
   "allongement-bas": "Compte avec des nombres. Au repos, le ressort est raccourci de 5 cm : son allongement est −5. Le solide descend encore de 3 cm. De combien est-il raccourci maintenant ? Quelle formule redonne ce nombre, avec son signe ?",
-  "force-bas": "Mets des nombres : Δ*ℓ*_{0} = −5 et *x* = 3, avec *K* = 1. Calcule chaque réponse. Un ressort écrasé pousse vers le haut de la pente, et l’axe descend. Quel signe attends-tu ? Vérifie aussi en *x* = 0.",
+  "force-bas": "Mets des nombres : Δ*ℓ*_{0} = −5 et *x* = 3, avec *K* = 1. Calcule chaque réponse. Un ressort écrasé pousse vers le haut de la pente, et l’axe descend. Quel signe attends-tu ? Vérifie aussi en *x* = 0.",
   "epe-z": "Un ressort ne connaît pas ton axe. Il ne connaît que sa propre longueur : de combien est-il allongé, en tout ? Mets ce nombre dans ½·*K*·(…)².",
   "epp-signe": "Tiens un livre au-dessus de la table, puis descends-le. Son énergie de pesanteur monte-t-elle ou baisse-t-elle ? Sur notre axe, *z* grandit quand on descend. Quelle formule baisse alors, et vaut 0 en O ?",
   "somme": "Remplace par des nombres : *K* = 2, Δ*ℓ*_{0} = 3, *m*·*g* = 6 et *z* = 1. Calcule *E*_{pe}, puis *E*_{pp}, puis leur somme. Laquelle des trois réponses donne le même total ?",

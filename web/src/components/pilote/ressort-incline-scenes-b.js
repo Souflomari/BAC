@@ -27,7 +27,7 @@ export function scenesB(ctx, O, FIN) {
     const yA = o.yA == null ? Y(0) : Y(o.yA);
     E("path", { d: `M${X(0)} ${o.y0 - 16}V${o.y1}M${o.x0} ${yA}H${o.x1 + 16}`, class: "k-ink nofill", "stroke-width": 2.5 }, g);
     (o.lu || []).forEach(([u, s]) => { L(g, "k-ink", 2.5, X(u), yA - 5, X(u), yA + 5); lab(g, X(u), o.bas ? o.y1 + 32 : yA + 34, s, "nw-s s-c", "middle"); });
-    (o.lv || []).forEach(([v, s, dy = 9]) => { L(g, "k-ink", 2.5, X(0) - 5, Y(v), X(0) + 5, Y(v)); lab(g, X(0) - 14, Y(v) + dy, s, "nw-s s-c", "end"); });
+    (o.lv || []).forEach(([v, s, dy = 9]) => { L(g, "k-ink", 2.5, X(0) - 5, Y(v), X(0) + 5, Y(v)); lab(g, (o.lvx || X(0)) - 14, Y(v) + dy, s, "nw-s s-c", "end"); });
     if (o.nv) lab(g, X(0) + 14, o.y0 - 8, o.nv, "nw-l s-ink", "start");
     if (o.nu) lab(g, o.x1 + 24, yA + 9, o.nu, "nw-s s-c", "start");
     return { X, Y };
@@ -51,7 +51,7 @@ export function scenesB(ctx, O, FIN) {
       render(s) {
         const p = s.p, c = s.cu, Gr = c.G, b = E0 * ou(p.ref);
         c.re.style.opacity = ou(p.rep); c.pe.style.opacity = ou(p.pe); c.pp.style.opacity = ou(p.pp); c.so.style.opacity = ou(p.so);
-        c.tpe.setAttribute("d", trace((z) => epe(K, DL + z) - b, -ZB, ZB, Gr, 90)); setT(c.lpe, Gr.X(8.4) - 14, Gr.Y(epe(K, DL + 8.4) - b));
+        c.tpe.setAttribute("d", trace((z) => epe(K, DL + z) - b, -ZB, ZB, Gr, 90)); setT(c.lpe, Gr.X(8.4) - 26, Gr.Y(epe(K, DL + 8.4) - b) - 6);
         c.tso.setAttribute("d", trace((z) => epe(K, z) + E0 - b, -ZB, ZB, Gr, 90)); setT(c.lso, Gr.X(10.7), Gr.Y(epe(K, 10.7) + E0 - b) - 36);
         c.pt.setAttribute("cx", Gr.X(0).toFixed(1)); c.pt.setAttribute("cy", Gr.Y(E0 - b).toFixed(1));
       },
@@ -72,7 +72,7 @@ export function scenesB(ctx, O, FIN) {
 
     sm17: {
       build(g, s) {
-        const G = graphe(g, { x0: 150, x1: 850, y0: 180, y1: 620, u0: -2, u: 2, v0: 35, v1: 53, yA: 35, gu: 0.2, gv: 1, bas: 1, lu: [[-2, "−2"], [-1, "−1"], [0, "0"], [1, "1"], [2, "2"]], lv: [[35, "35", -10], [40, "40", 34], [45, "45"], [50, "50"]], nv: "*E*_{p} (mJ)", nu: "" });
+        const G = graphe(g, { x0: 150, x1: 850, y0: 180, y1: 620, u0: -2, u: 2, v0: 35, v1: 53, yA: 35, gu: 0.2, gv: 1, bas: 1, lu: [[-2, "−2"], [-1, "−1"], [0, "0"], [1, "1"], [2, "2"]], lvx: 132, lv: [[35, "35"], [40, "40"], [45, "45"], [50, "50"]], nv: "*E*_{p} (mJ)", nu: "" });
         lab(g, 940, 690, "z (cm)", "nw-l s-ink", "end");
         trait(g, "k-ink", 5).setAttribute("d", trace((z) => S17.bas + epe(S17.K, z), -2, 2, G));
         for (const u of [-2, 2]) E("path", { d: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `M${G.X(u)} ${G.Y(36 + i * 2)}l${u < 0 ? -16 : 16} -12`).join("") + `M${G.X(u)} ${G.Y(35)}V${G.Y(53)}`, class: "k-ink nofill", "stroke-width": 2.5 }, g);
