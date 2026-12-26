@@ -80,7 +80,7 @@ verif(somme((k) => Math.sqrt(k / N), 1, N) > 1000 && pres(somme((k) => k / (N * 
 
 /* ---------- les fenêtres de la scène `aire` ---------- */
 export const FEN = {
-  bar: (p) => ({ x0: 0, x1: p.n + 1, y0: 0, y1: 0.29 }),
+  bar: (p) => ({ x0: 0, x1: p.n + 0.9, y0: 0, y1: 0.29 }),
   esc: () => ({ x0: -0.06, x1: 1.08, y0: -0.12, y1: 1.12, tmx: 0 }),
   rect: () => ({ x0: 0, x1: 1, y0: 0, y1: 1, sans: true }),
   inv2: () => ({ x0: -0.06, x1: 1.08, y0: -0.12, y1: 1.12 }),
