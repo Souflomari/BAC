@@ -48,7 +48,7 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
     petit: { capacites: EPP, juste: 0, options: [{ t: "½·m·g·d·θ²", e: "aucune" }, { t: "m·g·d·θ²", e: "ep.demi" }, { t: "−½·m·g·d·θ²", e: "ep.signe-perdu" }] },
     ralentit: { capacites: [], juste: null, options: [{ t: "diminue", e: "aucune" }, { t: "reste la même", e: "aucune" }, { t: "augmente", e: "aucune" }] },
     bas: { capacites: CONSP, juste: 0, options: [{ t: "0,63 m·s⁻¹", e: "aucune" }, { t: "0,39 m·s⁻¹", e: "ep.carre" }, { t: "1,98 m·s⁻¹", e: "ep.arc" }] },
-    tension: { capacites: [], juste: null, options: [{ t: "égale au poids", e: "aucune" }, { t: "plus grande que le poids", e: "aucune" }, { t: "plus petite que le poids", e: "aucune" }] },
+    tension: { capacites: [], juste: null, options: [{ t: "plus grande que le poids", e: "aucune" }, { t: "égale au poids", e: "aucune" }, { t: "plus petite que le poids", e: "aucune" }] },
     "ed-energie": { capacites: CONSP, juste: 0, options: [{ t: "JΔ·θ̈ + m·g·d·θ = 0", e: "aucune" }, { t: "JΔ·θ̇ + m·g·d·θ = 0", e: "ep.derivee-carre" }, { t: "JΔ·θ̈ + ½·m·g·d·θ² = 0", e: "ep.derivee-carre" }] },
     vallee: { capacites: DIAG, juste: 0, options: [{ t: "2·m·g·d", e: "aucune" }, { t: "m·g·d", e: "ep.horizontale" }, { t: "m·g·d·π²/2", e: "ep.petits-partout" }] },
     "deux-lignes": { capacites: DIAG, juste: 0, options: [{ t: "1,41 J", e: "aucune" }, { t: "0 J", e: "ep.ligne" }, { t: "5,33 J", e: "ep.ec-em" }] },
@@ -67,6 +67,7 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
     "ep-torsion": {
       capacites: ["pc-sm 1.4.5.7", "pc-pc 1.4.5.7", "pc-sm 1.4.5.8", "pc-pc 1.4.5.8", "pc-sm 1.4.5.9", "pc-pc 1.4.5.9"], niveau: 1, optionsQcm: 3,
       erreurs: {
+        "unités non converties": "inattention",
         "moment du bout pour tout le trajet": "ep.moment-constant",
         "carré oublié": "ep.carre",
         "signe du travail": "ep.signe-travail",
@@ -81,6 +82,7 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
       erreurs: {
         "énergie cinétique de translation": "ep.translation",
         "carré oublié": "ep.carre",
+        "unités non converties": "inattention",
         "½ oublié": "ep.demi",
         "racine oubliée": "ep.carre",
         "fraction retournée": "inattention",
@@ -94,6 +96,7 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
       capacites: ["pc-sm 1.4.5.13", "pc-pc 1.4.5.13", "pc-sm 1.4.5.14", "pc-pc 1.4.5.14"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "hauteur en cosinus": "ep.cosinus",
+        "unités non converties": "inattention",
         "degrés dans une formule en radians": "ep.degres",
         "½ oublié": "ep.demi",
         "arc pris pour la hauteur": "ep.arc",
@@ -101,6 +104,7 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
         "racine oubliée": "ep.carre",
         "vitesse angulaire prise pour la vitesse": "ep.translation",
         "toute la longueur prise pour d": "ep.bout",
+        "un ½ perdu": "inattention",
       },
     },
     "ep-diagramme-t": {
@@ -108,12 +112,14 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
       erreurs: {
         "nombre imprimé pris pour la valeur lue": "ep.graduation",
         "période de l’énergie prise pour T₀": "ep.periode-energie",
+        "un quart de période pris pour T₀": "inattention",
         "½ oublié": "ep.demi",
         "unités non converties": "inattention",
         "carré oublié": "ep.carre",
         "E_c et Eₚₜ échangées": "ep.echangees",
         "Eₘ prise pour E_c": "ep.ec-em",
         "signe du travail": "ep.signe-travail",
+        "énergie de départ oubliée": "inattention",
       },
     },
     "ep-diagramme-theta": {
@@ -132,15 +138,15 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
       capacites: ["pc-sm 1.4.5.12", "pc-pc 1.4.5.12"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "la ligne et la courbe mal comparées": "ep.ligne",
-        "largeur totale prise pour θₘ": "ep.largeur",
-        "l’horizontale prise pour le sommet": "ep.horizontale",
         "E_c et E_p échangées": "ep.echangees",
-        "Eₘ prise pour E_c": "ep.ec-em",
+        "l’horizontale prise pour le sommet": "ep.horizontale",
+        "largeur totale prise pour θₘ": "ep.largeur",
       },
     },
     "ep-cretes": {
       capacites: ["pc-sm 1.4.5.13", "pc-pc 1.4.5.13", "pc-sm 1.4.5.14", "pc-pc 1.4.5.14"], niveau: 3, optionsQcm: 3,
       erreurs: {
+        "unités non converties": "inattention",
         "½ oublié": "ep.demi",
         "carré oublié": "ep.carre",
         "signe de la variation": "ep.variation",
@@ -158,9 +164,10 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
         "carré oublié": "ep.carre",
         "énergie cinétique de translation": "ep.translation",
         "dérivée d’un carré": "ep.derivee-carre",
-        "racine oubliée": "inattention",
+        "racine oubliée": "ep.carre",
         "fraction retournée": "inattention",
         "2π oublié": "inattention",
+        "barre prise pour un pendule simple": "inattention",
       },
     },
   },

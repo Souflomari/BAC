@@ -242,4 +242,6 @@ Deux relectures indépendantes (pédagogie, fidélité au bac) ; chaque constat 
 - **Options reconnaissables à leur forme** : `hauteur` (une seule parenthèse), `epp`. `hauteur` devient une question notée : on peut la raisonner sur la figure.
 - **Après les contrôles et les captures** : une question de plus, `pc25-a` (six étapes de suite sans question) ; le barème de SM 2010 R 2.3 retiré de
   `sm10-c` (« 0,5 pt » donnait la réponse, 0,5 J) ; dans `retour`, la scène affiche l'énergie de départ et non la vitesse.
+- **Relecture de la science (26 décembre)** : « sans frottement » dit dans l'énigme et les grands angles ; la règle « osciller ou tourner » ne vaut plus au cas limite ; SM 2019 N dessiné
+  avec sa tige et G ; pièges confondus réunis (`sm10-b`, `pc16r`) ; `tension` a sa bonne option en premier.
 - **À valider par un enseignant** : les conceptions « + » du §5.

@@ -118,8 +118,8 @@ export function scenesB(ctx, O, FIN) {
         c.so = E("g", {}, g); c.s1 = L(c.so, "k-a", 6, 0, 0, 0, 0, PLAT); c.s2 = L(c.so, "k-a", 3, 0, 0, 0, 0, TIR); c.ls = lab(c.so, 0, 0, "", "nw-g s-a", "start");
         c.sp = L(g, "k-ink", 9, 0, 0, 0, 0, PLAT); c.sc = L(g, "k-a", 9, 0, 0, 0, 0, PLAT); c.lp = lab(g, 0, 0, "", "nw-g s-ink", "start"); c.lc = lab(g, 0, 0, "*E*_{c}", "nw-g s-a", "start");
         c.p = point(g, 0, 0, "s-ink", 10);
-        c.ba = E("g", {}, g); L(c.ba, "k-ink", 2.5, 784, YH, 1000, YH);
-        c.r = [["s-a", "*E*_{c}", "s-a"], ["s-ink", "", "s-ink"], ["s-dim", "*E*_{m}", "s-ink"]].map(([cl, n, t], i) => { const x = 796 + i * 76; const l = lab(c.ba, x + 20, YH + 36, n, `nw-l ${t}`, "middle"); if (i === 1) c.rn = l; return E("rect", { x, width: 40, class: cl }, c.ba); });
+        c.ba = E("g", {}, g); L(c.ba, "k-ink", 2.5, 766, YH, 978, YH);
+        c.r = [["s-a", "*E*_{c}", "s-a"], ["s-ink", "", "s-ink"], ["s-dim", "*E*_{m}", "s-ink"]].map(([cl, n, t], i) => { const x = 776 + i * 76; const l = lab(c.ba, x + 20, YH + 36, n, `nw-l ${t}`, "middle"); if (i === 1) c.rn = l; return E("rect", { x, width: 40, class: cl }, c.ba); });
         c.m = pendule(g);
       },
       render(s) {

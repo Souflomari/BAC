@@ -63,7 +63,7 @@ export function scenesA(ctx, O, D) {
         const vu = p.hau > 0 && (n.i > 0 || (premier && p.av > 0 && mx > p.hau - 0.01)); t.f.style.opacity = vu ? 1 : 0; tourner(t.f, x, y, p.hau);
         const h = p.hau, q = [x + (l + 62) * Math.sin(h), y + (l + 62) * Math.cos(h)]; setT(t.la, q[0], q[1] + 10); setFx(t.la, vu ? `${fr(h * DEG, 0)}°` : "");
         setFx(t.v, p.dep || `${fr(n.w, 0)} rad·s⁻¹`); setFx(t.vl, p.dep ? "lancée avec" : "lancée à");
-        const dep = p.av < 0.001 || (p.av > 0.999 && p.av < 1.001 && p.pret > 0.5) ? 1 : 0; t.fl.set(x + 20, y + l - 10, x + 20 + 9 * n.w + 26, y + l - 10, 18); op(t.fl.g, dep);
+        const dep = p.av < 0.001 || (p.av > 0.999 && p.av < 1.001 && p.pret > 0.5) ? 1 : 0; t.fl.set(x + 20, y + l - 10, x + 20 + 12 * n.w, y + l - 10, 18); op(t.fl.g, dep);
         t.tr.style.opacity = fini || premier || n.i ? 1 : 0;
       },
     },
@@ -110,13 +110,22 @@ export function scenesA(ctx, O, D) {
     p: { tit: "", sub: "", ...J.p, ws: "5", dep: "", py: 0, hau: 0, pret: 0, rc: 0, lh: "", Tf: 0, kT: 1 },
     build(g) {
       this.ti = O.titre(g, "", ""); this.jp = E("g", {}, g); J.build(this.jp, this); this.ep = {};
-      setFx(this.pe.spirale.lL, "*ℓ*");                                  // le sujet SM 2019 N note ℓ la distance de l'axe à G
+      // SM 2019 N : une tige massive, son centre G à la distance ℓ de l'axe (dans « Les pendules », c'est une boule au bout d'une tige)
+      const sp = this.pe.spirale; sp.m.textContent = ""; E("rect", { x: -11, y: -sp.l, width: 22, height: sp.l + 12, rx: 5, class: "cell k-ink", "stroke-width": 3.5 }, sp.m);
+      E("circle", { cy: -sp.l / 2, r: 8, class: "s-ink" }, sp.m); E("circle", { r: 9, class: "s-ink" }, sp.m); setFx(sp.lL, "*ℓ*"); setFx(sp.lm, "G");
       Object.keys(DEC).forEach((k) => { const t = (this.ep[k] = { gr: E("g", {}, g) }); DEC[k].build(t.gr, t); });
     },
     render() {
       const k = this.p.dec, moi = !!DEC[k];
       this.jp.style.display = moi ? "none" : ""; Object.keys(DEC).forEach((n) => { this.ep[n].gr.style.display = n === k ? "" : "none"; });
       if (moi) DEC[k].render(this.p, this.ep[k]); else J.render(this);
+      if (k === "spirale") {
+        const t = this.pe.spirale, th = this.p.X, q = (r, a, e = 0) => [t.cx + r * Math.sin(a) + e * Math.cos(a), t.cy - r * Math.cos(a) + e * Math.sin(a)], a = q(104, 0), b = q(104, th), h = q(136, th / 2);
+        t.arc.setAttribute("d", `M${a[0]} ${a[1]}A104 104 0 0 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`); setT(t.lth, h[0], h[1] + 8);
+        const g = q(t.l / 2, th, 26), m = q(t.l * 0.28, th, 30); setT(t.lm, g[0], g[1] + 10); setT(t.lL, m[0], m[1] + 10);
+        t.c.set(t.cx, t.cy, t.l + 52, Math.PI / 2 - th + 0.04, Math.PI / 2 - th + 0.44);   // le ressort l'emporte : flèche deux fois plus longue
+        setT(t.lc, t.cx - 80, t.cy - t.l - 34);
+      }
       this.ti.set(this.p.tit, this.p.sub);
     },
   });
