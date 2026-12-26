@@ -67,6 +67,7 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   conditionnelles: () => import("./conditionnelles").then((m) => m.CONDITIONNELLES),
   "variable-aleatoire": () => import("./variable-aleatoire").then((m) => m.VARIABLE_ALEATOIRE),
   rotation: () => import("./rotation").then((m) => m.ROTATION),
+  esterification: () => import("./esterification").then((m) => m.ESTERIFICATION),
   satellites: () => import("./satellites").then((m) => m.SATELLITES),
   atome: () => import("./atome").then((m) => m.ATOME),
   "immunite-soi": () => import("./immunite-soi").then((m) => m.IMMUNITE_SOI),

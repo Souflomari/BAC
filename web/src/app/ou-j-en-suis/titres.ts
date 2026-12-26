@@ -55,6 +55,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "energie-ressort": "L’énergie du ressort",
   "chute-verticale": "La chute verticale",
   rotation: "La rotation",
+  esterification: "Estérification et hydrolyse",
   satellites: "Satellites et planètes",
   atome: "L’atome et Newton",
   "immunite-soi": "Le soi, le non-soi et la première défense",

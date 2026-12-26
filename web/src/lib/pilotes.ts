@@ -71,6 +71,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "acides-bases", matiere: "pc", chapitre: "reactions-acido-basiques", titre: "État d’équilibre, acides et bases" },
   { cle: "dosage", matiere: "pc", chapitre: "reactions-acido-basiques", titre: "Le dosage acido-basique" },
   { cle: "evolution-spontanee", matiere: "pc", chapitre: "evolution-spontanee", titre: "Évolution spontanée d’un système chimique" },
+  { cle: "esterification", matiere: "pc", chapitre: "esterification-hydrolyse", titre: "Estérification et hydrolyse" },
   { cle: "piles", matiere: "pc", chapitre: "piles", titre: "Les piles" },
   // SVT
   { cle: "respiration-fermentation", matiere: "svt", chapitre: "liberation-energie-matiere-organique", titre: "Respiration cellulaire et fermentation", filieres: ["svt", "pc"] },
