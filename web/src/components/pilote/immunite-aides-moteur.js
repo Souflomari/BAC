@@ -91,7 +91,7 @@ const CHAINES = {
 /* ---------- relier : une question à la fois, les réponses au choix ----------
    q(a) : la question ; f(a, b) : la ligne posée ; paires ; X : [réponse en trop, retour] ; non : l'indice de chaque question. */
 const RELIER = {
-  "vih-carte": { q: (a) => `${a} : à quoi sert-elle ?`.replace("ARN : à quoi sert-elle", "ARN : à quoi sert-il"), f: (a, b) => `${a} : <b>${b}</b>`, paires: [["1. La gp120", "elle se fixe au récepteur CD4"], ["2. L’enveloppe", "elle entoure le virus, comme une membrane"], ["3. La capside", "elle protège l’ARN, au centre"], ["4. L’ARN", "il porte les gènes du virus, en deux copies"], ["5. La transcriptase inverse", "elle copie l’ARN en ADN"]], X: [["elle fabrique l’énergie du virus", "Un virus ne fabrique pas d’énergie. Il utilise la cellule."]], ordre: [2, 5, 0, 4, 1, 3], P: N_(5),
+  "vih-carte": { q: (a) => `${a} : que fait-${/ARN$/.test(a) ? "il" : "elle"} ?`, f: (a, b) => `${a} : <b>${b}</b>`, paires: [["1. La gp120", "se fixe au récepteur CD4"], ["2. L’enveloppe", "entoure le virus, comme une membrane"], ["3. La capside", "protège l’ARN, au centre"], ["4. L’ARN", "porte les gènes du virus, en deux copies"], ["5. La transcriptase inverse", "copie l’ARN en ADN"]], X: [["fabrique l’énergie du virus", "Un virus ne fabrique pas d’énergie. Il utilise la cellule."]], ordre: [2, 5, 0, 4, 1, 3], P: N_(5),
     non: ["Elle dépasse, à la surface. Qui touche-t-elle en premier ?", "Regarde sa place : c’est le cercle le plus grand.", "Elle est au centre, autour de quelque chose.", "Où sont écrites les instructions d’un virus ?", "Son nom le dit : l’inverse de la transcription."], fini: "<b>Cinq noms, cinq rôles.</b>",
     suite: "<p>L’enveloppe vient de la membrane de la cellule d’où le virus est sorti. La transcriptase inverse, elle, est déjà dans le virus quand il arrive.</p>" },
   "sans-chef": { q: (a) => a, f: (a, b) => `${a} <b>${b[0].toUpperCase()}${b.slice(1)}.</b>`, paires: [["Que font les LB, sans interleukines ?", "ils donnent peu d’anticorps"], ["Et les LT8 ?", "ils donnent peu de LTc"], ["Alors, que risque le malade ?", "des microbes d’habitude sans danger"]], X: [["ils sont infectés à leur tour", "Reprends le tableau : LB et LT8 ne portent pas CD4. Le virus n’y entre pas."]], ordre: [2, 3, 1, 0], P: [{ ac: 0 }, { ltc: 0 }, { mem: 0 }],
@@ -132,7 +132,7 @@ const chaineFaite = (k) => () => S.irCh[k].pose.length >= CHAINES[k].M.length;
 const relierFait = (k) => () => S.irRe[k].n >= RELIER[k].paires.length;
 const SCHEMA = "schéma : tailles non réelles";
 /** la machine, au repos ou au travail : ce qu'on ne nomme pas est éteint */
-const REPOS = { jeu: "machine", n: 0, tg: 0, mo: 1, lb: 0, lt4: 0, lt8: 0, aide: 0, ac: 0, ltc: 0, mem: 0, x4: 0, xm: 0, ser: 0, neu: 0, vac: 0, gre: 0, q: 0 };
+const REPOS = { jeu: "machine", n: 0, tg: 0, mo: 1, lb: 0, lt4: 0, lt8: 0, aide: 0, ac: 0, ltc: 0, mem: 0, x4: 0, xm: 0, ser: 0, neu: 0, vac: 0, gre: 0, q: 0, mq: 0 };
 const PLEIN = { ...REPOS, lb: 1, lt4: 1, lt8: 1, aide: 1, ac: 1, ltc: 1, mem: 1 };
 const BASSE = [10, 10, 980, 480];
 
@@ -199,7 +199,7 @@ const STEPS = [
     ["Une protéine à partir de ses propres gènes", false, "Une protéine ne se glisse pas parmi des gènes.", "En quelle molécule les gènes de la cellule sont-ils écrits ?"],
     ["Une copie en ADN de ses propres gènes", true, "Oui : dans l’ADN, seul de l’ADN peut s’insérer."]]) } },
 { cle: "vih-carte", beat: 3, scene: "schema", cadreToile: BASSE, set: { jeu: "vih", n: 0, r: 0, ti: "Le VIH, en coupe", su: "" }, ctl: "relier", need: relierFait("vih-carte"), needLabel: "Trouve les 5 rôles", sujet: "la structure du VIH",
-  text: ["Le virus est minuscule, et il a peu de pièces.", { t: "À quoi sert chacune ?", fort: true }] },
+  text: ["Le virus est minuscule, et il a peu de pièces.", { t: "Que fait chacune ?", fort: true }] },
 { cle: "vih-cycle", beat: 3, scene: "cellule", cadreToile: [10, 10, 980, 510], set: { jeu: "cycle", n: 0, r: 0, ti: "Un VIH et un LT4", su: "" }, ctl: "chaine", need: chaineFaite("vih-cycle"), needLabel: "Complète le cycle", sujet: "le cycle du VIH",
   text: ["Un virus rencontre un LT4. Un jour plus tard environ, des virus en sortent.", { t: "Que s’est-il passé entre les deux ?", fort: true }] },
 { cle: "silence-pari", beat: 3, scene: "courbe", tag: "2019 normale", set: { jeu: "vih19", r: 0, ax: 0, n: 0, ti: "Le virus dans le sang, sans traitement", su: "" }, sujet: "les années sans signe",
@@ -254,7 +254,7 @@ const STEPS = [
     [`Environ ${LOTS.a2} milliers, comme le lot A`, "La mémoire du mouton ne sert pas contre le lapin. Le lot B répond comme à un premier contact."],
     [`Environ ${LOTS.b2} milliers, bien moins que le lot A`, `Oui : à peu près comme le lot A à sa première injection, ${LOTS.a1} milliers.`, 1],
     ["Zéro, car le lot B n’a jamais vu le lapin", "Il ne l’a jamais vu, mais il a des LB qui lui vont. Il fait une première réponse, plus faible."]]) } },
-{ cle: "vaccin-contenu", beat: 5, scene: "schema", cadreToile: BASSE, set: { ...REPOS, vac: 1, ti: "Un vaccin, et des années plus tard", su: "" }, sujet: "ce que laisse un vaccin",
+{ cle: "vaccin-contenu", beat: 5, scene: "schema", cadreToile: BASSE, set: { ...REPOS, vac: 1, mq: 1, ti: "Un vaccin, et des années plus tard", su: "" }, sujet: "ce que laisse un vaccin",
   text: ["Un vaccin contient un antigène du microbe, rendu inoffensif. Il disparaît en quelque temps.", { t: "Des années après, qu’est-ce qui protège surtout ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { mem: 1 }, d: 900 }], apres: { html: "Le corps a travaillé lui-même : c’est une immunité [[active|active]]. Un <b>rappel</b> est une nouvelle injection du même vaccin : la mémoire répond, et elle se renforce." }, ...VF([
     ["Des restes du vaccin, gardés dans le bras", false, "Le produit du vaccin est éliminé. Que laisse-t-il derrière lui ?", "Le texte dit ce que devient le vaccin."],

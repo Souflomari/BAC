@@ -1,6 +1,6 @@
 # Spec v3 : quand la défense se trompe, quand on l'aide (`immunite-aides`, SVT, filière SVT)
 
-> **Statut : plan révisé le 26 décembre 2026** après deux critiques (pédagogie, fidélité au bac) et relecture des sujets. Leçon 3 sur 3 du domaine 5 (découpage et raisons : [`immunite-soi`](immunite-soi.md), §0). Avant : [`immunite-reponse`](immunite-reponse.md), **prérequis strict**. Fiches : bible I4 et I5 (non vérifiées : rien n'en est repris sans source, §8). Leçon minée, non portée :
+> **Statut : leçon écrite le 26 décembre 2026 sur ce plan, révisé le même jour** après deux critiques (pédagogie, fidélité au bac) et relecture des sujets. Leçon 3 sur 3 du domaine 5 (découpage et raisons : [`immunite-soi`](immunite-soi.md), §0). Avant : [`immunite-reponse`](immunite-reponse.md), **prérequis strict**. Fiches : bible I4 et I5 (non vérifiées : rien n'en est repris sans source, §8). Leçon minée, non portée :
 > `content/svt/dysfonctionnements-immunitaires/`. Étiquettes et légende des tableaux : celles d'`immunite-soi`.
 >
 > **40 étapes**, le rappel en 22ᵉ (55 %), 9 gabarits. **Aucune scène d'un type nouveau** (§3).
@@ -43,14 +43,15 @@ Types existants seulement ; les jeux sont nouveaux.
 
 | Scène | D'où | Jeux, et étapes |
 |---|---|---|
-| `schema` | `immunite-reponse-scenes-c.js` | `machine` (figure-clé : six blocs, « moelle osseuse », « LT4 », « LB → plasmocytes », « LT8 → LTc », « anticorps », « mémoire » ; un seul maillon change à la fois ; un bloc n'apparaît que lorsque la leçon en a besoin) : 16, 26 à 28, 31, 37 ; `vih` (coupe à cinq repères) : 12 ; chaînes : 20, 36 |
-| `cellule` | `immunite-reponse-scenes-a.js`, et le brin qui s'intègre de `genie-genetique-scenes-a.js` | `mastocyte` : 1, 7, 8 ; `vih` : 10, 11, 13 à 15 ; `os` : 32, 33 |
-| `table` | `immunite-reponse-scenes-c.js` | 4 à 6, 10, 23, 29, 30, 34 |
-| `courbe` | `immunite-reponse-scenes-b.js` | `vih19` (deux axes, l'un en puissances de 10, abscisse des semaines puis des années) : 14, 18 à 21 ; `tetanos` : 24 ; `vih18` : 38 |
-| `barres` | idem | 25 (lot B), 35 (charge virale) |
-| `boites`, `end` | idem | 2, 3 ; 40 |
+| `carte` | `immunite-reponse-scenes-a.js` | `chien` : 1 ; `deux` (deux malades) : 22 ; `corps` : 32 |
+| `cellule` | idem | `plasmo` : 2 ; `masto` : 7 ; `contact` : 8, 9 ; `adn` : 11 ; `cycle` : 13 ; `mort` : 15 |
+| `schema` | `immunite-reponse-scenes-c.js` | `gene` : 3 ; `vih` (coupe à cinq repères) : 12 ; `machine` (figure-clé : sept blocs, ce qui ne travaille pas est en tirets) : 16, 26 à 28, 31, 37 ; `greffe` : 34 ; `chaine` : 20, 33, 36 |
+| `table` | idem | 4 à 6, 10, 17, 23, 29, 30, 39 |
+| `courbe` | `immunite-reponse-scenes-b.js` | `vih19` (deux axes, l'un en puissances de 10, abscisse des semaines puis des années) : 14, 18, 19 ; `allure` : 21 ; `tetanos` : 24 ; `vih18` : 38 |
+| `barres` | idem | `lots` : 25 ; `charge` : 35 |
+| `end` | idem | 40 |
 
-**Paris dans la figure** : 5, 14, 25, 27, 28, 31.
+**Paris dans la figure** : 1, 5, 14, 23, 25, 27, 28, 31, 34.
 
 ## 4. Les étapes
 
@@ -64,7 +65,7 @@ Types existants seulement ; les jeux sont nouveaux.
 | 2 | `sav-anticorps` Q | « Qui fabrique les anticorps ? » | ✓ des plasmocytes, venus de LB · ✗ des LTc, venus de LT8 (LBLT) · ✗ des macrophages, venus du sang (+1) |
 | 3 | `sav-adn` Q | Un gène, une protéine. « Dans une cellule, l'information va… » | ✓ de l'ADN à l'ARN, puis à la protéine · ✗ de l'ARN à l'ADN, puis à la protéine (+3) · ✗ de la protéine à l'ARN, puis à l'ADN (+3) |
 | 4 | `avant` Q | Un enfant mange des cacahuètes pour la première fois, croit-on. Ses lèvres gonflent. Son sérum contient déjà des anticorps contre une protéine de cacahuète. « Ces anticorps montrent… » | ✓ un premier contact, passé inaperçu · ✗ une défense trop faible depuis la naissance (DEF) · ✗ une réaction dès le tout premier contact (ALL1). `apres` : **allergène**, **sensibilisation** |
-| 5 | `peau-pari` P | Une personne non allergique reçoit sous la peau, à deux endroits, le sérum d'une personne allergique au poisson, ou le sérum d'une personne non allergique. Le lendemain, un extrait de poisson aux deux endroits. « La peau gonfle… » | ✗ nulle part (SER) · ✓ à un seul endroit · ✗ sur tout le corps (SER). `apres` : la table complète, avec un troisième endroit : extrait d'œuf ; essai de 1921, qui ne se fait plus |
+| 5 | `peau-pari` P | Une personne non allergique reçoit sous la peau, à deux endroits, le sérum d'une personne allergique au poisson, ou le sérum d'une personne non allergique. Le lendemain, un extrait de poisson aux deux endroits. « La peau gonfle… » | ✗ nulle part (SER) · ✗ aux deux endroits (SER) · ✓ à l'endroit 1, celui du sérum de l'allergique. `apres` : la table complète, avec un troisième endroit : extrait d'œuf ; essai de 1921, qui ne se fait plus |
 | 6 | `peau-lire` Q | La table entière. « Que porte ce sérum ? » | ✓ une molécule propre au poisson · ✗ une molécule qui vise tout aliment (UNI) · ✗ un reste du poisson déjà mangé (SER). `apres` : un anticorps, l'**IgE** |
 | 7 | `ige-ordre` M | La sensibilisation à ranger : allergène présenté → LB aidés par des LT4 → plasmocytes → IgE sécrétées → IgE fixées sur les **mastocytes**. Intrus : « les mastocytes sécrètent les IgE » (IGM) ; « l'histamine est libérée » | 2026 N, II. 4 ; 2017 N, III. d (mastocytes et basophiles) |
 | 8 | `contact2` M | Le second contact à ranger : l'allergène relie deux IgE → le mastocyte vide ses grains → l'**histamine** se répand → vaisseaux élargis et perméables, bronches serrées. Intrus : « de nouveaux plasmocytes se forment » (IGM), « les LTc percent les mastocytes » (+2) | quelques minutes : tout était déjà en place ; verdict du chien : l'histamine partout à la fois, c'est le **choc** |
@@ -75,7 +76,7 @@ Types existants seulement ; les jeux sont nouveaux.
 | 13 | `vih-cycle` M | Le cycle à ranger : fixation → entrée → ARN en ADN → intégration → ARN et protéines du virus → assemblage et bourgeonnement. Intrus : « le virus se divise en deux » | une fois dans l'ADN, il est copié avec lui (LAT) |
 | 14 | `silence-pari` P | La charge virale seule : elle s'est effondrée. Pendant des années, aucun signe. « Pendant ce temps, les LT4… » | ✗ remontent à leur nombre de départ (LAT) · ✓ diminuent peu à peu · ✗ restent au même nombre (LAT). `reveal` : la courbe des LT4, sans valeurs |
 | 15 | `deux-morts` Q | 2017 N, IV. 2 (0,5 pt). « Des LT4 infectés disparaissent aussi à cause… » | ✓ des LTc du malade · ✗ des IgE du malade (CONF) · ✗ des mastocytes du malade (CONF). `apres` : les cinq mécanismes du corrigé |
-| 16 | `sans-chef` M | La machine sans LT4 : relier chaque cellule à ce qui lui arrive : LB, LT8, macrophages | les deux voies tombent ; **SIDA**, **maladies opportunistes** ; traitement en une phrase |
+| 16 | `sans-chef` M | La machine sans LT4 : dire ce que deviennent les LB, les LT8, puis le malade | les deux voies tombent ; **SIDA**, **maladies opportunistes** ; traitement en une phrase |
 | 17 | `seropositif` M | 2017 N, IV. 1 (0,5 pt) : phrase à composer. Intrus : « du virus lui-même », « des maladies opportunistes » (SEROP) | corrigé ; séropositif n'est pas malade du SIDA |
 | 18 | `bac19-geste` Q, modèle | 2019 N, exercice 4, document 1, question 1 (1,25 pt). « Premier geste : » | ✓ rattacher chaque courbe à son axe · ✗ chercher où les courbes se croisent (+4) · ✗ dire pourquoi les LT4 diminuent (+4) |
 | 19 | `bac19-copie` M, modèle | Décrire : phrase à composer, valeurs prises sur la figure | corrigé : 0,5 + 0,5 |
@@ -89,7 +90,7 @@ Types existants seulement ; les jeux sont nouveaux.
 | 27 | `behring-pari` P | 1890. Le sérum d'un animal immunisé contre une toxine, à un animal neuf ; puis la toxine. « Cet animal… » | ✗ meurt : il n'a rien appris (PASS) · ✓ survit : ces anticorps suffisent · ✗ survit : il fait ses anticorps (PASS). `apres` : **sérothérapie** ; 2017 N, I. 2 |
 | 28 | `six-mois-pari` P | Le même, six mois plus tard, la même toxine. « Il est… » | ✗ encore protégé (PASS) · ✓ sans protection · ✗ mieux protégé (PASS). `apres` : **immunité passive** |
 | 29 | `blessure` Q | Plaie sale, adulte jamais vacciné contre le tétanos. « Le médecin donne… » | ✓ les deux : l'un agit ce soir, l'autre dure · ✗ le sérum seul : il agit ce soir et il dure (PASS) · ✗ le vaccin seul : il agit ce soir et il dure (VACS) |
-| 30 | `comparer` M | Relier : début, durée, ce qu'on reçoit, mémoire, usage | tableau vaccin et sérum ; 2023 N, IV |
+| 30 | `comparer` M | Relier : ce qu'on reçoit, début, durée, mémoire | tableau vaccin et sérum ; 2023 N, IV |
 | 31 | `moelle-pari` P | Un malade dont la moelle osseuse ne fait plus de lymphocytes. Un seul don, pour la vie. « On lui donne… » | ✗ une grande dose d'anticorps (PASS) · ✓ des cellules de moelle osseuse · ✗ des lymphocytes d'adulte (+5). `apres` : **cellules souches** |
 | 32 | `moelle-lieu` Q | « On prélève cette moelle… » | ✓ dans l'os du bassin · ✗ dans la colonne, près des nerfs (MEP) · ✗ dans le cerveau, sous le crâne (MEP) |
 | 33 | `moelle-ordre` M | Second malade : leucémie, sa moelle fait des cellules malades. L'ordre : donneur au CMH compatible → détruire la moelle malade → injecter dans une veine → installation dans les os → nouvelles cellules du sang. Intrus : « injecter dans la moelle épinière » (MEP) | la fratrie d'abord : une chance sur quatre |

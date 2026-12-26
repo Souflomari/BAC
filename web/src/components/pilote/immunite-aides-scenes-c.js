@@ -2,7 +2,7 @@
 // @ts-nocheck
 /**
  * Scènes de « La seconde dose », troisième partie :
- *   · `schema` : `machine` (la figure-clé : la défense en sept blocs ; chaque bloc a son paramètre, 1 : il travaille, 0 : en tirets),
+ *   · `schema` : `machine` (la figure-clé : la défense en sept blocs ; chaque bloc a son paramètre, 1 : il travaille, 0 : en tirets ; `mq` : le nom de la mémoire caché),
  *     `gene` (`r` : les flèches de l'ADN à la protéine), `vih` (`n` : les repères nommés), `greffe` (`r` : qui attaque), `chaine` (`k`, `n`) ;
  *   · `end` : le bilan.
  * Copiées d'`immunite-reponse`, jeux nouveaux.
@@ -13,34 +13,35 @@ const f1 = (v) => Number(v).toFixed(1);
 
 export function scenesC(ctx, O, { FIN }) {
   const { E, scene } = ctx;
-  const { fx, titre, show, fleche, coupe } = O;
+  const { fx, setFx, titre, show, fleche, coupe } = O;
 
   /* ============================== schema ============================== */
-  const bloc = (g, x, y, w, h, t, cls = "im-p s-ink", bord = "k-ink") => { E("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10, class: `s-bg ${bord}`, "stroke-width": 4 }, g); const L = coupe(t.replace(/ :/g, "\u202f:"), Math.floor((w - 20) / 16)); L.forEach((l, i) => fx(g, x, y + 10 + (i - (L.length - 1) / 2) * 34, l, cls, "middle")); };
+  const bloc = (g, x, y, w, h, t, cls = "im-p s-ink", bord = "k-ink") => { E("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10, class: `s-bg ${bord}`, "stroke-width": 4 }, g); const L = coupe(t.replace(/ :/g, "\u202f:"), Math.floor((w - 20) / 17)); L.forEach((l, i) => fx(g, x, y + 10 + (i - (L.length - 1) / 2) * 34, l, cls, "middle")); };
   const vide = (g, x, y, w, h) => E("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, g);
+  /** barré : la croix se pose à côté du bloc, son nom reste lisible */
   const croix = (g, x, y, w, h) => { [[1, 1], [1, -1]].forEach(([a, b]) => E("line", { x1: x - (w / 2) * a, y1: y - (h / 2) * b, x2: x + (w / 2) * a, y2: y + (h / 2) * b, class: "k-a", "stroke-width": 7, "stroke-linecap": "round" }, g)); };
-  /** les blocs : centre, taille, texte ; et les flèches qui y arrivent */
+  /** les blocs : centre, taille, texte ; les flèches qui y arrivent, et le bloc d’où part chacune (éteint, sa flèche l’est aussi) */
   const BLOCS = {
-    mo: [500, 116, 300, 52, "moelle osseuse", []],
-    lb: [170, 222, 210, 52, "LB", [[346, 130, 232, 192]]],
-    lt4: [500, 222, 150, 52, "LT4", [[500, 144, 500, 194]]],
-    lt8: [830, 222, 210, 52, "LT8", [[654, 130, 768, 192]]],
-    aide: [0, 0, 0, 0, "", [[422, 222, 280, 222], [578, 222, 720, 222]]],
-    ac: [170, 328, 280, 52, "anticorps", [[170, 250, 170, 300]]],
-    ltc: [830, 328, 280, 52, "LTc", [[830, 250, 830, 300]]],
-    mem: [500, 412, 380, 52, "lymphocytes mémoire", [[262, 356, 330, 384], [738, 356, 670, 384]]],
+    mo: [500, 116, 300, 52, "moelle osseuse", [], []],
+    lb: [170, 222, 210, 52, "LB", [[346, 130, 232, 192]], ["mo"]],
+    lt4: [500, 222, 150, 52, "LT4", [[500, 144, 500, 194]], ["mo"]],
+    lt8: [830, 222, 210, 52, "LT8", [[654, 130, 768, 192]], ["mo"]],
+    aide: [0, 0, 0, 0, "", [[422, 222, 280, 222], [578, 222, 720, 222]], ["lt4", "lt4"]],
+    ac: [170, 328, 280, 52, "anticorps", [[170, 250, 170, 300]], ["lb"]],
+    ltc: [830, 328, 280, 52, "LTc", [[830, 250, 830, 300]], ["lt8"]],
+    mem: [500, 412, 380, 52, "lymphocytes mémoire", [[262, 356, 330, 384], [738, 356, 670, 384]], ["ac", "ltc"]],
   };
   scene("schema", {
-    p: { jeu: "machine", k: "bac19-deduire", n: 0, r: 0, mo: 1, lb: 1, lt4: 1, lt8: 1, aide: 1, ac: 1, ltc: 1, mem: 1, x4: 0, xm: 0, ser: 0, neu: 0, vac: 0, gre: 0, q: 0, tg: 0, ti: "", su: "" },
+    p: { jeu: "machine", k: "bac19-deduire", n: 0, r: 0, mo: 1, lb: 1, lt4: 1, lt8: 1, aide: 1, ac: 1, ltc: 1, mem: 1, x4: 0, xm: 0, ser: 0, neu: 0, vac: 0, gre: 0, q: 0, mq: 0, tg: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g); this.G = {}; const J = (k) => (this.G[k] = E("g", {}, g));
       let G = J("machine"); this.m = {};
-      for (const k in BLOCS) { const [x, y, w, h, t, F] = BLOCS[k], V = E("g", {}, G), P = E("g", {}, G); if (w) { vide(V, x, y, w, h); fx(V, x, y + 10, t, "im-p s-dim", "middle"); bloc(P, x, y, w, h, t, "im-n s-ink"); } F.forEach((f) => fleche(P, ...f, k === "aide" ? "a" : "ink", 5)); this.m[k] = { V, P }; }
-      this.ai = fx(G, 500, 278, "interleukines", "im-p s-a", "middle"); this.x4 = E("g", {}, G); croix(this.x4, 500, 222, 150, 52); this.xm = E("g", {}, G); croix(this.xm, 500, 116, 300, 52);
+      for (const k in BLOCS) { const [x, y, w, h, t, F, D] = BLOCS[k], V = E("g", {}, G), P = E("g", {}, G); if (w) { vide(V, x, y, w, h); const v = fx(V, x, y + 10, t, "im-p s-dim", "middle"); if (k === "mem") this.mv = v; bloc(P, x, y, w, h, t, "im-n s-ink"); } const fl = F.map((f, i) => { const gg = E("g", {}, P); fleche(gg, ...f, k === "aide" ? "a" : "ink", 5); return [gg, D[i]]; }); this.m[k] = { V, P, fl }; }
+      this.ai = fx(G, 500, 278, "interleukines", "im-p s-a", "middle"); this.x4 = E("g", {}, G); croix(this.x4, 612, 222, 44, 44); this.xm = E("g", {}, G); croix(this.xm, 686, 116, 44, 44);
       this.se = E("g", {}, G); fleche(this.se, 60, 426, 112, 360, "a", 7); fx(this.se, 22, 466, "sérum reçu", "im-n s-a", "start"); this.ne = E("g", {}, G); fx(this.ne, 500, 340, "toxine arrêtée", "im-n s-a", "middle"); this.va = E("g", {}, G); fleche(this.va, 98, 116, 140, 188, "a", 7); fx(this.va, 22, 98, "vaccin", "im-n s-a", "start");
-      this.gr = E("g", {}, G); fleche(this.gr, 812, 116, 662, 116, "a", 7); fx(this.gr, 822, 126, "don", "im-n s-a", "start"); this.qq = fx(G, 170, 344, "?", "im-g s-a", "middle");
+      this.gr = E("g", {}, G); fleche(this.gr, 812, 116, 662, 116, "a", 7); fx(this.gr, 822, 126, "don", "im-n s-a", "start"); this.qq = fx(G, 350, 344, "?", "im-g s-a", "middle");
       /* le schéma de synthèse : ce qui touche chaque bloc, posé l'un après l'autre */
-      this.tg = [[500, 268, "VIH"], [22, 386, "allergie : IgE"], [500, 470, "vaccin"], [22, 424, "sérum"], [668, 100, "greffe de moelle"]].map(([x, y, t], i) => fx(G, x, y, t, "im-n s-a", i === 0 || i === 2 ? "middle" : "start"));
+      this.tg = [[500, 286, "VIH"], [22, 390, "allergie : IgE"], [500, 470, "vaccin"], [22, 430, "sérum"], [668, 100, "greffe de moelle"]].map(([x, y, t], i) => fx(G, x, y, t, "im-n s-a", i === 0 || i === 2 ? "middle" : "start"));
       /* le chemin de l'information */
       G = J("gene"); [[500, 200, "ADN"], [820, 420, "ARN"], [180, 420, "protéine"]].forEach(([x, y, t]) => bloc(G, x, y, 230, 80, t, "im-n s-ink")); this.gf = E("g", {}, G); fleche(this.gf, 590, 250, 750, 372, "a", 7); fleche(this.gf, 698, 420, 302, 420, "a", 7); this.gq = fx(G, 500, 350, "?", "im-g s-dim", "middle");
       /* le VIH, en coupe : cinq repères */
@@ -56,7 +57,7 @@ export function scenesC(ctx, O, { FIN }) {
     },
     render() {
       const p = this.p, r = clamp(p.r, 0, 1); this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0);
-      for (const k in this.m) { show(this.m[k].P, p[k]); show(this.m[k].V, 1 - p[k]); } show(this.ai, p.aide * (1 - p.tg)); show(this.x4, p.x4); show(this.xm, p.xm); show(this.se, p.ser); show(this.ne, p.neu); show(this.va, p.vac); show(this.gr, p.gre); show(this.qq, p.q);
+      for (const k in this.m) { show(this.m[k].P, p[k]); show(this.m[k].V, 1 - p[k]); this.m[k].fl.forEach(([x, d]) => show(x, p[d])); } setFx(this.mv, p.mq ? "?" : "lymphocytes mémoire"); show(this.ai, p.aide * (1 - p.tg)); show(this.x4, p.x4); show(this.xm, p.xm); show(this.se, p.ser); show(this.ne, p.neu); show(this.va, p.vac); show(this.gr, p.gre); show(this.qq, p.q);
       this.tg.forEach((x, i) => show(x, p.tg * clamp(p.n - i, 0, 1))); show(this.gf, r * 2 - 1); show(this.gq, 1 - r * 2); this.vr.forEach((x, i) => show(x, clamp(p.n - i, 0, 1))); show(this.rq, 1 - r * 2); show(this.rf, r * 2 - 1);
       for (const k in this.ch) { show(this.ch[k].K, k === p.k ? 1 : 0); this.ch[k].L.forEach((x, i) => show(x, clamp(p.n - i, 0, 1))); }
     },

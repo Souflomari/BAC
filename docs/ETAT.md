@@ -24,8 +24,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     rlc-libre, rlc-force, modulation, lois-de-newton, chute-verticale, mouvement-plan, particule-chargee, oscillateur-elastique,
     energie-ressort, rotation, pendules, satellites, atome, cinetique,
     transformations-non-totales, acides-bases, dosage, evolution-spontanee, piles, esterification ;
-  - SVT, 19 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi et immunite-reponse (deux leçons sur trois d'immunologie), geologie-chaines (première sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
+  - SVT, 20 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi, immunite-reponse et immunite-aides (les trois leçons d'immunologie), geologie-chaines (première sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
@@ -42,13 +42,12 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  8 leçons. Quatre ont un plan prêt : [électrolyse](refonte/specs/electrolyse.md), [contrôle de l'évolution](refonte/specs/controle-evolution.md),
-  [énergie des pendules](refonte/specs/energie-pendules.md) et [ressort incliné](refonte/specs/ressort-incline.md). Quatre ont un plan du 24 décembre,
+  7 leçons. Quatre ont un plan prêt : [électrolyse](refonte/specs/electrolyse.md), [contrôle de l'évolution](refonte/specs/controle-evolution.md),
+  [énergie des pendules](refonte/specs/energie-pendules.md) et [ressort incliné](refonte/specs/ressort-incline.md). Trois ont un plan du 24 décembre,
   **à relire avant d'écrire** (la séance qui écrit commence par là) :
   [integrales-sm-2](refonte/specs/integrales-sm-2.md),
-  [immunite-aides](refonte/specs/immunite-aides.md),
   [geologie-subduction](refonte/specs/geologie-subduction.md) et [geologie-granites](refonte/specs/geologie-granites.md) (géologie : SVT et PC). Avant `geologie-granites`,
-  transcrire PC 2025 R, seul exercice lu sur le granite intrusif ; avant `immunite-aides`, SVT 2023 N et 2025 R.
+  transcrire PC 2025 R, seul exercice lu sur le granite intrusif.
 - **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
   ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). Livrées et relues : chute-verticale
   (31,44 $) et esterification (34,77 $) ; en cours : electrolyse. En séances filles le 26 décembre : energie-pendules, geologie-subduction, controle-evolution, ressort-incline. Une leçon jugée : sa PR relue, comme celle d'une séance fille.

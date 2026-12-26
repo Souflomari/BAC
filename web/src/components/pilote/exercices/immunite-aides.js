@@ -68,7 +68,7 @@ const ex2 = {
     const [a, b] = h.melange(ALI), L = h.melange([[a, a], [null, a], [a, b]]), nom = (s) => (s ? `allergique (${s[0]})` : "sans allergie"), li = (s, e) => L.findIndex((x) => x[0] === s && x[1] === e) + 1, P = (x, y) => `Les endroits ${Math.min(x, y)} et ${Math.max(x, y)}`, R = (s, e) => gonfle(s && s[0], e[0]);
     const cas = h.int(0, 1), S = cas ? [b, b] : [b, a], r = R(...S), Q = `On ajoute un endroit 4 : sérum d’une personne allergique (${b[0]}), puis extrait ${S[1][1]}. Que voit-on ?`;
     return {
-      enonce: `On injecte un sérum en trois endroits de la peau d’un singe sans allergie. Le lendemain, on injecte un extrait aux mêmes endroits (expérience inventée).${tableau(["Endroit", "Sérum d’une personne", "Extrait", "La peau"], L.map(([s, e], k) => [String(k + 1), nom(s), Maj(e[0]), R(s, e) ? "gonfle" : "ne change pas"]))}`,
+      enonce: `En trois endroits de la peau d’un singe sans allergie, on injecte le sérum d’une personne. Le lendemain, on injecte un extrait aux mêmes endroits (expérience inventée).${tableau(["N°", "Sérum", "Extrait", "Peau"], L.map(([s, e], k) => [String(k + 1), nom(s), Maj(e[0]), R(s, e) ? "gonfle" : "rien"]))}`,
       questions: [
         qcm(h, "Quels endroits montrent que la cause vient du sérum ?", [
           [P(li(a, a), li(null, a)), 1, "Oui : même extrait, seul le sérum change."],
@@ -112,7 +112,7 @@ const ex3 = {
           ["ARN du virus, protéines, ADN, ARN", 0, "Une protéine ne sert pas de modèle pour faire de l’ADN.", X.adn]], "En quoi sont écrits les gènes du VIH ? Et ceux de la cellule ?")
           : qcm(h, "On refait l’essai avec des lymphocytes B, sans médicament. Que se passe-t-il ?", [
             ["Le virus n’entre pas : ils n’ont pas de CD4", 1, "Oui : sans CD4, la gp120 ne s’accroche pas."],
-            ["Le virus entre : ce sont aussi des lymphocytes", 0, "Le nom de la cellule ne compte pas. C’est le récepteur qui compte.", X.cib],
+            ["Le virus entre : tout lymphocyte porte du CD4", 0, "CD4 est le récepteur des LT4. Un LB n’en porte pas.", X.cib],
             ["Le virus n’entre pas : ils font des anticorps", 0, "Le verdict est juste, pas la raison. Un LB en culture n’a pas eu le temps d’en faire.", X.hs]], "Quel récepteur le virus cherche-t-il ?"),
         qcm(h, "On donne ce médicament à une personne déjà infectée. Qu’en attend-on ?", [
           ["Moins de cellules nouvellement infectées", 1, "Oui : les LT4 peuvent alors remonter."],
@@ -146,7 +146,7 @@ const ex4 = {
           pieges: [{ v: dep, fb: "C’est la valeur du départ, à l’année 0.", erreur: X.lu }, { v: 10 ** pal, fb: "Cette valeur est sur l’axe de droite, celui du virus.", erreur: X.axe }] },
         qcm(h, "Entre les années 1 et 4, que fait le virus dans le corps ?", [
           ["Il se multiplie encore, et des LT4 sont détruits", 1, "Oui : la charge n’est pas nulle, et les tirets descendent."],
-          ["Il dort dans les cellules, sans se multiplier", 0, "Alors les LT4 ne baisseraient pas. Regarde les tirets.", X.lat],
+          ["Il dort dans les LT4, sans se multiplier", 0, "Alors les LT4 ne baisseraient pas. Regarde les tirets.", X.lat],
           ["Il a disparu du sang, grâce aux anticorps", 0, `Lis l’axe de droite : la charge reste vers ${EXP[pal - 2]}.`, X.lat]], "Lis les deux courbes sur cette période, pas une seule."),
         qcm(h, "À l’année 2, cette personne n’a aucun signe de maladie. Comment la décrire ?", [
           ["Séropositive, sans SIDA déclaré", 1, "Oui : elle a des anticorps contre le VIH, et assez de LT4."],
@@ -215,7 +215,7 @@ const ex6 = {
           [`La personne ${quiP === "A" ? "B" : "A"} seule`, 0, "Tu as pris l’autre courbe. Regarde la légende, sous la figure.", X.lu],
           ["Les deux personnes", 0, "Une des deux courbes est sous le seuil ce jour-là.", X.lu]], `Monte depuis le jour ${jour} : quelle courbe dépasse le seuil ?`),
         qcm(h, `Pourquoi les anticorps de la personne ${ser} diminuent-ils aussi vite ?`, [
-          ["Ils s’usent, et ses LB n’en fabriquent pas", 1, "Oui : elle les a reçus, elle ne les fait pas."],
+          ["Ils s’usent, sans être remplacés par ses LB", 1, "Oui : elle les a reçus, elle ne les fait pas."],
           ["Ils entrent dans ses LB, qui les gardent", 0, "Un anticorps n’est pas mis en réserve dans une cellule.", X.pass],
           ["Ils se changent peu à peu en LB mémoire", 0, "Une protéine ne devient pas une cellule.", X.pass]], "D’où viennent ces anticorps ?"),
         qcm(h, "Un an plus tard, la toxine arrive chez chacun. Qui répond vite, et pourquoi ?", [
