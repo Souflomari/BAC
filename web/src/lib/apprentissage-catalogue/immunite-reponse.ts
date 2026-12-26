@@ -110,6 +110,7 @@ export const IMMUNITE_REPONSE: CatalogueLecon = {
       erreurs: {
         "les LB crus suffisants": "imr.lb-seuls",
         "résultat mal lu": "inattention",
+        "une comparaison qui prouve autre chose": "imr.comparaison",
         "deux choses changées dans une comparaison": "imr.comparaison",
         "LB et LT échangés": "imr.lb-lt",
         "le message pris pour un contact": "imr.contact",
