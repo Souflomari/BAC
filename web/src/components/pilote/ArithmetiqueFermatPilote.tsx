@@ -25,7 +25,7 @@ export function ArithmetiqueFermatPilote({ premiere }: { premiere?: PremiereEtap
             <b>Une énigme à trancher.</b> Combien de chiffres se répètent dans 1 ÷ 41 ? Fermat répond presque sans calcul.
           </li>
           <li>
-            <b>Une horloge des restes.</b> Tu vois pourquoi une grande puissance revient toujours au départ.
+            <b>Une horloge des restes.</b> Tu vois pourquoi les puissances reviennent au départ, modulo un nombre premier.
           </li>
           <li>
             <b>Tu calcules toi-même.</b> Dix réponses à taper, sans calculatrice.

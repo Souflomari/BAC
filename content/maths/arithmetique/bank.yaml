@@ -278,7 +278,7 @@ entries:
           - math: 'x^{12} \equiv 1 \pmod{13}'
             note: "Petit théorème de Fermat : p = 13 premier, 13 ne divise pas x (question précédente), donc x puissance douze congru à 1 modulo 13."
       - id: q3
-        revoir: pilote/arithmetique-bezout
+        revoir: pilote/arithmetique-fermat
         stem: |-
           **1- c)** (1 pt) Montrer que : $x^{3} \equiv 10\ [13]$
         reasoning: |-
@@ -293,7 +293,7 @@ entries:
           - math: '2 \times 7x^3 \equiv 2 \times 5 \pmod{13} \implies x^3 \equiv 10 \pmod{13}'
             note: "On multiplie les deux membres par cet inverse 2 : à gauche il reste x cube (2 fois 7 vaut 1), à droite 2 fois 5 égale 10."
       - id: q4
-        revoir: pilote/arithmetique-bezout
+        revoir: pilote/arithmetique-fermat
         stem: |-
           **1- d)** (0,5 pt) En déduire que : $x^{12} \equiv 3\ [13]$
         reasoning: |-
@@ -675,7 +675,7 @@ entries:
           - math: 'x^{42} \equiv 1 \pmod{43}'
             note: "Petit théorème de Fermat : p = 43, 43 ne divise pas x, donc x puissance 42 congru à 1."
       - id: q4
-        revoir: pilote/arithmetique-bezout
+        revoir: pilote/arithmetique-fermat
         stem: |-
           **1- b)** (0,5 pt) Montrer que : $4x \equiv 1\ [43]$, en déduire que : $x \equiv 11\ [43]$
         reasoning: |-
@@ -732,7 +732,7 @@ entries:
           - math: 'x^{47} \equiv x \pmod{47} \ \text{et}\ x^{47} \equiv 10 \pmod{47} \implies x \equiv 10 \pmod{47}'
             note: "Avec p = 47 : x puissance 47 congru à x, combiné à l'hypothèse x puissance 47 congru à 10."
       - id: q7
-        revoir: pilote/arithmetique-bezout
+        revoir: pilote/arithmetique-fermat
         stem: |-
           **1- b)** (0,5 pt) En déduire que : $x \equiv 527\ [2021]$ (On pourra utiliser la partie I)
         reasoning: |-

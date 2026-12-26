@@ -61,7 +61,7 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
     "bac-conclure": { capacites: CON, juste: 0, options: [{ t: "Le module ne divise pas 3 − 1", e: "aucune" }, { t: "L’exposant est un multiple de 3", e: "aucune" }, { t: "1 n’est pas égal à 3", e: "aucune" }] },
     "seul-premiers": { capacites: PRE, juste: 0, options: [{ t: "43 diviserait 4", e: "aucune" }, { t: "43 diviserait 41", e: "aucune" }, { t: "43 diviserait 42", e: "aucune" }] },
     "seul-lineaire": { capacites: PUI, juste: 0, options: [{ t: "x42 = x × x41 ≡ 4x [43]", e: "aucune" }, { t: "x42 = x + x41 ≡ x + 4 [43]", e: "ari.exposants-mal-combines" }, { t: "x42 = 42 × x ≡ −x [43]", e: "ari.puissance-mal-reduite" }] },
-    "seul-ensemble": { capacites: PUI, juste: 0, options: [{ t: "11 × 1141 ≡ 1 ≡ 11 × 4 [43]", e: "aucune" }, { t: "1141 ≡ 11 × 41 ≡ 21 [43]", e: "ari.puissance-mal-reduite" }, { t: "1141 ≡ 1 × 4 ≡ 4 [43]", e: "aucune" }] },
+    "seul-ensemble": { capacites: PUI, juste: 0, options: [{ t: "11 × 1141 ≡ 1 ≡ 11 × 4 [43]", e: "aucune" }, { t: "1141 ≡ 11 × 41 ≡ 21 [43]", e: "ari.puissance-mal-reduite" }, { t: "1141 ≡ 1 [43], donc x41 ≡ 1", e: "aucune" }] },
     "seul-47": { capacites: PRE, juste: 0, options: [{ t: "x47 ≡ x [47]", e: "aucune" }, { t: "x47 ≡ 1 [47]", e: "ari.fermat-sans-conditions" }, { t: "x47 ≡ 0 [47]", e: "ari.puissance-mal-reduite" }] },
     "seul-527": { capacites: PRE, juste: 0, options: [{ t: "43 et 47 divisent x − 527", e: "aucune" }, { t: "43 et 47 divisent 527", e: "aucune" }, { t: "43 et 47 divisent x", e: "aucune" }] },
     "seul-fin": { capacites: PUI, juste: 0, options: [{ t: "x41 ≡ 1141 ≡ 4 [43]", e: "aucune" }, { t: "x41 ≡ 41 × 11 ≡ 21 [43]", e: "ari.puissance-mal-reduite" }, { t: "x41 ≡ 1041 ≡ 4 [43]", e: "aucune" }] },
@@ -76,6 +76,7 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
         "autre facteur donné à la place du plus petit": "inattention",
         "nombre composé pris pour un nombre premier": "ari.compose-pris-pour-premier",
         "diviseur non premier essayé": "ari.compose-pris-pour-premier",
+        "dernier essai pris pour un diviseur": "ari.test-premier-borne",
       },
     },
     "facteurs": {
@@ -83,9 +84,11 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
       erreurs: {
         "exposant 0 oublié": "ari.exposant-zero-oublie",
         "choix additionnés au lieu d’être multipliés": "ari.exposant-zero-oublie",
+        "1 ou le nombre lui-même oublié": "inattention",
         "PGCD et PPCM échangés": "ari.pgcd-pour-ppcm",
-        "un des trois nombres oublié": "inattention",
+        "un nombre de trop dans le PGCD": "inattention",
         "facteur commun compté deux fois": "ari.modules-mal-reunis",
+        "un des trois nombres oublié": "inattention",
       },
     },
     "puissance": {
@@ -95,6 +98,8 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
         "exposant réduit modulo p au lieu de p − 1": "ari.exposant-modulo-p",
         "résultat non réduit": "inattention",
         "exposant pris pour un facteur": "ari.puissance-mal-reduite",
+        "exposant réduit donné à la place du reste": "ari.puissance-mal-reduite",
+        "reste négatif": "ari.reste-mal-pris",
       },
     },
     "conditions": {
@@ -102,9 +107,10 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
       erreurs: {
         "Fermat avec un module composé": "ari.fermat-sans-conditions",
         "Fermat quand p divise a": "ari.fermat-sans-conditions",
-        "premier et premiers entre eux confondus": "ari.premier-pour-premiers-entre-eux",
         "rôles de p et de a échangés": "ari.fermat-sans-conditions",
+        "premier et premiers entre eux confondus": "ari.premier-pour-premiers-entre-eux",
         "les deux formes de Fermat confondues": "ari.fermat-sans-conditions",
+        "exposant pris pour un facteur": "ari.puissance-mal-reduite",
         "résultat non réduit": "inattention",
       },
     },
@@ -113,7 +119,9 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
       erreurs: {
         "k donné à la place de x": "inattention",
         "pas la plus petite solution": "inattention",
+        "reste négatif": "ari.reste-mal-pris",
         "une seule des deux congruences respectée": "aucune",
+        "écart trop grand entre deux solutions": "ari.modules-mal-reunis",
         "modules additionnés au lieu d’être multipliés": "ari.modules-mal-reunis",
         "facteur commun compté deux fois": "ari.modules-mal-reunis",
       },
@@ -123,7 +131,8 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
       erreurs: {
         "mauvaise impossibilité": "aucune",
         "mauvaise puissance pour retrouver l’exposant de Fermat": "ari.exposants-mal-combines",
-        "facteurs restants oubliés": "inattention",
+        "valeur connue donnée à la place du second calcul": "aucune",
+        "reste négatif": "ari.reste-mal-pris",
         "exposant pris pour un facteur": "ari.puissance-mal-reduite",
         "résultat non réduit": "inattention",
       },
@@ -143,6 +152,7 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
         "exposants additionnés ou mal combinés": "ari.exposants-mal-combines",
         "exposant pris pour un facteur": "ari.puissance-mal-reduite",
         "nombre donné à la place de son inverse": "ari.inverse-mauvais-coefficient",
+        "signe perdu": "inattention",
         "reste négatif": "ari.reste-mal-pris",
         "une seule des deux congruences respectée": "aucune",
         "pas la plus petite solution": "inattention",
@@ -153,8 +163,8 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
       erreurs: {
         "mauvaise impossibilité": "aucune",
         "exposant pris pour un facteur": "ari.puissance-mal-reduite",
-        "mauvaise puissance pour retrouver l’exposant de Fermat": "ari.exposants-mal-combines",
         "exposants additionnés ou mal combinés": "ari.exposants-mal-combines",
+        "mauvaise puissance pour retrouver l’exposant de Fermat": "ari.exposants-mal-combines",
         "raison qui ne suffit pas": "ari.gauss-sans-hypothese",
       },
     },

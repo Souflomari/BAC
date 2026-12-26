@@ -12,7 +12,7 @@
  "arithmetique-fermat": {
   "partie": "01 — Des chiffres qui reviennent",
   "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">1&nbsp;÷ 7 ne s’arrête jamais. Les mêmes 6 chiffres reviennent sans fin : c’est le motif.</p><p class=\"say\" data-a=\"-1\">Avec un autre&nbsp;<span class=\"nw\"><span class=\"mot\">nombre premier</span>,</span> le motif change de longueur.</p><p class=\"say fort\" data-a=\"-1\">Et pour 1&nbsp;÷ 41, combien de chiffres dans le motif ?</p></div>"
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">1&nbsp;÷ 7 ne s’arrête jamais. Les mêmes 6 chiffres reviennent sans fin : c’est le motif.</p><p class=\"say\" data-a=\"-1\">Avec un autre&nbsp;<span class=\"nw\"><span class=\"mot\">nombre premier</span>,</span> la longueur du motif peut changer.</p><p class=\"say fort\" data-a=\"-1\">Et pour 1&nbsp;÷ 41, combien de chiffres dans le motif ?</p></div>"
  },
  "atome": {
   "partie": "01 — L’énigme",
