@@ -79,6 +79,6 @@
   .pilote[data-pilote="integration-parties"] .ip-fin-tel { display: block; }
   .pilote[data-pilote="integration-parties"] [data-pilote-scene] .ip-fin-item { display: none; }
   /* à la fin, la scène vide disparaît (comme equations-differentielles.css) : le résumé monte dans le premier écran */
-  .pilote[data-pilote="integration-parties"] .pilote-main:has(.ip-fin-tel) [data-pilote-scene] { display: none; }
+  .pilote[data-pilote="integration-parties"] .pilote-main:has(.ip-fin-tel) .stage-wrap { height: 0; padding: 0; border: 0; }
   .pilote[data-pilote="integration-parties"] .pilote-main:has(.ip-fin-tel) { grid-template-rows: auto auto; }
 }

@@ -310,7 +310,7 @@ function aEffacer(st,av,fin){
   const change=B.some(k=>!nb(k)&&fin[k]!==st.base[k]);
   return B.filter(k=>nb(k)&&((change&&st.base[k]===0&&fin[k]===1)||(cles.has(k)&&(st.base[k]-fin[k])*(fin[k]-av.base[k])<0)));
 }
-{const last={};STEPS.forEach((st,i)=>{const sc=scenes[st.scene];const prev=last[st.scene]||{...sc.defaults};st.base={...prev,...(st.set||{})};st.efface=aEffacer(st,STEPS[i-1],prev);const f={...st.base};(st.seq||[]).forEach(x=>Object.assign(f,x.p));st.pre={...f};(st.deriv||[]).forEach(x=>x.p&&Object.assign(f,x.p));if(st.pari&&st.pari.reveal)st.pari.reveal.forEach(x=>Object.assign(f,x.p));last[st.scene]=f;});}
+{const last={};STEPS.forEach((st,i)=>{const sc=scenes[st.scene];const prev=last[st.scene]||{...sc.defaults};st.base={...prev,...(st.set||{})};st.efface=aEffacer(st,STEPS[i-1],prev);st.eteint=st.pari||st.ctl||st.verifie?Object.keys(st.base).filter(k=>st.base[k]===0&&prev[k]===0):[];const f={...st.base};(st.seq||[]).forEach(x=>Object.assign(f,x.p));st.pre={...f};(st.deriv||[]).forEach(x=>x.p&&Object.assign(f,x.p));if(st.pari&&st.pari.reveal)st.pari.reveal.forEach(x=>Object.assign(f,x.p));last[st.scene]=f;});}
 
 /* ---------- animation ---------- */
 function tweenTo(sc,target,d,my){
@@ -332,7 +332,10 @@ function lignesVues(st){return S.lignes[st.k]!=null?S.lignes[st.k]:1;}
 // toutes les lignes (le kit : les premières lignes dans `deriv`, puis un `pari` sur la suite)
 const attend=st=>!!(st.pari&&st.deriv&&lignesVues(st)<st.deriv.length);
 async function animate(sc,st,my,fresh){
-  if(!fresh&&!(st.d<=1)&&st.efface.length){st.efface.forEach(k=>{sc.p[k]=st.base[k];});sc.render();hooks.frame&&hooks.frame();}
+  // `eteint` : éteint d'après le plan des étapes, mais allumé par un calcul ou un geste réussi juste avant (rien dans `seq` ni
+  // dans `reveal` ne le dit). Le résultat d'avant ne doit pas pâlir sur la question suivante.
+  const vite=fresh||st.d<=1?[]:[...st.efface,...st.eteint.filter(k=>sc.p[k]===1)];
+  if(vite.length){vite.forEach(k=>{sc.p[k]=st.base[k];});sc.render();hooks.frame&&hooks.frame();}
   if(fresh)await wait(300);else await tweenTo(sc,st.base,st.d||750,my);
   const seq=st.seq||[];
   // une séquence ne dure jamais plus de ~6 s : au-delà, toutes ses durées sont réduites d'autant

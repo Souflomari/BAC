@@ -284,6 +284,11 @@ export function ExercicesPilote({
     change.current = true;
     setK(i);
   };
+  // un nouveau tirage aussi : le bouton est tout en bas, l'énoncé qui vient de changer est tout en haut
+  const retirer = (tirer: () => void) => {
+    change.current = true;
+    tirer();
+  };
   useEffect(() => {
     const h = change.current ? document.querySelector<HTMLElement>(".exos .exos-h") : null;
     if (!h) return; // l'exercice se tire encore : l'effet repasse au rendu suivant
@@ -488,7 +493,7 @@ export function ExercicesPilote({
             <button
               type="button"
               className="exos-btn ghost"
-              onClick={() => setGrainesDoc((g) => g.map((x, i) => (i === kd ? nouvelleGraine() : x)))}
+              onClick={() => retirer(() => setGrainesDoc((g) => g.map((x, i) => (i === kd ? nouvelleGraine() : x))))}
             >
               ↻ Nouveaux nombres
             </button>
@@ -725,7 +730,7 @@ export function ExercicesPilote({
         </section>
 
         <div className="exos-actions">
-          <button type="button" className="exos-btn ghost" onClick={() => maj(() => etatNeuf(nouvelleGraine(), 0))}>
+          <button type="button" className="exos-btn ghost" onClick={() => retirer(() => maj(() => etatNeuf(nouvelleGraine(), 0)))}>
             {autresTirages ? "↻ Autre tirage" : "↻ Nouveaux nombres"}
           </button>
           <span className="exos-graine">tirage n° {e.graine}</span>

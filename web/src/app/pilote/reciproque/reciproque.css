@@ -75,6 +75,6 @@
   .pilote[data-pilote="reciproque"] .rc-fin-tel { display: block; }
   .pilote[data-pilote="reciproque"] [data-pilote-scene] .rc-fin-item { display: none; }
   /* à la fin, la scène vide disparaît (comme equations-differentielles.css) : le résumé monte dans le premier écran */
-  .pilote[data-pilote="reciproque"] .pilote-main:has(.rc-fin-tel) [data-pilote-scene] { display: none; }
+  .pilote[data-pilote="reciproque"] .pilote-main:has(.rc-fin-tel) .stage-wrap { height: 0; padding: 0; border: 0; }
   .pilote[data-pilote="reciproque"] .pilote-main:has(.rc-fin-tel) { grid-template-rows: auto auto; }
 }

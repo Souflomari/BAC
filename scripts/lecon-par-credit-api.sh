@@ -46,7 +46,7 @@ Tu travailles dans le dépôt BAC ($racine), sur la branche \`lecon/$NOM\`, dans
 
 But : la leçon pilote \`/pilote/$NOM\` (« $TITRE »), écrite à partir de son plan approuvé \`$PLAN\`, au format vitrine. Le plan fait foi pour le périmètre, l'ordre et les conceptions : ne le récris pas. Ce qu'il laisse ouvert, tu le tranches par le choix le plus prudent, noté dans le rapport ; un fait marqué « à vérifier » ne s'affiche pas. Le site suit peut-être des règles plus récentes que le plan (\`docs/decisions/\`, 0054 et suivants) : elles l'emportent sur la forme, jamais sur le périmètre.
 
-Les modèles sont \`/pilote/radioactivite\`, \`/pilote/derivation\` et \`/pilote/muscle\`. Une leçon neuve ajoute les fichiers et se déclare dans les listes partagées que montre \`git show 7ad6a68f --stat\` ; une vitrine y ajoute ce que montre \`git show 2be4a21c --stat\` (gestes et leur test, cadrages).
+Les modèles sont \`/pilote/radioactivite\`, \`/pilote/derivation\` et \`/pilote/muscle\`. Une leçon neuve ajoute les fichiers et se déclare dans les listes partagées que montre \`git show 7ad6a68f --stat\` ; une vitrine y ajoute ce que montre \`git show 2be4a21e --stat\` (gestes et leur test, cadrages).
 
 $FORMAT
 

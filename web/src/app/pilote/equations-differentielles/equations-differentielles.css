@@ -19,6 +19,7 @@
 @media (max-width: 639px) {
   .pilote[data-pilote="equations-differentielles"] [data-pilote-scene].ed-vide { display: none; }
   .pilote[data-pilote="equations-differentielles"] .pilote-main:has(.ed-vide) { grid-template-rows: auto auto; }
+  .pilote[data-pilote="equations-differentielles"] .pilote-main:has(.ed-vide) .stage-wrap { height: 0; padding: 0; border: 0; }
   .pilote[data-pilote="equations-differentielles"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
   /* les trois copies du bilan : la formule centrale (deux lignes, scenes-c.js) plus grande que les lignes qui la suivent,
      et non plus à 30 unités (11 px réels) au milieu d'un cadre vide */
