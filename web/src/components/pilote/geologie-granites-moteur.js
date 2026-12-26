@@ -41,8 +41,8 @@ const ENONCES = {
   n23e: { t: "L’énoncé (2023 normale, exercice 4, question 5)", d: `<p>« <b>5. En exploitant</b> les documents 4 et 5, <b>dégager</b> les conditions de pression et de température dans lesquelles s’est formée chacune des roches (R₁, R₃ et R₅) et <b>justifier</b> que cette région a connu une collision. <b>(1 pt)</b> »</p>`, n: "" },
   n25a: { t: "L’énoncé (2025 rattrapage, exercice 4, question 1)", d: `<p>« <b>1.</b> En se basant sur les documents 1 et 2, <b>déterminer</b> les changements minéralogiques lorsqu’on passe de la roche R1 à la roche R2 et lorsqu’on passe de la roche R2 à la roche R3 puis <b>montrer</b> que la région étudiée a subi un métamorphisme. <b>(1.5pt)</b> »</p>`, n: "Les trois roches « ont la même composition chimique ». Sur la carte, R₃ touche le granite d’Andlau ; R₂ vient ensuite ; R₁ est la plus loin." },
   n25b: { t: "L’énoncé (2025 rattrapage, exercice 4, question 2)", d: `<p>« <b>2.</b> En se basant sur les documents 3 et 4, <b>déterminer</b> les conditions de pression et de température de la formation des roches R1, R2 et R3 puis <b>montrer</b> le type de métamorphisme qu’a subi la région étudiée. <b>(1.5pt)</b> »</p>`, n: "Courbes 1 et 2 : apparition de la biotite, puis de la cordiérite. Courbe 3 : disparition de la muscovite. En tirets : la fusion partielle." },
-  n25c: { t: "L’énoncé (2025 rattrapage, exercice 4, question 3)", d: `<p>« Le document 5 présente un modèle explicatif montrant la relation entre la mise en place du granite d’Andlau et la collision de deux masses continentales. »</p><p>« Le document 6 représente les étapes 1, 2 et 3 du trajet PTt (Pression - température - temps) des roches continentales avec les conditions de la fusion partielle conduisant à la genèse du magma granitique. »</p>${doc6()}<p>« <b>3.</b> En se basant sur les documents 5 et 6, <b>expliquer</b> les conditions de la formation du granite d’Andlau et sa relation avec la formation des roches R1, R2 et R3<b>. (2pts)</b> »</p>`, n: "La scène montre le document 5. Le document 6 est ici, redessiné." },
-  n19: { t: "L’énoncé (2019 rattrapage, exercice 4, question 1)", d: `<p>« <b>1.</b> En vous basant sur le document 1, <b>dégagez</b> les indices qui témoignent que cette région à subit un métamorphisme régionale suivi d’une anatexie. <b>(0.75 pt)</b> »</p>`, n: "Granitoïdes : la famille des granites. La carte montre le massif Armoricain, au nord-ouest de la France." },
+  n25c: { t: "L’énoncé (2025 rattrapage, exercice 4, question 3)", d: `<p>« Le document 5 présente un modèle explicatif montrant la relation entre la mise en place du granite d’Andlau et la collision de deux masses continentales. »</p><p>« Le document 6 représente les étapes 1, 2 et 3 du trajet PTt (Pression - température - temps) des roches continentales avec les conditions de la fusion partielle conduisant à la genèse du magma granitique. »</p>${doc6()}<p>« <b>3.</b> En se basant sur les documents 5 et 6, <b>expliquer</b> les conditions de la formation du granite d’Andlau et sa relation avec la formation des roches R1, R2 et R3<b>. (2pts)</b> »</p>`, n: "La scène montre le document 5. Le document 6 est ici, redessiné. Le sujet y écrit aussi « Fusion partielle », à droite du solidus." },
+  n19: { t: "L’énoncé (2019 rattrapage, exercice 4, question 1)", d: `<p>« <b>1.</b> En vous basant sur le document 1, <b>dégagez</b> les indices qui témoignent que cette région à subit un métamorphisme régionale suivi d’une anatexie. <b>(0.75 pt)</b> »</p>`, n: "Granitoïdes : la famille des granites. La carte montre le massif Armoricain, au nord-ouest de la France. La légende du sujet dit : « Roches métamorphiques et migmatiques »." },
 };
 const enonce = (k, ouvert) => { const e = ENONCES[k]; return ty(`<details class="detail ge-enonce"${ouvert ? " open" : ""}><summary>${e.t}</summary>${e.d}${e.n ? `<p class="ge-note">${e.n}</p>` : ""}</details>`); };
 const cite = (...L) => `<blockquote class="ge-cite">${L.map((x) => `<p>${x}</p>`).join("")}</blockquote>`;
@@ -77,10 +77,10 @@ const COLONNES = ["Granite intrusif", "Granite d’anatexie"];
 const CARTES = [
   ["un bord net, qui coupe les roches voisines", 0, "Le magma s’est ouvert un passage.", "Pour couper une roche, il faut venir d’ailleurs."],
   ["du gneiss, puis de la migmatite, puis du granite, sans limite nette", 1, "La fusion s’est faite ici, plus ou moins loin.", "Où voit-on la roche fondre peu à peu ?"],
-  ["une auréole de roches cuites tout autour", 0, "Un magma chaud est entré dans des roches plus froides.", "Pour cuire ses voisines, il doit être bien plus chaud qu’elles."],
   ["un magma qui a durci là où il est né", 1, "Il n’a presque pas bougé.", "Relis le mot anatexie : où la roche fond-elle ?"],
-  ["une petite étendue, bien délimitée", 0, "Il occupe la place que le magma a prise.", "Lequel des deux a un contour qu’on peut suivre du doigt ?"],
+  ["une auréole de roches cuites tout autour", 0, "Un magma chaud est entré dans des roches plus froides.", "Pour cuire ses voisines, il doit être bien plus chaud qu’elles."],
   ["des roches métamorphiques dans toute la région", 1, "C’est la région entière qui a été enfouie et chauffée.", "Une auréole reste près du granite. Ici, c’est toute la région."],
+  ["une petite étendue, bien délimitée", 0, "Il occupe la place que le magma a prise.", "Lequel des deux a un contour qu’on peut suivre du doigt ?"],
 ];
 /* ---------- la synthèse : un repère, une roche ---------- */
 const OU = ["la lave du volcan", "le même magma, resté sous le volcan", "la croûte de l’océan, très bas dans la plaque", "un morceau d’océan, coincé entre deux continents", "du gneiss qui a fondu en partie", "une roche cuite au bord d’un granite"];
@@ -90,8 +90,8 @@ const NOMS3 = [["en bas à gauche : pression haute, température basse", "dynami
 /* ---------- les nombres à lire : 2025 rattrapage, document 3 ---------- */
 const [, C2, C3] = BAC25.corrige;
 const LECTURES = [
-  { q: "R₂ : quelle température ?", u: "°C", v: C2[1], tol: 20, g: 2, k: "T" }, { q: "R₂ : quelle pression ?", u: "GPa", v: C2[2], tol: 0.05, g: 2, k: "P" },
-  { q: "R₃ : quelle température ?", u: "°C", v: C3[1], tol: 20, g: 3, k: "T" }, { q: "R₃ : quelle pression ?", u: "GPa", v: C3[2], tol: 0.05, g: 3, k: "P" },
+  { q: "R₂ : quelle température ?", u: "°C", v: C2[1], tol: 20, g: 2, k: "T" }, { q: "R₂ : quelle pression ?", u: "GPa", v: C2[2], tol: 0.03, g: 2, k: "P" },
+  { q: "R₃ : quelle température ?", u: "°C", v: C3[1], tol: 20, g: 3, k: "T" }, { q: "R₃ : quelle pression ?", u: "GPa", v: C3[2], tol: 0.03, g: 3, k: "P" },
 ];
 const REGLES = ["franchir", "aureole"], RELIERS = { "trois-types": 3, bilan: 6 };
 
@@ -163,7 +163,7 @@ const STEPS = [
     ["métamorphique à schistosité.", false, "Métamorphique, oui. Mais regarde ses lits.", "Des feuillets fins, ou des lits de deux couleurs ?"],
     ["métamorphique à foliation.", true, "Oui : transformé à l’état solide, avec des lits clairs et des lits sombres."]]) } },
 { cle: "zones", beat: 2, scene: "coupe", set: LIEU("zones", "Écosse, 1893"), sujet: "les zones de Barrow",
-  text: ["En 1893, George Barrow étudie les roches des Highlands. Trois minéraux y apparaissent l’un après l’autre : la staurotide, le disthène, la sillimanite.", "D’une vallée à l’autre, l’ordre reste le même.", { t: "Que raconte cet ordre ?", fort: true }],
+  text: ["En 1893, George Barrow publie son étude des roches des Highlands. Trois minéraux y apparaissent l’un après l’autre : la staurotide, le disthène, la sillimanite.", "D’une vallée à l’autre, l’ordre reste le même.", { t: "Que raconte cet ordre ?", fort: true }],
   pari: { apres: { html: "<p>Chacun de ces minéraux est un [[mineral-index|minéral index]] : il dit quelles conditions la roche a connues.</p>" }, ...BET([
     ["Des roches de plus en plus vieilles", "L’âge ne suffit pas : une roche jeune descendue très bas change plus qu’une vieille restée en haut."],
     ["Des roches de plus en plus chauffées", "Oui : de la zone 1 à la zone 3, les roches ont connu des conditions de plus en plus fortes.", 1],
@@ -182,7 +182,7 @@ const STEPS = [
     ["Plus forte", true, "Oui : à la même température, il faut descendre sur le diagramme pour trouver le disthène."],
     ["Plus faible", false, "Vers le haut, on reste chez l’andalousite.", "La pression augmente vers le bas. Où est le disthène ?"],
     ["La même", false, "Au même point, on trouverait le même minéral.", "Peut-on être dans deux domaines à la fois ?"]]) } },
-{ cle: "expliquer", beat: 3, scene: "profondeur", set: GR("al", "De l’andalousite à la sillimanite", "", { pt: 1, T: 500, P: 0.25 }), seq: [{ p: { T: 700, P: 0.42 }, w: 500, d: 1500 }], sujet: "expliquer un changement",
+{ cle: "expliquer", beat: 3, scene: "profondeur", set: GR("al", "Une roche qui se transforme", "", { pt: 1, T: 500, P: 0.25 }), seq: [{ p: { T: 700, P: 0.42 }, w: 500, d: 1500 }], sujet: "expliquer un changement",
   text: ["Une roche va de 500 °C et 0,25 GPa à 700 °C et 0,42 GPa.", "La question dit : « expliquer » l’apparition de la sillimanite.", { t: "Quelle copie explique ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "<p>La méthode, en trois temps : ce que font P et T ; le domaine quitté et le domaine atteint ; le minéral qui disparaît et celui qui apparaît.</p>" }, ...VF([
     ["L’andalousite disparaît et la sillimanite apparaît, car la composition minéralogique de la roche a changé.", false, "Cette copie décrit deux fois la même chose. La cause manque.", "Cherche la copie qui parle de ce que la roche a subi."],
@@ -203,10 +203,10 @@ const STEPS = [
     ["haute pression et d’une basse température.", false, "C’est la plaque de la leçon d’avant, celle qui plonge vite.", "La roche a-t-elle eu le temps de chauffer ?"],
     ["basse pression et d’une haute température.", false, "La température est bonne. Mais la roche porte toute la montagne.", "Combien de roche y a-t-il au-dessus du point rouge ?"],
     ["haute pression et d’une haute température.", true, "Oui : enfouie, et avec le temps de chauffer."]]) } },
-{ cle: "rappel", beat: 3, scene: "profondeur", set: GR("trois", "Où ce gneiss s’est-il formé ?", "", { pt: 1, T: 620, P: 0.45 }), sujet: "retrouver le lieu",
-  text: ["Une pause, et une question sans aide.", "Les minéraux d’un gneiss indiquent 620 °C et 0,45 GPa, soit environ 15 km de profondeur.", { t: "Où s’est-il formé ?", fort: true }],
+{ cle: "rappel", beat: 3, scene: "profondeur", set: GR("trois", "Où ce gneiss s’est-il formé ?", "", { pt: 1, T: 580, P: 0.75 }), sujet: "retrouver le lieu",
+  text: ["Une pause, et une question sans aide.", "Les minéraux d’un gneiss indiquent 580 °C et 0,75 GPa, soit environ 25 km de profondeur.", { t: "Où s’est-il formé ?", fort: true }],
   verifie: { ...VF([
-    ["Dans une plaque qui plonge", false, "À 15 km, cette plaque est bien plus froide que 620 °C.", "Dans quelle zone est le point : 1, 2 ou 3 ?"],
+    ["Dans une plaque qui plonge", false, "À 25 km, cette plaque est bien plus froide que 580 °C.", "Dans quelle zone est le point : 1, 2 ou 3 ?"],
     ["Dans une croûte épaissie", true, "Oui : la zone 2, où la pression et la température montent ensemble."],
     ["Dans la lave d’un volcan", false, "Un gneiss n’a pas fondu : il s’est transformé à l’état solide.", "Le gneiss est-il magmatique, ou métamorphique ?"]]) } },
 
@@ -272,7 +272,7 @@ const STEPS = [
 
 /* ===== 6. au bac ===== */
 { cle: "bac23-tableau", beat: 6, scene: "mineraux", tag: PC23, set: TAB("bac23", { hr: [] }), sujet: "décrire un tableau", html: () => enonce("n23b"),
-  text: ["Regarde le premier passage, de R₁ à R₂ : la chlorite disparaît ; la biotite et la muscovite apparaissent. L’andalousite reste : on ne la cite pas.", { t: "À toi : de R₃ à R₄.", fort: true }],
+  text: ["Regarde le premier passage, de R₁ à R₂ : la chlorite disparaît ; on voit apparaître la biotite et la muscovite. L’andalousite reste : on ne la cite pas.", { t: "À toi : de R₃ à R₄.", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hr: [2, 3, 4, 5], hl: 1 }, d: 700 }], apres: { html: `Le corrigé (0,5 pt) :${cite("« En passant de la roche R3 à la roche R4 : disparition de l’andalousite et de la muscovite et apparition de la sillimanite et du feldspath potassique. »")}` }, ...VF([
     ["Disparaît : l’andalousite. Apparaissent : la sillimanite et le feldspath potassique.", false, "Il manque un minéral qui disparaît.", "Lis toutes les lignes, une par une, entre R₃ et R₄."],
     ["Disparaissent : l’andalousite et la muscovite. Apparaissent : la sillimanite et le feldspath potassique.", true, "Oui : deux lignes passent de + à −, deux de − à +."],
@@ -285,8 +285,8 @@ const STEPS = [
   text: ["Sur le document 4, on a lu : R₁, 350 °C et 0,2 GPa ; R₃, 500 °C et 0,3 GPa ; R₅, 700 °C et 0,5 GPa.", "Place-les ici, avec ton doigt.", { t: "Quelle phrase justifie la collision ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { rr: 1 }, d: 900 }], apres: { html: `Le corrigé :${cite("« La projection de ces valeurs de conditions de pression et de température sur le graphe du document 5 montre que cette région a subit une collision »")}<p class="ge-note">Dans la nature, ces roches sont plus vieilles que les Pyrénées : elles viennent d’une chaîne plus ancienne, au même endroit. Le sujet ne le demande pas.</p>` }, ...VF([
     ["Les trois roches sont dans les Pyrénées, une montagne : il y a donc eu une collision.", false, "La montagne est ce qu’on cherche à expliquer. La preuve doit venir du document 5.", "Sers-toi des nombres et des bandes."],
-    ["Les trois points tombent sur la bande de la subduction : une plaque a donc plongé ici.", false, "À 0,5 GPa, cette bande est vers 250 °C. R₅ est à 700 °C.", "Place d’abord R₅ : descends de 700 °C jusqu’à 0,5 GPa."],
-    ["Les trois points tombent sur la bande de la collision : la région a connu une collision.", true, "Oui : on place les points, on nomme la bande, on conclut."]]) } },
+    ["Les trois points tombent sur la bande de la subduction : une plaque a donc plongé ici.", false, "À 0,5 GPa, cette bande est vers 210 °C. R₅ est à 700 °C.", "Place d’abord R₅ : descends de 700 °C jusqu’à 0,5 GPa."],
+    ["Les trois points tombent sur la bande de la collision : une croûte épaissie les a chauffées.", true, "Oui : R₁ est au bord de la bande, les deux autres sont dedans. On nomme la bande, on conclut."]]) } },
 { cle: "bac25-tableau", beat: 6, scene: "mineraux", tag: PC25, set: TAB("bac25"), ctl: "chaine", need: chaineFaite("bac25-tableau"), needLabel: "Construis la réponse", sujet: "montrer un métamorphisme", html: () => enonce("n25a"),
   text: ["Un autre sujet : trois roches près du granite d’Andlau, dans les Vosges.", { t: "Décris les deux passages, puis conclus.", fort: true }] },
 { cle: "bac25-lire", beat: 6, scene: "profondeur", tag: PC25, set: GR("bac25a", "Document 3 : les trois roches", "", { g: 1 }), ctl: "nombres", need: () => S.geNb.n >= LECTURES.length, needLabel: "Lis R₂ et R₃", sujet: "lire une pression et une température", html: () => enonce("n25b"), etats: [{ p: { g: 3 } }],
@@ -294,9 +294,9 @@ const STEPS = [
 { cle: "bac25-type", beat: 6, scene: "profondeur", tag: PC25, set: GR("trois", "Document 4, simplifié", "", { n: 3 }), sujet: "nommer le métamorphisme", html: () => enonce("n25b"),
   text: ["R₁ : 310 °C et 0,2 GPa. R₂ : 540 °C et 0,25 GPa. R₃ : 660 °C et 0,26 GPa.", "Place-les sur ce diagramme.", { t: "Quel métamorphisme la région a-t-elle subi ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { rr: 3 }, d: 1200 }], apres: { html: `Le corrigé (0,75 pt) :${cite("« La projection des valeurs de la pression et de la température de la formation des trois roches montre que ces roches se sont formés dans le domaine du métamorphisme thermique »", "« Donc la région étudiée a subi un métamorphisme thermique ou métamorphisme de contact »")}<p>De R₁ à R₃, la pression bouge à peine : 0,06 GPa. La température, elle, gagne 350 °C.</p>` }, ...VF([
-    ["Dynamique", false, "Il faudrait une forte pression. Ici, elle ne dépasse pas 0,3 GPa.", "Place R₃ : descends de 660 °C jusqu’à 0,26 GPa."],
-    ["Thermodynamique", false, "Les points sont proches de la limite, mais au-dessus d’elle.", "Place R₃ : descends de 660 °C jusqu’à 0,26 GPa."],
-    ["Thermique", true, "Oui : les trois points sont dans la zone du haut."]]) } },
+    ["Un métamorphisme dynamique", false, "Il faudrait une forte pression. Ici, elle ne dépasse pas 0,3 GPa.", "Place R₃ : descends de 660 °C jusqu’à 0,26 GPa."],
+    ["Un métamorphisme thermodynamique", false, "Les points sont proches de la limite, mais au-dessus d’elle.", "Place R₃ : descends de 660 °C jusqu’à 0,26 GPa."],
+    ["Un métamorphisme thermique", true, "Oui : les trois points sont dans la zone du haut."]]) } },
 { cle: "bac19-indices", beat: 6, scene: "coupe", tag: SVT19, set: LIEU("armor", "Document 1 : le massif Armoricain"), ctl: "chaine", need: chaineFaite("bac19-indices"), needLabel: "Choisis trois indices", sujet: "dégager des indices", html: () => enonce("n19", true),
   text: ["Une carte, et le dessin d’une roche.", { t: "Trois de ces faits sont des indices. Lesquels ?", fort: true }] },
 { cle: "bac-redige", beat: 6, scene: "coupe", tag: PC25, set: LIEU("andlau", "Document 5 : d’où vient ce granite"), sujet: "raconter un granite", html: () => enonce("n25c", true),
@@ -457,9 +457,9 @@ const CTL = {
     OPT: [["Tout liquide", "Ses minéraux ne fondent pas tous à la même température. À 740 °C, certains tiennent encore."], ["En partie liquide", ""], ["Encore tout solide", "Le point a passé la courbe. Que se passe-t-il à partir d’elle ?"]],
     bien: "Oui : une partie a fondu, le reste est encore solide.", suite: "<p>Le quartz et les feldspaths fondent les premiers : le liquide est clair. Les minéraux sombres restent. C’est une <b>fusion partielle</b>.</p>" }),
   marcher: regler({ nom: "Vers le granite", moins: "S’éloigner", plus: "S’approcher", scene: "coupe", etat: (x) => ({ s: x }), lire: (b) => b.s || 0,
-    dire: (x) => (x >= 1 ? "Tu touches le granite." : `Tu es à ${fr(distance(x))} km du granite.`), question: "Tu as vu trois roches. La cornéenne est la plus…",
-    OPT: [["enfouie des trois", "Tu as marché à plat : elles étaient toutes à la même profondeur."], ["ancienne des trois", "Au départ, c’était partout le même schiste, du même âge."], ["chauffée des trois", ""]],
-    bien: "Oui : c’est elle qui touchait le magma.", suite: "<p>Un granite qui est monté dans d’autres roches s’appelle un [[granite-intrusif|granite intrusif]]. Les roches qu’il a traversées, ici les schistes, sont ses roches <b>encaissantes</b>.</p>" }),
+    dire: (x) => (x >= 1 ? "Tu touches le granite." : `Tu es à ${fr(distance(x))} km du granite.`), question: "En approchant, que deviennent les feuillets du schiste ?",
+    OPT: [["Ils deviennent des lits clairs et sombres", "C’est le gneiss qui a des lits. Reviens en arrière, et regarde la roche de près."], ["Ils restent les mêmes jusqu’au bout", "Retourne tout près du granite, et regarde la roche de près."], ["Ils se tachent, puis disparaissent", ""]],
+    bien: "Oui : des taches d’abord, puis la cornéenne, dure et sans feuillets.", suite: "<p>Un granite qui est monté dans d’autres roches s’appelle un [[granite-intrusif|granite intrusif]]. Les roches qu’il a traversées, ici les schistes, sont ses roches <b>encaissantes</b>.</p>" }),
   // six cartes, deux colonnes
   tri: { html: () => `<p class="ctl-note" id="gedit" aria-live="polite"></p><div class="ctl ge-deux" id="gechx" role="group" aria-label="Les deux granites"></div><div class="ge-suite" id="gefin"></div>`,
     init(st) {

@@ -66,7 +66,7 @@ export const BAC25 = {
 /* ---------- les tableaux ---------- */
 const o = "+", n = "−";
 export const TABLES = {
-  zones: { ti: "Trois zones, de la vallée au sommet", su: "tableau inventé ; + : présent, − : absent", cols: ["minéral", "zone 1", "zone 2", "zone 3"], rows: [["quartz", o, o, o], ["chlorite", o, n, n], ["muscovite", o, o, n], ["biotite", n, o, o], ["sillimanite", n, n, o]] },
+  zones: { ti: "Trois zones, d’ouest en est", su: "tableau inventé ; + : présent, − : absent", cols: ["minéral", "zone 1", "zone 2", "zone 3"], rows: [["quartz", o, o, o], ["chlorite", o, n, n], ["muscovite", o, o, n], ["biotite", n, o, o], ["sillimanite", n, n, o]] },
   bac23: { ti: "Document 3 : cinq roches de l’Arize", su: "+ : présent, − : absent", cols: ["minéral", "R₁", "R₂", "R₃", "R₄", "R₅"], rows: [["chlorite", o, n, n, n, n], ["biotite", n, o, o, o, o], ["andalousite", o, o, o, n, n], ["muscovite", n, o, o, n, n], ["sillimanite", n, n, n, o, o], ["feldspath potassique", n, n, n, o, o]] },
   bac25: { ti: "Document 2 : trois roches près d’Andlau", su: "+ : présent, − : absent", cols: ["minéral", "R₁", "R₂", "R₃"], rows: [["quartz", o, o, o], ["minéraux argileux", o, n, n], ["biotite", n, o, o], ["muscovite", o, o, n], ["cordiérite", n, o, n], ["andalousite", n, o, n], ["sillimanite", n, n, o]] },
 };

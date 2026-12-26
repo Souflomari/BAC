@@ -17,5 +17,5 @@ export const AUTREMENT = {
   "zaer": "Fais l’enquête en deux questions. Peux-tu suivre le bord du granite avec ton doigt, d’un seul trait ? Les roches voisines ont-elles changé partout, ou seulement tout près ?",
   "bac23-tableau": "Mets ta main sur les colonnes R₁, R₂ et R₅. Il reste deux colonnes et six lignes. Pour chaque ligne, écris « part », « arrive » ou « ne change pas ». Ensuite, cherche l’option qui a tes deux listes.",
   "bac23-geotherme": "Commence par la roche la plus chaude. Descends de 700 °C jusqu’à 0,5 GPa, et regarde quelle bande est là. Fais pareil pour les deux autres. Une preuve se lit sur le document : garde la phrase qui raconte ce que ton doigt a fait.",
-  "bac25-type": "Sur ce diagramme, la limite entre les zones 2 et 3 est presque plate, un peu sous 0,2, puis vers 0,3 GPa. Pour chaque roche, une seule question : est-elle au-dessus, ou au-dessous de cette ligne ?",
+  "bac25-type": "Sur ce diagramme, la limite entre les zones 2 et 3 est presque plate, vers 0,2, puis vers 0,3 GPa. Pour chaque roche, une seule question : est-elle au-dessus, ou au-dessous de cette ligne ?",
 };
