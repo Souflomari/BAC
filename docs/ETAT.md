@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-78 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+79 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -24,10 +24,10 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     rlc-libre, rlc-force, modulation, lois-de-newton, chute-verticale, mouvement-plan, particule-chargee, oscillateur-elastique,
     energie-ressort, rotation, pendules, energie-pendules, satellites, ressort-incline, atome, cinetique,
     transformations-non-totales, acides-bases, dosage, evolution-spontanee, piles, electrolyse, esterification, controle-evolution ;
-  - SVT, 20 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi et immunite-reponse (deux leçons sur trois d'immunologie), geologie-chaines et geologie-subduction (deux leçons sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
+  - SVT, 21 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi, immunite-reponse et immunite-aides (l'immunologie en trois leçons), geologie-chaines et geologie-subduction (deux leçons sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
-  - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
+  - À écrire : geologie-granites.
 - **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
   « À revoir aujourd'hui » (`/revision`, trois questions au plus). Les chapitres sont sur `/matieres`, un seul bouton par
   chapitre. L'énigme (`EnigmeAccueil.tsx`) se joue au pouce : prédire, puis tenir le bouton et voir partir les atomes.
@@ -43,12 +43,12 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   Mesuré le 26 décembre (77 leçons), points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 99 %, SM-B 99 %, PC 96 %, SVT 94 % (le 24 : 71, 69, 78 et 77 %). Une capacité compte dès
   qu'une leçon la déclare : ce n'est pas une mesure de ce que l'élève saura faire. Il reste
-  2 leçons. En séance fille le 26 décembre : [immunite-aides](refonte/specs/immunite-aides.md).
+  une leçon : [geologie-granites](refonte/specs/geologie-granites.md) (SVT et PC, plan écrit ; transcrire d'abord PC 2025 R).
   Pas commencée : [geologie-granites](refonte/specs/geologie-granites.md) (SVT et PC) ; transcrire d'abord PC 2025 R, seul
   exercice lu sur le granite intrusif.
 - **Le crédit de l'API est épuisé** (26 décembre, [ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md)). Il a payé chute-verticale (31,44 $),
   esterification (34,77 $) et l'écriture d'electrolyse (6,70 $), finie sur l'abonnement.
-- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 78 leçons l'ont. Énoncés
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 79 leçons l'ont. Énoncés
   comparés aux banques et aux transcriptions, pas tous aux scans ; aucun essai avec un élève ni sur un vrai téléphone.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 
