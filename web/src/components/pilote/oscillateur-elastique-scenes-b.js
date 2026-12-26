@@ -170,7 +170,7 @@ export function scenesB(ctx, O, FIN) {
     build(g) {
       titre(g, "Ce que tu as compris", "");
       this.items = FIN.map((l, i) => {
-        const gg = E("g", {}, g), y = 134 + i * 80;
+        const gg = E("g", {}, g), y = 122 + i * 78;
         lab(gg, 56, y + 8, String(i + 1), "nw-g s-ink", "start");
         lab(gg, 100, y, l[0], "nw-l s-ink", "start");
         lab(gg, 100, y + 32, l[1], "nw-s s-c", "start");

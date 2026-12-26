@@ -233,7 +233,7 @@ export function scenesB(ctx, O, FIN) {
     build(g) {
       titre(g, "Ce que tu as compris", "");
       this.items = FIN.map((l, i) => {
-        const gg = E("g", {}, g), y = 122 + i * 82;
+        const gg = E("g", {}, g), y = 116 + i * 79;
         lab(gg, 56, y + 8, String(i + 1), "nw-g s-ink", "start"); lab(gg, 100, y, l[0], "nw-l s-ink", "start"); lab(gg, 100, y + 36, l[1], "nw-s s-c", "start");
         return gg;
       });

@@ -40,7 +40,7 @@ scene("end", {
       ["Une onde électromagnétique : sans milieu, *c* = 3,00 × 10^{8} m·s^{−1}.", "Énergie sans matière ; même fréquence d’une antenne à l’autre."],
     ];
     this.items = I.map((l, i) => {
-      const gg = E("g", {}, g), y = 150 + i * 90;
+      const gg = E("g", {}, g), y = 138 + i * 86;
       lab(gg, 70, y + 12, String(i + 1), "rl-g s-ink", "start", 36);
       lab(gg, 125, y, l[0], "rl-l fin-l s-ink", "start", 26, 28);
       lab(gg, 125, y + 34, l[1], "rl-s fin-s s-c", "start", 22, 25);

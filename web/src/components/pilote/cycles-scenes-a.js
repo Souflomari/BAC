@@ -134,7 +134,7 @@ export function scenesA(ctx, O) {
       this.N3 = [0.1, 0.5, 0.9].map((s, i) => { const q = E("g", {}, this.n); E("circle", { r: 25, class: "cy-rep" }, q); fx(q, 0, 10, String(i + 1), "cy-let s-ink", "middle"); return { s, q }; });
       this.RP = Object.fromEntries(Object.entries(REPS).map(([k, L]) => { const gg = E("g", {}, g); return [k, { gg, L: L.map((x, i) => {
         const q = E("g", {}, gg), ring = E("circle", { r: 22, class: "cy-rep" }, q); fx(q, 0, 9, String(i + 1), "cy-nom s-ink", "middle");
-        const X = i < 4 ? 200 : 610, Y = 562 + (i < 4 ? i : i - 4) * 42; fx(gg, X, Y, `${i + 1}.`, "cy-nom s-dim", "end");
+        const X = i < 4 ? 200 : 610, Y = 552 + (i < 4 ? i : i - 4) * 38; fx(gg, X, Y, `${i + 1}.`, "cy-nom s-dim", "end");
         const vide = E("line", { x1: X + 14, x2: X + 230, y1: Y + 3, y2: Y + 3, class: "k-line", "stroke-width": 2 }, gg);
         return { x, q, ring, vide, t: fx(gg, X + 14, Y, x.t.replace(/\((2?)n\)/, "($1*n*)"), "cy-nom s-ink") }; }) }]; }));
       this.le = legendeTraits(E, fx, g, 150, 690, 380);

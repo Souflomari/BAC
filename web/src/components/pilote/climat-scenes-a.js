@@ -57,7 +57,7 @@ export function scenesA(ctx, O) {
         if (i) this.anneau = E("circle", { cx: x, cy: 320, r: 176, class: "nofill k-a", "stroke-width": 16 }, D);
         E("circle", { cx: x, cy: 320, r: 150, class: "cl-eau k-ink", "stroke-width": 6 }, D);
         E("path", { d: `M${x - 96} 262 q34 -48 84 -40 q32 24 -8 52 q-22 48 -58 24 Z M${x + 8} 352 q52 -32 88 2 q-14 56 -58 62 q-34 -22 -30 -64 Z`, class: "s-bg k-ink", "stroke-width": 4, "stroke-linejoin": "round" }, D);
-        fx(D, x, 560, t, "cl-g s-ink", "middle"); fx(D, x, 610, u, "cl-p s-dim", "middle"); fx(D, x, 648, v, "cl-p s-dim", "middle");
+        fx(D, x, 550, t, "cl-g s-ink", "middle"); fx(D, x, 596, u, "cl-p s-dim", "middle"); fx(D, x, 632, v, "cl-p s-dim", "middle");
       });
       this.nomAir = E("g", {}, D); fx(this.nomAir, 500, 146, "des gaz de l’air", "cl-n s-a", "middle");
     },

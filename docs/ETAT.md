@@ -53,6 +53,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   ressort, oscillateur), des retours et des hypothèses précisés dans une vingtaine de leçons. Ces relectures ne remplacent pas celles de
   l'autre famille de modèles, ni un enseignant. Laissé tel quel : le départ des courbes amorties (6 à 8 % de la vitesse maximale, à peine
   visible), le piège d'étape de `denombrement` rattaché à l'étape et non à l'option, le leurre « charge oubliée » de `particule-chargee` (exercice 6).
+- **Textes couverts sur grand écran** : la relecture de rotation a montré une étiquette posée sur un titre. Treize leçons étaient touchées (18 endroits),
+  toutes corrigées ; `web/scripts/pilotes-couverts.mjs` le contrôle désormais dans la CI, sur l'état d'arrivée de chaque étape.
 - **À reprendre après l'ouverture, dans le lecteur commun** : `aEffacer` ignore les étapes sans pari (chaîne, tableau), et leur réponse met une
   demi-seconde à s'effacer quand la scène suivante est la même ; `tenir` peut agrandir une étiquette mesurée hors du cadre. Contourné dans
   immunite-aides et conductivite.

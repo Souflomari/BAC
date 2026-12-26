@@ -73,10 +73,10 @@ scene("courbe", {
     this.sD = dbl(S, "k-ink");
     this.sDv = [0, 1].map(() => dash(S));
     this.sCoin = E("g", {}, S);
-    E("rect", { x: 110, y: 606, width: 780, height: 58, class: "s-bg k-dim", "stroke-width": 2 }, this.sCoin);
-    lab(this.sCoin, 128, 644, `${fr(ECRAN.ms * 1e3, 0)} ms/div`, "rl-g s-ink", "start", 30);
-    lab(this.sCoin, 290, 644, `*Y*_{1} : *u*, ${fr(ECRAN.voltsU, 0)} V/div`, "rl-l s-ink", "start", 26);
-    lab(this.sCoin, 520, 644, `*Y*_{2} : *u*_{R} = *R*·*i*, ${fr(ECRAN.voltsR, 1)} V/div`, "rl-l s-a", "start", 26);
+    /* le bouton « Rejouer l’étape » occupe le coin gauche : le cadre commence après lui */ E("rect", { x: 205, y: 606, width: 685, height: 58, class: "s-bg k-dim", "stroke-width": 2 }, this.sCoin);
+    lab(this.sCoin, 222, 644, `${fr(ECRAN.ms * 1e3, 0)} ms/div`, "rl-g s-ink", "start", 30);
+    lab(this.sCoin, 376, 644, `*Y*_{1} : *u*, ${fr(ECRAN.voltsU, 0)} V/div`, "rl-l s-ink", "start", 26);
+    lab(this.sCoin, 574, 644, `*Y*_{2} : *u*_{R} = *R*·*i*, ${fr(ECRAN.voltsR, 1)} V/div`, "rl-l s-a", "start", 26);
 
     /* ----- la figure-clé : I(N) ----- */
     const R0 = this.R = E("g", {}, g);

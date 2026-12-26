@@ -221,7 +221,7 @@ const STEPS = [
     ["L’eau à 30 °C, comme pour le sucre", "Le sucre, oui. Un gaz fait l’inverse : une boisson gazeuse tiède perd ses bulles."],
     ["L’eau à 0 °C, malgré le froid", `Oui : ${fr(DISSOUS[0][1])} mol/L contre ${fr(DISSOUS[3][1])} dans le document. Un gaz se dissout mieux dans l’eau froide.`, 1],
     ["Autant dans les deux verres d’eau", `La même eau, mais pas la même température : le document passe de ${fr(DISSOUS[0][1])} à ${fr(DISSOUS[3][1])} mol/L.`]]) } },
-{ cle: "boucle", beat: 3, scene: "chaine", tag: "Sciences Physiques, 2024 normale", set: { lieu: "boucle", n: 0, ti: "Une histoire qui tourne", su: "" }, ctl: "chaine", need: chaineFaite("boucle"), needLabel: "Construis la boucle", sujet: "une boucle qui s’aggrave", html: () => enonce("n24b"),
+{ cle: "boucle", beat: 3, scene: "chaine", tag: "PC, 2024 normale", set: { lieu: "boucle", n: 0, ti: "Une histoire qui tourne", su: "" }, ctl: "chaine", need: chaineFaite("boucle"), needLabel: "Construis la boucle", sujet: "une boucle qui s’aggrave", html: () => enonce("n24b"),
   text: [`L’océan absorbe 15, puis 20 Gt par an.`, `Mais sa <i>part</i> baisse : ${part(15, 25)} % du CO₂ émis en 1995, puis ${part(20, 45)} % en 2015.`, { t: "Construis la suite, qui revient au départ.", fort: true }] },
 { cle: "captage", beat: 3, scene: "courbe", tag: "Sciences Physiques, 2024 normale", set: { jeu: "scen", ti: "Trois scénarios pour 2100", su: "valeurs du corrigé" }, sujet: "justifier une technique", html: () => enonce("n24c"),
   text: ["Le [[captage|captage]] prend le CO₂ à la sortie des usines et le stocke dans des sédiments profonds.", `Sans mesures, c’est le scénario 3 : +${fr(SCENARIOS[2][1])} °C.`, { t: "Comment justifies-tu cette technique ?", fort: true }],
@@ -329,7 +329,7 @@ const STEPS = [
   text: ["« […] exprimez votre opinion sur l’efficacité de la décision prise par les pays producteurs de CFC. Justifiez votre réponse. » (1,5 pt)", "Un avis, puis une donnée de chaque document.", { t: "Construis ta réponse.", fort: true }] },
 { cle: "seul-opinion", beat: 6, scene: "table", tag: "Sciences Physiques, 2017 rattrapage", set: { T: "choix", hr: [], hl: 0 }, ctl: "feuille", need: () => !!S.clF["seul-opinion"], needLabel: "Écris d’abord", sujet: "donner son avis, avec des données", html: () => enonce("r17d"),
   text: ["On te demande ton opinion sur les choix énergétiques du Maroc, comparés au nucléaire d’autres pays. (1 pt)", "Les deux positions sont acceptées, si elles sont justifiées.", { t: "Écris ton opinion sur une feuille.", fort: true }] },
-{ cle: "mesures", beat: 6, scene: "bac", tag: "Sciences Physiques, 2025 rattrapage", set: { jeu: "vide", ti: "Première partie, question II", su: "" }, sujet: "réduire l’effet du CO₂",
+{ cle: "mesures", beat: 6, scene: "bac", tag: "PC, 2025 rattrapage", set: { jeu: "vide", ti: "Première partie, question II", su: "" }, sujet: "réduire l’effet du CO₂",
   text: ["« Citer deux solutions permettant de réduire l’impact de la pollution par le CO2 sur l’environnement. » (1 pt)", "Écris tes deux solutions sur une feuille.", { t: "Puis choisis la paire qui convient entièrement.", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé (0,5 pt chacune) :${cite("« Utilisation des énergies renouvelables. »", "« Plantation des arbres ( Augmenter la superficie des espaces verts) »")}<p>Il accepte d’autres solutions : « telles que ».</p>` }, ...VF([
     ["Des énergies renouvelables, et des arbres plantés", true, "Oui : moins d’émissions, et plus d’absorption."],

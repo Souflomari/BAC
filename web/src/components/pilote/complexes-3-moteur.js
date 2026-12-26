@@ -97,7 +97,7 @@ const STEPS=[
   text:['Trois faits serviront dans toute la leçon.',{t:'Le produit de deux exponentielles : les exposants s’ajoutent.',a:0},{t:'La formule de Moivre.',a:1},{t:'Le carré et le cube d’une somme.',a:2}]},
 
 /* ===== 2. un nombre et son miroir ===== */
-{cle:'euler-somme',beat:2,scene:'plan',d:1,tag:'1748',set:PL({vue:'u',circ:'u1',pts:'eul',pv:1,segs:'eul',sub:`le point d’argument ${AS(EUL.k)} et son conjugué`}),sujet:'la somme d’un nombre et de son conjugué',
+{cle:'euler-somme',beat:2,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'eul',pv:1,segs:'eul',sub:`Euler, 1748 : le point d’argument ${AS(EUL.k)} et son conjugué`}),sujet:'la somme d’un nombre et de son conjugué',
   text:[`En 1748, Euler additionne ${EI(X)} et son miroir. Il note √−1 ce que nous notons ${I}.`,{t:`Additionne ${EK(EUL.k)} et son conjugué : que trouve-t-il ?`,fort:true}],
   pari:{...VF([
     [H(EUL.bug),false,`Tu as appliqué la règle du produit à une somme : ${EI('<i>a</i>')} × ${EI('<i>b</i>')} = ${EI('(<i>a</i> + <i>b</i>)')}, mais ${EI('<i>a</i>')} + ${EI('<i>b</i>')} n’est pas ${EI('(<i>a</i> + <i>b</i>)')}.`,`Écris ${EK(EUL.k)} = ${H(EUL.z)} et son conjugué, puis additionne.`],

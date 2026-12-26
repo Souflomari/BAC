@@ -30,7 +30,7 @@ export function scenesB(ctx, O, QUIZ, FIN) {
     build(g) {
       titre(g, "Ce que tu as compris", "");
       this.items = FIN.map((l, i) => {
-        const gg = E("g", {}, g), y = 134 + i * 76;
+        const gg = E("g", {}, g), y = 118 + i * 73;
         lab(gg, 56, y + 8, String(i + 1), "nw-g s-ink", "start", 30);
         lab(gg, 100, y, l[0], "nw-l s-ink", "start", 24);
         lab(gg, 100, y + 32, l[1], "nw-s s-c", "start", 22);
