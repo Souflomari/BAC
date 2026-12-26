@@ -157,7 +157,7 @@ const STEPS = [
   text: ["Des rats ont reçu des bactéries A et B. On met un de leurs plasmocytes par puits, avec des bactéries A. Ces cellules de défense ne touchent jamais les bactéries.", "Dans les puits 2 et 4, les bactéries ne nagent plus.", { t: "Comment le plasmocyte a-t-il fait ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Cette substance, ce sont des [[anticorps|anticorps]]. Le corrigé (0,25 pt) :${cite("« Réponse immunitaire à médiation humorale, car il y’a production des anticorps par les plasmocytes ( Action des plasmocytes malgré l’absence de contact avec les bactéries) »")}[[humorale|Humorale]] : par des molécules libres. Et les puits 1 et 3 ? Leurs plasmocytes n’ont pas fait d’anticorps contre A.` }, ...VF([
     ["Il a libéré une substance dans le liquide", true, "Oui : sans contact, il faut que quelque chose voyage dans le liquide."],
-    ["Il a bloqué les flagelles en les touchant", false, "Les flagelles sont bien visés. Mais le plasmocyte n’a touché aucune bactérie.", "Relis le texte : le plasmocyte touche-t-il les bactéries ?"],
+    ["Il a bloqué les flagelles avec sa membrane", false, "Les flagelles sont bien visés. Mais sa membrane n’a touché aucune bactérie.", "Relis le texte : le plasmocyte touche-t-il les bactéries ?"],
     ["Il a avalé les bactéries, puis les a rejetées", false, "Avaler demande un contact. Et ce travail est celui du phagocyte.", "Pour avaler, il faut toucher. Est-ce le cas ici ?"]]) } },
 { cle: "nossal-pari", beat: 2, scene: "flacons", tag: "2023 rattrapage", set: { jeu: "puits", b: 0, ti: "On ajoute des bactéries B", su: "" }, sujet: "la spécificité", html: () => enonce("nossal"),
   text: ["On ajoute des bactéries B dans les puits 2 et 4. Elles ont aussi des flagelles, mais avec d’autres [[antigene|antigènes]].", { t: "Que font les bactéries B ?", fort: true }],
@@ -188,7 +188,7 @@ const STEPS = [
     ["Deux antigènes de types différents", false, "Il faudrait deux creux différents. Compare-les : ils sont identiques.", "Compare la forme des deux creux."],
     ["Un antigène et un plasmocyte", false, "Aucun bout ne va au plasmocyte. Une fois sécrété, l’anticorps est libre.", "Où est le plasmocyte, une fois l’anticorps sécrété ?"]]) } },
 { cle: "neutraliser", beat: 3, scene: "cellule", cadreToile: [10, 10, 980, 535], tag: "2022 normale", set: { jeu: "bloque", ti: "Le document 2", su: SCHEMA }, ctl: "chaine", need: chaineFaite("neutraliser"), needLabel: "Complète l’explication", sujet: "la neutralisation", html: () => enonce("hema"),
-  text: ["À quoi sert un anticorps, s’il ne tue pas ? Lis le document : qui est couvert, qui est libre ?", { t: "Explique, maillon par maillon.", fort: true }] },
+  text: ["Le virus porte des bâtonnets, l’hémagglutinine. Elle lui sert à se fixer aux cellules.", "À quoi sert ici l’anticorps ? Lis le document : qui est couvert, qui est libre ?", { t: "Explique, maillon par maillon.", fort: true }] },
 { cle: "limite-pari", beat: 3, scene: "cellule", set: { jeu: "entre", r: 0, ti: "Le virus est déjà entré", su: SCHEMA }, sujet: "la limite des anticorps",
   text: ["Cette fois, les anticorps arrivent trop tard : le virus est déjà dans la cellule.", { t: "Que devient cette cellule ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 1600 }], apres: { html: "Un anticorps agit dehors. Il attrapera les nouveaux virus à la sortie. Mais la cellule infectée, elle, continue d’en fabriquer. Il faut une autre arme." }, ...BET([
@@ -221,7 +221,7 @@ const STEPS = [
     ["Rejeté : les LT mûrissent ailleurs", "S’ils mûrissaient ailleurs, le greffon serait rejeté. Il est gardé."],
     ["Gardé : il manque des LT", "Oui : sans thymus, presque pas de lymphocytes T. Rien ne détruit le greffon.", 1],
     ["Gardé : il manque tous les lymphocytes", "Gardé, oui. Mais ces souris ont encore des lymphocytes B : ils ne dépendent pas du thymus."]]) } },
-{ cle: "organes", beat: 4, scene: "carte", set: { lieu: "corps", r: 0, n: 0, ti: "Où vivent ces cellules", su: "" }, ctl: "relier", need: relierFait("organes"), needLabel: "Réponds aux quatre questions", sujet: "les organes lymphoïdes",
+{ cle: "organes", beat: 4, scene: "carte", set: { lieu: "corps", r: 0, n: 0, ti: "Où vivent ces cellules", su: "" }, ctl: "relier", need: relierFait("organes"), needLabel: "Réponds aux 4 questions", sujet: "les organes lymphoïdes",
   text: ["Une cellule de défense naît, puis elle [[mature|mûrit]], puis elle rencontre l’antigène. Pas toujours au même endroit.", { t: "Quel organe pour chaque question ?", fort: true }] },
 
 /* ===== 5. un malade, trois documents ===== */
@@ -257,13 +257,13 @@ const STEPS = [
     ["Il la tue : il libère des perforines", false, "Percer, c’est le travail des LTc, et sur des cellules infectées.", "Quelles cellules libèrent des perforines ?"],
     ["Il s’active : il reconnaît la bactérie", false, "Un LB peut fixer un antigène libre. Un LT a besoin d’un CMH.", "Repense au LTc : que lui fallait-il, en plus du peptide ?"]]) } },
 { cle: "messager", beat: 5, scene: "table", cadreToile: [9, 10, 980, 495], tag: "2022 rattrapage", set: { T: "milieux", hr: [2], hl: 1, res: 1, hc: [] }, sujet: "le message des LT", html: () => enonce("milieux"),
-  text: ["On active des LT avec un produit, la [[pha|PHA]]. On garde le liquide où ils ont vécu, sans les cellules : c’est le liquide S.", "On le verse sur d’autres lymphocytes, déjà activés.", { t: "Comment ces lymphocytes ont-ils reçu l’ordre de se diviser ?", fort: true }],
+  text: ["On active des LT avec un produit, la [[pha|PHA]]. On garde le liquide où ils ont vécu, sans les cellules : c’est le liquide S.", "On le verse sur d’autres lymphocytes, déjà activés.", { t: "Dans les milieux 2 et 3, qu’est-ce qui les fait se diviser ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le sujet le précise : « le surnageant contient des substances appelées [[interleukine|interleukines]] ». Le corrigé (0,25 + 0,25 pt) :${cite("« La coopération est induite par des substances contenues dans le surnageant appelées interleukines »", "« la prolifération cellulaire ne se déroule qu’en présence de sérum contenant des interleukines qui provient du milieu de culture des lymphocytes T »")}En 2023, le corrigé d’une expérience semblable nomme cette caractéristique : « Coopération cellulaire ».` }, ...VF([
-    ["Par un message dissous dans le liquide", true, "Oui : milieux 2 et 3, avec le liquide seul, ils se divisent."],
-    ["Par un contact avec les premiers LT", false, "Le liquide a été versé sans les premiers LT. Et pourtant, les lymphocytes des milieux 2 et 3 se divisent.", "Les premiers LT sont-ils dans les milieux 2 et 3 ?"],
-    ["Par eux-mêmes, après un certain temps", false, "Dans les milieux 1 et 4, sans liquide S, ils ne se divisent pas.", "Compare le milieu 1 au milieu 2 : qu’est-ce qui change ?"]]) } },
+    ["Un message dissous dans le liquide", true, "Oui : milieux 2 et 3, avec le liquide seul, ils se divisent."],
+    ["Un contact avec les premiers LT", false, "Le liquide a été versé sans les premiers LT. Et pourtant, les lymphocytes des milieux 2 et 3 se divisent.", "Les premiers LT sont-ils dans les milieux 2 et 3 ?"],
+    ["Le temps passé dans ces cultures", false, "Dans les milieux 1 et 4, sans liquide S, ils ne se divisent pas.", "Compare le milieu 1 au milieu 2 : qu’est-ce qui change ?"]]) } },
 { cle: "cooperation", beat: 5, scene: "schema", cadreToile: [10, 10, 980, 425], set: { jeu: "coop", n: 0, r: 0, ti: "La coopération cellulaire", su: "" }, ctl: "chaine", need: chaineFaite("cooperation"), needLabel: "Complète le schéma", sujet: "le schéma de la coopération",
-  text: ["Tu as toutes les pièces : qui montre, qui lit, qui parle, qui répond.", { t: "Remonte le schéma, du haut vers le bas.", fort: true }] },
+  text: ["Tu as toutes les pièces : qui montre, qui lit, qui parle, qui répond.", { t: "Reconstruis le schéma, du haut vers le bas.", fort: true }] },
 { cle: "bac22-courbe", beat: 5, scene: "courbe", tag: "2022 rattrapage", set: { jeu: "il", r: 0, ti: "Le document 3", su: "" }, sujet: "lire un axe en puissances de 10", html: () => enonce("inter"),
   text: ["Des LB déjà activés, avec de plus en plus d’interleukines. À partir de 10, chaque graduation multiplie la concentration par dix.", { t: "Comment varie le nombre de plasmocytes ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le corrigé (2 × 0,25 pt) dit ce que cela signifie. Entre 0 et 10, « pas de différenciation des lymphocytes B en plasmocytes ». Au-dessus de 10² :${cite("« différenciation des lymphocytes B en plasmocytes → augmentation progressive du nombre des plasmocytes »")}Pour le seuil, il accepte 10 ou 10² : sur la courbe, la hausse est faible entre les deux.` }, ...VF([
@@ -290,14 +290,14 @@ const STEPS = [
   text: ["Pour le savoir, on transfère seulement des lymphocytes. Les souris 2 et 4 n’ont jamais vu cette toxine. Puis on l’injecte aux deux.", { t: "Six jours après, que fait la souris 2 ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 900 }], ...BET([
     ["Autant d’anticorps que la souris 4", "Regarde les barres : les deux souris sont loin d’être à égalité."],
-    ["Bien plus d’anticorps que la souris 4", "Oui : environ neuf fois plus. À toi maintenant d’écrire ce que cela prouve.", 1],
+    ["Plus d’anticorps que la souris 4", "Oui : environ neuf fois plus. À toi maintenant d’écrire ce que cela prouve.", 1],
     ["Moins d’anticorps que la souris 4", "C’est l’inverse. Ces lymphocytes ont déjà servi, et ils font mieux que des neufs."]]) } },
 { cle: "bac17-copie", beat: 6, scene: "barres", cadreToile: [10, 10, 980, 460], tag: "2017 rattrapage", set: { jeu: "transfert", r: 1, ti: "Un transfert de lymphocytes", su: "" }, ctl: "chaine", need: chaineFaite("bac17-copie"), needLabel: "Compose la réponse", sujet: "comparer, puis déduire", html: () => enonce("cholera"),
   text: ["Un point commun, une différence chiffrée, puis une déduction.", { t: "Compose la réponse, morceau par morceau.", fort: true }] },
 
 /* ===== 7. au bac ===== */
 { cle: "seul24-test", beat: 7, scene: "flacons", cadreToile: [10, 10, 980, 425], tag: "2024 normale", set: { jeu: "aslo", ti: "Le test des ASLO", su: "sérum + globules rouges + toxine" }, ctl: "chaine", need: chaineFaite("seul24-test"), needLabel: "Complète la chaîne", sujet: "expliquer un test", html: () => enonce("aslo"),
-  text: ["Des streptocoques libèrent une toxine qui détruit les globules rouges. On teste le sérum de deux personnes.", { t: "Explique le résultat du sujet B.", fort: true }] },
+  text: ["Des streptocoques libèrent une toxine qui détruit les globules rouges. Les ASLO sont les anticorps contre cette toxine. On teste le sérum de deux personnes.", { t: "Explique le résultat du sujet B.", fort: true }] },
 { cle: "seul24-courbes", beat: 7, scene: "courbe", cadreToile: [10, 10, 985, 505], tag: "2024 normale", set: { jeu: "aslo", r: 0, ti: "Le document 4", su: "" }, ctl: "relier", need: relierFait("seul24-courbes"), needLabel: "Explique les trois courbes", sujet: "mettre des courbes en relation", html: () => enonce("aslo3"),
   text: ["Des souris irradiées ont reçu des LB, des LT et des streptocoques.", { t: "Trois courbes montent l’une après l’autre. Pourquoi ?", fort: true }] },
 { cle: "seul24-schema", beat: 7, scene: "schema", cadreToile: [10, 10, 980, 425], tag: "2024 normale", set: { jeu: "chaine", k: "seul24-schema", n: 0, r: 0, ti: "Le schéma de synthèse", su: "" }, ctl: "chaine", need: chaineFaite("seul24-schema"), needLabel: "Complète le schéma", sujet: "le schéma de synthèse", html: () => enonce("aslo3"),
@@ -309,7 +309,7 @@ const STEPS = [
     ["Le THC renforce les défenses contre la tumeur", false, "Alors la tumeur du lot 2 régresserait plus vite. Elle se développe.", "Avec des défenses renforcées, que ferait la tumeur du lot 2 ?"],
     ["Le THC laisse la tumeur se développer plus vite", false, "C’est le résultat, redit autrement. Il manque la cause.", "Cette phrase explique-t-elle le tableau, ou le répète-t-elle ?"]]) } },
 { cle: "verifier", beat: 7, scene: "schema", cadreToile: [10, 10, 980, 425], tag: "2024 rattrapage", set: { jeu: "chaine", k: "verifier", n: 0, r: 0, ti: "Du THC à la tumeur", su: "" }, ctl: "chaine", need: chaineFaite("verifier"), needLabel: "Complète la chaîne", sujet: "vérifier une hypothèse", html: () => enonce("thc4"),
-  text: ["On a trouvé, à la question 3 : avec le THC, moins d’[[ifn|IFN-γ]]. C’est un messager des LT4, qui aide les LT8 à devenir des LTc.", { t: "Explique la tumeur, puis juge l’hypothèse.", fort: true }] },
+  text: ["On a trouvé, à la question 3 : avec le THC, moins d’[[ifn|IFN-γ]]. C’est un messager des LT4, qui aide les LT8 à devenir des LTc.", "L’hypothèse : le THC affaiblit les défenses contre la tumeur.", { t: "Explique la tumeur, puis juge l’hypothèse.", fort: true }] },
 { cle: "bac-redige", beat: 7, scene: "courbe", cadreToile: [20, 75, 970, 425], tag: "2016 normale", set: { jeu: "poumons", nu: 1, r: 0 }, sujet: "relier deux grandeurs et déduire", html: () => enonce("poumons", true),
   text: ["Une question neuve. En courbe, le virus ; en barres, les LTc.", { t: "Rédige la réponse, seul, comme au bac.", fort: true }],
   redige: { sur: 1, consigne: "Prends une feuille et écris ta réponse. Ensuite, on compare avec le corrigé.",
@@ -329,7 +329,7 @@ const STEPS = [
     ["Quelques LB adaptés, et leurs anticorps", false, "Les LB sont là. Mais sans antigène, ils ne deviennent pas des plasmocytes.", "Quelles cellules sécrètent des anticorps ? Se sont-elles déjà formées ?"],
     ["Aucun LB adapté, mais quelques anticorps", false, "D’où viendraient ces anticorps, sans LB ?", "Quelles cellules sont à l’origine des anticorps ?"],
     ["Aucun LB adapté, et aucun anticorps", false, "Alors l’antigène n’aurait trouvé aucune cellule. Repense aux vingt-quatre lymphocytes.", "Repense aux vingt-quatre lymphocytes d’une souris qui n’avait jamais vu l’antigène."]]) } },
-{ cle: "fin", beat: 8, scene: "end", cadreToile: [40, 10, 900, 495], set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3000, w: 300 }],
+{ cle: "fin", beat: 8, scene: "end", cadreToile: [40, 10, 900, 540], set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3000, w: 300 }],
   text: ["Ton corps a déjà des lymphocytes pour des microbes qu’il n’a jamais vus.", { t: "Il lui faut quelques jours la première fois, et moins la seconde.", fort: true }], html: () => finHTML() },
 ];
 
@@ -408,7 +408,7 @@ const CTL = {
           Z.pose.push(i); Z.ko = new Set(); const p = C.P && C.P[Z.pose.length - 1], fini = Z.pose.length >= C.M.length;
           if (p) { garder(st, p); ctx.stop(); ctx.tween(sc, p, 700); }
           sync(fini ? (C.phrase ? "<b>Ta réponse est complète.</b>" : C.numeros ? "<b>Les trois images ont leur nom.</b>" : "<b>Ta chaîne est complète.</b>") : C.numeros ? `Oui. Et l’image ${Z.pose.length + 1} ?` : "Oui. Et ensuite ?"); ctx.majNav();
-        } else { Z.ko.add(i); sync(i >= C.M.length ? C.X[i - C.M.length][1] : `Pas maintenant. ${C.I[Z.pose.length]}`); }
+        } else { Z.ko.add(i); sync(i >= C.M.length && !(/^donc /i.test(tous[i]) && Z.pose.length < C.M.length - 1) ? C.X[i - C.M.length][1] : `Pas maintenant. ${C.I[Z.pose.length]}`); }
         ctx.voir($("#imdit")); if (Z.pose.length >= C.M.length) versSuite(); else suivantLibre("[data-m]");
       };
       sync(Z.pose.length && Z.pose.length < C.M.length ? "Et ensuite ?" : "");

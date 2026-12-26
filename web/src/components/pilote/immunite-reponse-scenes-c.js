@@ -82,7 +82,7 @@ export function scenesC(ctx, O, { FIN }) {
   /* ============================== end ============================== */
   scene("end", {
     p: { n: 0 },
-    build(g) { this.tt = fx(g, 70, 50, "Ce que tu as compris", "im-ti s-ink", "start"); this.items = FIN.map(([a, b], i) => { const gg = E("g", {}, g), y = 116 + i * 84; fx(gg, 70, y, String(i + 1), "im-g s-ink"); fx(gg, 130, y - 4, a, "im-n s-ink"); fx(gg, 130, y + 30, b, i === FIN.length - 1 ? "im-p s-a" : "im-p s-dim"); return gg; }); },
+    build(g) { this.tt = fx(g, 70, 50, "Ce que tu as compris", "im-ti s-ink", "start"); this.items = FIN.map(([a, b], i) => { const gg = E("g", {}, g), y = 116 + i * 94; fx(gg, 70, y, String(i + 1), "im-g s-ink"); fx(gg, 130, y - 4, a, "im-n s-ink"); fx(gg, 130, y + 37, b, i === FIN.length - 1 ? "im-p s-a" : "im-p s-dim"); return gg; }); },
     render() { show(this.tt, this.p.n * 2); this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); show(g, o); g.setAttribute("transform", `translate(${f1((1 - o) * -16)} 0)`); }); },
   });
 }

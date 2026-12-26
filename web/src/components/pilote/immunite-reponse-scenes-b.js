@@ -20,7 +20,7 @@ export function scenesB(ctx, O) {
 
   /* ============================== flacons ============================== */
   /** une salmonelle : pleine (A) ou en tirets (B) ; un sillage ondulé si elle nage */
-  const salmo = (g, x, y, rot, b, nage) => { const gg = E("g", { transform: `translate(${x} ${y}) rotate(${rot})` }, g); if (nage) E("path", { d: "M-24 0 q-9 -13 -18 0 t-18 0 t-18 0", class: "k-dim nofill", "stroke-width": 5, "stroke-linecap": "round" }, gg); E("rect", { x: -24, y: -10, width: 48, height: 20, rx: 10, class: b ? "s-bg k-ink" : "s-a k-a", "stroke-width": 4, ...(b ? { "stroke-dasharray": "8 5" } : {}) }, gg); };
+  const salmo = (g, x, y, rot, b, nage) => { const gg = E("g", { transform: `translate(${x} ${y}) rotate(${rot})` }, g); if (nage) E("path", { d: "M-24 0 q-9 -13 -18 0 t-18 0", class: "k-dim nofill", "stroke-width": 5, "stroke-linecap": "round" }, gg); E("rect", { x: -24, y: -10, width: 48, height: 20, rx: 10, class: b ? "s-bg k-ink" : "s-a k-a", "stroke-width": 4, ...(b ? { "stroke-dasharray": "8 5" } : {}) }, gg); };
   scene("flacons", {
     p: { jeu: "puits", b: 0, t: 0, ti: "", su: "" },
     build(g) {
@@ -32,7 +32,7 @@ export function scenesB(ctx, O) {
       /* des virus et des anticorps, sans cellule */
       G = J("tube"); E("path", { d: "M310 120 L310 520 Q310 650 500 650 Q690 650 690 520 L690 120", class: "k-ink nofill", "stroke-width": 6 }, G); E("path", { d: "M313 180 L313 520 Q313 647 500 647 Q687 647 687 520 L687 180 Z", class: "reg f-b" }, G);
       const V = [[400, 330], [590, 370], [430, 520], [580, 545]]; V.forEach(([x, y]) => virus(G, x, y, 0.95));
-      this.an = V.flatMap(([x, y], i) => [30, 150, 270].map((d, j) => { const a = (d * Math.PI) / 180; return { a: [350 + ((i * 3 + j) * 97) % 300, 205 + (j % 2) * 34, (i * 70 + j * 40) % 360], b: [x + 54 * Math.sin(a), y - 54 * Math.cos(a), d + 180], e: anti(G, 0, 0, 0, 0.7) }; }));
+      this.an = V.flatMap(([x, y], i) => [30, 150, 270].map((d, j) => { const a = (d * Math.PI) / 180; return { a: [346 + (((i * 3 + j) * 5) % 12 % 6) * 61, 208 + Math.floor((((i * 3 + j) * 5) % 12) / 6) * 56, (i * 70 + j * 40) % 360], b: [x + 54 * Math.sin(a), y - 54 * Math.cos(a), d + 180], e: anti(G, 0, 0, 0, 0.7) }; }));
       fx(G, 200, 390, "virus", "im-p s-a", "middle"); virus(G, 200, 320, 0.95); fx(G, 815, 390, "anticorps", "im-p s-ink", "middle"); anti(G, 815, 318, 0, 0.9);
       /* deux sérums (2024 normale, document 1) */
       G = J("aslo"); [["sujet A", 130, 1], ["sujet B", 610, 0]].forEach(([n, x, lys]) => {
@@ -51,7 +51,7 @@ export function scenesB(ctx, O) {
   const LIEUX = {
     souris(g) {
       souris(g, 640, 330, 1.7); fx(g, 640, 460, "une souris", "im-n s-ink", "middle");
-      E("path", { d: "M150 300 q30 -46 62 0 t62 0", class: "k-ink nofill", "stroke-width": 22, "stroke-linecap": "round" }, g); creux(E, g, 212, 226, "etoile", 26, "s-a"); E("line", { x1: 212, y1: 256, x2: 212, y2: 284, class: "k-a", "stroke-width": 6 }, g); fx(g, 212, 176, "molécule fabriquée", "im-p s-a", "middle"); fx(g, 212, 372, "protéine", "im-p s-ink", "middle"); fleche(g, 318, 300, 410, 300, "ink", 7);
+      E("path", { d: "M150 300 q30 -46 62 0 t62 0", class: "k-ink nofill", "stroke-width": 22, "stroke-linecap": "round" }, g); creux(E, g, 212, 226, "etoile", 26, "s-a"); E("line", { x1: 212, y1: 256, x2: 212, y2: 284, class: "k-a", "stroke-width": 6 }, g); fx(g, 212, 176, "molécule fabriquée", "im-p s-a", "middle"); fx(g, 212, 372, "protéine", "im-p s-ink", "middle"); fleche(g, 318, 245, 432, 286, "ink", 7);
       this.lb = E("g", {}, g); [["rond", 250], ["losange", 375], ["etoile", 500], ["barre", 625], ["tri", 750]].forEach(([q, x]) => { disque(this.lb, x, 640, 30, { k: 0.56, dx: 0, dy: 0.1, w: 4 }); E("line", { x1: x, y1: 610, x2: x, y2: 602, class: "k-ink", "stroke-width": 5 }, this.lb); E("rect", { x: x - 19, y: 568, width: 38, height: 35, rx: 5, class: "s-ink" }, this.lb); creux(E, this.lb, x, 586, q, 9.5, "s-bg"); if (q === "etoile") E("rect", { x: x - 52, y: 554, width: 104, height: 128, rx: 10, class: "nofill k-a", "stroke-width": 5 }, this.lb); }); fx(this.lb, 500, 530, "ses lymphocytes B, avant l’injection", "im-p s-ink", "middle");
     },
     miller(g) {
@@ -63,7 +63,7 @@ export function scenesB(ctx, O) {
       const O_ = [["moelle osseuse", 560], ["thymus", 300], ["ganglions et rate", 400]];
       E("path", { d: "M366 500 l0 130 m-9 -138 a9 9 0 1 1 18 0 m-18 146 a9 9 0 1 0 18 0", class: "k-a nofill", "stroke-width": 9, "stroke-linecap": "round" }, g); E("path", { d: "M330 268 q-22 6 -18 40 q8 22 18 4 q10 18 18 -4 q4 -34 -18 -40 Z", class: "im-hl" }, g); [[278, 262], [382, 262], [290, 420], [372, 420]].forEach(([x, y]) => E("circle", { cx: x, cy: y, r: 11, class: "im-hl" }, g)); E("ellipse", { cx: 384, cy: 362, rx: 15, ry: 26, class: "im-hl" }, g);
       const P = [[388, 560], [356, 300], [402, 366]]; O_.forEach(([n, y], i) => { E("line", { x1: P[i][0], y1: P[i][1], x2: 520, y2: y - 10, class: "k-dim", "stroke-width": 3 }, g); fx(g, 532, y, n, "im-n s-ink", "start"); });
-      this.co = [["naissance de toutes", 598], ["maturation des LT", 338], ["rencontre de l’antigène", 438]].map(([t, y]) => fx(g, 532, y, t, "im-p s-a", "start")); this.co.push(fx(g, 532, 636, "maturation des LB", "im-p s-a", "start"));
+      this.co = [["naissance des cellules", 598], ["maturation des LT", 338], ["rencontre de l’antigène", 438]].map(([t, y]) => fx(g, 532, y, t, "im-p s-a", "start")); this.co.push(fx(g, 532, 636, "maturation des LB", "im-p s-a", "start"));
     },
   };
   scene("carte", {
@@ -99,7 +99,7 @@ export function scenesB(ctx, O) {
       this.Tt.set(T.ti, T.su); this.C.forEach((c, i) => show(c, p.hc[i] ? 1 : 0));
       const nc = T.cols.length, n = T.rows.length + 1, H = Math.min(96, 590 / n), y0 = 108;
       const tete2 = T.cols.some((c) => c.includes("(")), dt = tete2 ? 22 : 0;   // une unité sous le nom : la ligne d’en-tête est plus haute
-      const long = Math.max(...T.rows.map((r) => r.l.length)), wl = clamp(long * 16.5 + 36, 120, nc === 2 ? 400 : 370), w = (940 - wl) / (nc - 1);
+      const long = Math.max(...T.rows.map((r) => r.l.length)), wl = clamp(long * (nc === 5 ? 20 : 16.5) + 36, 120, nc === 2 ? 400 : 370), w = (940 - wl) / (nc - 1);
       this.L.forEach((R, i) => {
         const r = i === 0 ? { l: T.cols[0], c: T.cols.slice(1), tete: 1 } : T.rows[i - 1];
         show(R.gg, r ? 1 : 0); if (!r) return;
