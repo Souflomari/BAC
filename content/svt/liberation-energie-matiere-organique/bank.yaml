@@ -166,7 +166,7 @@ entries:
           Réponse **d**.
       - id: III-4
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **4- Les anticorps sont des immunoglobulines formées de :**
 
@@ -438,7 +438,7 @@ entries:
           Réponse **c**. C'est pour cela que deux personnes ont presque toujours des CMH différents.
       - id: II-2
         points: 0.5
-        revoir: svt/moyens-de-defense
+        revoir: pilote/immunite-reponse
         stem: |-
           **2- L'ordre chronologique des étapes de la réaction immunitaire humorale est :**
 

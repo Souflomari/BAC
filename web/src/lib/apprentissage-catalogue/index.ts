@@ -66,6 +66,7 @@ import { ESTERIFICATION } from "./esterification";
 import { SATELLITES } from "./satellites";
 import { ATOME } from "./atome";
 import { IMMUNITE_SOI } from "./immunite-soi";
+import { IMMUNITE_REPONSE } from "./immunite-reponse";
 import { PENDULES } from "./pendules";
 import { PILES } from "./piles";
 import { EVOLUTION_POPULATIONS } from "./evolution-populations";
@@ -139,6 +140,7 @@ export const LECONS: CatalogueLecon[] = [
   SATELLITES,
   ATOME,
   IMMUNITE_SOI,
+  IMMUNITE_REPONSE,
   ARITHMETIQUE_BEZOUT,
   ARITHMETIQUE_FERMAT,
   PENDULES,

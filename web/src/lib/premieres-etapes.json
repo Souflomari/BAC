@@ -348,5 +348,10 @@
   "partie": "01 — Des chiffres qui reviennent",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">1&nbsp;÷ 7 ne s’arrête jamais. Les mêmes 6 chiffres reviennent sans fin : c’est le motif.</p><p class=\"say\" data-a=\"-1\">Avec un autre&nbsp;<span class=\"nw\"><span class=\"mot\">nombre premier</span>,</span> la longueur du motif peut changer.</p><p class=\"say fort\" data-a=\"-1\">Et pour 1&nbsp;÷ 41, combien de chiffres dans le motif ?</p></div>"
+ },
+ "immunite-reponse": {
+  "partie": "01 — Une molécule jamais vue",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chimiste fabrique une molécule qui n’existe pas dans la nature. Il l’attache à une protéine, puis l’injecte à une souris.</p><p class=\"say\" data-a=\"-1\">Quelques jours plus tard, la souris a des <span class=\"nw\"><span class=\"mot\">anticorps</span></span> qui s’ajustent à cette molécule.</p><p class=\"say fort\" data-a=\"-1\">D’où vient leur forme ?</p></div>"
  }
 }

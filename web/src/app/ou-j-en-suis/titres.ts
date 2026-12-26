@@ -60,6 +60,7 @@ export const TITRES_LECONS: Record<string, string> = {
   satellites: "Satellites et planètes",
   atome: "L’atome et Newton",
   "immunite-soi": "Le soi, le non-soi et la première défense",
+  "immunite-reponse": "La réponse immunitaire spécifique",
   pendules: "Les pendules",
   piles: "Les piles",
   "integrales-sm": "Fonctions définies par une intégrale",
