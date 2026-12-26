@@ -183,7 +183,7 @@ const STEPS = [
     ["Plus faible", false, "Vers le haut, on reste chez l’andalousite.", "La pression augmente vers le bas. Où est le disthène ?"],
     ["La même", false, "Au même point, on trouverait le même minéral.", "Peut-on être dans deux domaines à la fois ?"]]) } },
 { cle: "expliquer", beat: 3, scene: "profondeur", set: GR("al", "Une roche qui se transforme", "", { pt: 1, T: 500, P: 0.25 }), seq: [{ p: { T: 700, P: 0.42 }, w: 500, d: 1500 }], sujet: "expliquer un changement",
-  text: ["Une roche va de 500 °C et 0,25 GPa à 700 °C et 0,42 GPa.", "La question dit : « expliquer » l’apparition de la sillimanite.", { t: "Quelle copie explique ?", fort: true }],
+  text: ["Une roche va de 500 °C et 0,25 GPa à 700 °C et 0,42 GPa.", "La question dit : « expliquer » ce changement de minéral.", { t: "Quelle copie explique ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "<p>La méthode, en trois temps : ce que font P et T ; le domaine quitté et le domaine atteint ; le minéral qui disparaît et celui qui apparaît.</p>" }, ...VF([
     ["L’andalousite disparaît et la sillimanite apparaît, car la composition minéralogique de la roche a changé.", false, "Cette copie décrit deux fois la même chose. La cause manque.", "Cherche la copie qui parle de ce que la roche a subi."],
     ["T et P ont augmenté : la roche est passée du domaine de l’andalousite à celui de la sillimanite.", true, "Oui : la cause d’abord, les domaines ensuite."],
