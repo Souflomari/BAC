@@ -46,8 +46,9 @@ export const lu = (s) =>
 const morceaux = (s) => lu(s).toLowerCase().match(/\\?[a-zà-öø-ÿœ]+|\d+(?:,\d+)?|[^\s\w]/gi) || [];
 // un indice de formule (H_3O^+) ou un exposant n'est pas une valeur
 const chiffree = (s) => /\d/.test(s.replace(/[_^]\s*[+−-]?\s*\d+/g, ""));
-const justifiee = (s) => /\s:\s|\bcar\b|\bdonc\b|\bpuisque\b|\bparce qu/.test(s);
-const negative = (s) => /\b(ne|n['’]|pas|aucune?|jamais)\b/i.test(s);
+const justifiee = (s) => /\s:\s|(?<!\p{L})(car|donc|puisque)(?!\p{L})|(?<!\p{L})parce qu/u.test(s);
+// lettres Unicode et non \b : \b coupe au « î » et lisait « ne » dans « chaîne », et il manquait « n’était »
+const negative = (s) => /(?<!\p{L})(n['’]|(ne|pas|aucune?|jamais)(?!\p{L}))/iu.test(s);
 
 /** L'option la plus proche des autres : la place du seul maximum, ou −1. */
 function centrale(options) {

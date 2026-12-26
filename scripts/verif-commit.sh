@@ -19,6 +19,14 @@ JOURNAL=$(dirname "$ARBRE")/verif-commit.log
 if [ ! -d "$ARBRE/.git" ] && [ ! -f "$ARBRE/.git" ]; then
   git -C "$RACINE" worktree add -q --detach "$ARBRE" "$REF" > /dev/null || exit 9
 fi
+# Une seule batterie à la fois : la phase navigateur suit le bilan de la phase `source`, qu'on prend pour la fin. Deux
+# lancements partagent l'arbre, le journal et le port 3961, et chaque leçon échoue (26 décembre). Un verrou mort se reprend.
+VERROU="$ARBRE.pid"
+if [ -f "$VERROU" ] && kill -0 "$(cat "$VERROU")" 2>/dev/null; then
+  echo "verif-commit tourne déjà (processus $(cat "$VERROU")) : attendre sa fin." >&2; exit 8
+fi
+echo $$ > "$VERROU"
+trap 'rm -f "$VERROU"' EXIT
 git -C "$ARBRE" checkout -q --detach "$REF" || exit 9
 [ -e "$ARBRE/web/node_modules" ] || ln -s "$RACINE/web/node_modules" "$ARBRE/web/node_modules"
 cd "$ARBRE/web" && timeout 1800 node scripts/batterie-locale.mjs > "$JOURNAL" 2>&1
