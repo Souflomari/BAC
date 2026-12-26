@@ -392,8 +392,8 @@ export const EXERCICES = [
             ]) },
           { type: "qcm", q: "Avec une solution d’ions argent et un autre générateur, la valeur de $F$…", options: h.melange([
             { t: "serait la même", ok: true },
-            { t: "serait divisée par 2", fb: "$F$ est la charge d’une mole d’électrons : elle ne dépend pas du métal.", erreur: E.UNIV },
-            { t: "serait multipliée par 2", fb: "Ni le métal ni la tension ne changent la charge d’un électron.", erreur: E.UNIV },
+            { t: "serait plus petite", fb: "$F$ est la charge d’une mole d’électrons : elle ne dépend pas du métal.", erreur: E.UNIV },
+            { t: "serait plus grande", fb: "Ni le métal ni la tension ne changent la charge d’un électron.", erreur: E.UNIV },
           ]) },
         ],
         correction: [
@@ -459,14 +459,14 @@ export const EXERCICES = [
           { t: "n’intervient pas dans l’électrolyseur", fb: "La réaction ne se ferait pas seule : il faut de l’énergie.", erreur: E.SOURCE },
         ] },
         { q: "On garde la même intensité et la même durée, avec un générateur de tension plus grande. La masse déposée…", o: [
-          { t: "ne change pas", ok: true },
-          { t: "augmente", fb: "C’est $I\\,\\Delta t$ qui compte les électrons, pas la tension.", erreur: E.TENS },
-          { t: "diminue", fb: "La tension ne compte pas les électrons : seule la charge $I\\,\\Delta t$.", erreur: E.TENS },
+          { t: "reste la même", ok: true },
+          { t: "est plus grande", fb: "C’est $I\\,\\Delta t$ qui compte les électrons, pas la tension.", erreur: E.TENS },
+          { t: "est plus petite", fb: "La tension ne compte pas les électrons : seule la charge $I\\,\\Delta t$.", erreur: E.TENS },
         ] },
         { q: "On électrolyse avec une anode de cuivre qui s’oxyde et une cathode en cuivre. La concentration en ions $\\mathrm{Cu^{2+}}$…", o: [
-          { t: "reste constante", ok: true },
-          { t: "diminue", fb: "L’anode donne à la solution ce que la cathode lui prend.", erreur: E.BILAN },
-          { t: "augmente", fb: "La cathode reprend ce que l’anode donne.", erreur: E.BILAN },
+          { t: "reste stable", ok: true },
+          { t: "baisse peu à peu", fb: "L’anode donne à la solution ce que la cathode lui prend.", erreur: E.BILAN },
+          { t: "monte peu à peu", fb: "La cathode reprend ce que l’anode donne.", erreur: E.BILAN },
         ] },
         { q: "On recharge un accumulateur. À la borne −, qui débitait avec une oxydation, il se produit…", o: [
           { t: "une réduction", ok: true },
