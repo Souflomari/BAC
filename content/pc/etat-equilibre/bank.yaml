@@ -125,6 +125,7 @@ entries:
       $$C_6H_5COOH_{(aq)} + H_2O_{(\ell)} \rightleftharpoons C_6H_5COO^-_{(aq)} + H_3O^+_{(aq)}$$
     questions:
       - id: q1
+        revoir: pilote/conductivite
         numero: "1-1"
         stem: |-
           **(0,75 pt)** Montrer que le taux d'avancement final de la réaction est $\tau = 0{,}072$.

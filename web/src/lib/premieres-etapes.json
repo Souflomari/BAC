@@ -398,5 +398,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux massifs de granite : mêmes minéraux, mêmes gros cristaux.</p><p class=\"say\" data-a=\"-1\">Le premier a un bord net, et une ceinture de roches très dures. Le second n’a pas de bord : le gneiss devient granite peu à peu.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi leurs bords <span class=\"nw\">sont-ils</span> si différents ?</p></div>"
+ },
+ "conductivite": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À gauche, de l’eau salée. À droite, de l’acide chlorhydrique. Même concentration, donc autant d’ions dans les deux béchers.</p><p class=\"say\" data-a=\"-1\">On fait passer un courant entre deux plaques.</p><p class=\"say fort\" data-a=\"-1\">Quelle solution conduit le mieux ?</p></div>"
  }
 }

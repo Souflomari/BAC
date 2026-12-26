@@ -17,6 +17,7 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   "rlc-libre": () => import("./rlc-libre").then((m) => m.RLC_LIBRE),
   "transformations-non-totales": () => import("./transformations-non-totales").then((m) => m.TRANSFORMATIONS_NON_TOTALES),
   "acides-bases": () => import("./acides-bases").then((m) => m.ACIDES_BASES),
+  conductivite: () => import("./conductivite").then((m) => m.CONDUCTIVITE),
   dosage: () => import("./dosage").then((m) => m.DOSAGE),
   "genetique-humaine": () => import("./genetique-humaine").then((m) => m.GENETIQUE_HUMAINE),
   complexes: () => import("./complexes").then((m) => m.COMPLEXES),
