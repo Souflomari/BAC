@@ -93,6 +93,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "immunite-soi", matiere: "svt", chapitre: "soi-non-soi", titre: "Le soi, le non-soi et la première défense", filieres: ["svt"] },
   { cle: "evolution-populations", matiere: "svt", chapitre: "genetique-populations", titre: "Ce qui fait varier une population", filieres: ["svt", "sm-a"] },
   { cle: "immunite-reponse", matiere: "svt", chapitre: "moyens-de-defense", titre: "La réponse immunitaire spécifique", filieres: ["svt"] },
+  { cle: "immunite-aides", matiere: "svt", chapitre: "dysfonctionnements-immunitaires", titre: "Allergie, SIDA, vaccins et sérums", filieres: ["svt"] },
   { cle: "dechets", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les ordures ménagères", filieres: ["pc"] },
   { cle: "eaux", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "Les eaux polluées et ce qui s’y accumule", filieres: ["pc"] },
   { cle: "climat", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "L’air, le climat et l’énergie nucléaire", filieres: ["pc"] },

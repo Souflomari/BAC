@@ -111,6 +111,7 @@ const MOTS_LECON: Record<string, string> = {
   "produit-vectoriel": "géométrie espace trois points plan (ABC) vecteur normal alignés colinéaires aire triangle parallélogramme distance point droite repère orthonormé direct",
   "immunite-soi": "immunologie immunité CMH HLA histocompatibilité greffe rejet soi modifié peptide groupe sanguin ABO inflammation histamine phagocytose macrophage diapédèse complément opsonisation",
   "immunite-reponse": "immunologie immunité anticorps antigène immunoglobuline plasmocyte lymphocyte B T LB LT LT4 LT8 LTc cytotoxique perforine granzyme interleukine coopération cellulaire humorale mémoire immunitaire clone thymus Di George ASLO",
+  "immunite-aides": "immunologie allergie allergène IgE mastocyte histamine choc anaphylactique hypersensibilité VIH SIDA CD4 gp120 transcriptase inverse séropositif séropositivité maladies opportunistes charge virale vaccin vaccination sérum sérothérapie rappel immunité active passive tétanos greffe moelle osseuse",
   climat: "effet de serre CO2 méthane réchauffement pergélisol ozone CFC pluies acides nucléaire radioactivité déchets énergies renouvelables",
   "geologie-chaines": "géologie montagnes tectonique plaques pli anticlinal synclinal faille inverse normale chevauchement nappe de charriage klippe fenêtre ophiolite obduction subduction collision suture Rif Himalaya Alpes",
   "genetique-humaine": "génétique pedigree",
