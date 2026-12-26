@@ -434,7 +434,7 @@ return monterLecon(root, (ctx) => {
     calcul({ cle: "pc16r", beat: 5, scene: "courbe", tag: pcs, set: C("qc16", { tit: "PC 2016 R, la figure 3", sub: "une masse au bout d’une tige, un ressort spiral" }), sujet: "la vitesse angulaire au passage par l’équilibre",
       text: ["Une masse m = 5.10⁻² kg est au bout d’une tige sans masse, L = 7.10⁻¹ m. J_{Δ} = m.L². En θ = 0, E_{pp} = 0 et E_{pt} = 0.", `Question 2.3 (${pts(Q16.bareme[2])} pt) : « la valeur absolue de la vitesse angulaire θ̇ du système à l’instant de son passage par la position θ = 0. »`] }),
     { cle: "bac-redige", beat: 5, scene: "courbe", tag: pcs, set: C("pc15", { tit: "PC 2015 R, la figure 2" }), sujet: "rédiger une vitesse angulaire et un travail",
-      text: ["Une barre pend à un fil, sans frottement : J_{Δ} = 2,4.10⁻³ kg.m². On la lâche de θ_{m} = 0,4 rad. On a trouvé C = 2.10⁻² N.m.rad⁻¹.",
+      text: ["Une barre pend à un fil de torsion, sans frottement : J_{Δ} = 2,4.10⁻³ kg.m². On la lâche de θ_{m} = 0,4 rad. C = 2.10⁻² N.m.rad⁻¹.",
         "« Trouver la valeur absolue de la vitesse angulaire à l’instant de passage de l’oscillateur par une position d’abscisse angulaire θ_{1} = 0,2 rad. »",
         "« Calculer le travail du couple de torsion W_{C} lorsque l’oscillateur passe de la position d’équilibre repérée par l’abscisse angulaire θ = 0, à la position repérée par l’abscisse angulaire θ_{1}. »"],
       redige: { sur: 1.5, consigne: "Prends une feuille. Écris les deux réponses comme au bac. Ensuite, on compare.",
