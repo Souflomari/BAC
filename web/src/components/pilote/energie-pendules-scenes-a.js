@@ -124,8 +124,9 @@ export function scenesA(ctx, O, D) {
         t.arc.setAttribute("d", `M${a[0]} ${a[1]}A104 104 0 0 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`); setT(t.lth, h[0], h[1] + 8);
         const g = q(t.l / 2, th, 26), m = q(t.l * 0.28, th, 30); setT(t.lm, g[0], g[1] + 10); setT(t.lL, m[0], m[1] + 10);
         t.c.set(t.cx, t.cy, t.l + 52, Math.PI / 2 - th + 0.04, Math.PI / 2 - th + 0.44);   // le ressort l'emporte : flèche deux fois plus longue
-        setT(t.lc, t.cx - 80, t.cy - t.l - 34);
+        setT(t.lc, t.cx - 90, t.cy - t.l - 34);
       }
+      if (k === "torsion" && !this.p.gx && Math.abs(this.p.X) < 0.7) { const t = this.pe.torsion; t.lth.setAttribute("y", String((this.p.f2 ? 330 : 400) + 40)); }   // sous la ligne : un petit angle ne laisse pas la place
       this.ti.set(this.p.tit, this.p.sub);
     },
   });

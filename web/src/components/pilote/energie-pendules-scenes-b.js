@@ -15,7 +15,7 @@
  *              som (0 → 1) : la hauteur du sommet
  *   pc19, pc16, pc25, sm10, qc16, pc15   les figures des sujets, redessinées ; `rv` et `rw` (0 → 1) montrent ce que la réponse révèle
  */
-import { fr, TOR, TOR_T, TOR_E, MGD, SOM, BAR, PETIT_T, P19, P16, P25, S10, Q16, R15, ept, lancee, ramene, haut, DEG } from "./energie-pendules-outils";
+import { fr, TOR, TOR_T, TOR_E, MGD, SOM, E2, BAR, PETIT_T, P19, P16, P25, S10, Q16, R15, ept, lancee, ramene, haut, DEG } from "./energie-pendules-outils";
 import { outilsDessin } from "./lois-de-newton-dessin";
 import { inv } from "./energie-pendules-scenes-a";
 
@@ -41,7 +41,7 @@ export function scenesB(ctx, O, FIN) {
     if (o.gv) for (let k = Math.ceil(v0 / o.gv - 1e-6); k * o.gv <= o.v1 + 1e-6; k++) d += `M${o.x0} ${f1(Y(k * o.gv))}H${o.x1}`;
     if (d) E("path", { d, class: "k-dim nofill", "stroke-width": 1.2, opacity: 0.45 }, g);
     E("path", { d: `M${f1(X(0))} ${o.y0 - 16}V${o.y1}M${o.x0} ${f1(Y(0))}H${o.x1 + 16}`, class: "k-ink nofill", "stroke-width": 2.5 }, g);
-    (o.lu || []).forEach(([u, s, dx]) => { L(g, "k-ink", 2.5, X(u), Y(0) - 5, X(u), Y(0) + 5); lab(g, X(u) + (dx || 0), o.bas ? o.y1 + 34 : Y(0) + 34, s, "nw-s s-c", "middle"); });
+    (o.lu || []).forEach(([u, s, dx]) => { L(g, "k-ink", 2.5, X(u), Y(0) - 5, X(u), Y(0) + 5); lab(g, X(u) + (dx || 0), o.bas ? o.y1 + 34 : Y(0) + 34, s, "nw-s s-c ep-halo", "middle"); });
     (o.lv || []).forEach(([v, s]) => { L(g, "k-ink", 2.5, X(0) - 5, Y(v), X(0) + 5, Y(v)); lab(g, X(0) - 14, Y(v) + 9, s, "nw-s s-c ep-halo", "end"); });
     if (o.nv) lab(g, X(0) + 14, o.y0 - 8, o.nv, "nw-l s-ink", "start");
     if (o.nu) lab(g, o.nux || o.x1 + 24, o.nuy || Y(0) + 9, o.nu, "nw-s s-c", o.nux ? "end" : "start");
@@ -116,6 +116,7 @@ export function scenesB(ctx, O, FIN) {
         c.e2 = L(g, "k-ink", 3, 0, 0, 0, 0, TIR); c.l2 = lab(g, 88, 0, "", "nw-l s-ink", "end");
         c.pa = trait(g, "k-ink", 5); c.em = L(g, "k-ink", 4, 0, 0, 0, 0); c.lm = lab(g, 88, 0, "", "nw-l s-ink", "end");
         c.so = E("g", {}, g); c.s1 = L(c.so, "k-a", 6, 0, 0, 0, 0, PLAT); c.s2 = L(c.so, "k-a", 3, 0, 0, 0, 0, TIR); c.ls = lab(c.so, 0, 0, "", "nw-g s-a", "start");
+        c.s3 = E("g", {}, g); L(c.s3, "k-a", 9, OX + 300 / 1.36, YH - (276 * SOM) / 6.1, OX + 300 / 1.36, YH - (276 * E2) / 6.1, PLAT); lab(c.s3, OX + 300 / 1.36 + 16, YH - (276 * E2) / 6.1 + 42, "*E*_{c}", "nw-g s-a", "start");
         c.sp = L(g, "k-ink", 9, 0, 0, 0, 0, PLAT); c.sc = L(g, "k-a", 9, 0, 0, 0, 0, PLAT); c.lp = lab(g, 0, 0, "", "nw-g s-ink", "start"); c.lc = lab(g, 0, 0, "*E*_{c}", "nw-g s-a", "start");
         c.p = point(g, 0, 0, "s-ink", 10);
         c.ba = E("g", {}, g); L(c.ba, "k-ink", 2.5, 766, YH, 978, YH);
@@ -138,6 +139,7 @@ export function scenesB(ctx, O, FIN) {
         const o2 = ou(p.em2); setL(c.e2, 100, Y(p.niv2), 700, Y(p.niv2)); setFx(c.l2, p.ln2); setT(c.l2, 88, Y(p.niv2) + 9); c.e2.style.opacity = c.l2.style.opacity = o2;
         const a2 = p.vue === "vallee" && p.niv2 < SOM ? haut(p.niv2) : 0; [-1, 1].forEach((sg, i) => { setL(c.b2[i], Xx(sg * a2), Y(p.niv2), Xx(sg * a2), YH); c.b2[i].style.opacity = a2 ? o2 : 0; setT(c.a2[i], Xx(sg * a2), YH + 34); setFx(c.a2[i], a2 ? `${sg < 0 ? "−" : ""}${fr(a2 * DEG, 0)}°` : ""); c.a2[i].style.opacity = o2 * (1 - n); });
         const xs = Xx(PI), ys = Y(SOM); c.so.style.opacity = p.vue === "vallee" ? ou(p.som) : 0; setL(c.s1, xs, YH, xs, ys); setL(c.s2, OX, ys, xs, ys); setFx(c.ls, p.ls); setT(c.ls, OX + 16, ys - 14);
+        c.s3.style.opacity = p.vue === "vallee" ? ou(p.rw) : 0; const en = o2 > 0.5; for (const l of [c.s1, c.s2]) l.setAttribute("class", en ? "k-ink" : "k-a"); c.ls.classList.toggle("s-a", !en); c.ls.classList.toggle("s-ink", en);   // deux énergies, deux couleurs
         const X0 = Xx(th), hp = YH - Y(ep), hc = Y(ep) - ey, dr = X0 < OX + 2 ? -1 : 1;
         setL(c.sp, X0, YH, X0, Y(ep)); c.sp.style.opacity = ou(p.sp) * (hp > 1 ? 1 : 0); setL(c.sc, X0, Y(ep), X0, ey); c.sc.style.opacity = ou(p.sc) * (hc > 1 ? 1 : 0);
         for (const l of [c.lp, c.lc]) l.setAttribute("text-anchor", dr < 0 ? "end" : "start");
@@ -216,7 +218,7 @@ export function scenesB(ctx, O, FIN) {
   scene("courbe", {
     p: { jeu: "cuvette", tit: "", sub: "", x: 0, tri: 0, bande: 0, x12: 0, vue: "torsion", X: TOR.X, mv: 0, av: 0, tps: "0", q: 1, w0: BAR.w1, pg: 1, niv: TOR_E, em: 0, ln: "*E*_{m}", niv2: 0, em2: 0, ln2: "", sp: 0, sc: 0, barres: 0, num: 0, som: 0, ls: "", rv: 0, rw: 0 },
     build(g) {
-      this.ti = titre(g, "", ""); this.G = {};
+      this.ti = titre(g, "", ""); setT(this.ti.T, 500, 42); setT(this.ti.S, 500, 88); this.G = {};   // au second essai, la scène rétrécit : le sous-titre ne doit pas toucher le titre
       Object.keys(J).forEach((k) => { this.G[k] = E("g", {}, g); J[k].build(this.G[k], this); });
     },
     render() {
@@ -231,8 +233,8 @@ export function scenesB(ctx, O, FIN) {
     build(g) {
       titre(g, "Ce que tu as compris", "");
       this.items = FIN.map((l, i) => {
-        const gg = E("g", {}, g), y = 130 + i * 74;
-        lab(gg, 56, y + 8, String(i + 1), "nw-g s-ink", "start"); lab(gg, 100, y, l[0], "nw-l s-ink", "start"); lab(gg, 100, y + 32, l[1], "nw-s s-c", "start");
+        const gg = E("g", {}, g), y = 122 + i * 82;
+        lab(gg, 56, y + 8, String(i + 1), "nw-g s-ink", "start"); lab(gg, 100, y, l[0], "nw-l s-ink", "start"); lab(gg, 100, y + 36, l[1], "nw-s s-c", "start");
         return gg;
       });
     },

@@ -6,7 +6,7 @@
 .pilote[data-pilote="energie-pendules"] .ctl-btn[hidden] { display: none; }
 .pilote[data-pilote="energie-pendules"] .ctl-btn:disabled { opacity: .45; cursor: default; }
 .pilote[data-pilote="energie-pendules"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
-.pilote[data-pilote="energie-pendules"] .saut { margin-top: 4px; }
+.pilote[data-pilote="energie-pendules"] .saut { margin: 4px 0 16px; }
 .pilote[data-pilote="energie-pendules"] .apres:empty { display: none; }
 .pilote[data-pilote="energie-pendules"] .apres { margin-top: 14px; }
 .pilote[data-pilote="energie-pendules"] .apres .small { margin: 0 0 6px; }

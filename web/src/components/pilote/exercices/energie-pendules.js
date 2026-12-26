@@ -217,7 +217,7 @@ const GABARITS = [
     id: "ep-diagramme-theta",
     titre: "Un diagramme d’énergie",
     niveau: 3,
-    capacites: capa(10, 12, 13, 14),
+    capacites: capa(12, 10, 13, 14),
     erreurs: ["nombre imprimé pris pour la valeur lue", "largeur totale prise pour θₘ", "½ oublié", "racine oubliée", "unités non converties", "moitié de l’angle, moitié de l’énergie", "E_c et E_p échangées"],
     gen(h) {
       const cin = h.pick([true, false]), tors = h.pick([true, false]), Ep = tors ? EPT : EPP;
@@ -307,7 +307,7 @@ const GABARITS = [
     id: "ep-demontre",
     titre: "Démontrer, ligne par ligne",
     niveau: 3,
-    capacites: capa(10, 11, 13, 14),
+    capacites: capa(14, 10, 11, 13),
     erreurs: ["½ oublié", "signe perdu", "énergie cinétique de translation", "carré oublié", "dérivée d’un carré", "fraction retournée", "racine oubliée", "2π oublié", "barre prise pour un pendule simple"],
     gen(h) {
       const c = h.pick(["barre", "bille", "torsion"]), l = tire(() => h.int(6, 40) / 20, (x) => Math.abs(x - 1) > 0.04), j = h.int(4, 40) / 2, cc = h.int(4, 60);

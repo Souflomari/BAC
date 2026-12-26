@@ -61,7 +61,7 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
     "sm10-a": { capacites: DIAG, juste: 0, options: [{ t: "tourne toujours dans le même sen", e: "aucune" }, { t: "oscille entre −π et π", e: "ep.ligne" }, { t: "monte et reste debout, en haut", e: "ep.ligne" }] },
     "sm10-c": { capacites: DIAG, juste: 0, options: [{ t: "0,5 J et 2,5 J", e: "aucune" }, { t: "0 J et 2,5 J", e: "ep.ligne" }, { t: "0 J et 2,0 J", e: "ep.echangees" }] },
     "sm19-a": { capacites: EPP, juste: 0, options: [{ t: "½·(C − m·g·ℓ)·θ² + m·g·ℓ", e: "aucune" }, { t: "½·(C + m·g·ℓ)·θ² + m·g·ℓ", e: "ep.signe-perdu" }, { t: "½·(C − m·g·ℓ)·θ²", e: "ep.reference" }] },
-    retour: { capacites: DIAG, juste: 0, options: [{ t: "Elle revient sur ses pas.", e: "aucune" }, { t: "Elle fait un tour complet.", e: "ep.ligne" }, { t: "Elle s’arrête à l’horizontale.", e: "ep.ligne" }] },
+    retour: { capacites: DIAG, juste: 0, options: [{ t: "elle revient sur ses pas", e: "aucune" }, { t: "elle fait un tour complet", e: "ep.ligne" }, { t: "elle s’arrête à l’horizontale", e: "ep.ligne" }] },
   },
   gabarits: {
     "ep-torsion": {
@@ -123,7 +123,7 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
       },
     },
     "ep-diagramme-theta": {
-      capacites: ["pc-sm 1.4.5.10", "pc-pc 1.4.5.10", "pc-sm 1.4.5.12", "pc-pc 1.4.5.12", "pc-sm 1.4.5.13", "pc-pc 1.4.5.13", "pc-sm 1.4.5.14", "pc-pc 1.4.5.14"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.5.12", "pc-pc 1.4.5.12", "pc-sm 1.4.5.10", "pc-pc 1.4.5.10", "pc-sm 1.4.5.13", "pc-pc 1.4.5.13", "pc-sm 1.4.5.14", "pc-pc 1.4.5.14"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "largeur totale prise pour θₘ": "ep.largeur",
         "nombre imprimé pris pour la valeur lue": "ep.graduation",
@@ -157,7 +157,7 @@ export const ENERGIE_PENDULES: CatalogueLecon = {
       },
     },
     "ep-demontre": {
-      capacites: ["pc-sm 1.4.5.10", "pc-pc 1.4.5.10", "pc-sm 1.4.5.11", "pc-pc 1.4.5.11", "pc-sm 1.4.5.13", "pc-pc 1.4.5.13", "pc-sm 1.4.5.14", "pc-pc 1.4.5.14"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-sm 1.4.5.14", "pc-pc 1.4.5.14", "pc-sm 1.4.5.10", "pc-pc 1.4.5.10", "pc-sm 1.4.5.11", "pc-pc 1.4.5.11", "pc-sm 1.4.5.13", "pc-pc 1.4.5.13"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "½ oublié": "ep.demi",
         "signe perdu": "ep.signe-perdu",

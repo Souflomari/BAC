@@ -54,6 +54,9 @@ export function lancee(w0, t) {
 export function date(w0, a) { let t = 0; while (t < 12 && lancee(w0, t) < a) t += 0.001; return t; }
 export const T_ALLER = (() => { let t = 0.05; while (lancee(BAR.w1, t) > 0) t += 0.001; return t; })();      // partie, montée, revenue en bas
 export const T_2TOURS = date(BAR.w2, 4 * PI);                        // deux tours complets
+export const T_TOUR = date(BAR.w2, 2 * PI);                          // un tour complet
+/** la durée de la montée, si la barre n'a pas assez d'énergie pour passer en haut : jusqu'à l'arrêt */
+export const montee = (w0) => { let t = 0.05; while (lancee(w0, t + 0.001) > lancee(w0, t)) t += 0.001; return t; };
 /** le même angle, entre −π et π */
 export const ramene = (a) => a - 2 * PI * Math.ceil((a - PI) / (2 * PI));
 

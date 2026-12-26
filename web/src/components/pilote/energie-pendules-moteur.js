@@ -19,7 +19,7 @@ import { outilsDessin } from "./lois-de-newton-dessin";
 import { lireNombre, proche } from "./exercices/nombre";
 import {
   fr, sciF, outilsMvt, G, DEG, BAR, MGD, SOM, E1, E2, A1, W_LIM, T_ALLER, T_2TOURS, SAV, SAV_E, TOR, TOR_T, TOR_E, TOR_W, TOR_P, TOR_D, BAS, BAS_V, BAS_H,
-  PETIT, PETIT_T, RAP, RAP_W, RAP_D, REG, REG_OK, fait, haut, ec, ept, P19, P16, P23, P25, S10, S19, Q16, R15, RET, RET_W, RET_A, RET_T, BIL,
+  PETIT, PETIT_T, RAP, RAP_W, RAP_D, REG, REG_OK, T_TOUR, montee, date, fait, haut, ec, ept, P19, P16, P23, P25, S10, S19, Q16, R15, RET, RET_W, RET_A, RET_T, BIL,
 } from "./energie-pendules-outils";
 import { scenesA } from "./energie-pendules-scenes-a";
 import { scenesB } from "./energie-pendules-scenes-b";
@@ -41,10 +41,10 @@ return monterLecon(root, (ctx) => {
   const FIN = [
     ["Fil tordu : *E*_{pt} = ½·*C*·*θ*²", "nulle quand le fil n’est pas tordu"],
     ["*W*_{C} = −Δ*E*_{pt}", "seuls le départ et l’arrivée comptent"],
-    ["Pendule pesant : *E*_{pp} = *m*·*g*·*d*·(1 − cos *θ*)", "zéro au plus bas ; petits angles : ½·*m*·*g*·*d*·*θ*²"],
-    ["En rotation : *E*_{c} = ½·*J*_{Δ}·*θ̇*²", "jamais ½·*m*·*θ̇*²"],
+    ["Pendule pesant : *E*_{pp} = *m*·*g*·*d*·(1 − cos *θ*)", "zéro quand la barre est au plus bas"],
+    ["En rotation : *E*_{c} = ½·*J*_{Δ}·(vitesse angulaire)²", "le moment d’inertie remplace la masse"],
     ["Sans frottement, *E*_{m} = *E*_{c} + *E*_{p} est constante", "une ligne horizontale sur le diagramme"],
-    ["*E*_{c} = *E*_{m} − *E*_{p}", "de la courbe à la ligne : on en tire *θ̇*"],
+    ["*E*_{c} = *E*_{m} − *E*_{p}", "l’écart entre la courbe et la ligne : il donne la vitesse"],
     ["Ligne sous le sommet : il oscille", "ligne au-dessus du sommet : il tourne"],
   ];
 
@@ -116,7 +116,7 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 1. Ce qu'il faut savoir ===== */
     { cle: "sav-ec", beat: 1, scene: "mobile", set: R("tour", { ws: "10", tps: "1", py: -230, tit: "Un solide qui tourne", sub: `*J*_{Δ} = ${fr(SAV.J, 3)} ${uJ}` }), sujet: "l’énergie cinétique d’un solide qui tourne",
-      text: ["Avant d’expliquer ce tour, il faut savoir compter l’énergie d’un solide qui tourne.", `Une autre barre a un moment d’inertie *J*_{Δ} = ${fr(SAV.J, 3)} ${uJ}. Elle tourne à ${fr(SAV.w, 0)} ${uw}.`],
+      text: ["Avant d’expliquer ce tour, il faut savoir compter l’énergie d’un solide qui tourne.", `Une autre barre a un moment d’inertie *J*_{Δ} = ${fr(SAV.J, 3)} ${uJ}. On la lance à ${fr(SAV.w, 0)} ${uw}.`],
       verifie: {
         label: "*E*_{c} = ?",
         ...VF([
@@ -284,23 +284,23 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 4. Osciller ou tourner ===== */
-    { cle: "vallee", beat: 4, scene: "courbe", tag: loin, set: C("cuvette", { vue: "vallee", pg: 0.3, num: 1, tit: "La barre de l’énigme", sub: "sans l’approximation des petits angles" }), sujet: "l’énergie de la barre tout en haut",
+    { cle: "vallee", beat: 4, d: 1, scene: "courbe", tag: loin, set: C("cuvette", { vue: "vallee", pg: 0.3, num: 1, tit: "La barre de l’énigme", sub: "sans l’approximation des petits angles" }), sujet: "l’énergie de la barre tout en haut",
       text: [`La barre de l’énigme quitte les petits angles. On garde donc l’expression exacte, ${MGDC}·(1 − cos *θ*).`, "En *θ* = π, la barre est debout, G tout en haut."],
       pari: {
         label: "Là-haut, *E*_{pp} = ?",
         reveal: [{ p: { pg: 1 }, d: 1600 }, { p: { som: 1 }, d: 500 }],
         ...VF([
-          [`2·${MGDC}`, true, "Oui : cos π = −1. G est monté de 2·*d*."],
+          [`2·${MGDC}`, true, "Oui : en *θ* = π, le cosinus vaut −1. G est monté de 2·*d*."],
           [MGDC, false, "C’est l’énergie à l’horizontale, en *θ* = π/2.", "De combien G est-il monté, entre le point le plus bas et le plus haut ?"],
           [`${MGDC}·π²/2`, false, "C’est la formule des petits angles. Elle ne vaut plus ici.", "Reprends 1 − cos *θ*, avec *θ* = π."],
         ]),
         apres: { html: `<p>Avec *m* = ${fr(BAR.m, 2)} kg et *d* = ${cm(BAR.d)}, le sommet est à ${fr(SOM, 2)} J. La cuvette est devenue une vallée, entre deux sommets. À droite et à gauche, c’est la même position : la barre debout.</p>` },
       } },
-    { cle: "deux-lignes", beat: 4, scene: "courbe", tag: loin, set: C("cuvette", { vue: "vallee", num: 0, em2: 1, niv2: E1, ln2: `${fr(E1, 2)} J`, som: 1, ls: `${fr(SOM, 2)} J`, tit: "Retour à l’énigme", sub: `sans frottement ; en pointillé, lancée à ${fr(BAR.w1, 0)} ${uw}` }), sujet: "l’énergie cinétique qui reste au sommet",
+    { cle: "deux-lignes", beat: 4, d: 1, scene: "courbe", tag: loin, set: C("cuvette", { vue: "vallee", num: 0, mv: 1, w0: BAR.w2, tps: `0;${T_TOUR}`, niv: E2, ln: `${fr(E2, 2)} J`, em2: 1, niv2: E1, ln2: `${fr(E1, 2)} J`, som: 1, ls: `${fr(SOM, 2)} J`, tit: "Retour à l’énigme", sub: `sans frottement ; en pointillé, lancée à ${fr(BAR.w1, 0)} ${uw}` }), sujet: "l’énergie cinétique qui reste au sommet",
       text: [`Lancée à ${fr(BAR.w1, 0)} ${uw}, la barre a ${fr(E1, 2)} J. Cette ligne coupe la courbe en ±${dg(A1)} : la barre s’arrête là, *E*_{c} = 0.`, `Lancée à ${fr(BAR.w2, 0)} ${uw}, elle a quatre fois plus d’énergie : ${fr(E2, 2)} J.`],
       pari: {
         label: "Au sommet, il lui reste *E*_{c} = ?",
-        reveal: [{ p: { em: 1, niv: E2, ln: `${fr(E2, 2)} J` }, d: 700 }, { p: { x: Math.PI, sc: 1 }, d: 1800 }],
+        reveal: [{ p: { em: 1 }, d: 600 }, { p: { av: 1 }, d: 1800 * T_TOUR }, { p: { rw: 1 }, d: 500 }],
         ...VF([
           [`${fr(E2 - SOM, 2)} J`, true, `Oui : ${fr(E2, 2)} − ${fr(SOM, 2)}.`],
           ["0 J", false, "Elle s’arrêterait alors debout. Compare son énergie à la hauteur du sommet.", `Au sommet, *E*_{pp} = ${fr(SOM, 2)} J. Que reste-t-il ?`],
@@ -308,7 +308,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>La barre passe le sommet sans s’arrêter : elle tourne. L’énigme est résolue. Une ligne qui coupe la courbe, sous le sommet : la barre oscille. Une ligne au-dessus du sommet : elle tourne.</p>" },
       } },
-    { cle: "trois-reglages", beat: 4, scene: "courbe", tag: loin, set: C("cuvette", { vue: "vallee", num: 1, em: 1, niv: ec(BAR.J, REG.w0), barres: 1, ln: `${fr(ec(BAR.J, REG.w0), 1)} J`, tit: "À toi de lancer la barre", sub: "sans frottement ; la ligne suit la vitesse" }), ctl: "lancer",
+    { cle: "trois-reglages", beat: 4, d: 1, scene: "courbe", tag: loin, set: C("cuvette", { vue: "vallee", num: 1, em: 1, niv: ec(BAR.J, REG.w0), barres: 1, ln: `${fr(ec(BAR.J, REG.w0), 2)} J`, tit: "À toi de lancer la barre", sub: "sans frottement ; la ligne suit la vitesse" }), ctl: "lancer",
       need: () => !!S.epCib, needLabel: "Trouve la plus petite vitesse", sujet: "la vitesse limite pour faire le tour",
       text: [`Cherche la plus petite vitesse de départ, à 0,1 ${uw} près, pour laquelle la barre fait le tour.`] },
     { cle: "rappel", beat: 4, scene: "mobile", set: R("torsion", { X: 0.4, tit: "Une pause", sub: "sans revenir en arrière" }), sujet: "calculer le travail du couple de torsion",
@@ -425,7 +425,7 @@ return monterLecon(root, (ctx) => {
       pari: {
         label: "*E*_{p} = ?",
         ...VF([
-          ["½·(*C* − *m*·*g*·ℓ)·*θ*² + *m*·*g*·ℓ", true, "Oui : la pesanteur creuse moins la cuvette, car G descend quand la tige penche."],
+          ["½·(*C* − *m*·*g*·ℓ)·*θ*² + *m*·*g*·ℓ", true, "Oui : quand la tige penche, G descend. La pesanteur rend la cuvette moins creuse."],
           ["½·(*C* + *m*·*g*·ℓ)·*θ*² + *m*·*g*·ℓ", false, "Quand la tige penche, G descend : la pesanteur se retranche.", "Quel signe y a-t-il devant *θ*²/2 dans *E*_{pp} ?"],
           ["½·(*C* − *m*·*g*·ℓ)·*θ*²", false, "En *θ* = 0, G est à la hauteur ℓ : l’énergie n’y est pas nulle.", "Remplace *θ* par 0 dans *E*_{pp}. Que trouves-tu ?"],
         ]),
@@ -436,8 +436,8 @@ return monterLecon(root, (ctx) => {
     { cle: "bac-redige", beat: 5, scene: "courbe", tag: pcs, set: C("pc15", { tit: "PC 2015 R, la figure 2" }), sujet: "rédiger une vitesse angulaire et un travail",
       text: ["Une barre pend à un fil de torsion, sans frottement : J_{Δ} = 2,4.10⁻³ kg.m². On la lâche de θ_{m} = 0,4 rad. C = 2.10⁻² N.m.rad⁻¹.",
         "« Trouver la valeur absolue de la vitesse angulaire à l’instant de passage de l’oscillateur par une position d’abscisse angulaire θ_{1} = 0,2 rad. »",
-        "« Calculer le travail du couple de torsion W_{C} lorsque l’oscillateur passe de la position d’équilibre repérée par l’abscisse angulaire θ = 0, à la position repérée par l’abscisse angulaire θ_{1}. »"],
-      redige: { sur: 1.5, consigne: "Prends une feuille. Écris les deux réponses comme au bac. Ensuite, on compare.",
+        "« Calculer le travail du couple de torsion W_{C} lorsque l’oscillateur passe de la position d’équilibre […] à la position repérée par l’abscisse angulaire θ_{1}. »"],
+      redige: { sur: 1.5, consigne: "Écris les deux réponses sur une feuille.",
         indices: ["Une des deux courbes donne *E*_{c}. Laquelle s’annule quand la barre fait demi-tour ?", "Pour le travail, écris *W*_{C} = −Δ*E*_{pt}. Commence par le départ, *θ* = 0."],
         lignes: [
           { t: `J’ai trouvé *E*_{c}, notée E_{C} sur la figure, en θ_{1} : ${mJ(R15.c)}, lue sur la courbe (a) ou calculée par *E*_{m} − *E*_{pt}.`, p: 0.25 },
@@ -454,9 +454,9 @@ return monterLecon(root, (ctx) => {
         label: "Que fait-elle ?",
         reveal: [{ p: { hau: RET_A }, d: 1 }, { p: { av: 1 }, d: 2400, w: 300 }],
         ...VF([
-          ["Elle revient sur ses pas.", true, `Oui : le sommet est à ${fr(SOM, 2)} J. Il lui en manque un peu.`],
-          ["Elle fait un tour complet.", false, "Il lui manque de l’énergie pour passer en haut.", `À l’horizontale, G est monté de *d*. De combien monte-t-il jusqu’au sommet ?`],
-          ["Elle s’arrête à l’horizontale.", false, `À l’horizontale, elle a encore ${fr(RET.E - MGD, 1)} J d’énergie cinétique.`, "Combien d’énergie faut-il pour arriver à l’horizontale ? En a-t-elle davantage ?"],
+          ["elle revient sur ses pas", true, `Oui : le sommet est à ${fr(SOM, 2)} J. Il lui en manque un peu.`],
+          ["elle fait un tour complet", false, "Il lui manque de l’énergie pour passer en haut.", `À l’horizontale, G est monté de *d*. De combien monte-t-il jusqu’au sommet ?`],
+          ["elle s’arrête à l’horizontale", false, `À l’horizontale, elle a encore ${fr(RET.E - MGD, 1)} J d’énergie cinétique.`, "Combien d’énergie faut-il pour arriver à l’horizontale ? En a-t-elle davantage ?"],
         ]),
         apres: { html: `<p>Elle monte à ${dg(RET_A)}. Pour cela, il fallait la lancer à ${fr(RET_W, 1)} ${uw}, et non à ${fr(BAR.w2, 0)}.</p><p class="say fort">L’énergie ne se voit pas. Sur un dessin, si.</p>` },
       } },
@@ -604,7 +604,7 @@ return monterLecon(root, (ctx) => {
         let nb = 0;                                                      // les lancers déjà faits : après trois, on peut demander à voir
         const w = () => Math.round(Number(iw.value) * 10) / 10;
         const pose = () => {
-          const E = ec(BAR.J, w()); Object.assign(s.p, { mv: 0, x: 0, av: 0, w0: w(), niv: E, ln: `${fr(E, 1)} J` }); s.render();
+          const E = ec(BAR.J, w()); Object.assign(s.p, { mv: 0, x: 0, av: 0, w0: w(), niv: E, ln: `${fr(E, 2)} J` }); s.render();
           $("#ep-wo").textContent = `${fr(w(), 1)} rad·s⁻¹`; $("#ep-res").innerHTML = pct(ix(`*E*_{m} = ${fr(E, 2)} J`)); fin.hidden = !S.epCib; ctx.majNav();
         };
         const geste = () => { ctx.stop(); pose(); et.textContent = ""; go.disabled = false; };
@@ -613,8 +613,9 @@ return monterLecon(root, (ctx) => {
         // pendant un lancer, les réglages attendent : un geste le couperait avant qu'on voie la fin
         const libre = (oui) => { for (const e of [iw, $("#ep-m"), $("#ep-p")]) if (e) e.disabled = !oui; go.disabled = true; mm.disabled = !oui || mm.hidden; };
         const lancer = async () => {
-          ctx.stop(); const v = w(), ok = fait(v); pose(); libre(false); Object.assign(s.p, { mv: 1, av: 0, tps: "0;2.2" }); s.render(); et.textContent = "";
-          await ctx.tween(s, { av: 1 }, 3300);
+          ctx.stop(); const v = w(), ok = fait(v); pose(); libre(false); const T = ok ? date(v, 2 * Math.PI) : montee(v);      // un tour entier, ou la montée jusqu’à l’arrêt
+          Object.assign(s.p, { mv: 1, av: 0, tps: `0;${T}` }); s.render(); et.textContent = "";
+          await ctx.tween(s, { av: 1 }, 1800 * T);
           if ($("#ep-go") !== go) return false;                          // l'élève a changé d'étape
           libre(true); if (s.p.av < 0.99) { go.disabled = false; return false; }
           nb++; if (v === REG_OK) S.epCib = true;
@@ -635,7 +636,7 @@ return monterLecon(root, (ctx) => {
         const fam = Object.values(LUES).find((f) => f[c.unite] != null) || LUES[c.unite], un = fam[c.unite] || 1;   // les unités de la même grandeur, et celle de la question
         const inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene];
         const dire = (t) => { fb.innerHTML = ctx.html(pct(ix(t))); ctx.renderMath(fb); };
-        const fini = () => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); Object.assign(sc.p, c.p); sc.render(); ctx.majNav(); };
+        const fini = (anime) => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); if (anime) ctx.tween(sc, c.p, 900); else { Object.assign(sc.p, c.p); sc.render(); } ctx.majNav(); };
         if (e.ok) { inp.value = e.val; dire(c.bon); fini(); }
         inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
         const tester = () => {
@@ -643,7 +644,7 @@ return monterLecon(root, (ctx) => {
           if (!Number.isFinite(l.v)) { dire(`Écris un nombre, en ${c.unite}. Par exemple ${c.ex}.`); return; }
           if (l.u && fam[l.u] == null) { dire(`Je ne lis pas cette unité ici. Donne ta réponse en ${c.unite}.`); return; }
           let v = (l.v * (l.u ? fam[l.u] : un)) / un; if (c.abs) v = Math.abs(v);                 // la valeur, dans l'unité de la question
-          if (proche(v, c.val, { rel })) { e.ok = true; e.val = inp.value; ctx.memoriser(); dire(`Oui. ${c.bon}`); fini(); $("#next").focus(); }
+          if (proche(v, c.val, { rel })) { e.ok = true; e.val = inp.value; ctx.memoriser(); dire(`Oui. ${c.bon}`); fini(true); $("#next").focus(); }
           else {
             e.essais++; ctx.memoriser();
             const dix = Math.log10(Math.abs(v / c.val)), n10 = Math.round(dix), signe = proche(-v, c.val, { rel });
@@ -655,7 +656,7 @@ return monterLecon(root, (ctx) => {
         };
         ok.addEventListener("click", tester);
         inp.addEventListener("keydown", (k) => { if (k.key === "Enter" && inp.value.trim()) { k.preventDefault(); tester(); } });
-        voir.addEventListener("click", () => { e.ok = e.vu = true; ctx.memoriser(); dire(c.bon); fini(); ctx.voir(fb); $("#next").focus(); });
+        voir.addEventListener("click", () => { e.ok = e.vu = true; inp.value = ""; ctx.memoriser(); dire(c.bon); fini(true); ctx.voir(fb); $("#next").focus(); });
       },
     },
   };
@@ -669,7 +670,7 @@ return monterLecon(root, (ctx) => {
   root.addEventListener("click", surSaut);
 
   return {
-    BEATS, STEPS, CTL, mots, autrement: Object.fromEntries(Object.entries(AUTREMENT).map(([k, t]) => [k, ix(t)])),
+    BEATS, STEPS, CTL, mots, autrement: Object.fromEntries(Object.entries(AUTREMENT).map(([k, t]) => [k, pct(ix(t))])),
     // ce que l'élève a calculé : gardé avec ses réponses, sur son appareil
     etat: () => ({ calc: S.calc, cib: S.epCib }),
     retablir(o) { S.calc = (o && o.calc) || {}; S.epCib = !!(o && o.cib); },
