@@ -103,7 +103,7 @@ P pari ; Q question à second essai ; N nombre tapé ; ✓ la bonne ; C : §5. �
 | G3 `cd-tau` : acide faible, [H₃O⁺] puis τ | 2 | toutes |
 | G4 `cd-pka` : de σ à pK_A, C dans l'une ou l'autre unité | 2 | toutes |
 | G5 `cd-suivi` : saponification, G = a x + b, le sens de variation | 2 | PC et SM |
-| G6 `cd-copie` : la première ligne fausse d'une copie | 3 | toutes |
+| G6 `cd-copie` : la ligne fausse d’une copie, puis la bonne valeur | 3 | toutes |
 
 ## 7. Place
 

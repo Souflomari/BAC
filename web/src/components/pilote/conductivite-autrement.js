@@ -1,6 +1,6 @@
 /* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
 export const AUTREMENT = {
-  "lambda": "Imagine deux équipes de deux porteurs. Un porteur est présent dans les deux équipes. Pour savoir quelle équipe porte le plus, tu compares seulement les deux autres. Fais pareil avec les ions : lequel est commun ?",
+  "lambda": "Imagine trois équipes de deux porteurs. Pour savoir laquelle porte le plus, tu ajoutes ce que portent ses deux membres. Fais pareil : pour chaque solution, ajoute les deux barres. Quelle somme est la plus grande ?",
   "especes": "Dans une salle, cent personnes sont assises et trois marchent. On te demande la part de ceux qui marchent. Comptes-tu cent, ou trois ? Dans le bécher, qui a une charge, et combien sont-ils ?",
   "rappel": "Fais le calcul en trois petits pas. D’abord, combien de moles dans 1 000 litres ? Ensuite, la part d’un ion : *λ* fois ce nombre. Enfin, la part de l’autre ion, et tu ajoutes.",
   "remonter": "Prends des nombres simples. Un stylo coûte 3 dirhams, un cahier 7. Tu achètes autant de stylos que de cahiers, et tu paies 50 dirhams. Comment trouves-tu combien tu en as de chaque ? Quel est ici le « prix » d’une paire d’ions ?",
