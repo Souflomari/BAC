@@ -172,6 +172,6 @@ Non affrontée : allergie et auto-immunité confondues (bible I4).
 | Charge à 24 semaines : 52,6/5,4 = 9,7 ; à 8 semaines : 25/4,6 = 5,4 | recalculé ; le corrigé dit « presque 5 fois » |
 | 2018 N : ≈ 4000 et ≈ 6 sur le tracé, 8000 et 8 dans le corrigé ; 2018 R : VIH ≈ 10⁶ à la semaine 6 sur le tracé, 10⁷ dans le corrigé | la leçon dit les deux |
 
-**Points ouverts** : conceptions « + » ; second lecteur humain des trois transcriptions de `_incoming/`.
+**Points ouverts** : conceptions « + ». Les trois transcriptions de `_incoming/` ont été relues sur le scan par un second lecteur neuf (26 décembre) ; 2017 N, 2019 N et 2024 N aussi.
 **Histoire (trois places)** : Richet (1), Jenner (23), Behring (27). L'essai de l'étape 5 reste sans nom.
 **Ton.** Le VIH et la maladie se disent sans peur ni morale. Aucune étape ne montre une personne malade.

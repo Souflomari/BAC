@@ -1,9 +1,11 @@
 # Examen national SVT, filière SVT : la Partie I de 2023 normale (NS 32F) et de 2025 rattrapage (RS - 32F)
 
-> **Statut : transcrit (non vérifié)**, 26 décembre 2026. Les deux Parties I portent entièrement sur l'immunologie (5 points chacune). Le reste des épreuves n'est pas transcrit.
+> **Statut : vérifié — second lecteur, sur scan re-téléchargé, 26 décembre 2026.** Les deux Parties I portent entièrement sur l'immunologie (5 points chacune). Le reste des épreuves n'est pas transcrit.
 > Sources : https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-normale-sujet.pdf et https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-normale-corrige.pdf (image), https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-rattrapage-sujet.pdf et https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-rattrapage-corrige.pdf, page 1 à chaque fois. Lu sur l'image.
 
 ## 2023 normale, Première partie : Restitution des connaissances (5 points)
+
+*Il est permis d'utiliser la calculatrice non programmable*
 
 **I. Définissez ce qui suit:** a. Le complexe majeur d'histocompatibilité (CMH) - b. Un antigène **(1pt)**
 
@@ -29,6 +31,14 @@
 
 **IV. Recopiez** le tableau ci-contre et **adressez** à chacun des numéros de l'ensemble 1 la lettre qui lui correspond parmi les éléments de l'ensemble 2. **(1 pt)**
 
+*Tableau à recopier :*
+
+| Numéro de l'ensemble 1 | 1 | 2 | 3 | 4 |
+|---|:-:|:-:|:-:|:-:|
+| La lettre convenable de l'ensemble 2 | | | | |
+
+*Les deux ensembles :*
+
 | Ensemble 1 | Ensemble 2 |
 |---|---|
 | 1. La sérothérapie. | a. Moyen d'aide au système immunitaire basé sur la mémoire immunitaire. |
@@ -42,6 +52,8 @@
 I. Accepter toute définition correcte telle que : a- Le complexe majeur d'histocompatibilité (CMH) : groupe de molécules de nature glycoprotéique, situées sur la membrane des cellules nucléees et qui servent à la reconnaissance du soi (0.5pt) ; b- Un antigène : tout élément étranger à l'organisme, capable d'engendrer une réponse immunitaire dans le but de l'éliminer (0.5pt). II. (1, b) ; (2, d) ; (3, b) ; (4, b) (4x0,5). III. a- Faux ; b- Vrai ; c- Faux ; d- Faux (4x0,25). IV. (1, d) ; (2, a) ; (3, c) ; (4, e) (4x0,25).
 
 ## 2025 rattrapage, Partie I : Restitution des connaissances (5 points)
+
+*Il est permis d'utiliser la calculatrice non programmable*
 
 **Répondez** sur votre feuille de rédaction, aux questions suivantes :
 
@@ -69,7 +81,7 @@ I. Accepter toute définition correcte telle que : a- Le complexe majeur d'histo
 
 **IV.** Le document ci-contre représente une structure qui intervient dans la réponse immunitaire spécifique à médiation humorale. a- Sur votre feuille de rédaction, **donnez** le nom de cette structure, et les noms des éléments 1, 2 et 3. **(1pt)** b- **Citez** deux rôles de cette structure. **(0,5pt)**
 
-*Document (schéma) :* un anticorps en Y, un antigène fixé à droite ; 1, 2 et 3 à nommer ; légende « Région variable », « Région constante ».
+*Document (schéma) :* un anticorps en Y, chaînes intérieures longues et chaînes extérieures courtes ; un « Antigène » au bout du bras droit. La flèche 1 montre l'extrémité du bras gauche ; 2, par deux flèches, la chaîne longue du bras gauche (sa partie variable et sa partie constante) ; 3, par une accolade, la chaîne courte du bras droit en entier. Légende : pointillé « Région variable » (les bouts des deux bras), blanc « Région constante ».
 
 ### Corrigé officiel (RR - 32F, p. 1)
 

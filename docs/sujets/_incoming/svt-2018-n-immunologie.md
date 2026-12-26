@@ -1,8 +1,8 @@
 # Examen national SVT, filière SVT, 2018, session normale (NS32F) : l'exercice d'immunologie
 
-> **Statut : transcrit (non vérifié)**, 26 décembre 2026. Seul l'exercice 3 est transcrit.
+> **Statut : vérifié — second lecteur, sur scan re-téléchargé, 26 décembre 2026.** Seul l'exercice 3 est transcrit.
 > Sources : sujet https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2018-normale-sujet.pdf, pages 4 et 5 sur 6 ; corrigé https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2018-normale-corrige.pdf (NR32F), pages 3 et 4 sur 4.
-> Texte pris dans la couche texte du PDF, relu sur l'image. Coquilles comprises.
+> Texte pris dans la couche texte du PDF, relu sur l'image. Courbes remesurées sur le tracé du PDF et au pixel (600 ppp). Coquilles comprises.
 
 ## Exercice 3 (3 pts)
 

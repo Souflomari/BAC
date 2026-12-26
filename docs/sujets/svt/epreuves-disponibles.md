@@ -19,8 +19,8 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 | **2024 normale** | oui | oui | **tout, en mode examen** | — |
 | **2024 rattrapage** | oui | oui | **tout, en mode examen** | — |
 | **2025 normale** | oui, image sans texte | oui | **tout, en mode examen** | — |
-| 2025 rattrapage | oui | oui | rien | **photo de sarcomère** (exercice 1, document 1a, un schéma l'accompagne) ; cartes et coupes (exercice 4) |
-| 2023 normale | oui | oui, image sans texte | rien | **lames minces** (exercice 4, document 3a) ; carte et coupe du Zagros ; électrophorèses |
+| 2025 rattrapage | oui | oui | Partie I ([`_incoming`](../_incoming/svt-2023-n-2025-r-partie1.md)) | **photo de sarcomère** (exercice 1, document 1a, un schéma l'accompagne) ; cartes et coupes (exercice 4) |
+| 2023 normale | oui | oui, image sans texte | Partie I ([`_incoming`](../_incoming/svt-2023-n-2025-r-partie1.md)) | **lames minces** (exercice 4, document 3a) ; carte et coupe du Zagros ; électrophorèses |
 | **2023 rattrapage** | oui, image, couche texte mauvaise | oui | **tout, en mode examen** | — |
 | **2022 normale** | oui | oui | **tout, en mode examen** | — |
 | **2022 rattrapage** | oui | oui | **tout, en mode examen** | — |
@@ -30,8 +30,8 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 | **2020 rattrapage** | oui | oui | **tout, en mode examen** | — |
 | **2019 normale** | oui | oui | **tout, en mode examen** | — |
 | 2019 rattrapage | oui | oui | rien | carte du Massif armoricain et migmatite, très chargées (exercice 4) |
-| 2018 normale | oui | oui | rien | aspect des reins (illustration) ; carte de l'Agly |
-| 2018 rattrapage | oui | oui | rien | **photos** de noyaux et de coquilles (exercices 2 et 3) |
+| 2018 normale | oui | oui | exercice 3 ([`_incoming`](../_incoming/svt-2018-n-immunologie.md)) | aspect des reins (illustration) ; carte de l'Agly |
+| 2018 rattrapage | oui | oui | exercice 4 ([`_incoming`](../_incoming/svt-2018-r-immunologie.md)) | **photos** de noyaux et de coquilles (exercices 2 et 3) |
 | **2017 normale** | oui, scan pâle | oui, image sans texte | **tout, en mode examen** | — |
 | **2017 rattrapage** | oui | oui | **tout, en mode examen** | — |
 | **2016 normale** | oui | oui | **tout, en mode examen** | — |
