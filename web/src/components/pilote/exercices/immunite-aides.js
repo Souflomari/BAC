@@ -12,7 +12,7 @@ import { gonfle } from "../immunite-aides-outils.js";
 const C = { ink: "var(--color-text-primary)", a: "var(--color-signal)", line: "var(--color-border-soft)" };
 const cap = (...n) => n.map((k) => `svt-svt 5.${k}`);
 const X = {
-  ordre: "un maillon pris pour un autre", igm: "les mastocytes crus fabriquer les IgE", premier: "l’allergie crue frapper sans préparation", def: "l’allergie prise pour un manque de défense", ser: "ce que transporte un sérum mal compris", lu: "document mal lu", deux: "une comparaison où deux choses changent",
+  ordre: "un maillon pris pour un autre", igm: "les rôles du mastocyte et du plasmocyte échangés", premier: "l’allergie crue frapper sans préparation", def: "l’allergie prise pour un manque de défense", ser: "ce que transporte un sérum mal compris", lu: "document mal lu", deux: "une comparaison où deux choses changent",
   adn: "le passage de l’ARN à l’ADN oublié", cib: "la cible du VIH mal identifiée", lat: "la latence prise pour un arrêt du virus", axe: "les deux axes échangés", sero: "séropositif confondu avec malade du SIDA", rap: "rapport et différence confondus", guerit: "un effet mesuré pris pour une guérison",
   pass: "les anticorps reçus crus durer", vacs: "vaccin et sérum échangés", vacu: "un vaccin cru bon pour tout", mep: "moelle osseuse et moelle épinière échangées", conf: "allergie et SIDA échangés", hs: "une idée sans rapport avec la question",
 };
@@ -29,7 +29,7 @@ const trait = (P, c, d) => `<polyline points="${P.map(([a, b]) => `${a.toFixed(1
 
 /* =============================== 1 : un maillon bloqué =============================== */
 const BLOC = [
-  { n: "Il capte les IgE dès leur sortie, avant qu’elles se fixent.", m: "La fixation des IgE sur les mastocytes", r: "La sécrétion d’IgE par des plasmocytes", apres: "les mastocytes ne sont plus armés" },
+  { n: "Il capte les IgE dans le sang, dès leur sortie.", m: "La fixation des IgE sur les mastocytes", r: "La sécrétion d’IgE par des plasmocytes", apres: "les mastocytes ne sont plus armés" },
   { n: "Il empêche les mastocytes de vider leurs grains.", m: "La libération de l’histamine", r: "La fixation des IgE sur les mastocytes", apres: "l’histamine reste dans les grains" },
   { n: "Il prend la place de l’histamine sur les vaisseaux.", m: "L’élargissement des petits vaisseaux", r: "La libération de l’histamine", apres: "l’histamine est là, mais les vaisseaux ne la reçoivent plus" },
 ];
@@ -46,7 +46,7 @@ const ex1 = {
           ["De plasmocytes, venus de lymphocytes B", 1, "Oui : comme tous les anticorps."],
           ["De mastocytes, armés au premier contact", 0, "Le mastocyte porte les IgE. Il ne les fabrique pas.", X.igm],
           ["De l’allergène, entré au premier contact", 0, "L’allergène déclenche la réponse. Il n’apporte pas d’anticorps.", X.hs]], "Les IgE sont des anticorps. Qui sécrète les anticorps ?")
-          : qcm(h, "Pourquoi cette personne réagit-elle, et pas son voisin ?", [
+          : qcm(h, "Sans ce produit, pourquoi cette personne réagirait-elle, et pas son voisin ?", [
             ["Un contact passé a armé ses mastocytes", 1, "Oui : c’est la sensibilisation."],
             ["Un manque de lymphocytes la rend fragile", 0, "Elle fait des anticorps : sa défense travaille. Elle se trompe de cible.", X.def],
             ["Un premier contact suffit pour réagir", 0, "Au premier contact, rien ne se voit. Le corps se prépare.", X.premier]], "Que s’est-il passé avant les premiers signes ?"),
@@ -55,7 +55,7 @@ const ex1 = {
           ...(i < 2 ? [["L’élargissement des petits vaisseaux", 0, "Il vient après le maillon bloqué. La suite ne se fait plus.", X.ordre]] : [["Le gonflement par fuite des vaisseaux", 0, "C’est l’effet de l’histamine sur les vaisseaux, justement ce qui est bloqué.", X.ordre]]),
           ["La sécrétion d’IgE par les mastocytes", 0, "Avec ou sans produit, un mastocyte ne sécrète pas d’anticorps.", X.igm]], "Tout ce qui vient avant le maillon bloqué continue."),
       ],
-      correction: [{ t: "La chaîne normale : des plasmocytes sécrètent des IgE, elles se fixent sur les mastocytes, l’allergène revient, l’histamine sort, les vaisseaux s’élargissent." }, { t: `Le produit bloque un maillon : ${K.m[0].toLowerCase()}${K.m.slice(1)} ne se fait plus, car ${K.apres}.` }, { t: "Tout ce qui vient avant ce maillon continue ; tout ce qui vient après s’arrête." }],
+      correction: [{ t: "La chaîne normale : des plasmocytes sécrètent des IgE, elles se fixent sur les mastocytes, l’allergène revient, l’histamine sort, les vaisseaux s’élargissent." }, { t: `Le produit bloque un maillon : ${K.m[0].toLowerCase()}${K.m.slice(1)} ne se fait plus : ${K.apres}.` }, { t: "Tout ce qui vient avant ce maillon continue ; tout ce qui vient après s’arrête." }, { t: g ? "Les IgE sont des anticorps : des plasmocytes, venus de lymphocytes B, les sécrètent." : "Seule cette personne a été sensibilisée : un contact passé a armé ses mastocytes." }],
     };
   },
 };
@@ -86,17 +86,17 @@ const ex2 = {
           ["Sur des plasmocytes", 0, "Les plasmocytes sécrètent des anticorps. Ils ne libèrent pas d’histamine.", X.igm],
           ["Sur des globules rouges", 0, "Ils transportent l’oxygène. Ils n’ont pas d’histamine à libérer.", X.hs]], "Quelle cellule des tissus est pleine de grains ?"),
       ],
-      correction: [{ t: `${P(li(a, a), li(null, a))} : même extrait, sérums différents. Un seul gonfle, donc le sérum apporte la cause.` }, { t: `${P(li(a, a), li(a, b))} : même sérum, extraits différents. Le sérum ne vise que l’extrait ${a[1]}.` }, { t: `Endroit 4 : ${r ? "les IgE et l’extrait vont ensemble, la peau gonfle" : "les IgE et l’extrait ne vont pas ensemble, rien ne change"}.` }],
+      correction: [{ t: `${P(li(a, a), li(null, a))} : même extrait, sérums différents. Un seul gonfle, donc le sérum apporte la cause.` }, { t: `${P(li(a, a), li(a, b))} : même sérum, extraits différents. Le sérum ne vise que l’extrait ${a[1]}.` }, { t: `Endroit 4 : ${r ? "les IgE et l’extrait vont ensemble, la peau gonfle" : "les IgE et l’extrait ne vont pas ensemble, rien ne change"}.` }, { t: "Dans la peau, les IgE du sérum se fixent sur des mastocytes. Ce sont eux qui libèrent l’histamine." }],
     };
   },
 };
 
 /* =============================== 3 : une étape du cycle bloquée =============================== */
-const CYC = ["La fixation du virus au récepteur CD4", "La copie de l’ARN viral en ADN", "L’insertion de l’ADN viral dans celui de la cellule", "La fabrication des protéines du virus"];
+const CYC = ["La fixation du virus au récepteur CD4", "La copie de l’ARN viral en ADN", "L’insertion de l’ADN viral", "La fabrication des protéines du virus"];
 const MED = [
   { n: "se fixe sur la gp120 et la recouvre", j: 0, r: "le virus ne s’accroche plus aux cellules" },
   { n: "bloque la transcriptase inverse", j: 1, r: "l’ARN du virus reste en ARN" },
-  { n: "bloque l’enzyme qui insère l’ADN du virus", j: 2, r: "l’ADN du virus reste à part" },
+  { n: "bloque une enzyme du virus : l’ADN viral est fabriqué, mais il reste à part", j: 2, r: "l’ADN viral ne rejoint pas celui de la cellule" },
 ];
 const ex3 = {
   id: "vih-cycle", titre: "Bloquer le cycle du VIH", niveau: 1, capacites: cap("3.2"), erreurs: [X.ordre, X.adn, X.cib, X.guerit, X.hs],
@@ -119,31 +119,31 @@ const ex3 = {
           ["La disparition de l’ADN du virus déjà inséré", 0, "Ce médicament agit avant l’insertion, ou pendant. L’ADN déjà inséré reste.", X.guerit],
           ["Une protection contre les autres virus", 0, "Il vise une pièce du VIH. Les autres virus n’y sont pas sensibles.", X.hs]], "Certaines cellules sont déjà infectées. Que peut-il pour elles ?"),
       ],
-      correction: [{ t: `Le médicament ${M.n} : ${M.r}. ${CYC[j]} ne se fait plus, ni la suite.` }, { t: "Le trajet du VIH : son ARN est copié en ADN, inséré dans l’ADN de la cellule, puis lu en ARN et en protéines." }, { t: "Le virus n’entre que dans des cellules qui portent CD4. L’ADN déjà inséré, lui, reste : le médicament freine l’infection, il ne guérit pas." }],
+      correction: [{ t: `Ce médicament ${M.n}. Donc ${M.r}. ${CYC[j]} ne se fait plus, ni la suite.` }, { t: "Le trajet du VIH : son ARN est copié en ADN, inséré dans l’ADN de la cellule, puis lu en ARN et en protéines." }, { t: "Le virus n’entre que dans des cellules qui portent CD4. L’ADN déjà inséré, lui, reste : le médicament freine l’infection, il ne guérit pas." }],
     };
   },
 };
 
 /* =============================== 4 : deux courbes, deux axes =============================== */
 const EXP = ["10²", "10³", "10⁴", "10⁵", "10⁶", "10⁷"];
-function vihFig({ fin, dep, pal, crit }) {
+function vihFig({ fin, dep, pal, crit, bas }) {
   const x = (a) => 58 + a * 25.5, y = (v) => 220 - (v * 170) / 1200, z = (e) => 220 - ((e - 2) * 170) / 5; let g = "";
   for (let v = 0; v <= 1200; v += 200) g += `${ligne(58, y(v), 364, y(v), v ? C.line : C.ink, v ? 1.5 : 2.5)}${v % 400 ? "" : T(52, y(v) + 6, v, 17, "end")}`;
   EXP.forEach((t, i) => { g += T(370, z(i + 2) + 6, t, 17, "start"); });
   for (let a = 0; a <= 12; a += 2) g += `${ligne(x(a), 50, x(a), 220)}${T(x(a), 242, a, 17)}`;
-  const L = [[0, dep], [0.4, dep * 0.6], [1, dep * 0.68], [crit, 200], [Math.min(fin, 12), 30]], V = [[0, 2.2], [0.25, 6.2], [0.6, 5], [1, pal], [crit - 1.5, pal + 0.2], [crit, pal + 0.8], [Math.min(fin, 12), 6.6]];
+  const L = [[0, dep], [0.4, dep * 0.6], [1, dep * 0.68], [crit, bas], [Math.min(fin, 12), 30]], V = [[0, 2.2], [0.25, 6.2], [0.6, 5], [1, pal], [crit - 1.5, pal + 0.2], [crit, pal + 1], [Math.min(fin, 12), 6.6]];
   return `<svg viewBox="0 0 410 316" role="img" aria-label="Deux courbes selon les années après l’infection : en tirets les LT4, axe de gauche ; en trait plein la charge virale, axe de droite.">${T(4, 20, "LT4 (par µL)", 17, "start")}${T(406, 20, "VIH (copies/mL)", 17, "end")}${g}${trait(V.map(([a, e]) => [x(a), z(e)]), C.a)}${trait(L.map(([a, v]) => [x(a), y(v)]), C.ink, 1)}${T(211, 266, "années après l’infection", 17)}${ligne(20, 296, 60, 296, C.ink, 4, "11 7")}${T(68, 302, "LT4", 17, "start")}${ligne(170, 296, 210, 296, C.a, 4)}${T(218, 302, "charge virale", 17, "start")}</svg>`;
 }
 const ex4 = {
   id: "vih-courbes", titre: "Deux courbes, deux axes", niveau: 2, capacites: cap("3.2", "3.3"), erreurs: [X.axe, X.lu, X.lat, X.sero, X.hs],
   gen(h) {
-    const dep = h.pick([800, 1000, 1200]), crit = h.pick([6, 8]), fin = crit + 3, pal = h.pick([3, 4]), D = { dep, crit, fin, pal };
+    const dep = h.pick([800, 1000, 1200]), crit = h.pick([6, 8]), fin = crit + 3, pal = h.pick([3, 4]), bas = h.pick([200, 400]), D = { dep, crit, fin, pal, bas };
     return {
       enonce: "Voici l’évolution chez une personne infectée par le VIH et non traitée (courbes inventées). Les traits de lecture vont de 200 en 200 pour les LT4.",
       figure: vihFig(D),
       questions: [
-        { type: "nombre", q: `Combien de LT4 par µL lis-tu à l’année ${crit} ?`, reponse: 200, tol: { abs: 40 }, unite: "par µL", indice: "Les tirets se lisent sur l’axe de gauche. Monte depuis l’année, puis va à gauche.",
-          pieges: [{ v: dep, fb: "C’est la valeur du départ, à l’année 0.", erreur: X.lu }, { v: 10 ** pal, fb: "Cette valeur est sur l’axe de droite, celui du virus.", erreur: X.axe }] },
+        { type: "nombre", q: `Combien de LT4 par µL lis-tu à l’année ${crit} ?`, reponse: bas, tol: { abs: 40 }, unite: "par µL", indice: "Les tirets se lisent sur l’axe de gauche. Monte depuis l’année, puis va à gauche.",
+          pieges: [{ v: dep, fb: "C’est la valeur du départ, à l’année 0.", erreur: X.lu }, { v: 10 ** (pal + 1), fb: "Cette valeur est sur l’axe de droite, celui du virus.", erreur: X.axe }] },
         qcm(h, "Entre les années 1 et 4, que fait le virus dans le corps ?", [
           ["Il se multiplie encore, et des LT4 sont détruits", 1, "Oui : la charge n’est pas nulle, et les tirets descendent."],
           ["Il dort dans les LT4, sans se multiplier", 0, "Alors les LT4 ne baisseraient pas. Regarde les tirets.", X.lat],
@@ -151,13 +151,13 @@ const ex4 = {
         qcm(h, "À l’année 2, cette personne n’a aucun signe de maladie. Comment la décrire ?", [
           ["Séropositive, sans SIDA déclaré", 1, "Oui : elle a des anticorps contre le VIH, et assez de LT4."],
           ["Séropositive, avec un SIDA déclaré", 0, "Le SIDA se déclare quand les LT4 manquent et que des maladies opportunistes arrivent.", X.sero],
-          ["Séronégative, car elle va bien", 0, "Séropositif parle des anticorps dans le sérum, pas de la santé.", X.sero]], "Que cherche-t-on dans le sérum ? Et que voit-on chez un malade du SIDA ?"),
-        qcm(h, `Après l’année ${crit}, à quoi cette personne est-elle exposée ?`, [
+          ["Séronégative, car elle va bien", 0, "Séronégatif veut dire : aucun anticorps contre le VIH dans le sérum. Cela ne dit rien de la santé.", X.sero]], "Que cherche-t-on dans le sérum ? Et que voit-on chez un malade du SIDA ?"),
+        qcm(h, `À l’année ${fin}, à quoi cette personne est-elle exposée ?`, [
           ["À des maladies opportunistes", 1, "Oui : les défenses sont trop faibles pour des microbes ordinaires."],
           ["À des réactions allergiques", 0, "L’allergie est une défense qui se trompe de cible. Ici, la défense manque.", X.hs],
           ["À une seconde infection plus douce", 0, "Sans LT4, la mémoire ne suffit plus à la protéger.", X.hs]], "Presque plus de LT4 : que deviennent les deux réponses ?"),
       ],
-      correction: [{ t: `Les LT4 se lisent à gauche : environ ${dep} par µL au départ, environ 200 à l’année ${crit}.` }, { t: `Le virus se lit à droite : un pic, puis un palier vers ${EXP[pal - 2]} copies/mL. Il n’est pas nul : le virus se multiplie toujours.` }, { t: `Séropositif : des anticorps contre le VIH dans le sérum. Le SIDA vient plus tard, quand les LT4 sont trop peu nombreux et que des maladies opportunistes apparaissent.` }],
+      correction: [{ t: `Les LT4 se lisent à gauche : environ ${dep} par µL au départ, environ ${bas} à l’année ${crit}.` }, { t: `Le virus se lit à droite : un pic, puis un palier vers ${EXP[pal - 2]} copies/mL. Il n’est pas nul : le virus se multiplie toujours.` }, { t: `Séropositif : des anticorps contre le VIH dans le sérum. Le SIDA vient plus tard, quand les LT4 sont trop peu nombreux et que des maladies opportunistes apparaissent.` }],
     };
   },
 };
@@ -173,8 +173,8 @@ const ex5 = {
         { type: "nombre", q: "À 8 semaines, combien de <b>fois</b> la charge des non vaccinés est-elle plus grande ?", reponse: k, tol: { abs: 0.05 }, unite: "fois", indice: "« Combien de fois » : on divise la grande valeur par la petite.",
           pieges: [{ v: n - v, fb: "Tu as fait une soustraction. « Combien de fois » demande une division.", erreur: X.rap }, { v: n2 / v2, fb: "Ce sont les valeurs à 24 semaines. On demande 8 semaines.", erreur: X.lu }] },
         qcm(h, "Quelle phrase compare bien l’évolution des deux lots, de 8 à 24 semaines ?", [
-          [`Elle est multipliée par ${m} sans vaccin, et presque stable avec`, 1, `Oui : de ${n} à ${n2}, contre de ${v} à ${v2}.`],
-          [`Elle est multipliée par ${m} avec vaccin, et presque stable sans`, 0, "Les deux lots sont échangés. Relis les lignes.", X.lu],
+          [`Elle est multipliée par ${m} sans vaccin, et augmente peu avec`, 1, `Oui : de ${n} à ${n2}, contre de ${v} à ${v2}.`],
+          [`Elle est multipliée par ${m} avec vaccin, et augmente peu sans`, 0, "Les deux lots sont échangés. Relis les lignes.", X.lu],
           [`Elle est multipliée par ${m} dans les deux lots, avec un écart`, 0, `Chez les vaccinés, elle passe de ${v} à ${v2}. Est-ce ${m} fois plus ?`, X.lu]], "Prends un lot à la fois : combien de fois plus ?"),
         qcm(h, "Que peut-on déduire sur ce vaccin ?", [
           ["Il freine la multiplication du virus", 1, "Oui : la charge reste basse, mais elle n’est pas nulle."],
@@ -185,7 +185,7 @@ const ex5 = {
           ["Elles détruisent les virus libres", 0, "Un LTc lit un peptide sur le CMH d’une cellule. Un virus n’en a pas.", X.cib],
           ["Elles sécrètent des anticorps", 0, "Ce sont les plasmocytes qui sécrètent des anticorps.", X.hs]], "Où un LTc lit-il sa cible ?"),
       ],
-      correction: [{ t: `À 8 semaines : ${n} ÷ ${v} = ${k}. La charge des non vaccinés est ${k} fois plus grande.` }, { t: `De 8 à 24 semaines : de ${n} à ${n2} sans vaccin (× ${m}), de ${v} à ${v2} avec vaccin (presque stable).` }, { t: "Le vaccin freine la multiplication du virus. Il ne l’élimine pas, car la charge n’est pas nulle." }, { t: "Les LTc détruisent les cellules infectées, celles qui fabriquent le virus." }],
+      correction: [{ t: `À 8 semaines : ${n} ÷ ${v} = ${k}. La charge des non vaccinés est ${k} fois plus grande.` }, { t: `De 8 à 24 semaines : de ${n} à ${n2} sans vaccin (× ${m}), de ${v} à ${v2} avec vaccin (elle augmente peu).` }, { t: "Le vaccin freine la multiplication du virus. Il ne l’élimine pas, car la charge n’est pas nulle." }, { t: "Les LTc détruisent les cellules infectées, celles qui fabriquent le virus." }],
     };
   },
 };
@@ -203,7 +203,7 @@ const ex6 = {
     const s0 = h.pick([80, 90]), m = h.pick([80, 90]), d = h.pick([10, 15]), seuil = 40, S = [[0, s0], [10, s0 * 0.68], [20, s0 * 0.46], [30, s0 * 0.31], [45, s0 * 0.17], [60, s0 * 0.1]], V = [[0, 0], [d - 5, 0], [d, 8], [d + 10, m * 0.7], [d + 20, m], [60, m * 0.92]], inv = h.int(0, 1), ser = inv ? "B" : "A", vac = inv ? "A" : "B";
     const jour = h.pick([5, 50]), quiP = jour === 5 ? ser : vac;
     return {
-      enonce: `Deux personnes n’ont jamais eu le tétanos. L’une reçoit un sérum, l’autre un vaccin, au jour 0. On mesure les anticorps contre la toxine (courbes inventées). Au-dessus du seuil, la personne est protégée.`,
+      enonce: `Deux personnes n’ont jamais eu le tétanos, ni ce vaccin. L’une reçoit un sérum, l’autre un vaccin, au jour 0. On mesure les anticorps contre la toxine, en unités arbitraires (courbes inventées). Au-dessus du seuil, la personne est protégée.`,
       figure: antiFig(inv ? V : S, inv ? S : V, seuil),
       questions: [
         qcm(h, "Qui a reçu le sérum ?", [
@@ -223,7 +223,7 @@ const ex6 = {
           [`La personne ${ser}, grâce à ses anticorps reçus`, 0, "Prolonge la courbe : il n’en reste presque rien.", X.pass],
           [`La personne ${ser}, grâce à ses lymphocytes mémoire`, 0, "Recevoir des anticorps ne met pas ses LB au travail.", X.vacs]], "Chez qui le corps a-t-il travaillé ?"),
       ],
-      correction: [{ t: `Personne ${ser} : des anticorps dès le jour 0, puis une baisse. C’est le sérum, une immunité passive.` }, { t: `Personne ${vac} : rien au début, puis une montée qui dure. C’est le vaccin, une immunité active.` }, { t: `Au jour ${jour}, seule la personne ${quiP} dépasse le seuil de ${seuil} UA.` }, { t: "Le vaccin laisse des lymphocytes mémoire. Le sérum n’en laisse pas." }],
+      correction: [{ t: `Personne ${ser} : des anticorps dès le jour 0, puis une baisse. C’est le sérum, une immunité passive. Ces anticorps s’usent, et ses LB n’en font pas.` }, { t: `Personne ${vac} : rien au début, puis une montée qui dure. C’est le vaccin, une immunité active.` }, { t: `Au jour ${jour}, seule la personne ${quiP} dépasse le seuil de ${seuil} UA.` }, { t: "Le vaccin laisse des lymphocytes mémoire. Le sérum n’en laisse pas." }],
     };
   },
 };
@@ -232,7 +232,7 @@ const ex6 = {
 const CAS = [
   { t: "Un enfant en bonne santé part dans un pays où sévit une maladie grave, dans six mois. Il n’a jamais rencontré ce microbe.", r: 1, pq: ["Il reste du temps, et il faut une mémoire", "Oui : six mois suffisent pour que le corps se prépare."], fb: ["Ses anticorps seraient usés avant le départ.", null, "Il a six mois devant lui : le sérum n’apporterait rien.", "Sa moelle osseuse marche bien."] },
   { t: "Une personne vient d’être mordue par un serpent venimeux. Le venin agit en quelques heures. Elle ne risque pas d’en revoir un.", r: 0, pq: ["Il faut des anticorps tout de suite", "Oui : le corps n’a pas le temps d’en fabriquer."], fb: [null, "Le corps mettrait des semaines à répondre.", "Rien ne demande ici une protection pour des années.", "Sa moelle osseuse marche bien."] },
-  { t: "Une personne jamais vaccinée est mordue par un chien qui a la rage. La maladie met plusieurs semaines à se déclarer, et elle est mortelle.", r: 2, pq: ["Il faut une protection immédiate, puis une protection à soi", "Oui : le sérum couvre les premiers jours, le vaccin prend la suite."], fb: ["Ses anticorps vont s’user, et la maladie peut se déclarer plus tard.", "Il ne protégerait pas pendant les premiers jours.", null, "Sa moelle osseuse marche bien."] },
+  { t: "Une personne jamais vaccinée est mordue par un chien qui a la rage. La maladie se déclare parfois en deux semaines, parfois après des mois, et elle est mortelle.", r: 2, pq: ["Il faut une protection immédiate, puis une protection à soi", "Oui : le sérum couvre les premiers jours, le vaccin prend la suite."], fb: ["Ses anticorps vont s’user, et la maladie peut se déclarer plus tard.", "Il ne protégerait pas pendant les premiers jours.", null, "Sa moelle osseuse marche bien."] },
   { t: "Un bébé naît sans lymphocytes : ses cellules souches ne savent pas en faire. Il attrape des infections sans arrêt.", r: 3, pq: ["Il faut remplacer la source des lymphocytes", "Oui : des cellules souches saines en feront toute la vie."], fb: ["Il faudrait recommencer sans fin.", "Sans lymphocytes, son corps ne peut pas répondre à un vaccin.", "Il n’a pas de lymphocytes pour répondre au vaccin.", null] },
 ];
 const AIDES = ["Un sérum", "Un vaccin", "Un sérum et un vaccin", "Une greffe de moelle osseuse"];
@@ -243,10 +243,10 @@ const ex7 = {
     return {
       enonce: `${K.t} (Situation construite. Ce n’est pas un avis médical.)`,
       questions: [
-        qcm(h, "Quelle aide convient ?", AIDES.map((t, k) => (k === K.r ? [t, 1, `Oui. ${K.pq[0]}.`] : [t, 0, K.fb[k], k === 0 ? X.pass : k === 3 ? X.hs : X.vacs])), "Demande-toi : quand faut-il être protégé, et pour combien de temps ?"),
+        qcm(h, "Quelle aide convient ?", AIDES.map((t, k) => (k === K.r ? [t, 1, `Oui. ${K.pq[0]}.`] : [t, 0, K.fb[k], k === 0 ? X.pass : k === 3 ? X.hs : K.r === 3 ? X.vacu : X.vacs])), "Demande-toi : quand faut-il être protégé, et pour combien de temps ?"),
         i === 3 || g ? qcm(h, "Où prélève-t-on les cellules d’une greffe de moelle ?", [
           ["Dans l’os du bassin", 1, "Oui : la moelle osseuse est dans les os larges."],
-          ["Dans la colonne, entre les nerfs", 0, "C’est la moelle épinière, faite de nerfs. Elle ne fait pas de sang.", X.mep],
+          ["Dans la colonne, entre les nerfs", 0, "C’est la moelle épinière, faite de neurones. Elle ne fait pas de sang.", X.mep],
           ["Dans le thymus du donneur", 0, "Les LT y mûrissent. Les cellules souches n’y sont pas.", X.hs]], "Moelle osseuse, moelle épinière : laquelle fait du sang ?")
           : qcm(h, `Une personne est vaccinée contre le tétanos. Est-elle protégée contre ${m} ?`, [
             ["Non : ses lymphocytes mémoire visent le tétanos", 1, "Oui, c’est cela : la mémoire est spécifique."],
@@ -257,7 +257,7 @@ const ex7 = {
           ["Le vaccin", 0, "Le vaccin apporte un antigène. Le corps fait ses anticorps lui-même.", X.vacs],
           ["La greffe de moelle osseuse", 0, "Elle apporte des cellules souches, pas des anticorps.", X.hs]], "Repense à Behring et à ses deux animaux."),
       ],
-      correction: [{ t: `${K.pq[0]} : ${AIDES[K.r][0].toLowerCase()}${AIDES[K.r].slice(1)}.` }, { t: "Sérum : immédiat, court, sans mémoire. Vaccin : il faut des semaines, mais il laisse une mémoire." }, { t: "Greffe de moelle osseuse : on remplace la source des lymphocytes. On la prélève dans l’os du bassin." }],
+      correction: [{ t: `${K.pq[0]} : ${AIDES[K.r][0].toLowerCase()}${AIDES[K.r].slice(1)}.` }, { t: "Sérum : immédiat, court, sans mémoire. Vaccin : il faut des semaines, mais il laisse une mémoire." }, { t: i === 3 || g ? "Greffe de moelle osseuse : on remplace la source des lymphocytes. On la prélève dans l’os du bassin." : `Un vaccin protège contre une seule cible. Celui du tétanos ne protège pas contre ${m}.` }],
     };
   },
 };
@@ -268,7 +268,7 @@ const vf = (h, q, vrai, oui, non, e, ind) => qcm(h, q, [["Vrai", vrai, vrai ? ou
 const ITEMS = [
   (h) => ({ g: "all", s: "2026, normale (0,5 pt)", q: qcm(h, "« Au cours de la phase de la sensibilisation allergique : »", [["Les plasmocytes secrètent les immunoglobulines de type E (IgE).", 1, "Oui : c’est la réponse du corrigé."], ["Les mastocytes secrètent les immunoglobulines de type E (IgE).", 0, "Ils les portent. Qui les fabrique ?", X.igm], ["Les plasmocytes secrètent l’histamine.", 0, "L’histamine est dans des grains. Quelle cellule en a ?", X.ordre], ["Les mastocytes secrètent l’histamine.", 0, "C’est vrai au second contact. Ici, on est au premier.", X.ordre]], "Premier contact : on fabrique, on arme. Rien ne se voit."), c: "2026, II. 4 : « Les plasmocytes secrètent les immunoglobulines de type E (IgE). »" }),
   (h) => ({ g: "all", vf: 1, s: "2017, normale (0,25 pt)", q: vf(h, "« La phase de sensibilisation allergique consiste en la fixation des anticorps spécifiques de l’allergène sur les membranes des mastocytes et des basophiles. »", 1, "Oui, c’est vrai : la cellule est armée.", "Relis la chaîne du premier contact : quel est son dernier maillon ?", X.ordre, "Où vont les IgE, au premier contact ?"), c: "2017, III. d : vrai." }),
-  (h) => ({ g: "vih", vf: 1, s: "2026, normale (0,25 pt)", q: vf(h, "« Le VIH se fixe sur les lymphocytes T₄ après reconnaissance entre la protéine gp₁₂₀ et le récepteur CD₈. »", 0, "Oui, c’est faux : la gp₁₂₀ se fixe au récepteur CD₄.", "Lis le nom du récepteur. Est-ce celui des LT4 ?", X.cib, "Pèse le dernier mot de la phrase."), c: "2026, III. 4 : faux. C’est le récepteur CD₄." }),
+  (h) => ({ g: "vih", vf: 1, s: "2026, normale (0,25 pt)", q: vf(h, "« Le VIH se fixe sur les lymphocytes T₄ après reconnaissance entre la protéine gp₁₂₀ et le récepteur CD₈. »", 0, "Oui, c’est faux : la gp₁₂₀ se fixe au récepteur CD₄.", "Lis le nom du récepteur. Est-ce celui des LT4 ?", X.cib, "Quel récepteur portent les LT4 ?"), c: "2026, III. 4 : faux. C’est le récepteur CD₄." }),
   (h) => ({ g: "vih", vf: 1, s: "2025, rattrapage (0,25 pt)", q: vf(h, "« Les cellules exprimant les récepteurs CD₈ sont des cellules cibles du virus du SIDA. »", 0, "Oui, c’est faux : le virus vise les cellules qui portent CD₄.", "Reprends le tableau des quatre cellules, ligne des LT8.", X.cib, "Quel lymphocyte porte CD₈ ? Le virus y entre-t-il ?"), c: "2025, rattrapage, III. d : faux. Les cibles portent CD₄." }),
   (h) => ({ g: "aid", s: "2017, normale (0,5 pt)", q: qcm(h, "« La sérothérapie est un moyen de soutien du système immunitaire qui assure au corps: »", [["Une immunité active contre les antigènes;", 0, "Active : le corps travaille lui-même. Ici, il reçoit.", X.vacs], ["Une mémoire immunitaire contre les antigènes;", 0, "Les LB du corps n’ont pas travaillé : aucune mémoire.", X.vacs], ["Une protection instantanée contre les antigènes;", 1, "Oui : c’est la réponse du corrigé."], ["Des lymphocytes spécifiques contre les antigènes.", 0, "Un sérum ne contient pas de cellules.", X.vacs]], "Des anticorps tout faits : quand agissent-ils ?"), c: "2017, I. 2 : « Une protection instantanée contre les antigènes; »" }),
   (h) => ({ g: "aid", s: "2023, normale (IV, 0,25 pt)", q: qcm(h, "Le sujet demande d’associer. Quel mot va avec « Moyen d’aide au système immunitaire à action rapide. » ?", [["La sérothérapie", 1, "Oui : les anticorps sont déjà faits."], ["La vaccination", 0, "Le corps met des semaines à répondre à un vaccin.", X.vacs]], "Lequel donne une arme toute prête ?"), c: "2023, IV : la sérothérapie." }),
@@ -288,7 +288,7 @@ const ex8 = {
 
 /* =============================== 9 : un schéma à compléter =============================== */
 const SCH = [
-  { L: ["premier contact avec l’allergène", "plasmocytes", "?", "mastocytes armés"], r: ["Des IgE", "Oui : des plasmocytes les sécrètent, et elles se fixent sur les mastocytes."], f: [["De l’histamine", "Elle sort des mastocytes, au second contact.", X.ordre], ["Des LTc", "Un plasmocyte ne donne pas de cellules. Il sécrète des molécules.", X.hs]], n: ["Une allergie", "Un SIDA"], pq: "la défense vise une cible inoffensive", s: ["une rougeur et un gonflement, en quelques minutes", "des infections rares, l’une après l’autre"] },
+  { L: ["premier contact avec l’allergène", "plasmocytes", "?", "mastocytes armés"], q: "Au prochain contact avec l’allergène, quel signe attend-on ?", i: "Rien ne se voit encore. Que libéreront ces mastocytes ?", r: ["Des IgE", "Oui : des plasmocytes les sécrètent, et elles se fixent sur les mastocytes."], f: [["De l’histamine", "Elle sort des mastocytes, au second contact.", X.ordre], ["Des LTc", "Un plasmocyte ne donne pas de cellules. Il sécrète des molécules.", X.hs]], n: ["Une allergie", "Un SIDA"], pq: "la défense vise une cible inoffensive", s: ["une rougeur et un gonflement, en quelques minutes", "des infections rares, l’une après l’autre"] },
   { L: ["mastocytes armés", "retour de l’allergène", "?", "vaisseaux élargis, bronches serrées"], r: ["De l’histamine", "Oui : elle sort des grains du mastocyte."], f: [["Des IgE", "Elles sont déjà fixées sur le mastocyte.", X.ordre], ["Des perforines", "Elles percent une cellule infectée. Aucune ne l’est ici.", X.hs]], n: ["Une allergie", "Un SIDA"], pq: "la défense vise une cible inoffensive", s: ["une rougeur et un gonflement, en quelques minutes", "des infections rares, l’une après l’autre"] },
   { L: ["entrée du VIH", "?", "moins d’interleukines", "peu de LTc et peu d’anticorps"], r: ["Destruction de LT4", "Oui : ce sont eux qui envoient les interleukines."], f: [["Destruction de LB", "Le VIH n’entre pas dans les LB : ils ne portent pas CD4.", X.cib], ["Fixation d’IgE", "C’est l’allergie. Ici, un virus détruit des cellules.", X.conf]], n: ["Un SIDA", "Une allergie"], pq: "un maillon de la défense a disparu", s: ["des infections rares, l’une après l’autre", "une rougeur et un gonflement, en quelques minutes"] },
 ];
@@ -301,16 +301,16 @@ const ex9 = {
       enonce: `Il manque un cadre dans ce schéma d’un dérèglement.${schema(S.L)}`,
       questions: [
         qcm(h, "Que faut-il écrire dans le cadre « ? » ?", [[S.r[0], 1, S.r[1]], ...S.f.map(([t, fb, e]) => [t, 0, fb, e])], "Lis le cadre d’avant, puis le cadre d’après."),
-        qcm(h, "Quel signe attend-on chez ce malade ?", [[Maj(S.s[0]), 1, `Oui : c’est ce que donne ${nom(S.n[0])}.`], [Maj(S.s[1]), 0, `Ce signe-là va avec ${nom(S.n[1])}.`, X.conf], ["Un rejet de sa propre peau, en quelques jours", 0, "Le rejet vise un organe d’un autre. Rien ici ne parle de greffe.", X.hs]], "Lis le dernier cadre : que devient le corps ?"),
+        qcm(h, S.q || "Quel signe attend-on chez ce malade ?", [[Maj(S.s[0]), 1, `Oui : c’est ce que donne ${nom(S.n[0])}.`], [Maj(S.s[1]), 0, `Ce signe-là va avec ${nom(S.n[1])}.`, X.conf], ["Un rejet de sa propre peau, en quelques jours", 0, "Le rejet vise un organe d’un autre. Rien ici ne parle de greffe.", X.hs]], S.i || "Lis le dernier cadre : que devient le corps ?"),
         qcm(h, "Comment résumer ce dérèglement ?", al ? [
           ["La défense agit fort, contre une cible inoffensive", 1, "Oui : elle se trompe, mais elle travaille."],
-          ["La défense manque, faute de LT4 pour l’aider", 0, "Ici, des plasmocytes et des IgE ont été faits. La défense travaille.", X.def],
+          ["La défense manque, faute d’un maillon utile", 0, "Ici, des plasmocytes et des IgE ont été faits. La défense travaille.", X.def],
           ["La défense attaque, contre un organe greffé", 0, "Aucun organe d’un autre dans ce schéma.", X.hs]] : [
-          ["La défense manque, faute de LT4 pour l’aider", 1, "Oui : un seul maillon manque, et tout faiblit."],
+          ["La défense manque, faute d’un maillon utile", 1, "Oui : un seul maillon manque, et tout faiblit."],
           ["La défense agit fort, contre une cible inoffensive", 0, "C’est l’allergie. Ici, les armes manquent.", X.conf],
           ["La défense attaque, contre un organe greffé", 0, "Aucun organe d’un autre dans ce schéma.", X.hs]], "La défense travaille-t-elle trop, ou pas assez ?"),
       ],
-      correction: [{ t: `Le schéma complet : ${S.L.map((t) => (t === "?" ? S.r[0][0].toLowerCase() + S.r[0].slice(1) : t)).join(" → ")}.` }, { t: `C’est ${nom(S.n[0])} : ${S.pq}. Signe attendu : ${S.s[0]}.` }],
+      correction: [{ t: `Le schéma complet : ${S.L.map((t) => (t === "?" ? S.r[0][0].toLowerCase() + S.r[0].slice(1) : t)).join(" → ")}.` }, { t: `C’est ${nom(S.n[0])} : ${S.pq}. Signe attendu${S.q ? " au prochain contact" : ""} : ${S.s[0]}.` }],
     };
   },
 };

@@ -57,5 +57,5 @@ export const TABLES = {
 export const CHAINE = {
   "bac19-deduire": ["infection par le VIH", "le nombre de LT4 baisse", "les défenses s’affaiblissent", "des maladies opportunistes"],
   "moelle-ordre": ["chercher un donneur au CMH compatible", "détruire la moelle malade", "injecter les cellules dans une veine", "elles s’installent dans les os", "de nouvelles cellules du sang apparaissent"],
-  "seul19-vaccin": ["le vaccin augmente les LTc contre le VIH", "les LTc détruisent les LT4 infectés", "moins de LT4 infectés font des virus", "la charge virale diminue", "les maladies opportunistes sont évitées"],
+  "seul19-vaccin": ["le vaccin augmente les LTc contre le VIH", "les LTc détruisent les LT4 infectés", "moins de LT4 infectés font des virus", "la charge virale reste basse", "moins de maladies opportunistes"],
 };

@@ -29,7 +29,7 @@ export function scenesC(ctx, O, { FIN }) {
     aide: [0, 0, 0, 0, "", [[422, 222, 280, 222], [578, 222, 720, 222]], ["lt4", "lt4"]],
     ac: [170, 328, 280, 52, "anticorps", [[170, 250, 170, 300]], ["lb"]],
     ltc: [830, 328, 280, 52, "LTc", [[830, 250, 830, 300]], ["lt8"]],
-    mem: [500, 412, 380, 52, "lymphocytes mémoire", [[262, 356, 330, 384], [738, 356, 670, 384]], ["ac", "ltc"]],
+    mem: [500, 412, 380, 52, "lymphocytes mémoire", [[272, 250, 408, 382], [728, 250, 592, 382]], ["lb", "lt8"]],
   };
   scene("schema", {
     p: { jeu: "machine", k: "bac19-deduire", n: 0, r: 0, mo: 1, lb: 1, lt4: 1, lt8: 1, aide: 1, ac: 1, ltc: 1, mem: 1, x4: 0, xm: 0, ser: 0, neu: 0, vac: 0, gre: 0, q: 0, mq: 0, tg: 0, ti: "", su: "" },

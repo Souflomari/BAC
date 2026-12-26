@@ -63,7 +63,7 @@ export const IMMUNITE_AIDES: CatalogueLecon = {
       erreurs: {
         "un maillon pris pour un autre": "aucune",
         "une idée sans rapport avec la question": "aucune",
-        "les mastocytes crus fabriquer les IgE": "ima.mastocyte-ige",
+        "les rôles du mastocyte et du plasmocyte échangés": "ima.mastocyte-ige",
         "l’allergie crue frapper sans préparation": "ima.premier-contact",
         "l’allergie prise pour un manque de défense": "ima.allergie-manque",
       },
@@ -75,7 +75,7 @@ export const IMMUNITE_AIDES: CatalogueLecon = {
         "une comparaison où deux choses changent": "imr.comparaison",
         "ce que transporte un sérum mal compris": "ima.serum",
         "une idée sans rapport avec la question": "aucune",
-        "les mastocytes crus fabriquer les IgE": "ima.mastocyte-ige",
+        "les rôles du mastocyte et du plasmocyte échangés": "ima.mastocyte-ige",
       },
     },
     "vih-cycle": {
@@ -130,7 +130,7 @@ export const IMMUNITE_AIDES: CatalogueLecon = {
       capacites: ["svt-svt 5.3.1", "svt-svt 5.3.2", "svt-svt 5.4.1"], niveau: 1, optionsQcm: 2,
       erreurs: {
         "un maillon pris pour un autre": "aucune",
-        "les mastocytes crus fabriquer les IgE": "ima.mastocyte-ige",
+        "les rôles du mastocyte et du plasmocyte échangés": "ima.mastocyte-ige",
         "la cible du VIH mal identifiée": "ima.cible-vih",
         "vaccin et sérum échangés": "ima.vaccin-serum",
       },

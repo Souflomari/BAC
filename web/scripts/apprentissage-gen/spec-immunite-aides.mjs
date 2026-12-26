@@ -8,7 +8,7 @@ const PREM = I("premier-contact"), DEF = I("allergie-manque"), IGM = I("mastocyt
   VACS = I("vaccin-serum"), VACU = I("vaccin-universel"), PASS = I("passive"), MEP = I("moelle"), RAP = I("rapport"), GUER = I("freine-guerit"), RESTE = I("produit-reste");
 // les libellés d'erreur des gabarits
 const L = {
-  "un maillon pris pour un autre": "-", "les mastocytes crus fabriquer les IgE": IGM, "l’allergie crue frapper sans préparation": PREM, "l’allergie prise pour un manque de défense": DEF, "ce que transporte un sérum mal compris": SER, "document mal lu": "i", "une comparaison où deux choses changent": "imr.comparaison",
+  "un maillon pris pour un autre": "-", "les rôles du mastocyte et du plasmocyte échangés": IGM, "l’allergie crue frapper sans préparation": PREM, "l’allergie prise pour un manque de défense": DEF, "ce que transporte un sérum mal compris": SER, "document mal lu": "i", "une comparaison où deux choses changent": "imr.comparaison",
   "le passage de l’ARN à l’ADN oublié": ADN, "la cible du VIH mal identifiée": CIB, "la latence prise pour un arrêt du virus": LAT, "les deux axes échangés": AXE, "séropositif confondu avec malade du SIDA": SERO, "rapport et différence confondus": RAP, "un effet mesuré pris pour une guérison": GUER,
   "les anticorps reçus crus durer": PASS, "vaccin et sérum échangés": VACS, "un vaccin cru bon pour tout": VACU, "moelle osseuse et moelle épinière échangées": MEP, "allergie et SIDA échangés": CONF, "une idée sans rapport avec la question": "-",
 };
