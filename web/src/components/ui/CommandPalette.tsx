@@ -103,6 +103,7 @@ const MOTS_LECON: Record<string, string> = {
   "integrales-sm-2": "somme de Riemann limite d’une somme sigma suite d’intégrales gendarmes encadrement valeur approchée volume axe des ordonnées solide de révolution",
   "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
+  conductivite: "conductimétrie conductance conductimètre conductivité molaire ionique sigma lambda cellule de mesure ions siemens mol·m⁻³ taux d’avancement final pKA",
   dosage: "titrage pH équivalence",
   "acides-bases": "pH pKa",
   "respiration-fermentation": "glycolyse Krebs ATP mitochondrie",

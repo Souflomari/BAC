@@ -17,6 +17,7 @@ import { DIPOLE_RL } from "./dipole-rl";
 import { RLC_LIBRE } from "./rlc-libre";
 import { TRANSFORMATIONS_NON_TOTALES } from "./transformations-non-totales";
 import { ACIDES_BASES } from "./acides-bases";
+import { CONDUCTIVITE } from "./conductivite";
 import { DOSAGE } from "./dosage";
 import { GENETIQUE_HUMAINE } from "./genetique-humaine";
 import { COMPLEXES } from "./complexes";
@@ -163,6 +164,7 @@ export const LECONS: CatalogueLecon[] = [
   INTEGRALES_SM,
   ENERGIE_PENDULES,
   INTEGRALES_SM_2,
+  CONDUCTIVITE,
   DENOMBREMENT,
   CONDITIONNELLES,
   VARIABLE_ALEATOIRE,

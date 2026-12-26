@@ -42,6 +42,7 @@ export const MATIERES: Record<string, Matiere> = {
   "rlc-libre": "physique",
   "transformations-non-totales": "physique",
   "acides-bases": "physique",
+  conductivite: "physique",
   dosage: "physique",
   complexes: "maths",
   limites: "maths",
@@ -128,6 +129,8 @@ const TVI_IM = ["maths-sexp 1.2.2", "maths-sm 1.2.3"];
 const TVI_SG = ["maths-sexp 1.2.3", "maths-sexp 1.2.4", "maths-sm 1.2.4"];
 const TVI_AU = ["maths-sexp 1.2.2", "maths-sexp 1.2.3", "maths-sexp 1.2.4", "maths-sm 1.2.3", "maths-sm 1.2.4", "maths-sm 1.2.7"];
 const TVI_DI = ["maths-sm 1.2.5"];
+const SRC_CDT = "docs/refonte/specs/conductivite.md §5";
+const CDS = ["pc-pc 2.2.2.1", "pc-sm 2.2.2.1", "pc-svt 2.2.4.1"];
 const SRC_CX = "docs/refonte/specs/nombres-complexes-1.md §5";
 const SRC_CX2 = "docs/refonte/specs/nombres-complexes-2.md §6";
 const SRC_CX3 = "docs/refonte/specs/complexes-3.md";
@@ -2161,6 +2164,14 @@ export const CONCEPTIONS: Conception[] = [
   { id: "rs2.remplace-sans-integrer", lecon: "integrales-sm-2", libelle: "t remplacé par la borne, sans intégrer", capacites: ["maths-sm 1.4.4"], etapes: [], exercices: [["integrales-sm-2", "rs-approcher", "t remplacé sans intégrer"]], source: SRC_RS2 },
   { id: "rs2.rayon-mal-lu", lecon: "integrales-sm-2", libelle: "autour de l’axe des ordonnées, le rayon, son carré ou les bornes mal lus", capacites: ["maths-sm 1.4.3"], etapes: ["volume-oy"], exercices: [["integrales-sm-2", "rs-volume", "carré du rayon oublié"], ["integrales-sm-2", "rs-volume", "bornes de x gardées pour y"], ["integrales-sm-2", "rs-volume", "rotation autour de l’autre axe"]], source: SRC_RS2 },
   { id: "rs2.continuite-absente", lecon: "integrales-sm-2", libelle: "la continuité de f absente de la copie", capacites: ["maths-sm 1.4.6"], etapes: ["seul-justifier"], exercices: [["integrales-sm-2", "rs-rediger", "hypothèse de continuité absente"]], source: SRC_RS2 },
+  { id: "cdt.nombre-ions", lecon: "conductivite", libelle: "autant d’ions crus conduire autant, quels que soient ces ions", capacites: CDS, etapes: ["enigme", "lambda", "bac-baisse"], exercices: [["conductivite", "cd-sigma", "nombre d’ions seul regardé"], ["conductivite", "cd-suivi", "nombre d’ions seul regardé"]], source: `${SRC_CDT} (C1)` },
+  { id: "cdt.electrons", lecon: "conductivite", libelle: "des électrons crus traverser la solution", capacites: CDS, etapes: ["mouvement"], exercices: [], source: `${SRC_CDT} (C2)` },
+  { id: "cdt.molecules", lecon: "conductivite", libelle: "les molécules crues participer à la conduction", capacites: CDS, etapes: ["sucre", "especes", "bac-ions"], exercices: [["conductivite", "cd-tau", "une molécule comptée"]], source: `${SRC_CDT} (C3)` },
+  { id: "cdt.unite-sigma", lecon: "conductivite", libelle: "la concentration laissée en mol·L⁻¹ dans σ = Σ λᵢ[Xᵢ]", capacites: CDS, etapes: ["sigma-litre", "rappel", "calc-tau", "bac-tau"], exercices: [["conductivite", "cd-sigma", "concentration laissée en mol·L⁻¹ dans σ"], ["conductivite", "cd-conductance", "concentration laissée en mol·L⁻¹ dans σ"], ["conductivite", "cd-tau", "concentration laissée en mol·L⁻¹ dans σ"], ["conductivite", "cd-pka", "concentration laissée en mol·L⁻¹ dans σ"], ["conductivite", "cd-copie", "concentration laissée en mol·L⁻¹ dans σ"]], source: `${SRC_CDT} (C4)` },
+  { id: "cdt.g-sigma", lecon: "conductivite", libelle: "conductance G et conductivité σ confondues", capacites: CDS, etapes: ["cellule", "retrouver-c"], exercices: [["conductivite", "cd-conductance", "G et σ confondues"]], source: `${SRC_CDT} (C5)` },
+  { id: "cdt.unite-ph-ka", lecon: "conductivite", libelle: "la concentration gardée en mol·m⁻³ dans le pH ou dans K_A", capacites: [...CDS, "pc-pc 2.2.3.5", "pc-sm 2.2.3.5", "pc-svt 2.2.5.5"], etapes: ["calc-ph", "calc-pka", "bac-pka", "q1"], exercices: [["conductivite", "cd-pka", "C en mol·m⁻³ dans le pH ou K_A"], ["conductivite", "cd-copie", "C en mol·m⁻³ dans le pH ou K_A"]], source: `${SRC_CDT} (C6)` },
+  { id: "cdt.ion-oublie", lecon: "conductivite", libelle: "un ion oublié dans la somme, souvent celui qui ne réagit pas", capacites: CDS, etapes: ["somme", "rappel", "remonter", "bac-ions", "q2"], exercices: [["conductivite", "cd-sigma", "un ion oublié"], ["conductivite", "cd-conductance", "un ion oublié"], ["conductivite", "cd-tau", "un ion oublié"], ["conductivite", "cd-pka", "un ion oublié"], ["conductivite", "cd-suivi", "un ion oublié"], ["conductivite", "cd-copie", "un ion oublié"]], source: `${SRC_CDT} (C7)` },
+  { id: "cdt.faible-ionise", lecon: "conductivite", libelle: "l’acide faible cru entièrement transformé en ions", capacites: CDS, etapes: ["especes"], exercices: [["conductivite", "cd-tau", "l’acide faible cru entièrement ionisé"]], source: `${SRC_CDT} (C8)` },
 ];
 
 const P = "proposition à relire" as const;

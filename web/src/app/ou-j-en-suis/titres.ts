@@ -9,6 +9,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "dipole-rl": "Le dipôle RL",
   "rlc-libre": "Le circuit RLC série",
   "transformations-non-totales": "Transformations non totales",
+  conductivite: "La conductivité d’une solution",
   dosage: "Le dosage acido-basique",
   "genetique-humaine": "La génétique humaine",
   "complexes-2": "Nombres complexes : tourner et agrandir",

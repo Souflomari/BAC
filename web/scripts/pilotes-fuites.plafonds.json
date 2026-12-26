@@ -77,5 +77,6 @@
   "ressort-incline": 0,
   "electrolyse": 0,
   "integrales-sm-2": 0,
-  "immunite-aides": 0
+  "immunite-aides": 0,
+  "conductivite": 0
 }

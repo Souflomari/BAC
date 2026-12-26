@@ -76,6 +76,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "cinetique", matiere: "pc", chapitre: "suivi-temporel-vitesse", titre: "La cinétique chimique" },
   { cle: "transformations-non-totales", matiere: "pc", chapitre: "transformations-deux-sens", titre: "Transformations non totales" },
   { cle: "acides-bases", matiere: "pc", chapitre: "reactions-acido-basiques", titre: "État d’équilibre, acides et bases" },
+  { cle: "conductivite", matiere: "pc", chapitre: "etat-equilibre", titre: "La conductivité d’une solution" },
   { cle: "dosage", matiere: "pc", chapitre: "reactions-acido-basiques", titre: "Le dosage acido-basique" },
   { cle: "evolution-spontanee", matiere: "pc", chapitre: "evolution-spontanee", titre: "Évolution spontanée d’un système chimique" },
   { cle: "esterification", matiere: "pc", chapitre: "esterification-hydrolyse", titre: "Estérification et hydrolyse" },
