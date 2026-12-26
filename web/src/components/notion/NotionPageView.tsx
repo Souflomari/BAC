@@ -41,6 +41,7 @@ import { subjectLabel, subjectHref } from "@/lib/subjects";
 import { Breadcrumb as SharedBreadcrumb } from "@/components/ui/Breadcrumb";
 import { Link } from "@/components/ui/Lien";
 import { pilotesDuChapitre } from "@/lib/pilotes";
+import { frenchTypography } from "@/lib/frenchTypography";
 import type { SubjectId } from "@/lib/curriculum";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
@@ -312,7 +313,7 @@ export function NotionPageView({
                       href={`/pilote/${p.cle}`}
                       className="inline-flex min-h-touch items-center font-semibold text-primary underline decoration-border-soft underline-offset-4 hover:text-signal focus-ring"
                     >
-                      {p.titre}
+                      {frenchTypography(p.titre)}
                     </Link>
                   ))}
                 </p>
