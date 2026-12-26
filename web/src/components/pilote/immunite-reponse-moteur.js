@@ -68,7 +68,7 @@ const CHAINES = {
     suite: `Le corrigé (0,5 pt) :${cite("« Les anticorps anti-hémagglutinine se fixent sur les protéines hémagglutinine ce qui empêche les virus de reconnaitre les récepteurs de la cellule cible et empêche l’infection de cette cellule. »")}<p>On dit que l’anticorps <b>neutralise</b> le virus. Un phagocyte avale ensuite le tout : il a des récepteurs pour les anticorps.</p>` },
   perce: { M: ["son récepteur T se fixe au CMH et au peptide", "il libère des perforines, qui trouent la membrane", "des granzymes entrent par le trou", "la cellule infectée meurt"], X: [["il avale la cellule entière", "Avaler, c’est le travail du phagocyte. Le LTc reste dehors, et il libère quelque chose."], ["il libère des anticorps contre le virus", "Les anticorps viennent des plasmocytes. Regarde ce que contient la vésicule du LTc."]], ordre: [2, 4, 0, 5, 3, 1], P: N_(4),
     I: ["D’abord, il doit reconnaître la cellule.", "Que contient sa vésicule ? Une des deux molécules perce.", "La membrane a un trou. Qui passe ?", "Finis par la cellule."],
-    suite: `Le corrigé de 2022 (3 × 0,25 pt) :${cite("« Le récepteur T des LTc se fixe sur le complexe CMHI – antigène de la cellule infectée »", "« Libération des perforines et des granzymes »", "« Formation des pores dans la membrane de la cellule infectée et entrée du granzyme, entrainant le déclenchement de la mort de la cellule infectée (cellule cible) »")}<p>Cette mort programmée s’appelle l’[[apoptose|apoptose]]. Le LTc porte aussi un marqueur, [[cd|CD8]] : au bac 2017, on demande de le citer avec le récepteur T.</p>` },
+    suite: `Le corrigé de 2022 (3 × 0,25 pt) :${cite("« Le récepteur T des LTc se fixe sur le complexe CMHI – antigène de la cellule infectée »", "« Libération des perforines et des granzymes »", "« Formation des pores dans la membrane de la cellule infectée et entrée du granzyme, entrainant le déclenchement de la mort de la cellule infectée (cellule cible) »")}<p>Cette mort programmée s’appelle l’[[apoptose|apoptose]]. Le LTc porte aussi un marqueur, [[cd|CD8]] : au bac 2017, un QCM l’associe au récepteur T.</p>` },
   cooperation: { M: ["un macrophage montre un peptide sur son CMH II", "un LT4 le reconnaît, et s’active", "le LT4 libère des interleukines", "les LB et les LT8 activés se multiplient", "ils deviennent des plasmocytes et des LTc"], X: [["les LT4 percent les cellules infectées", "Percer, c’est le travail des LTc. Le LT4, lui, envoie des messagers."], ["tous les lymphocytes du corps se multiplient", "Seuls répondent ceux qui ont déjà rencontré l’antigène. Sinon, plus de spécificité."]], ordre: [3, 5, 1, 0, 6, 4, 2], P: N_(5),
     I: ["Un LT4 ne lit qu’un peptide sur un CMH II. Qui le lui montre ?", "Le peptide est montré. Qui le lit ?", "Le LT4 est actif. Quel message envoie-t-il ?", "Le message arrive. Que font les lymphocytes activés ?", "Ces cellules sont nombreuses. Que deviennent-elles ?"],
     suite: `<p>À gauche, la réponse à <b>médiation humorale</b> : des anticorps. À droite, la réponse à <b>médiation cellulaire</b> : des LTc. Le LT4 aide les deux.</p><p>« Activés » : ils ont déjà rencontré l’antigène, chacun par son récepteur.</p>` },
@@ -94,10 +94,10 @@ const CHAINES = {
 const RELIER = {
   "lyse-lire": { q: (a) => `${a} Quelle condition de la lyse en tires-tu ?`, f: (a, b) => `<b>${b[0].toUpperCase()}${b.slice(1)}</b>`, paires: [["Compare les deux cases encadrées, sur la même ligne.", "la cellule de peau doit être infectée"], ["Maintenant, deux cases de la même colonne.", "les LTc doivent avoir rencontré un virus avant"], ["Encore deux cases, sur la même ligne.", "les LTc doivent avoir rencontré ce virus-là"]], X: [["les LTc doivent recevoir des anticorps", "Aucune case ne parle d’anticorps. On ne déduit que de ce qui change."]], ordre: [2, 3, 0, 1],
     P: [{ hc: [[0, 1], [1, 1]] }, { hc: [[1, 1], [1, 2]] }, { hc: [[1, 1], [1, 2]] }],
-    non: ["Les LTc sont les mêmes dans les deux cases. Qu’est-ce qui change, chez la cellule de peau ?", "La cellule est la même dans les deux cases. Qu’est-ce qui change, chez les LTc ?", "Les deux cellules sont infectées, et les LTc sont les mêmes. Alors, qu’est-ce qui change ?"], fini: "<b>Trois comparaisons, trois conditions.</b>",
+    non: ["Les LTc sont les mêmes dans les deux cases. Qu’est-ce qui change, chez la cellule de peau ?", "Un seul virus est en jeu ici. Ces deux cases montrent qu’il faut une rencontre, pas encore laquelle.", "Les deux cellules sont infectées, et les LTc sont les mêmes. Alors, qu’est-ce qui change ?"], fini: "<b>Trois comparaisons, trois conditions.</b>",
     suite: `Le corrigé (3 × 0,25 pt) :${cite("« La cellule doit être infectée. »", "« Les LTc doivent être sensibilisées contre le virus. »", "« Les LTc doivent être sensibilisées par le même virus qui a infecté la cellule cible. »")}<p>[[sensibilise|Sensibilisé]] : qui a déjà rencontré cet antigène. C’est encore la <b>spécificité</b>. Une réponse faite par des cellules est dite à [[cellulaire|médiation cellulaire]].</p>` },
   organes: { q: (a) => `${a} ?`, f: (a, b) => `${a} : <b>${b}</b>`, paires: [["Où naissent toutes les cellules immunitaires", "dans la moelle osseuse, avec les cellules du sang"], ["Où mûrissent les lymphocytes B", "dans la moelle osseuse, sur place"], ["Où mûrissent les lymphocytes T", "dans le thymus"], ["Où rencontrent-ils l’antigène", "dans les ganglions et la rate"]], X: [["dans le foie", "Le foie n’est pas sur la figure. Cherche parmi les organes montrés."]], ordre: [2, 4, 0, 3, 1], P: N_(4),
-    non: ["C’est un tissu, à l’intérieur des os.", "Ils ne changent pas d’organe avant d’être mûrs.", "Repense aux souris de Miller : que leur manquait-il ?", "Ce sont des organes où passent la lymphe et le sang."], fini: "<b>Quatre questions, trois lieux.</b>",
+    non: ["C’est un tissu, à l’intérieur des os. Deux réponses le citent : laquelle parle de toutes les cellules ?", "Ils ne changent pas d’organe avant d’être mûrs.", "Repense aux souris de Miller : que leur manquait-il ?", "Ce sont des organes où passent la lymphe et le sang."], fini: "<b>Quatre questions, trois lieux.</b>",
     suite: `<p>T comme thymus. La moelle osseuse et le thymus sont les [[lymphoide|organes lymphoïdes]] <b>centraux</b>. Les ganglions et la rate sont <b>périphériques</b>.</p>Au bac 2026 (0,5 pt), « Les organes lymphoïdes centraux sont : »${cite("« La moelle osseuse et le thymus. »")}` },
   "seul24-courbes": { q: (a) => `${a}. Pourquoi ?`, f: (a, b) => `${a} : <b>${b}</b>`, paires: [["Les lymphocytes B augmentent en premier", "ils se multiplient, avec l’aide des LT"], ["Puis ils diminuent, et les plasmocytes augmentent", "des lymphocytes B se différencient"], ["Les anticorps augmentent en dernier", "les plasmocytes les sécrètent"]], X: [["les anticorps fabriquent les plasmocytes", "Regarde l’ordre des courbes : laquelle monte en premier, celle des plasmocytes ou celle des anticorps ?"]], ordre: [1, 3, 2, 0], P: [{}, {}, {}],
     non: ["Un nombre de cellules augmente. Que font-elles pour cela ?", "Une population baisse quand l’autre monte. Quel lien entre les deux ?", "Les anticorps suivent les plasmocytes de quelques jours. Qui dépend de qui ?"], fini: "<b>Trois courbes, une seule histoire.</b>",
@@ -167,7 +167,7 @@ const STEPS = [
     ["Elles nagent : les anticorps ont déjà tous servi", "Elles nagent, mais pas pour cela. Le plasmocyte continue à fabriquer des anticorps, contre A."]]) } },
 { cle: "choisir", beat: 2, scene: "boites", set: { jeu: "clones", r: 0, n: 0, ti: "Vingt-quatre lymphocytes", su: "situation construite" }, sujet: "la cellule qui existait déjà",
   text: ["Un plasmocyte vient d’un [[lymphocyte|lymphocyte]]. Voici ceux d’une souris qui n’a jamais rencontré l’antigène A. Le carré plein, au-dessus, est leur récepteur.", "On y mêle de l’antigène A marqué.", { t: "Combien de ces lymphocytes le fixent ?", fort: true }],
-  pari: { reveal: [{ p: { r: 1 }, d: 1600 }], apres: { get html() { return `Chaque lymphocyte naît avec un seul type de récepteur, avant toute rencontre. L’antigène ne fabrique donc pas la bonne cellule : il la <b>trouve</b>. ${pariForme()}Ici, six formes ; en vrai, des millions. [[selection|Ce choix a un nom]].`; } }, ...BET([
+  pari: { reveal: [{ p: { r: 1 }, d: 1600 }], apres: { get html() { return `Chaque lymphocyte porte un seul type de récepteur, avant toute rencontre. L’antigène ne fabrique donc pas la bonne cellule : il la <b>trouve</b>. ${pariForme()}Ici, six formes ; en vrai, des millions. [[selection|Ce choix a un nom]].`; } }, ...BET([
     ["Aucun : ils ne l’ont jamais rencontré", "Pourtant, deux cellules le fixent. Leur récepteur avait déjà la bonne forme, avant la rencontre."],
     ["Quelques-uns : leur récepteur lui va déjà", "Oui : deux sur vingt-quatre. Les autres ont une autre forme, et le laissent.", 1],
     ["Tous : un récepteur s’adapte à l’antigène", "Alors les vingt-quatre seraient encadrés. Deux seulement le sont : la forme d’un récepteur ne change pas."]]) } },
@@ -218,7 +218,7 @@ const STEPS = [
   text: ["Miller retire à des souris nouveau-nées un organe de la poitrine, le [[thymus|thymus]]. Plus tard, il leur greffe un tissu étranger.", "D’habitude, ce sont des lymphocytes T qui font rejeter un tel greffon.", { t: "Que devient celui-ci ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 900 }], apres: { html: "Avant cette expérience, on ne savait pas à quoi servait le thymus." }, ...BET([
     ["Rejeté : les anticorps suffisent", "Le greffon est gardé. Les anticorps n’ont pas remplacé les lymphocytes T."],
-    ["Rejeté : les LT se forment ailleurs", "S’ils se formaient ailleurs, le greffon serait rejeté. Il est gardé."],
+    ["Rejeté : les LT mûrissent ailleurs", "S’ils mûrissaient ailleurs, le greffon serait rejeté. Il est gardé."],
     ["Gardé : il manque des LT", "Oui : sans thymus, presque pas de lymphocytes T. Rien ne détruit le greffon.", 1],
     ["Gardé : il manque tous les lymphocytes", "Gardé, oui. Mais ces souris ont encore des lymphocytes B : ils ne dépendent pas du thymus."]]) } },
 { cle: "organes", beat: 4, scene: "carte", set: { lieu: "corps", r: 0, n: 0, ti: "Où vivent ces cellules", su: "" }, ctl: "relier", need: relierFait("organes"), needLabel: "Réponds aux quatre questions", sujet: "les organes lymphoïdes",
@@ -227,7 +227,7 @@ const STEPS = [
 /* ===== 5. un malade, trois documents ===== */
 { cle: "probleme", beat: 5, scene: "table", tag: "2022 rattrapage", set: { T: "malade", hr: [2, 3], hl: 0, res: 1, hc: [] }, sujet: "formuler un problème", html: () => enonce("digeorge"),
   text: ["On fait un sujet entier, ensemble. D’abord, on se demande quoi chercher.", "Certains de ces résultats s’expliquent avec ce que tu sais déjà. Un autre surprend.", { t: "Quel résultat reste à expliquer ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { hl: 1 }, d: 500 }], apres: { html: `Le sujet pose le même problème :${cite("« Afin d’expliquer la faible quantité d’anticorps malgré la présence des lymphocytes B et la survenue des infections chez les personnes atteintes de ce déficit, on présente les données suivantes »")}` }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { hl: 1 }, d: 500 }], apres: { html: `Le sujet pose ce problème. Il y ajoute les infections, qui en découlent :${cite("« Afin d’expliquer la faible quantité d’anticorps malgré la présence des lymphocytes B et la survenue des infections chez les personnes atteintes de ce déficit, on présente les données suivantes »")}` }, ...VF([
     ["Peu d’anticorps, avec un taux de LB normal", true, "Oui : les anticorps viennent des LB. Ils sont là, et pourtant les anticorps manquent."],
     ["Aucun lymphocyte T, avec un thymus anormal", false, "Tu sais l’expliquer : les LT mûrissent dans le thymus.", "Repense aux souris de Miller : est-ce une surprise ?"],
     ["Des infections, avec peu d’anticorps", false, "Tu sais l’expliquer : sans anticorps, les microbes libres circulent.", "Que font les anticorps contre un microbe ? Alors, est-ce une surprise ?"]]) } },
@@ -245,7 +245,7 @@ const STEPS = [
     ["2, 3 et 4 : les LT, les deux, puis le témoin", false, "Il manque les LB seuls. Peut-être suffisent-ils ?", "Avec ces lots, sais-tu ce que font les LB seuls ?"]]) } },
 { cle: "bac22-nature", beat: 5, scene: "table", cadreToile: [9, 10, 980, 590], tag: "2022 rattrapage", set: { T: "lots", hr: [3], hl: 0, res: 1, hc: [] }, sujet: "justifier la nature de la réponse", html: () => enonce("lots"),
   text: ["Question 1. b : la nature de la réponse, et sa justification. La justification vaut la moitié des points.", { t: "Que réponds-tu ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `Le corrigé (0,25 + 0,25 pt) :${cite("« Réponse immunitaire spécifique à médiation humorale »", "« intervention des anticorps (présents dans le sérum) »")}Écris bien « spécifique » : le mot est dans tous les corrigés.` }, ...VF([
+  pari: { label: "Réponds", apres: { html: `Le corrigé (0,25 + 0,25 pt) :${cite("« Réponse immunitaire spécifique à médiation humorale »", "« intervention des anticorps (présents dans le sérum) »")}Écris bien « spécifique » : ce corrigé l’écrit.` }, ...VF([
     ["Humorale : le sérum agglutine les GRM", true, "Oui : le sérum n’a pas de cellules. Ce qui agglutine, ce sont ses anticorps."],
     ["Humorale : on a injecté des LB à la souris", false, "La nature est juste, pas la preuve. Le lot 1 a aussi reçu des LB, sans aucune réponse.", "Le lot 1 a reçu des LB. Y a-t-il une réponse ?"],
     ["Cellulaire : on a injecté des LT à la souris", false, "Les LT aident ici. Mais ce qui agit sur les GRM se trouve dans le sérum.", "Qu’a-t-on prélevé pour le test : des cellules, ou du sérum ?"],
@@ -259,9 +259,9 @@ const STEPS = [
 { cle: "messager", beat: 5, scene: "table", cadreToile: [9, 10, 980, 495], tag: "2022 rattrapage", set: { T: "milieux", hr: [2], hl: 1, res: 1, hc: [] }, sujet: "le message des LT", html: () => enonce("milieux"),
   text: ["On active des LT avec un produit, la [[pha|PHA]]. On garde le liquide où ils ont vécu, sans les cellules : c’est le liquide S.", "On le verse sur d’autres lymphocytes, déjà activés.", { t: "Comment ces lymphocytes ont-ils reçu l’ordre de se diviser ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `Le sujet le précise : « le surnageant contient des substances appelées [[interleukine|interleukines]] ». Le corrigé (0,25 + 0,25 pt) :${cite("« La coopération est induite par des substances contenues dans le surnageant appelées interleukines »", "« la prolifération cellulaire ne se déroule qu’en présence de sérum contenant des interleukines qui provient du milieu de culture des lymphocytes T »")}En 2023, le corrigé d’une expérience semblable nomme cette caractéristique : « Coopération cellulaire ».` }, ...VF([
-    ["Par un message dissous dans le liquide", true, "Oui : milieux 2 et 3, avec le liquide seul, elles se divisent."],
-    ["Par un contact avec les premiers LT", false, "Le liquide a été versé sans les premiers LT. Et pourtant, elles se divisent.", "Les premiers LT sont-ils dans les milieux 2 et 3 ?"],
-    ["Par elles-mêmes, après un certain temps", false, "Dans les milieux 1 et 4, sans liquide S, elles ne se divisent pas.", "Compare le milieu 1 au milieu 2 : qu’est-ce qui change ?"]]) } },
+    ["Par un message dissous dans le liquide", true, "Oui : milieux 2 et 3, avec le liquide seul, ils se divisent."],
+    ["Par un contact avec les premiers LT", false, "Le liquide a été versé sans les premiers LT. Et pourtant, ils se divisent.", "Les premiers LT sont-ils dans les milieux 2 et 3 ?"],
+    ["Par eux-mêmes, après un certain temps", false, "Dans les milieux 1 et 4, sans liquide S, ils ne se divisent pas.", "Compare le milieu 1 au milieu 2 : qu’est-ce qui change ?"]]) } },
 { cle: "cooperation", beat: 5, scene: "schema", cadreToile: [10, 10, 980, 425], set: { jeu: "coop", n: 0, r: 0, ti: "La coopération cellulaire", su: "" }, ctl: "chaine", need: chaineFaite("cooperation"), needLabel: "Complète le schéma", sujet: "le schéma de la coopération",
   text: ["Tu as toutes les pièces : qui montre, qui lit, qui parle, qui répond.", { t: "Remonte le schéma, du haut vers le bas.", fort: true }] },
 { cle: "bac22-courbe", beat: 5, scene: "courbe", tag: "2022 rattrapage", set: { jeu: "il", r: 0, ti: "Le document 3", su: "" }, sujet: "lire un axe en puissances de 10", html: () => enonce("inter"),
@@ -275,7 +275,7 @@ const STEPS = [
 
 /* ===== 6. le même virus, deux fois ===== */
 { cle: "deuxieme-pari", beat: 6, scene: "courbe", cadreToile: [20, 10, 960, 700], tag: "2017 rattrapage", set: { jeu: "deux", r: 0, ti: "La grippe, chez des souris", su: "" }, sujet: "la seconde rencontre",
-  text: ["Une première grippe, chez des souris. Elles guérissent. Plus tard, le même virus revient.", { t: "Comment sera la seconde réponse ?", fort: true }],
+  text: ["Une première grippe, chez des souris. Puis d’autres souris, qui ont déjà eu cette grippe, rencontrent le même virus.", { t: "Comment sera la seconde réponse ?", fort: true }],
   pari: { reveal: [{ p: { r: 1 }, d: 900 }], ...BET([
     ["Pareille : tout recommence à zéro", "Compare les deux figures : la seconde n’est pas une copie de la première."],
     ["Plus forte : le corps garde une trace", "Oui : les LTc et les anticorps montent bien plus haut.", 1],
@@ -330,7 +330,7 @@ const STEPS = [
     ["Aucun LB adapté, mais quelques anticorps", false, "D’où viendraient ces anticorps, sans LB ?", "Quelles cellules sont à l’origine des anticorps ?"],
     ["Aucun LB adapté, et aucun anticorps", false, "Alors l’antigène n’aurait trouvé aucune cellule. Repense aux vingt-quatre lymphocytes.", "Repense aux vingt-quatre lymphocytes d’une souris qui n’avait jamais vu l’antigène."]]) } },
 { cle: "fin", beat: 8, scene: "end", cadreToile: [40, 10, 900, 495], set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3000, w: 300 }],
-  text: ["Ton corps a déjà des lymphocytes pour des microbes qu’il n’a jamais vus.", { t: "Il lui faut quelques jours la première fois, et beaucoup moins la seconde.", fort: true }], html: () => finHTML() },
+  text: ["Ton corps a déjà des lymphocytes pour des microbes qu’il n’a jamais vus.", { t: "Il lui faut quelques jours la première fois, et moins la seconde.", fort: true }], html: () => finHTML() },
 ];
 
 function pariForme() { const r = ctx.rep("avance-pari"); return r == null ? "" : r === 1 ? "C’était ton pari du début : la souris savait déjà fabriquer cette forme. " : r === 0 ? "Au début, tu avais parié sur un moule. Des savants l’ont cru aussi. " : "Au début, tu avais parié sur un anticorps sans forme fixe. La forme existe, et elle ne change pas. "; }
@@ -357,7 +357,7 @@ const mots = {
   apoptose: { t: "apoptose", d: "Une mort programmée : la cellule se démonte elle-même, sur ordre." },
   thymus: { t: "thymus", d: "Un organe de la poitrine, devant le cœur. Il est grand chez l’enfant, puis il diminue." },
   mature: { t: "maturation", d: "Le temps où un lymphocyte devient capable de répondre. Il acquiert ses récepteurs, et ceux qui viseraient le corps sont éliminés." },
-  lymphoide: { t: "organe lymphoïde", d: "Un organe où les lymphocytes se forment (central) ou rencontrent l’antigène (périphérique)." },
+  lymphoide: { t: "organe lymphoïde", d: "Un organe où les lymphocytes naissent ou mûrissent (central) ou rencontrent l’antigène (périphérique)." },
   grm: { t: "GRM", d: "Globules rouges de mouton. Pour une souris, ils sont étrangers : ils jouent le rôle d’antigène." },
   pha: { t: "PHA", d: "Une substance tirée d’une plante. Elle active beaucoup de lymphocytes à la fois. Le sujet dit qu’elle « joue le rôle d’antigène »." },
   cpa: { t: "cellule présentatrice d’antigène, CPA", d: "Une cellule qui avale un antigène, puis en montre un morceau sur son CMH de classe II. Le macrophage en est une." },
@@ -368,12 +368,13 @@ const mots = {
 /* ---------- la fin ---------- */
 const PIEGES = [
   [["nossal-lire"], "ce que fait un plasmocyte", "l’exercice 1"],
-  [["y", "rappel"], "dehors ou dans la cellule", "l’exercice 3"],
+  [["y"], "les deux bouts d’un anticorps", "l’exercice 3"],
+  [["rappel"], "dehors ou dans la cellule", "l’exercice 3"],
   [["souche"], "le peptide et le CMH", "l’exercice 4"],
   [["lt4"], "LT4 et LTc", "l’exercice 5"],
   [["lots", "bac22-cooperer", "bac22-nature", "messager"], "les lots à comparer", "l’exercice 6"],
   [["probleme", "hypothese"], "la cause et le résultat", "l’exercice 7"],
-  [["bac22-courbe", "deux-courbes"], "plus rapide, ou plus fort", "l’exercice 8"],
+  [["bac22-courbe", "deux-courbes"], "lire une courbe, puis dire ce qu’elle montre", "l’exercice 8"],
   [["retour"], "avant et après la rencontre", "l’exercice 2"],
 ];
 function finHTML() {
@@ -383,7 +384,7 @@ function finHTML() {
   return ty(`<p class="im-res">${phrase}</p>${paris.length ? `<div class="pari-k">Tes paris</div><ul class="im-paris">${paris.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}`
     + `<p class="im-res">Dans les exercices, d’autres lots et d’autres courbes t’attendent.</p><a class="lien-exos" href="/pilote/immunite-reponse/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary>${rate ? `<div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${rate}</ol></div>` : ""}`
-    + `<div class="next"><div class="pari-k">Humorale ou cellulaire ?</div><ol><li>Cherche ce qui agit : un sérum, ou des cellules.</li><li>Un sérum : des anticorps, donc humorale.</li><li>Des LTc : cellulaire.</li><li>Écris « spécifique », puis « car ».</li></ol></div></details>`);
+    + `<div class="next"><div class="pari-k">Humorale ou cellulaire ?</div><ol><li>Cherche ce qui agit : un sérum, ou des cellules.</li><li>Les anticorps d’un sérum : humorale.</li><li>Des LTc : cellulaire.</li><li>Écris « spécifique », puis « car ».</li></ol></div></details>`);
 }
 
 /* ---------- contrôles par étape ---------- */

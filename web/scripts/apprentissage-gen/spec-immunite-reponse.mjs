@@ -8,6 +8,7 @@ const MOULE = I("moule"), UNI = I("vise-tout"), ACD = I("anticorps-detruit"), AC
   MEMAC = I("memoire-anticorps"), OUBLI = I("memoire-oubliee"), SUP = "ims.support-peptide", COMPA = I("comparaison"), JUST = I("justification"), HYP = I("hypothese-resultat"), VITE = I("rapide-fort");
 // les libellés d'erreur des gabarits
 const L = {
+  "une comparaison qui prouve autre chose": COMPA, "la mitose crue changer les gènes": "-",
   "un anticorps ou un lymphocyte cru bon pour tout": UNI, "résultat mal lu": "i", "l’antigène cru fabriquer la bonne cellule": MOULE, "phases dans le désordre": "-", "rôle du thymus et de la moelle échangé": THY, "LB et LT échangés": LBLT,
   "l’anticorps cru capable de détruire seul": ACD, "l’anticorps cru capable d’entrer dans une cellule": ACIN, "le CMH ou le peptide oublié": MONO, "deux choses changées dans une comparaison": COMPA, "LT4 et LTc confondus": LT4T, "les LB crus suffisants": SEULB,
   "le message pris pour un contact": CONT, "l’antigène oublié": COMPA, "le résultat répété à la place d’une cause": HYP, "conclusion inverse": "-", "la mémoire oubliée": OUBLI, "la mémoire attribuée aux anticorps": MEMAC, "plus rapide et plus fort confondus": VITE, "une idée sans rapport avec la question": "-",
