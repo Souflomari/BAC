@@ -37,12 +37,12 @@ export default {
   },
   g: {
     "ctl-anhydride": { "eau écrite dans les produits": C("eq"), "deux esters pour un alcool": C("eq"), "le carbone du CO oublié": C("carbones"), "les deux moitiés comptées ensemble": C("carbones"), "réaction crue limitée": C("fleche"), "rapide confondu avec totale": C("vite") },
-    "ctl-saponification": { "acide écrit au lieu de l’ion": C("ion"), "charge du mauvais côté": C("ion"), "réaction crue limitée": C("sapo-lim"), "HO⁻ pris pour un catalyseur": C("bilan"), "réactif limitant mal choisi": C("exces") },
+    "ctl-saponification": { "acide écrit au lieu de l’ion": C("ion"), "charge du mauvais côté": C("ion"), "réaction crue limitée": C("sapo-lim"), "HO⁻ pris pour un catalyseur": C("bilan"), "quantité de départ prise pour le reste": "-", "réactif limitant mal choisi": C("exces") },
     "ctl-savon": { "un seul groupe ester compté": C("tri"), "facteur trois à l’envers": C("tri"), "rapport de masses": C("rdt") },
     "ctl-rendement": { "rendement sur le réactif en excès": C("rdt"), "millilitres pris pour des grammes": C("ml"), "rapport de masses": C("rdt"), "réactif limitant mal choisi": C("exces") },
     "ctl-tete-chaine": { "tête et queue échangées": C("tete"), "ion pris d’un seul bloc": C("tete") },
-    "ctl-catalyseur": { "catalyseur qui déplace le palier": C("cat"), "changement de réactif cru sans effet sur le palier": C("reactif"), "réaction crue limitée": C("reactif"), "catalyseur cru consommé": C("bilan"), "catalyseur cru sans choix": C("selectif") },
-    "ctl-deux-courbes": { "courbe attribuée à la vitesse seule": C("vite"), "moitié de la durée au lieu de la moitié du palier": C("demi"), "palier de l’autre courbe": C("demi"), "avancement pris pour le taux": C("taux"), "courbe coupée prise pour un palier": C("coupe"), "réaction crue totale": "-" },
-    "ctl-montage": { "technique mal choisie": C("tech"), "raison d’une étape ignorée": C("etape"), "règle de sécurité inversée": C("secu") },
+    "ctl-catalyseur": { "catalyseur qui déplace le palier": C("cat"), "changement de réactif cru sans effet sur le palier": C("reactif"), "effet sur la durée oublié": "-", "réaction crue limitée": C("reactif"), "catalyseur cru consommé": C("bilan"), "catalyseur cru sans choix": C("selectif") },
+    "ctl-deux-courbes": { "courbes échangées": "-", "paliers non comparés": "-", "moitié de la durée au lieu de la moitié du palier": C("demi"), "palier de l’autre courbe": C("demi"), "avancement pris pour le taux": C("taux"), "courbe coupée prise pour un palier": C("coupe"), "réaction crue totale": "-" },
+    "ctl-montage": { "technique mal choisie": C("tech"), "raison d’une étape ignorée": C("etape"), "règle de sécurité inversée": C("secu"), "danger mal identifié": C("ferme") },
   },
 };

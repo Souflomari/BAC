@@ -82,10 +82,11 @@ export const CONTROLE_EVOLUTION: CatalogueLecon = {
       capacites: ["pc-pc 2.4.2.4", "pc-sm 2.4.2.4", "pc-svt 2.4.9.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "réaction crue limitée": "ce.sapo-lim",
-        "HO⁻ pris pour un catalyseur": "ce.bilan",
+        "quantité de départ prise pour le reste": "aucune",
         "réactif limitant mal choisi": "ce.exces",
         "acide écrit au lieu de l’ion": "ce.ion",
         "charge du mauvais côté": "ce.ion",
+        "HO⁻ pris pour un catalyseur": "ce.bilan",
       },
     },
     "ctl-savon": {
@@ -101,8 +102,8 @@ export const CONTROLE_EVOLUTION: CatalogueLecon = {
       erreurs: {
         "réactif limitant mal choisi": "ce.exces",
         "rendement sur le réactif en excès": "ce.rdt",
-        "rapport de masses": "ce.rdt",
         "millilitres pris pour des grammes": "ce.ml",
+        "rapport de masses": "ce.rdt",
       },
     },
     "ctl-tete-chaine": {
@@ -116,6 +117,7 @@ export const CONTROLE_EVOLUTION: CatalogueLecon = {
       capacites: ["pc-pc 2.4.2.8", "pc-sm 2.4.2.8", "pc-svt 2.4.9.8", "pc-pc 2.4.2.5", "pc-sm 2.4.2.5", "pc-svt 2.4.9.5"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "catalyseur qui déplace le palier": "ce.cat",
+        "effet sur la durée oublié": "aucune",
         "changement de réactif cru sans effet sur le palier": "ce.reactif",
         "réaction crue limitée": "ce.reactif",
         "catalyseur cru sans choix": "ce.selectif",
@@ -125,7 +127,8 @@ export const CONTROLE_EVOLUTION: CatalogueLecon = {
     "ctl-deux-courbes": {
       capacites: ["pc-pc 2.4.2.5", "pc-sm 2.4.2.5", "pc-svt 2.4.9.5", "pc-pc 2.4.2.6", "pc-sm 2.4.2.6", "pc-svt 2.4.9.6", "pc-pc 2.4.2.8", "pc-sm 2.4.2.8", "pc-svt 2.4.9.8"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "courbe attribuée à la vitesse seule": "ce.vite",
+        "paliers non comparés": "aucune",
+        "courbes échangées": "aucune",
         "moitié de la durée au lieu de la moitié du palier": "ce.demi",
         "palier de l’autre courbe": "ce.demi",
         "avancement pris pour le taux": "ce.taux",
@@ -139,6 +142,7 @@ export const CONTROLE_EVOLUTION: CatalogueLecon = {
         "technique mal choisie": "ce.tech",
         "raison d’une étape ignorée": "ce.etape",
         "règle de sécurité inversée": "ce.secu",
+        "danger mal identifié": "ce.ferme",
       },
     },
   },

@@ -28,12 +28,15 @@ const tex = (x, d = 2) => frTex(x, d);
 function pieges(rep, tol, liste) {
   const seuil = Math.abs(rep) * tol.rel, garde = [];
   for (const p of liste) {
-    if (!Number.isFinite(p.v) || Math.abs(p.v - rep) <= Math.max(2 * seuil, 0.02 * Math.abs(rep))) continue;
-    if (garde.some((q) => Math.abs(q.v - p.v) <= 0.02 * Math.abs(q.v))) continue;
+    if (!Number.isFinite(p.v) || Math.abs(p.v - rep) <= Math.max((tol.rel > 0.05 ? 2 : 1.05) * seuil, 0.021 * Math.abs(rep))) continue;
+    if (garde.some((q) => q.v === p.v || (q.fb !== p.fb && Math.abs(q.v - p.v) <= 0.02 * Math.abs(q.v)))) continue;
     garde.push(p);
   }
   return garde;
 }
+
+/** un leurre et sa valeur arrondie au centième, comme l'élève la tape */
+const arrondis = (v, fb, erreur) => [{ v, fb, erreur }, { v: Number(v.toFixed(2)), fb, erreur }];
 
 /** deux courbes x(t) sur le même quadrillage : [nom, fonction, date de l'étiquette, place de l'étiquette] */
 function figure(courbes, tmax, u, nb) {
@@ -41,7 +44,7 @@ function figure(courbes, tmax, u, nb) {
   const X = (t) => x0 + (t / tmax) * (W - x0 - 20), Y = (n) => y0 - (n / ymax) * (y0 - 34);
   let g = "";
   for (let t = 0; t <= tmax; t += 2) g += `<path d="M${X(t).toFixed(1)} ${y0}V34" stroke="currentColor" stroke-opacity="${t % 10 ? 0.12 : 0.35}" fill="none"/>`;
-  for (let i = 0; i <= 5 * nb; i++) g += `<path d="M${x0} ${Y((u * i) / 5).toFixed(1)}H${W - 20}" stroke="currentColor" stroke-opacity="${i % 5 ? 0.12 : 0.35}" fill="none"/>`;
+  for (let i = 0; i <= 4 * nb; i++) g += `<path d="M${x0} ${Y((u * i) / 4).toFixed(1)}H${W - 20}" stroke="currentColor" stroke-opacity="${i % 4 ? 0.12 : 0.35}" fill="none"/>`;
   for (let t = 0; t <= tmax; t += 10) g += `<text x="${X(t).toFixed(1)}" y="${y0 + 22}" font-size="17" text-anchor="middle" fill="currentColor">${fr(t, 0)}</text>`;
   for (let i = 1; i <= nb; i++) g += `<text x="${x0 - 6}" y="${(Y(u * i) + 6).toFixed(1)}" font-size="17" text-anchor="end" fill="currentColor">${fr(u * i, 1)}</text>`;
   for (const [nom, f, tn, dy] of courbes) {
@@ -67,7 +70,7 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: "Quels sont les produits ?", options: opt(h, { t: `${e} + ${CO[i]}–OH` }, [
             { t: `${e} + H₂O`, fb: "La seconde moitié de l’anhydride a disparu. Compte les carbones de chaque côté.", erreur: "eau écrite dans les produits" },
-            { t: `2 ${e} + H₂O`, fb: "Deux esters demandent deux molécules d’alcool.", erreur: "deux esters pour un alcool" }]) },
+            { t: `${e} + ${e}`, fb: "Deux esters demandent deux molécules d’alcool.", erreur: "deux esters pour un alcool" }]) },
           { type: "qcm", q: "Comment s’appelle cet anhydride ?", options: opt(h, { t: `l’anhydride ${PREF[i]}oïque` }, [
             { t: `l’anhydride ${PREF[i - 1]}oïque`, fb: "Le carbone du CO compte aussi.", erreur: "le carbone du CO oublié" },
             { t: `l’anhydride ${PREF[2 * i]}oïque`, fb: "Le nom vient d’un seul acide : compte une seule moitié.", erreur: "les deux moitiés comptées ensemble" }]) },
@@ -84,7 +87,7 @@ export const EXERCICES = [
     titre: "Un ester et une base",
     niveau: 2,
     capacites: CAP(4),
-    erreurs: ["acide écrit au lieu de l’ion", "charge du mauvais côté", "réaction crue limitée", "HO⁻ pris pour un catalyseur", "réactif limitant mal choisi"],
+    erreurs: ["acide écrit au lieu de l’ion", "charge du mauvais côté", "réaction crue limitée", "HO⁻ pris pour un catalyseur", "quantité de départ prise pour le reste", "réactif limitant mal choisi"],
     gen(h) {
       if (h.int(0, 1) === 0) {
         let i, j;
@@ -108,11 +111,11 @@ export const EXERCICES = [
       return {
         enonce: `On chauffe ${fr(nE, 2)} mol d’éthanoate d’éthyle avec une solution qui contient ${fr(nB, 2)} mol d’ions HO⁻, jusqu’à ce que plus rien ne change.`,
         questions: [
-          { type: "nombre", q: `Quelle quantité ${reste} reste-t-il, en mol ?`, reponse: r, tol: T2, unite: "mol", pieges: pieges(r, T2, [
-            { v: Math.max(nE, nB) - (2 / 3) * lim, fb: "Tu as arrêté la réaction aux deux tiers. La saponification est totale.", erreur: "réaction crue limitée" },
-            { v: Math.max(nE, nB), fb: "C’est la quantité de départ. HO⁻ et l’ester réagissent mole à mole.", erreur: "HO⁻ pris pour un catalyseur" }]) },
+          { type: "nombre", q: "Quelle quantité du réactif en excès reste-t-il, en mol ?", reponse: r, tol: T2, unite: "mol", pieges: pieges(r, T2, [
+            ...arrondis(Math.max(nE, nB) - (2 / 3) * lim, "Tu as arrêté la réaction aux deux tiers. La saponification est totale.", "réaction crue limitée"),
+            { v: Math.max(nE, nB), fb: "C’est la quantité de départ. HO⁻ et l’ester réagissent mole à mole.", erreur: "quantité de départ prise pour le reste" }]) },
           { type: "nombre", q: "Quelle quantité d’éthanol s’est formée, en mol ?", reponse: lim, tol: T2, unite: "mol", pieges: pieges(lim, T2, [
-            { v: (2 / 3) * lim, fb: "Les deux tiers, c’est le palier de l’acide avec l’alcool. Ici la réaction est totale.", erreur: "réaction crue limitée" },
+            ...arrondis((2 / 3) * lim, "Les deux tiers, c’est le palier de l’acide avec l’alcool. Ici la réaction est totale.", "réaction crue limitée"),
             { v: Math.max(nE, nB), fb: "Ce réactif est en excès. C’est l’autre qui fixe la quantité formée.", erreur: "réactif limitant mal choisi" }]) },
         ],
         correction: [{ t: `Ester + HO⁻ → ion éthanoate + éthanol : mole à mole, et totale. Le réactif limitant est ${oh ? "HO⁻" : "l’ester"}.` }, { tex: `${tex(Math.max(nE, nB))}-${tex(lim)}=${tex(r)}\\ \\text{mol}`, r: `Il reste ${fr(r, 2)} mol ${reste}, et ${fr(lim, 2)} mol d’éthanol s’est formé.` }],
@@ -130,7 +133,7 @@ export const EXERCICES = [
       const M = 12 * (3 + 3 * c) + 2 + 6 * c + 96, Ms = 23 + 12 * c + (2 * c - 1) + 32;
       const m = h.dec(20, 200, 1), n = m / M, mS = 3 * n * Ms, obtenu = Number((mS * h.dec(0.6, 0.95, 3)).toFixed(1)), r = (100 * obtenu) / mS;
       return {
-        enonce: `On saponifie ${fr(m, 1)} g d’un corps gras, ${nom} (M = ${M} g·mol⁻¹), dont la molécule porte trois groupes ester identiques. Le savon formé est le ${sel} (M = ${Ms} g·mol⁻¹). On en recueille ${fr(obtenu, 1)} g.`,
+        enonce: `(En SVT, le cadre ne cite pas les corps gras.) On saponifie ${fr(m, 1)} g d’un corps gras, ${nom} (M = ${M} g·mol⁻¹), dont la molécule porte trois groupes ester identiques. Le savon formé est le ${sel} (M = ${Ms} g·mol⁻¹). On en recueille ${fr(obtenu, 1)} g.`,
         questions: [
           { type: "nombre", q: "Quelle quantité minimale de HO⁻ faut-il, en mol ?", reponse: 3 * n, tol: T2, unite: "mol", pieges: pieges(3 * n, T2, [
             { v: n, fb: "Chaque molécule porte trois groupes ester : il faut un HO⁻ pour chacun.", erreur: "un seul groupe ester compté" },
@@ -144,7 +147,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `n=\\dfrac{${tex(m, 1)}}{${M}}=${tex(n, 4)}\\ \\text{mol}`, r: "Les moles de corps gras." },
-          { tex: `n(\\text{HO}^-)=3n=${tex(3 * n, 3)}\\ \\text{mol}`, r: "Un HO⁻ par groupe ester ; autant d’ions de savon." },
+          { tex: `n(\\text{HO}^-)=3n=${tex(3 * n, 4)}\\ \\text{mol}`, r: "Un HO⁻ par groupe ester ; autant d’ions de savon." },
           { tex: `m_{max}=3n\\times ${Ms}=${tex(mS, 1)}\\ \\text{g}`, r: "La masse maximale de savon." },
           { tex: `r=\\dfrac{${tex(obtenu, 1)}}{${tex(mS, 1)}}\\approx ${tex(r, 1)}\\ \\%`, r: "Savon obtenu sur savon maximal." }],
       };
@@ -159,10 +162,13 @@ export const EXERCICES = [
     gen(h) {
       const [al, MA, es] = h.pick([["méthanol", 32, "éthanoate de méthyle"], ["éthanol", 46, "éthanoate d’éthyle"], ["propan-1-ol", 60, "éthanoate de propyle"], ["butan-1-ol", 74, "éthanoate de butyle"]]);
       const ME = MA + 42, MAn = 102, rho = 1.08;
-      let nA, nB, mA, V;
-      do { mA = h.dec(5, 30, 1); V = h.dec(8, 60, 1); nA = mA / MA; nB = (rho * V) / MAn; } while (Math.max(nA, nB) / Math.min(nA, nB) < 1.2 || Math.max(nA, nB) / Math.min(nA, nB) > 3);
-      const lim = Math.min(nA, nB), exc = Math.max(nA, nB), alLim = nA < nB;
-      const mE = Number((h.dec(0.6, 0.95, 3) * lim * ME).toFixed(1)), nE = mE / ME, r = (100 * nE) / lim;
+      let nA, nB, mA, V, lim, exc, alLim, mE, nE, r;
+      do {
+        mA = h.dec(5, 30, 1); V = h.dec(8, 60, 1); nA = mA / MA; nB = (rho * V) / MAn;
+        lim = Math.min(nA, nB); exc = Math.max(nA, nB); alLim = nA < nB;
+        mE = Number((h.dec(0.6, 0.95, 3) * lim * ME).toFixed(1)); nE = mE / ME; r = (100 * nE) / lim;
+        // un rapport de masses proche du rendement serait compté juste : on retire ce tirage
+      } while (exc / lim < 1.2 || exc / lim > 3 || Math.abs((100 * mE) / mA - r) < 0.04 * r);
       return {
         enonce: `On fait réagir ${fr(mA, 1)} g ${de(al)} (M = ${MA} g·mol⁻¹) avec ${fr(V, 1)} mL d’anhydride éthanoïque (M = ${MAn} g·mol⁻¹, ρ = ${fr(rho, 2)} g·mL⁻¹). On recueille ${fr(mE, 1)} g d’${es} (M = ${ME} g·mol⁻¹).`,
         questions: [
@@ -175,9 +181,9 @@ export const EXERCICES = [
             { v: (100 * mE) / mA, fb: "Un rendement compare des quantités de matière, pas des masses.", erreur: "rapport de masses" }]) },
         ],
         correction: [
-          { tex: `n(\\text{alcool})=\\dfrac{${tex(mA, 1)}}{${MA}}=${tex(nA, 3)}\\ \\text{mol}`, r: "Masse sur masse molaire." },
-          { tex: `n(\\text{anhydride})=\\dfrac{${tex(rho)}\\times${tex(V, 1)}}{${MAn}}=${tex(nB, 3)}\\ \\text{mol}`, r: `Le plus petit est limitant : ${alLim ? le(al) : "l’anhydride"}.` },
-          { tex: `r=\\dfrac{${tex(mE, 1)}/${ME}}{${tex(lim, 3)}}\\approx ${tex(r, 1)}\\ \\%`, r: "Ester obtenu sur ester maximal." }],
+          { tex: `n(\\text{alcool})=\\dfrac{${tex(mA, 1)}}{${MA}}=${tex(nA, 4)}\\ \\text{mol}`, r: "Masse sur masse molaire." },
+          { tex: `n(\\text{anhydride})=\\dfrac{${tex(rho)}\\times${tex(V, 1)}}{${MAn}}=${tex(nB, 4)}\\ \\text{mol}`, r: `Le plus petit est limitant : ${alLim ? le(al) : "l’anhydride"}.` },
+          { tex: `r=\\dfrac{${tex(mE, 1)}/${ME}}{${tex(lim, 4)}}\\approx ${tex(r, 1)}\\ \\%`, r: "Ester obtenu sur ester maximal." }],
       };
     },
   },
@@ -198,7 +204,7 @@ export const EXERCICES = [
         enonce: `Un savon contient l’ion <b>CH₃–(CH₂)${ind}–CO–O⁻</b>. On appelle « tête » le groupe –CO–O⁻, et « queue » la longue chaîne de carbones.`,
         questions: [
           { type: "qcm", q: `Quelle est sa partie ${phile ? "hydrophile" : "hydrophobe"} ?`, options: opt(h, { t: phile ? tete : chaine }, [
-            { t: phile ? chaine : tete, fb: "Hydrophile : attiré par l’eau. L’eau attire les charges, pas les longues chaînes de carbone.", erreur: "tête et queue échangées" },
+            { t: phile ? chaine : tete, fb: `${phile ? "Hydrophile : attiré par l’eau." : "Hydrophobe : qui fuit l’eau."} L’eau attire les charges, pas les longues chaînes de carbone.`, erreur: "tête et queue échangées" },
             { t: "l’ion tout entier", fb: "L’ion a deux bouts opposés : un seul porte la charge.", erreur: "ion pris d’un seul bloc" }]) },
           { type: "qcm", q: cas.q, options: opt(h, { t: cas.ok }, [
             { t: cas.non, fb: "Le groupe chargé est attiré par l’eau : il y reste.", erreur: "tête et queue échangées" },
@@ -213,7 +219,7 @@ export const EXERCICES = [
     titre: "Ce que change un geste",
     niveau: 1,
     capacites: CAP(8, 5),
-    erreurs: ["catalyseur qui déplace le palier", "changement de réactif cru sans effet sur le palier", "réaction crue limitée", "catalyseur cru consommé", "catalyseur cru sans choix"],
+    erreurs: ["catalyseur qui déplace le palier", "changement de réactif cru sans effet sur le palier", "effet sur la durée oublié", "réaction crue limitée", "catalyseur cru consommé", "catalyseur cru sans choix"],
     gen(h) {
       const n0 = h.pick([0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4]);
       const cas = h.pick(["cat", "dose", "anhydride", "soude", "anhydride", "soude", "selectif"]);
@@ -237,7 +243,7 @@ export const EXERCICES = [
         cat: { e: `${base} On recommence en ajoutant quelques gouttes d’acide sulfurique.`, palier: false, q: "Combien d’ester trouve-t-on à la fin, en mol ?", v: (2 * n0) / 3 },
         dose: { e: `${base} Ce mélange contenait un peu d’acide sulfurique. On recommence avec deux fois plus d’acide sulfurique.`, palier: false, q: "Combien d’ester trouve-t-on à la fin, en mol ?", v: (2 * n0) / 3 },
         anhydride: { e: `${base} On recommence avec ${fr(n0, 1)} mol d’anhydride éthanoïque à la place de l’acide.`, palier: true, q: "Combien d’ester trouve-t-on à la fin, en mol ?", v: n0 },
-        soude: { e: `On mélange ${fr(n0, 1)} mol d’éthanoate d’éthyle et ${fr(n0, 1)} mol d’eau. À la fin, on trouve ${fr(n0 / 3, 2)} mol d’éthanol. On recommence avec une solution qui contient ${fr(n0, 1)} mol de HO⁻.`, palier: true, q: "Combien d’éthanol trouve-t-on à la fin, en mol ?", v: n0 },
+        soude: { e: `On mélange ${fr(n0, 1)} mol d’éthanoate d’éthyle et ${fr(n0, 1)} mol d’eau. À la fin, on trouve ${fr(n0 / 3, 2)} mol d’éthanol. On recommence en remplaçant l’eau par une solution qui contient ${fr(n0, 1)} mol de HO⁻.`, palier: true, q: "Combien d’éthanol trouve-t-on à la fin, en mol ?", v: n0 },
       }[cas];
       const bon = D.palier ? "la durée et la quantité finale" : "la durée seulement";
       const faux = D.palier ? "changement de réactif cru sans effet sur le palier" : "catalyseur qui déplace le palier";
@@ -246,12 +252,12 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: "Que change ce geste ?", options: opt(h, { t: bon }, [
             { t: D.palier ? "la durée seulement" : "la durée et la quantité finale", fb: D.palier ? "Avec ce nouveau réactif, le retour devient impossible : la quantité finale change aussi." : "Un catalyseur accélère les deux sens autant : la quantité finale reste la même.", erreur: faux },
-            { t: "la quantité finale seulement", fb: D.palier ? "La quantité finale change, mais on arrive aussi bien plus tôt." : "Un catalyseur agit sur la durée, pas sur la quantité finale.", erreur: faux }]) },
+            { t: "la quantité finale seulement", fb: D.palier ? "La quantité finale change, mais on arrive aussi bien plus tôt." : "Un catalyseur agit sur la durée, pas sur la quantité finale.", erreur: D.palier ? "effet sur la durée oublié" : faux }]) },
           { type: "nombre", q: D.q, reponse: D.v, tol: T2, unite: "mol", pieges: pieges(D.v, T2, [
             { v: D.palier ? (cas === "soude" ? n0 / 3 : (2 * n0) / 3) : n0, fb: D.palier ? "C’est la quantité d’avant. Le nouveau réactif empêche le retour : la réaction est totale." : "Tout aurait réagi : un catalyseur ne rend pas la réaction totale.", erreur: D.palier ? "réaction crue limitée" : "catalyseur qui déplace le palier" },
-            { v: D.palier ? (cas === "soude" ? (2 * n0) / 3 : NaN) : (4 * n0) / 3, fb: D.palier ? "La réaction ne s’arrête pas en route : elle est totale." : "Doubler ne se peut pas : il n’y a pas assez de réactifs.", erreur: D.palier ? "réaction crue limitée" : "catalyseur qui déplace le palier" }]) },
+            { v: D.palier ? (cas === "soude" ? (2 * n0) / 3 : NaN) : (4 * n0) / 3, fb: D.palier ? "La réaction ne s’arrête pas en route : elle est totale." : "On ne peut pas doubler : il n’y a pas assez de réactifs.", erreur: D.palier ? "réaction crue limitée" : "catalyseur qui déplace le palier" }]) },
         ],
-        correction: [{ t: D.palier ? (cas === "soude" ? "HO⁻ transforme l’acide en ion carboxylate, qui ne réagit pas avec l’alcool : pas de retour." : "Avec l’anhydride, il ne se forme pas d’eau : pas de retour.") : "Le catalyseur accélère les deux sens : on arrive plus tôt, au même palier." }, { t: `Quantité finale : ${fr(D.v, 2)} mol.` }],
+        correction: [{ t: D.palier ? (cas === "soude" ? "HO⁻ transforme l’acide en ion carboxylate, qui ne réagit pas avec l’alcool : pas de retour. Et la réaction est bien plus rapide." : "Avec l’anhydride, il ne se forme pas d’eau : pas de retour. Et la réaction est bien plus rapide.") : "Le catalyseur accélère les deux sens : on arrive plus tôt, au même palier." }, { t: `Quantité finale : ${fr(D.v, 2)} mol.` }],
       };
     },
   },
@@ -260,12 +266,12 @@ export const EXERCICES = [
     titre: "Lire deux courbes",
     niveau: 2,
     capacites: CAP(5, 6, 8),
-    erreurs: ["courbe attribuée à la vitesse seule", "moitié de la durée au lieu de la moitié du palier", "palier de l’autre courbe", "avancement pris pour le taux", "courbe coupée prise pour un palier", "réaction crue totale"],
+    erreurs: ["courbes échangées", "paliers non comparés", "moitié de la durée au lieu de la moitié du palier", "palier de l’autre courbe", "avancement pris pour le taux", "courbe coupée prise pour un palier", "réaction crue totale"],
     gen(h) {
-      const u = h.pick([0.1, 0.2, 0.3, 0.4, 0.5]), n0 = 3 * u, xa = 2 * u, tmax = 70;
+      const u = h.pick([0.1, 0.2, 0.3, 0.4]), n0 = 3 * u, xa = 2 * u, tmax = 70;
       const inv = h.int(0, 1) === 1;
       if (h.int(0, 2) < 2) {
-        const T1 = h.dec(10, 15, 1), T2_ = h.dec(4, 6.5, 1);
+        const T1 = h.dec(10, 15, 1), T2_ = h.dec(6.1, 7.5, 1);
         const acide = expo(xa, T1), anh = expo(n0, T2_);
         const nomA = inv ? "B" : "A", nomB = inv ? "A" : "B"; // nomA : l'acide ; nomB : l'anhydride
         const surAnh = h.int(0, 1) === 1, cible = surAnh ? nomB : nomA;
@@ -277,8 +283,8 @@ export const EXERCICES = [
           questions: [
             { type: "qcm", q: "Quelle courbe est celle de l’anhydride ?", options: h.melange([
               { t: `la courbe ${nomB}`, ok: true },
-              { t: `la courbe ${nomA}`, fb: "Avec l’anhydride, la réaction est totale : l’avancement final atteint la quantité de départ.", erreur: "courbe attribuée à la vitesse seule" },
-              { t: "l’une ou l’autre", fb: "Les deux paliers diffèrent : un seul correspond à une réaction totale.", erreur: "courbe attribuée à la vitesse seule" }]) },
+              { t: `la courbe ${nomA}`, fb: "Avec l’anhydride, la réaction est totale : l’avancement final atteint la quantité de départ.", erreur: "courbes échangées" },
+              { t: "l’une ou l’autre", fb: "Les deux paliers diffèrent : un seul correspond à une réaction totale.", erreur: "paliers non comparés" }]) },
             { type: "nombre", q: `Lis le temps de demi-réaction de l’expérience avec ${surAnh ? "l’anhydride" : "l’acide"}, en min.`, reponse: t, tol: TL, unite: "min", indice: "Lis le palier, prends sa moitié, puis descends sur l’axe du temps.", pieges: pieges(t, TL, [
               { v: tmax / 2, fb: "C’est l’avancement final qu’on divise par deux, pas la durée.", erreur: "moitié de la durée au lieu de la moitié du palier" },
               { v: autre, fb: "C’est la valeur de l’autre courbe.", erreur: "palier de l’autre courbe" },
@@ -288,7 +294,7 @@ export const EXERCICES = [
               { v: 1, fb: "Le palier de cette courbe est plus bas que la quantité de départ.", erreur: "réaction crue totale" },
               { v: n0 / xa, fb: "Le rapport est renversé : un taux ne dépasse pas 1.", erreur: "avancement pris pour le taux" }]) },
           ],
-          correction: [{ t: `La courbe ${nomB} atteint ${fr(n0, 1)} mol, la quantité de départ : réaction totale, c’est l’anhydride.` }, { t: `Courbe ${cible} : la moitié du palier est ${fr(xf / 2, 2)} mol, atteinte vers ${fr(t, 0)} min.` }, { tex: `\\tau=\\dfrac{${tex(xa, 1)}}{${tex(n0, 1)}}\\approx ${tex(xa / n0, 2)}`, r: `La courbe ${nomA} : réaction limitée.` }],
+          correction: [{ t: `La courbe ${nomB} atteint ${fr(n0, 1)} mol, la quantité de départ : réaction totale, c’est l’anhydride.` }, { t: `Courbe ${cible} : la moitié du palier est ${fr(xf / 2, 2)} mol, atteinte vers ${fr(t, 1)} min.` }, { tex: `\\tau=\\dfrac{${tex(xa, 1)}}{${tex(n0, 1)}}\\approx ${tex(xa / n0, 2)}`, r: `La courbe ${nomA} : réaction limitée.` }],
         };
       }
       // la même réaction, avec et sans catalyseur ; la plus lente est coupée par le cadre
@@ -300,8 +306,8 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: "Quelle courbe est celle du mélange catalysé ?", options: h.melange([
             { t: `la courbe ${nC}`, ok: true },
-            { t: `la courbe ${nS}`, fb: "Le catalyseur fait arriver plus tôt au palier.", erreur: "courbe attribuée à la vitesse seule" },
-            { t: "l’une ou l’autre", fb: "Une des deux arrive au palier bien avant l’autre.", erreur: "courbe attribuée à la vitesse seule" }]) },
+            { t: `la courbe ${nS}`, fb: "Le catalyseur fait arriver plus tôt au palier.", erreur: "courbes échangées" },
+            { t: "l’une ou l’autre", fb: "Une des deux arrive au palier bien avant l’autre.", erreur: "paliers non comparés" }]) },
           { type: "nombre", q: "Quel sera l’avancement final du mélange sans catalyseur, en mol ?", reponse: xa, tol: { rel: 0.05 }, unite: "mol", pieges: pieges(xa, { rel: 0.05 }, [
             { v: sans(tmax), fb: "Au bord du cadre, cette courbe monte encore : ce n’est pas un palier.", erreur: "courbe coupée prise pour un palier" },
             { v: n0, fb: "Tout aurait réagi. Regarde le palier de l’autre courbe : même mélange, même palier.", erreur: "réaction crue totale" }]) },
@@ -315,7 +321,7 @@ export const EXERCICES = [
     titre: "Choisir une technique",
     niveau: 1,
     capacites: CAP(1, 2, 3),
-    erreurs: ["technique mal choisie", "raison d’une étape ignorée", "règle de sécurité inversée"],
+    erreurs: ["technique mal choisie", "raison d’une étape ignorée", "règle de sécurité inversée", "danger mal identifié"],
     gen(h) {
       const TECH = ["le chauffage à reflux", "la distillation fractionnée", "la cristallisation", "la filtration sous vide"];
       const E = "raison d’une étape ignorée";
@@ -329,17 +335,17 @@ export const EXERCICES = [
       const FB = ["Le reflux garde tout le mélange dans le ballon : il ne sépare rien.", "La distillation sépare des liquides qui ne bouillent pas à la même température.", "La cristallisation purifie un solide dissous à chaud.", "La filtration sous vide recueille un solide déjà formé."];
       const autres = h.melange([0, 1, 2, 3].filter((k) => k !== B.k)).slice(0, 2);
       const secu = h.pick([
-        { q: "Pour diluer de la soude concentrée, on verse…", ok: "la soude dans l’eau, peu à peu", d: [["l’eau dans la soude, peu à peu", "Le peu d’eau versé chaufferait d’un coup : risque de projection."], ["la soude dans l’eau, d’un seul coup", "Toute la chaleur se dégagerait en même temps."]], r: "Soude concentrée : on la verse dans l’eau, peu à peu, avec gants et lunettes." },
-        { q: "Pourquoi ne bouche-t-on jamais un ballon qui bout ?", ok: "la pression monterait", d: [["le mélange refroidirait", "On chauffe toujours : il ne refroidit pas."], ["la réaction s’arrêterait", "Elle continuerait ; le danger est ailleurs."]], r: "Ballon bouché : les vapeurs s’accumulent, la pression monte, il peut éclater." },
+        { q: "Pour diluer de la soude concentrée, on verse…", ok: "la soude dans l’eau, peu à peu", d: [["l’eau dans la soude, peu à peu", "Le peu d’eau versé chaufferait d’un coup : risque de projection."], ["la soude dans l’eau, d’un seul coup", "Toute la chaleur se dégagerait en même temps."]], err: "règle de sécurité inversée", r: "Soude concentrée : on la verse dans l’eau, peu à peu, avec gants et lunettes." },
+        { q: "Pourquoi ne bouche-t-on jamais un ballon qui bout ?", ok: "la pression monterait", d: [["le mélange refroidirait", "On chauffe toujours : il ne refroidit pas."], ["la réaction s’arrêterait", "Elle continuerait ; le danger est ailleurs."]], err: "danger mal identifié", r: "Ballon bouché : les vapeurs s’accumulent, la pression monte, il peut éclater." },
       ]);
       return {
         enonce: B.e,
         questions: [
           { type: "qcm", q: "Quelle technique choisis-tu ?", options: opt(h, { t: TECH[B.k] }, autres.map((k) => ({ t: TECH[k], fb: FB[k], erreur: "technique mal choisie" }))) },
           { type: "qcm", q: B.q, options: opt(h, { t: B.ok }, B.d.map(([t, fb]) => ({ t, fb, erreur: E }))) },
-          { type: "qcm", q: secu.q, options: opt(h, { t: secu.ok }, secu.d.map(([t, fb]) => ({ t, fb, erreur: "règle de sécurité inversée" }))) },
+          { type: "qcm", q: secu.q, options: opt(h, { t: secu.ok }, secu.d.map(([t, fb]) => ({ t, fb, erreur: secu.err }))) },
         ],
-        correction: [{ t: `On choisit ${TECH[B.k]}. ${FB[B.k]}` }, { t: B.r }, { t: secu.r }],
+        correction: [{ t: `On choisit ${TECH[B.k]}. ${B.k === 0 ? "Il fait bouillir longtemps sans perte." : FB[B.k]}` }, { t: B.r }, { t: secu.r }],
       };
     },
   },

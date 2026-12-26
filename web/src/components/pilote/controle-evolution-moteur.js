@@ -230,7 +230,7 @@ const STEPS = [
     ['le groupe –CO–O⁻', true, 'Oui : c’est lui qui porte la charge, et l’eau attire les charges.'],
     ['la chaîne CH₃–(CH₂)₁₄–', false, 'Cette longue chaîne ne porte aucune charge : l’eau ne l’attire pas.', 'Où est la charge ?'],
     ['l’ion tout entier', false, 'Seul un bout porte la charge. Le reste est une longue chaîne de carbones.', 'La chaîne de carbones est-elle attirée par l’eau ?']]),
-    apres: { html: '<p class="small">Ce bout s’appelle la <b>tête</b>. La chaîne est [[hydrophobe]] : elle fuit l’eau.</p>' } } },
+    apres: { html: '<p class="small">Ce bout s’appelle la <b>tête</b>. La chaîne, ou queue, est [[hydrophobe]] : elle fuit l’eau.</p>' } } },
 { cle: 'micelle-pari', beat: 3, scene: 'schema', set: sch('goutte', 'De l’huile dans l’eau savonneuse'), sujet: 'comment le savon enlève une tache',
   text: ['Une tache d’huile ne part pas à l’eau seule. On ajoute du savon.', 'Autour de la goutte d’huile, chaque ion se place…'],
   pari: { apresScene: true, reveal: [{ p: { rv: 1 }, d: 1600 }], ...BET([
@@ -398,7 +398,7 @@ function profileHTML() {
   const b2 = bet('base-pari'); if (b2 != null) bets.push(b2 ? 'tu avais prévu que la soude ferait disparaître l’ester' : 'la soude t’a surpris');
   const b3 = bet('micelle-pari'); if (b3 != null) bets.push(b3 ? 'tu avais bien tourné les ions du savon' : 'tu avais tourné les ions du savon autrement');
   return `<p class="res">${phrase}</p><a class="lien-exos" href="/pilote/controle-evolution/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><div class="pari-k">Les pièges</div><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(' ; ')}.</p>` : ''}<div class="next"><div class="pari-k">Dans les exercices</div><ol><li>Un anhydride et un alcool.</li><li>Un ester et une base.</li><li>Du corps gras au savon.</li><li>Calculer un rendement.</li><li>La tête et la chaîne.</li><li>Ce que change un geste.</li><li>Lire deux courbes.</li><li>Choisir un montage.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><div class="pari-k">Les pièges</div><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(' ; ')}.</p>` : ''}<div class="next"><div class="pari-k">Dans les exercices</div><ol><li>Un anhydride et un alcool.</li><li>Un ester et une base.</li><li>Du corps gras au savon.</li><li>Calculer un rendement.</li><li>Un ion du savon.</li><li>Ce que change un geste.</li><li>Lire deux courbes.</li><li>Choisir une technique.</li></ol></div></details>`;
 }
 
 STEPS.forEach((st) => {
