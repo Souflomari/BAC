@@ -206,8 +206,8 @@ export const EXERCICES = [
       const V = h.pick([1e-4, 1.5e-4, 2.5e-4, 4e-4]), CB = h.pick([5, 8, 12, 15]), k = h.pick([0.008, 0.01, 0.012, 0.02]), n = CB * V, d = L[e.b] - L.ho, a = (k / V) * d, b = k * CB * (L.na + L.ho);
       const R = h.pick([
         { eq: `${m("NH_3")}+${m("H_3O^+")}\\rightarrow ${m("NH_4^+")}+${m("H_2O")}`, s: "diminue", bon: "le meilleur ion est remplacé par un ion moins bon", egal: "un ion part et un ion arrive" },
-        { eq: `${m("C_4H_9Cl")}+2\\,${m("H_2O")}\\rightarrow ${m("C_4H_9OH")}+${m("H_3O^+")}+${m("Cl^-")}`, s: "augmente", bon: "deux ions arrivent et aucun ne part", egal: "l’ion + et l’ion − se compensent" },
-        { eq: `${m("H_3O^+")}+${m("HO^-")}\\rightarrow 2\\,${m("H_2O")}`, s: "diminue", bon: "deux ions partent et aucun n’arrive", egal: "l’ion + et l’ion − se compensent" }]);
+        { eq: `${m("C_4H_9Cl")}+2\\,${m("H_2O")}\\rightarrow ${m("C_4H_9OH")}+${m("H_3O^+")}+${m("Cl^-")}`, s: "augmente", bon: "il y a deux ions de plus", egal: "l’ion + et l’ion − se compensent" },
+        { eq: `${m("H_3O^+")}+${m("HO^-")}\\rightarrow 2\\,${m("H_2O")}`, s: "diminue", bon: "il y a deux ions de moins", egal: "l’ion + et l’ion − se compensent" }]);
       const autre = R.s === "diminue" ? "augmente" : "diminue";
       return {
         enonce: `<p>On ajoute un ester à une solution d’hydroxyde de sodium. Le volume du mélange est constant : $V = ${sciTex(V, 2)}\\ \\text{m}^3$. La réaction est $${m(e.f)}+${m("HO^-")}\\rightarrow ${m(ION[e.b])}+${m(e.al)}$.</p><p>Au départ, le mélange contient $n_B$ moles d’ions $\\mathrm{HO^-}$, soit $[\\mathrm{HO^-}] = ${num(CB, 2)}${U.v}$. La cellule a pour constante $k = ${num(k, 2)}\\ \\text{m}$. On néglige les ions $\\mathrm{H_3O^+}$. On note $x$ l’avancement.</p>${lam("na", "ho", e.b)}`,
