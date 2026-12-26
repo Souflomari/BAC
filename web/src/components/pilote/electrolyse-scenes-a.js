@@ -238,7 +238,7 @@ export function scenesA(ctx, O) {
       show(this.cCiF, p.ci); show(this.cCiT, p.ci);
       pose(this.cCiF, sens > 0 ? 670 : 590, sens > 0 ? 590 : 670);
       // les ions : cations vers la cathode, anions vers l’anode ; immobiles tant que im = 0
-      const x0 = 352, L = 296, vc = caX > anX ? 1 : -1;
+      const x0 = 366, L = 268, vc = caX > anX ? 1 : -1;
       this.ions.forEach((o) => {
         const cat = o.k === "cat", noms = p.ion === "eau" ? ["Na^{+}", "SO_{4}^{2−}"] : p.ion === "Au" ? ["Au^{3+}", "Cl^{−}"] : p.ion === "Cu" ? ["Cu^{2+}", ""] : ["Sn^{2+}", "Cl^{−}"];
         setFx(o.t, noms[cat ? 0 : 1]);

@@ -676,7 +676,7 @@ export function monterPilote(root) {
       /* ===== 8. Retour ===== */
       {
         cle: "retour", beat: 8, scene: "circuit",
-        set: PI({ gen: 1, dz: 0.8, tit: "La pile de l’énigme", sub: "le zinc a repris du métal" }),
+        set: PI({ gen: 1, dz: 0.5, tit: "La pile de l’énigme", sub: "le zinc a repris du métal" }),
         seq: [{ p: { gen: 0 }, d: 900, w: 500 }], sujet: "ce qui se passe quand le générateur s’en va",
         text: ["On enlève le générateur et on remet la résistance."],
         verifie: {

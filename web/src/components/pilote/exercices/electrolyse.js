@@ -29,6 +29,7 @@ const FARADAY = `\${F=${FTEX}\\ ${m("C\\cdot mol^{-1}")}}$`;
 const fM = (s, M) => `$M(${m(s)})=${dn(M)}\\ ${m("g\\cdot mol^{-1}")}$`;
 
 /* ---------- les espèces ---------- */
+const part = (a) => (a.de.startsWith("d’") ? `de l’${a.de.slice(2)}` : `du ${a.de.slice(3)}`);
 const MET = [
   { s: "Ag", z: 1, M: 108, de: "d’argent" },
   { s: "Cu", z: 2, M: 63.5, de: "de cuivre" },
@@ -143,7 +144,7 @@ export const EXERCICES = [
     gen(h) {
       const a = h.pick(MET), x = h.pick(HAL), objet = h.pick(["une plaque de cuivre", "une clé en acier", "un anneau en laiton", "une cuillère en fer"]);
       return {
-        enonce: `<p>On veut déposer ${a.de} sur ${objet}. On la plonge dans une solution contenant des ions $${m(ION(a))}$ et $${m(x.i)}$, avec une électrode en graphite, et on branche un générateur. Il se forme ${a.de} sur l’objet et ${x.gaz} sur le graphite.</p>`,
+        enonce: `<p>On veut déposer ${part(a)} sur ${objet}. On la plonge dans une solution contenant des ions $${m(ION(a))}$ et $${m(x.i)}$, avec une électrode en graphite, et on branche un générateur. Il se forme ${part(a)} sur l’objet et ${x.gaz} sur le graphite.</p>`,
         questions: [
           { type: "qcm", q: "Comment brancher ?", options: h.melange([
             { t: "l’objet à la borne −, le graphite à la borne +", ok: true },
