@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-64 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+68 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -16,16 +16,16 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
   la branche continuent à mettre cet aperçu à jour. La fusion vers `main` reste sa décision.
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
-  - maths, 22 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
+  - maths, 23 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM), arithmetique-bezout et structures-groupes (SM, première leçon sur deux de chaque chapitre),
-    denombrement, conditionnelles et variable-aleatoire (toutes filières, trois des quatre leçons de probabilités),
+    denombrement, conditionnelles et variable-aleatoire (toutes filières), probabilites-sm (SM) : les quatre leçons de probabilités,
     plans-spheres et produit-vectoriel (PC et SVT : la géométrie dans l'espace, en deux leçons) ;
-  - physique-chimie, 25 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
-    rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, particule-chargee, oscillateur-elastique,
+  - physique-chimie, 27 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
+    rlc-libre, rlc-force, modulation, lois-de-newton, chute-verticale, mouvement-plan, particule-chargee, oscillateur-elastique,
     energie-ressort, rotation, pendules, satellites, atome, cinetique,
-    transformations-non-totales, acides-bases, dosage, evolution-spontanee, piles ;
-  - SVT, 17 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    heredite-sexe, genetique-humaine, genetique-populations, immunite-soi (première leçon sur trois d'immunologie), geologie-chaines (première sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
+    transformations-non-totales, acides-bases, dosage, evolution-spontanee, piles, esterification ;
+  - SVT, 18 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi (première leçon sur trois d'immunologie), geologie-chaines (première sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
@@ -42,20 +42,18 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  16 leçons. Six ont un plan prêt : [chute verticale avec frottement](refonte/specs/chute-verticale.md), [estérification](refonte/specs/esterification.md),
-  [électrolyse](refonte/specs/electrolyse.md), [contrôle de l'évolution](refonte/specs/controle-evolution.md),
-  [énergie des pendules](refonte/specs/energie-pendules.md) et [ressort incliné](refonte/specs/ressort-incline.md). Dix ont un plan du 24 décembre,
+  12 leçons. Quatre ont un plan prêt : [électrolyse](refonte/specs/electrolyse.md), [contrôle de l'évolution](refonte/specs/controle-evolution.md),
+  [énergie des pendules](refonte/specs/energie-pendules.md) et [ressort incliné](refonte/specs/ressort-incline.md). Huit ont un plan du 24 décembre,
   **à relire avant d'écrire** (la séance qui écrit commence par là) :
   [arithmetique-fermat](refonte/specs/arithmetique-fermat.md), [structures-corps](refonte/specs/structures-corps.md),
-  [integrales-sm](refonte/specs/integrales-sm.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md), [probabilites-sm](refonte/specs/probabilites-sm.md),
-  [evolution-populations](refonte/specs/evolution-populations.md) (SVT et SM-A),
+  [integrales-sm](refonte/specs/integrales-sm.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md),
   [immunite-reponse](refonte/specs/immunite-reponse.md), [immunite-aides](refonte/specs/immunite-aides.md),
   [geologie-subduction](refonte/specs/geologie-subduction.md) et [geologie-granites](refonte/specs/geologie-granites.md) (géologie : SVT et PC). Avant `geologie-granites`,
   transcrire PC 2025 R, seul exercice lu sur le granite intrusif ; avant `immunite-aides`, SVT 2023 N et 2025 R.
 - **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
-  ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). En cours : chute-verticale, esterification ; ensuite
-  electrolyse si les deux premières sont bonnes. En séances filles le 25 décembre au soir : integrales-sm, probabilites-sm, evolution-populations, energie-pendules, arithmetique-fermat, structures-corps, immunite-reponse. Une leçon jugée : sa PR relue, comme celle d'une séance fille.
-- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 64 leçons l'ont. Énoncés
+  ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). Livrées et relues : chute-verticale
+  (31,44 $) et esterification (34,77 $) ; ensuite electrolyse. En séances filles, en pause depuis le 25 décembre au soir : integrales-sm, energie-pendules, arithmetique-fermat, structures-corps, immunite-reponse. Une leçon jugée : sa PR relue, comme celle d'une séance fille.
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 68 leçons l'ont. Énoncés
   comparés aux banques et aux transcriptions, pas tous aux scans ; aucun essai avec un élève ni sur un vrai téléphone.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 
