@@ -36,15 +36,17 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 13 | Un nombre au hasard | `variable-aleatoire` | `antigravity/relecture-variable-aleatoire` | à faire | | |
 | 14 | La rotation autour d’un axe fixe | `rotation` | `antigravity/relecture-rotation` | à faire | | |
 | 15 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
-| 15 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
-| 15 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
-| 15 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
-| 15 | Satellites et planètes | `satellites` | `antigravity/relecture-satellites` | à faire | | |
-| 16 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
-| 16 | Estérification et hydrolyse | `esterification` | `antigravity/relecture-esterification` | à faire | | |
-| 16 | Les piles | `piles` | `antigravity/relecture-piles` | à faire | | |
-| 16 | Ce qui fait varier une population | `evolution-populations` | `antigravity/relecture-evolution-populations` | à faire | | |
-| 16 | Probabilités : compléments pour les SM | `probabilites-sm` | `antigravity/relecture-probabilites-sm` | à faire | | |
+| 16 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
+| 17 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
+| 18 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
+| 19 | Satellites et planètes | `satellites` | `antigravity/relecture-satellites` | à faire | | |
+| 20 | Estérification et hydrolyse | `esterification` | `antigravity/relecture-esterification` | à faire | | |
+| 21 | Les piles | `piles` | `antigravity/relecture-piles` | à faire | | |
+| 22 | Ce qui fait varier une population | `evolution-populations` | `antigravity/relecture-evolution-populations` | à faire | | |
+| 23 | Probabilités : compléments pour les SM | `probabilites-sm` | `antigravity/relecture-probabilites-sm` | à faire | | |
+| 24 | Diviser, Bézout, Gauss | `arithmetique-bezout` | `antigravity/relecture-arithmetique-bezout` | à faire | | |
+| 25 | Chaînes de montagnes et déformations | `geologie-chaines` | `antigravity/relecture-geologie-chaines` | à faire | | |
+| 26 | La chute verticale | `chute-verticale` | `antigravity/relecture-chute-verticale` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 

@@ -27,7 +27,7 @@ Statut: vérifié — re-fetch indépendant AlloSchool + diff OK (agent-vérific
 
 **Étude de la pile Cuivre-Zinc — sens d'évolution spontanée.**
 
-*Chapeau (transcrit) :* « La première pile électrique a été inventée, à la fin du
+*Chapeau (transcrit ; fautes de frappe du scan corrigées : « imbimé », « on à pu inventé et développé ») :* « La première pile électrique a été inventée, à la fin du
 XVIIIᵉ siècle, par le savant Volta, en utilisant le cuivre et le zinc et un
 papier imbibé d'eau salée. Dès lors, on a pu inventer et développer plusieurs
 sortes de piles électrochimiques. » On propose dans cette partie une étude
