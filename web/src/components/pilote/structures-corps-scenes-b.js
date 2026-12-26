@@ -65,10 +65,10 @@ scene("quiz", {
     this.Q = QUIZ.map((q) => {
       const G = E("g", {}, g); tx(G, 500, 190, q.tag, 28.4, "s-dim", "middle");
       q.big.forEach((t, i) => tx(G, 500, 270 + i * 52, t, 36, "s-ink sg-f", "middle"));
-      return { G, r: q.r.map((t, i) => tx(G, 500, 450 + i * 50, t, 32, i ? "s-ink" : "s-ink sg-f", "middle")) };
+      return { G, r: q.r.map((t, i) => tx(G, 500, 430 + i * 48, t, 32, i ? "s-ink" : "s-ink sg-f", "middle")) };
     });
   },
-  render() { this.Q.forEach((q, k) => { q.G.style.display = k === Math.round(this.p.k) ? "" : "none"; q.r.forEach((t, i) => show(t, clamp(this.p.rv * 2 - i, 0, 1))); }); },
+  render() { this.Q.forEach((q, k) => { q.G.style.display = k === Math.round(this.p.k) ? "" : "none"; q.r.forEach((t, i) => show(t, clamp(this.p.rv * q.r.length - i, 0, 1))); }); },
 });
 
 /* ---------- ce que tu sais maintenant ---------- */

@@ -104,7 +104,7 @@ export const COPIES = {
     { t: "(*A*, +) est un groupe commutatif.", r: "dans ℤ : le neutre est 0, et chacun a son opposé" },
     { t: "× est interne et associative." },
     { t: "× est distributive sur +, des deux côtés.", r: `${a}(${b} + ${c}) = ${a}${b} + ${a}${c}  et  (${b} + ${c})${a} = ${b}${a} + ${c}${a}` },
-    { t: `(${a} + ${b}√2)(${c} + ${d}√2) = (${a}${c} + 2${b}${d}) + (${a}${d} + ${b}${c})√2`, r: "encore un entier, plus un entier fois √2" }] },
+    { t: `(${a} + ${b} √2)(${c} + ${d} √2) = (${a}${c} + 2${b}${d}) + (${a}${d} + ${b}${c})√2`, r: "encore un entier, plus un entier fois √2" }] },
   ordres: { va: 1, ti: "Deux matrices, deux ordres", l: [
     { m: [["1", "1", "1", "1"], "×", ["1", "2", "−1", "−2"], "=", ["0", "0", "0", "0"]], r: "*A* × *B*" },
     { m: [["1", "2", "−1", "−2"], "×", ["1", "1", "1", "1"], "=", ["?|3", "?|3", "?|−3", "?|−3"]], r: "*B* × *A*" }] },
@@ -243,8 +243,9 @@ export const COPIES = {
     { q: 1, t: `φ(${x}) × (φ(${y}) T φ(*z*)) = φ(${x}(${y} + *z*))`, r: `φ(${x}${y} + ${x}*z*) = (φ(${x}) × φ(${y})) T (φ(${x}) × φ(*z*))` },
     { t: "Donc (*E*, T, ×) est un corps commutatif.", r: "× est commutative : l’autre côté de la distributivité suit" }] },
   red: { serre: 1, ti: "À rédiger sur ta feuille", l: [
-    { t: "(*E*, +) est un groupe commutatif." },
-    { t: "T est distributive sur +, des deux côtés." },
+    { t: "a)  *M* T (*N* + *P*) = *M* × *A* × *N* + *M* × *A* × *P*", r: "définition de T, puis × distributive sur +" },
+    { t: "= (*M* T *N*) + (*M* T *P*)", r: "de même, (*N* + *P*) T *M* = (*N* T *M*) + (*P* T *M*)" },
+    { t: "b)  (*E*, +) : groupe commutatif ; T : distributive" },
     { t: "(*E*~, T) est un groupe commutatif." },
     { t: "Donc (*E*, +, T) est un corps commutatif." }] },
 };

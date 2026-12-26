@@ -58,7 +58,7 @@ const TA=o=>({n:6,dg:0,full:0,hi:'',ro:0,lg:'',lo:0,ti:'',su:'',...o});
 
 const QUIZ=[
   {tag:'Une copie',big:['« Avec α = β = 0, on a α*u* + β*v* = 0.','Donc (*u*, *v*) est libre. »'],r:['toutes les familles passent ce test','on part de α*u* + β*v* = 0, et on montre α = β = 0']},
-  {tag:'Une copie',big:['« ℤ est un anneau intègre.','Donc ℤ est un corps. »'],r:['2 est non nul, et 1/2 n’est pas dans ℤ','un corps commutatif est intègre, mais la réciproque est fausse']}];
+  {tag:'Une copie',big:['« ℤ est un anneau intègre.','Donc ℤ est un corps. »'],r:['2 est non nul, et 1/2 n’est pas dans ℤ','un corps commutatif est intègre,','mais la réciproque est fausse']}];
 const FIN=[
   ['Un anneau : deux lois et la distributivité.','On ajoute, on multiplie, on développe.'],
   ['Un diviseur de zéro n’a pas d’inverse.','Il en existe un ? Ce n’est pas un corps.'],
@@ -149,7 +149,7 @@ const STEPS=[
     ['ℤ/7ℤ',true,'Oui : 7 est premier. Bézout donne un inverse à chaque nombre de 1 à 6.'],
     ['ℤ/9ℤ',false,`${NW('3 × 3 = 9 ≡ 0')} : 3 est un diviseur de zéro, donc il n’a pas d’inverse.`,'Cherche un produit nul sans facteur nul dans ta réponse.'],
     ['ℤ/15ℤ',false,`${NW('3 × 5 = 15 ≡ 0')} : 3 est un diviseur de zéro, donc il n’a pas d’inverse.`,'Cherche un produit nul sans facteur nul dans ta réponse.']]),
-    reveal:[{p:{n:7,su:'la table de × modulo 7'},d:1500},{p:{hi:'1',su:'la table de × modulo 7',lg:'un 1 dans chaque ligne, sauf celle du 0',lo:1},d:500},{p:{},d:1400},{p:{n:9,hi:'0',su:'la table de × modulo 9',lg:'des 0 : 3 et 6 n’ont pas d’inverse'},d:400}],
+    reveal:[{p:{n:7,full:0,su:'la table de × modulo 7'},d:1},{p:{full:1},d:1500},{p:{hi:'1',lg:'un 1 dans chaque ligne, sauf celle du 0',lo:1},d:1},{p:{pz:1},d:2200},{p:{n:9,full:0,hi:'0',lg:'',su:'la table de × modulo 9'},d:1},{p:{full:1},d:1500},{p:{lg:'des 0 : 3 et 6 n’ont pas d’inverse'},d:1}],
     apres:{html:`Pour ${NW(`${n} ≥ 2`)} : <b>ℤ/${n}ℤ est un corps si et seulement si ${n} est premier.</b> Si ${n} n’est pas premier, ${NW(`${n} = ${A} × ${B}`)}, avec ${A} et ${B} plus petits que ${n} : ce sont des diviseurs de zéro.`}}},
 {cle:'integre',beat:3,scene:'copie',d:1,set:CO('integre'),sujet:'un corps n’a pas de diviseur de zéro',
   text:[`Dans un corps, prends ${NW(`${A} × ${B} = 0`)}, avec ${NW(`${A} ≠ 0`)}. On veut prouver que ${NW(`${B} = 0`)}.`,{t:'Quelle ligne écris-tu ?',fort:true}],
@@ -193,7 +193,7 @@ const STEPS=[
     [NW(`${X} + 2${Y} = 0`),true,'Oui : une droite qui passe par l’origine. Combiner deux de ses vecteurs n’en fait pas sortir.'],
     [NW(`${X} + 2${Y} = 1`),false,'(0, 0) n’y est pas : 0 + 0 ne vaut pas 1.','Commence par le vecteur nul : y est-il ? Puis teste le double d’un vecteur.'],
     [NW(`${X} + 2${sup(Y,2)} = 0`),false,'(−2, −1) y est, mais son double (−4, −2) n’y est pas : −4 + 8 = 4. Contenir (0, 0) ne suffit pas.','Essaie avec (−2, −1), puis avec son double.']]),
-    reveal:[{p:{cb:1,lg:'*x* + 2*y* = 0 : un sous-espace',lo:1},d:900},{p:{},d:900},{p:{cb:2,lg:'*x* + 2*y* = 1 : pas d’origine'},d:900},{p:{},d:900},{p:{cb:3,pts:'double',pv:3,lg:'*x* + 2*y*^{2} = 0 : le double de (−2, −1) en sort'},d:900}],
+    reveal:[{p:{cb:1,lg:'*x* + 2*y* = 0 : un sous-espace',lo:1},d:900},{p:{pz:1},d:1200},{p:{cb:2,lg:'*x* + 2*y* = 1 : pas d’origine'},d:900},{p:{pz:2},d:1200},{p:{cb:3,pts:'double',pv:3,lg:'*x* + 2*y*^{2} = 0 : le double de (−2, −1) en sort'},d:900}],
     apres:{html:'Un sous-espace vectoriel est lui-même un espace vectoriel, avec les mêmes lois.'}}},
 {cle:'groupe-pas-espace',beat:4,scene:'plan',d:1,set:PL({ent:1,pts:'demi',ti:`Les points de ℤ^{2}`,su:'deux coordonnées entières'}),sujet:'sous-groupe n’est pas sous-espace',
   text:[`${sup('ℤ',2)}, l’ensemble des couples d’entiers, est un sous-groupe de ${NW(`(${R2}, +)`)}. Pourtant, ce n’est pas un sous-espace vectoriel.`,{t:'Quelle opération en fait sortir ?',fort:true}],
@@ -217,10 +217,10 @@ const STEPS=[
     ['(2, 1)',false,`La seconde coordonnée de ${NW(`α${U} + β${V}`)} est toujours le double de la première. Ici, 1 n’est pas le double de 2.`,`Dans ${U} et dans ${V}, quel lien vois-tu entre les deux coordonnées ?`],
     ['(3, 5)',false,`La seconde coordonnée de ${NW(`α${U} + β${V}`)} est toujours le double de la première. Ici, 5 n’est pas le double de 3.`,`Dans ${U} et dans ${V}, quel lien vois-tu entre les deux coordonnées ?`],
     ['(3, 6)',true,`Oui : c’est ${NW(`${U} + ${V}`)}. Tout ce qu’on fabrique reste sur la même droite.`]]),
-    reveal:[{p:{pv:1,gr:1,lg:'tout reste sur une droite',lo:1},d:900},{p:{},d:1200},{p:{vx:3,vy:5,su:'*v* va de (2, 4) à (3, 5)',lg:'on écarte *v* de la droite'},d:1800},{p:{su:'*u* = (1, 2) et *v* = (3, 5)',lg:'le plan entier se couvre'},d:300}],
-    apres:{html:`Avec ${NW(`${V} = (3, 5)`)}, on atteint tout le plan. Une famille qui fabrique tous les vecteurs de ${E} est [[generatrice|génératrice]] de ${E}.`}}},
+    reveal:[{p:{pv:1,gr:1,lg:'tout reste sur une droite',lo:1},d:900},{p:{pz:1},d:1500},{p:{vx:-2,vy:1,su:'*v* va de (2, 4) à (−2, 1)',lg:'on écarte *v* de la droite'},d:1800},{p:{su:'*u* = (1, 2) et *v* = (−2, 1)',lg:'le plan entier se couvre'},d:300}],
+    apres:{html:`Avec ${NW(`${V} = (−2, 1)`)}, on atteint tout le plan. Une famille qui fabrique tous les vecteurs de ${E} est [[generatrice|génératrice]] de ${E}.`}}},
 {cle:'generatrice',beat:4,scene:'copie',d:1,set:CO('generatrice'),sujet:'prouver qu’une famille est génératrice',
-  text:[`Un dessin ne prouve rien. Prouvons que ${NW(`${U} = (1, 2)`)} et ${NW(`${V} = (3, 5)`)} fabriquent tous les vecteurs de ${R2}.`,{t:'Par quoi commences-tu ?',fort:true}],
+  text:[`Un dessin ne prouve rien. Reprenons ${NW(`${U} = (1, 2)`)} et ${NW(`${V} = (3, 5)`)}. Prouvons qu’ils fabriquent tous les vecteurs de ${R2}.`,{t:'Par quoi commences-tu ?',fort:true}],
   pari:{...VF([
     [`un vecteur (${X}, ${Y}) quelconque : on cherche α et β`,true,`Oui : on doit atteindre n’importe quel vecteur, donc on part de lui.`],
     [`deux réels α et β quelconques : on cherche (${X}, ${Y})`,false,`On obtient bien un vecteur, mais lequel ? Rien ne dit qu’on les atteint tous.`,'Qui est donné, et qui faut-il trouver : le vecteur, ou les deux réels ?'],
@@ -243,7 +243,7 @@ const STEPS=[
     [`on suppose ${NW(`${U} ≠ ${V}`)}, tous deux non nuls`,false,`(1, 2) et (2, 4) sont différents et non nuls. Pourtant ${NW('2·(1, 2) − (2, 4) = (0, 0)')}.`,'Dans la définition, de quoi parle-t-on : des vecteurs un par un, ou d’une combinaison ?']]),
     reveal:FINI('libre'),
     apres:{html:'Libre et génératrice : c’est une [[base|base]]. <b>Chaque vecteur s’écrit d’une seule façon.</b>'}}},
-{cle:'base',beat:4,scene:'plan',d:1,set:PL({vue:'base',vec:'base',pts:'w',ti:'Les composantes de *w*',su:'*u* = (1, 2), *v* = (3, 5) et *w* = (5, 8)'}),ctl:'calc',etats:[{p:{gr:1,pv:3,lg:'*w* = −*u* + 2*v*',lo:1}}],sujet:'les composantes dans une base',
+{cle:'base',beat:4,scene:'plan',d:1,set:PL({vue:'base',vec:'base',pts:'w',ti:'Les composantes de *w*',su:'*u* = (1, 2), *v* = (3, 5) et *w* = (5, 8)'}),ctl:'calc',etats:[{p:{pv:3,lg:'*w* = −*u* + 2*v*',lo:1}}],sujet:'les composantes dans une base',
   text:[`Génératrice : une écriture existe. Libre : il n’y en a qu’une. Dans la base ${NW(`(${U}, ${V})`)}, ses deux nombres sont les composantes du vecteur.`,{t:`Trouve α et β tels que ${NW(`(5, 8) = α${U} + β${V}`)}.`,fort:true}]},
 {cle:'rappel',beat:4,scene:'copie',d:1,set:CO('rappel'),sujet:'un inverse modulo 14',
   text:['Pause. Sans revenir en arrière.',{t:'Modulo 14, lequel de ces nombres a un inverse pour × ?',fort:true}],
@@ -255,7 +255,7 @@ const STEPS=[
     apres:{html:'Un inverse, ou un diviseur de zéro : dans ℤ/14ℤ, chaque nombre non nul est l’un ou l’autre.'}}},
 
 /* ===== 5. un plan de matrices ===== */
-{cle:'base-ik',beat:5,scene:'plan',d:1,set:PL({noms:'IK',vec:'ik23',ti:'Un plan fait de matrices',su:'*a* sur l’axe de I, *b* sur l’axe de *K*'}),sujet:'une base de matrices',
+{cle:'base-ik',beat:5,scene:'plan',d:1,set:PL({vue:'croix',noms:'IK',vec:'ik23',pts:'ik23',ti:'Un plan fait de matrices',su:'*a* sur l’axe de I, *b* sur l’axe de *K*'}),sujet:'une base de matrices',
   text:[`${E} est l’ensemble des matrices ${NW(`${A}I + ${B}${K}`)}, avec ${A} et ${B} réels, et ${mat('K',0,1,1,0)}. C’est un sous-espace de ${M2}, et ${NW(`(I, ${K})`)} l’engendre.`,{t:`Que reste-t-il à montrer pour que ${NW(`(I, ${K})`)} soit une base ?`,fort:true}],
   pari:{...VF([
     [`si ${NW(`${A}I + ${B}${K} = O`)}, alors ${NW(`${A} = ${B} = 0`)}`,true,`Oui : la famille est libre, car ${Mn(`${pm('a','b','b','a')}=O`,'(a b ; b a) = O')} donne ${NW(`${A} = 0`)} et ${NW(`${B} = 0`)}.`],
@@ -295,7 +295,7 @@ const STEPS=[
     [NW(`${K2} = 2I`),false,`Avec ${NW(`${A} = √2`)} et ${NW(`${B} = 1`)}, on trouve ${NW('2I − 2I = O')}.`,`Remplace ${K2}, puis cherche deux réels non nuls qui annulent le produit.`],
     [NW(`${K2} = O`),false,`Avec ${NW(`${A} = 0`)} et ${NW(`${B} = 1`)}, on trouve O.`,`Remplace ${K2}. Que devient le produit quand ${NW(`${A} = 0`)} ?`],
     [NW(`${K2} = −I`),true,`Oui : on trouve ${NW(`(${sup(A,2)} + ${sup(B,2)})I`)}, nul seulement si ${NW(`${A} = ${B} = 0`)}.`]]),
-    reveal:[{p:{dr:1,lg:'*K*^{2} = I',lo:1},d:700},{p:{t:2,lg:'*K*^{2} = 2I : encore deux droites'},d:1300},{p:{},d:900},{p:{dr:0,lg:'*K*^{2} = −I : il n’y en a plus'},d:1100}],
+    reveal:[{p:{dr:1,lg:'*K*^{2} = I',lo:1},d:700},{p:{pz:1},d:900},{p:{t:2,lg:''},d:1200},{p:{lg:'*K*^{2} = 2I : encore deux droites'},d:1},{p:{pz:2},d:1600},{p:{dr:0,lg:''},d:900},{p:{lg:'*K*^{2} = −I : il n’y en a plus'},d:1}],
     apres:{html:`L’inverse de ${NW(`${A}I + ${B}${K}`)} est ${Mn(String.raw`\dfrac{1}{a^2+b^2}(aI-bK)`,'(aI − bK)/(a² + b²)')} : ${E} est un <b>corps</b>. ${K2} = −I : tu reconnais ${sup(L('i'),2)} = −1. ${mat('K',0,-1,1,0)} convient.`}}},
 
 /* ===== 6. deux lois à la fois ===== */
@@ -313,8 +313,8 @@ const STEPS=[
   text:['On veut conclure sur (ℝ, ⊕, ⊗), sans refaire une seule vérification. Deux faits sont écrits.',{t:'Lequel manque avant le « donc » ?',fort:true}],
   pari:{...VF([
     [`φ(ℝ) = ℝ, car ${NW(`φ(φ(${X})) = ${X}`)}`,true,'Oui : chaque réel est une image, donc la structure arrive sur ℝ tout entier.'],
-    ['φ(0) = 0, car 0 est le zéro',false,`${NW('φ(0) = 1')}. Le zéro de départ ne reste pas le zéro à l’arrivée.`,'φ emporte une structure sur l’ensemble de ses images. Est-ce tout ℝ ?'],
-    ['⊕ est commutative, par sa formule',false,'C’est vrai, mais cela arrive tout seul : φ emporte la commutativité de +.','φ emporte une structure sur l’ensemble de ses images. Est-ce tout ℝ ?']]),
+    ['φ(0) = 0, car 0 est le zéro',false,`${NW('φ(0) = 1')}. Le zéro de départ ne reste pas le zéro à l’arrivée.`,'φ emporte une structure du départ vers l’arrivée. Sur quels éléments, au juste ?'],
+    ['⊕ est commutative, par sa formule',false,'C’est vrai, mais cela arrive tout seul : φ emporte la commutativité de +.','φ emporte une structure du départ vers l’arrivée. Sur quels éléments, au juste ?']]),
     reveal:FINI('transport'),
     apres:{html:'La distributivité voyage avec le reste. <b>Un corps au départ, deux lois respectées, tout l’ensemble atteint : un corps à l’arrivée</b> (dès qu’il a au moins deux éléments).'}}},
 {cle:'zero-un',beat:6,scene:'axes',d:1,set:{k:'un',pt:'0,1',ht:0,lg:'',lo:0,ti:'Le zéro du nouveau corps',su:'(ℝ, ⊕, ⊗) est un corps commutatif'},ctl:'calc',etats:[{p:{ht:1,lg:'le zéro est 1, l’unité est 0',lo:1}}],sujet:'le zéro d’un corps transporté',
@@ -334,7 +334,7 @@ const STEPS=[
 {cle:'bac-anneau',beat:7,scene:'copie',d:1,set:CO('b3'),sujet:'la commutativité au bac',
   text:['Presque tout s’hérite ou vient des questions d’avant. Il reste le mot « commutatif ».'],html:()=>e22('1c'),
   pari:{label:`Pourquoi × est-elle commutative ?`,...VF([
-    ['la formule de b) ne change pas si on échange',true,`Oui : ${NW(`${A}${C} + 3${B}${D}`)} et ${NW(`${A}${D} + ${B}${C}`)} restent les mêmes quand on échange les deux matrices.`],
+    ['la formule du produit reste la même si on échange',true,`Oui : ${NW(`${A}${C} + 3${B}${D}`)} et ${NW(`${A}${D} + ${B}${C}`)} restent les mêmes quand on échange les deux matrices.`],
     [`× est commutative dans tout l’anneau ${M2}`,false,'L’énoncé dit le contraire : « non commutatif ». Et tu l’as vérifié avec deux matrices.','Que rappelle l’énoncé sur l’anneau des matrices ?'],
     [`+ est commutative dans ${E}, donc × l’est aussi`,false,'Ce sont deux lois différentes : l’une ne dit rien de l’autre.','De quelle loi parle la question b) ?']]),
     reveal:FINI('b3'),
@@ -358,19 +358,19 @@ const STEPS=[
 {cle:'bac-inverse',beat:7,scene:'copie',d:1,cadreToile:CADRE('b6'),set:CO('b6',1),ctl:'calc',etats:[{p:{n:2,rv:1}}],sujet:'l’inverse d’une matrice de E',
   text:[`L’autre sens : on part de ${NW(`φ(M(${A}, ${B})) = 1`)}, et la question a) donne l’inverse. Essaie sur un exemple.`,{t:'Calcule les quatre cases de l’inverse de M(2, 1).',fort:true}],html:()=>e22('3c')},
 {cle:'bac-nul',beat:7,scene:'plan',d:1,set:PL({vue:'entiers',noms:'IK',ent:1,pts:'pres',t:3,ti:'Des points à coordonnées entières',su:'*E*, avec *K*^{2} = 3I'}),sujet:'un carré triple d’un carré',
-  text:[`${NW(`φ(M(${A}, ${B})) = 0`)} donne ${NW(`${sup(A,2)} = 3${sup(B,2)}`)}. Suppose ${NW(`${B} ≠ 0`)}. On sait que √3 est irrationnel.`],html:()=>e22('4a'),
-  pari:{label:'Quelle contradiction obtiens-tu ?',...VF([
-    [`√3 serait égal à |${A}|/|${B}|`,true,`Oui : un quotient de deux entiers est rationnel, et √3 ne l’est pas. Donc ${NW(`${B} = 0`)}, puis ${NW(`${A} = 0`)}.`],
+  text:[`${NW(`φ(M(${A}, ${B})) = 0`)} donne ${NW(`${sup(A,2)} = 3${sup(B,2)}`)}. Suppose ${NW(`${B} ≠ 0`)}.`],html:()=>e22('4a'),
+  pari:{label:'Quelle égalité impossible obtiens-tu ?',...VF([
+    [`√3 serait égal à |${A}|/|${B}|`,true,`Oui : un quotient de deux entiers est rationnel, et √3 est irrationnel. Donc ${NW(`${B} = 0`)}, puis ${NW(`${A} = 0`)}.`],
     [`3 serait égal à ${A}/${B}`,false,`Il faut garder les carrés : ${NW(`3 = ${sup(`(${A}/${B})`,2)}`)}.`,`Divise ${NW(`${sup(A,2)} = 3${sup(B,2)}`)} par ${sup(B,2)}, puis prends la racine carrée.`],
-    [`${A}/${B} serait égal à 0`,false,`${NW(`${sup(`(${A}/${B})`,2)} = 3`)}, donc ce quotient n’est pas nul.`,`Divise ${NW(`${sup(A,2)} = 3${sup(B,2)}`)} par ${sup(B,2)}, puis prends la racine carrée.`]]),
-    reveal:[{p:{dr:1},d:900},{p:{pv:2,lg:'M(2, 1) passe tout près : 4, contre 3',lo:1},d:900},{p:{},d:1000},{p:{pv:3,lg:'M(7, 4) aussi : 49, contre 48'},d:900}],
+    [`√3 serait égal à |${B}|/|${A}|`,false,`Le quotient est à l’envers : ${NW(`${sup(A,2)} = 3${sup(B,2)}`)} donne ${NW(`${sup(`(${A}/${B})`,2)} = 3`)}.`,`Divise ${NW(`${sup(A,2)} = 3${sup(B,2)}`)} par ${sup(B,2)}, puis prends la racine carrée.`]]),
+    reveal:[{p:{dr:1},d:900},{p:{pv:2,lg:'M(2, 1), tout près : 2^{2} = 4, et 3 × 1^{2} = 3',lo:1},d:900},{p:{pz:1},d:2000},{p:{pv:3,lg:'M(7, 4) aussi : 7^{2} = 49, et 3 × 4^{2} = 48'},d:900}],
     apres:{html:`Les deux droites ${NW(`${A} = ±√3${B}`)} portaient les diviseurs de zéro. Aucun point entier n’est dessus, sauf O. L’autre sens est immédiat : ${NW('φ(O) = 0')}.`}}},
 {cle:'bac-integre',beat:7,scene:'copie',d:1,set:CO('b8'),sujet:'montrer qu’un anneau est intègre',
-  text:[`« En déduire » : φ et la question a) doivent servir. Prends ${NW(`${GX} × ${GY} = O`)}, avec ${GX} et ${GY} dans ${E}.`],html:()=>e22('4b'),
+  text:[`« En déduire » : ce que tu viens de prouver doit servir. Prends ${NW(`${GX} × ${GY} = O`)}, avec ${GX} et ${GY} dans ${E}.`],html:()=>e22('4b'),
   pari:{label:'Quelle est la ligne suivante ?',...VF([
     [NW(`φ(${GX}) × φ(${GY}) = φ(O) = 0`),true,'Oui : dans ℤ, un produit nul a un facteur nul. On revient ensuite aux matrices avec a).'],
-    [NW(`${sup(GX,'−1')} × ${GX} × ${GY} = O`),false,`Rien ne dit que ${GX} a un inverse. Une matrice non nulle de ${E} peut ne pas en avoir.`,`Quelle application transforme ces matrices en entiers ?`],
-    [`${NW(`${GX} = O`)} ou ${NW(`${GY} = O`)}, produit nul`,false,'C’est la conclusion : c’est justement ce qu’il faut prouver.','Quelle application transforme ces matrices en entiers ?']]),
+    [NW(`${sup(GX,'−1')} × ${GX} × ${GY} = O`),false,`Rien ne dit que ${GX} a un inverse. Une matrice non nulle de ${E} peut ne pas en avoir.`,`Cette ligne utilise un inverse : as-tu prouvé qu’il existe ?`],
+    [NW(`φ(${GX}) + φ(${GY}) = φ(O) = 0`),false,`φ respecte ×, pas + : ${NW('φ(I) + φ(I) = 2')}, mais ${NW('φ(2I) = 4')}.`,'Relis la question 2 : quelle loi φ respecte-t-elle ?']]),
     reveal:FINI('b8'),
     apres:{html:'La même phrase que dans l’énigme, « un produit nul a un facteur nul ». Ici, <b>elle est prouvée</b>.'}}},
 {cle:'bac-corps',beat:7,scene:'copie',d:1,set:CO('b9'),sujet:'intègre, et pourtant pas un corps',
@@ -414,8 +414,8 @@ const STEPS=[
     [NW(`φ(${X}${Y} + ${Z})`),false,`La parenthèse se calcule d’abord : ${X} multiplie toute la somme.`,`Commence par la parenthèse : que vaut ${NW(`φ(${Y}) T φ(${Z})`)} ?`]]),
     reveal:FINI('c5')}},
 {cle:'bac-redige',beat:8,scene:'copie',d:1,cadreToile:CADRE('red'),set:CO('red',0),sujet:'rédiger un corps commutatif',
-  text:['Une question neuve, à rédiger seul : Sciences mathématiques, 2017, session normale, exercice 1.'],html:()=>e17(),etats:[{p:{n:4}}],
-  redige:{sur:1,p:{n:4},consigne:'Prends une feuille. Rédige a), puis b), comme au bac. Ensuite, on compare.',
+  text:['Une question neuve, à rédiger seul : Sciences mathématiques, 2017, session normale, exercice 1.'],html:()=>e17(),etats:[{p:{n:5}}],
+  redige:{sur:1,p:{n:5},consigne:'Prends une feuille. Rédige a), puis b), comme au bac. Ensuite, on compare.',
     indices:['Pour a) : trois matrices quelconques de <i>E</i>, et la formule trouvée pour T.','Pour b) : deux groupes et la distributivité.'],
     lignes:[
       {t:`J’ai pris trois matrices quelconques de ${E}, et j’ai montré par le calcul que ${NW(`${L('M')} T (${GN} + ${L('P')}) = (${L('M')} T ${GN}) + (${L('M')} T ${L('P')})`)}.`,p:.25},
@@ -486,7 +486,7 @@ function e17(){
     'On considère l’ensemble',MB(String.raw`E=\{M(a,b)\ /\ (a,b)\in\mathbb{R}^2\}`,'<i>E</i> = {M(<i>a</i>, <i>b</i>) / (<i>a</i>, <i>b</i>) ∈ ℝ²}'),
     '<b>4- a)</b> (0,5) Montrer que la loi de composition interne « T » est distributive par rapport à la loi de composition interne « + » dans <i>E</i>',
     `<b>b)</b> (0,5) En déduire que ${Mn('(E,+,T)','(<i>E</i>, +, T)')} est un corps commutatif.`])
-    +`<p>${ctx.ty(`La loi T est ${NW(`${L('M')} T ${GN} = ${L('M')} × ${GA} × ${GN}`)}. On a trouvé, aux questions 1 à 3 : ${E} est un sous-groupe de ${NW(`(${M3}, +)`)} ; ${Mn(String.raw`M(a,b)\,T\,M(c,d)=M(ac-bd,\,ad+bc)`,'M(<i>a</i>, <i>b</i>) T M(<i>c</i>, <i>d</i>) = M(<i>ac</i> − <i>bd</i>, <i>ad</i> + <i>bc</i>)')} ; ${NW(`(${sup(E,'*')}, T)`)} est un groupe commutatif, où ${Mn(String.raw`E^*=E\setminus\{M(0,0)\}`,'<i>E</i>* = <i>E</i> privé de M(0, 0)')}.`)}</p>`;
+    +`<p>${ctx.ty(`La loi T est ${NW(`${L('M')} T ${GN} = ${L('M')} × ${GA} × ${GN}`)}. On a trouvé, aux questions 1 à 3 : ${E} est un sous-groupe de ${NW(`(${M3}, +)`)} ; ${Mn(String.raw`M(a,b)\,T\,M(c,d)`,'M(<i>a</i>, <i>b</i>) T M(<i>c</i>, <i>d</i>)')} ${NW(`${Mn(String.raw`=M(ac-bd,\,ad+bc)`,'= M(<i>ac</i> − <i>bd</i>, <i>ad</i> + <i>bc</i>)')} ;`)} ${Mn('(E^*,T)','(<i>E</i>*, T)')} est un groupe commutatif, où ${Mn(String.raw`E^*=E\setminus\{M(0,0)\}`,'<i>E</i>* = <i>E</i> privé de M(0, 0)')}.`)}</p>`;
 }
 
 // une inégalité ne commence jamais une ligne
@@ -535,13 +535,13 @@ const CALC={
   combiner:{champs:['première coordonnée','seconde coordonnée'],ex:'2',val:[5,9],p:{pv:2,lg:'2·*u* + *v* = (5, 9)',lo:1},bon:`${NW(`2·${U} = (2, 4)`)}, puis ${NW('(2, 4) + (3, 5)')} = <b>(5, 9)</b>. C’est une <b>combinaison</b> de ${U} et ${V}.`,
     pieges:[[[8,14],`Tu as doublé la somme. Seul ${U} est multiplié par 2.`],[[4,7],`C’est ${NW(`${U} + ${V}`)}. Il manque le 2 devant ${U}.`],[[7,12],`Tu as doublé ${V} au lieu de ${U}.`],[[5,7],'Les deux coordonnées sont multipliées par 2, pas seulement la première.']],
     sinon:`Calcule d’abord ${NW(`2·${U}`)} : chaque coordonnée est doublée. Puis ajoute ${V}.`},
-  base:{champs:['α','β'],ex:'3',val:[-1,2],p:{gr:1,pv:3,lg:'*w* = −*u* + 2*v*',lo:1},bon:`${NW('α + 3β = 5')} et ${NW('2α + 5β = 8')} donnent <b>β = 2</b>, puis <b>α = −1</b>. Les composantes sont (−1, 2).`,
+  base:{champs:['α','β'],ex:'3',val:[-1,2],p:{pv:3,lg:'*w* = −*u* + 2*v*',lo:1},bon:`${NW('α + 3β = 5')} et ${NW('2α + 5β = 8')} donnent <b>${NW('β = 2')}</b>, puis <b>${NW('α = −1')}</b>. Les composantes sont ${NW('(−1, 2)')}.`,
     pieges:[[[5,8],`5 et 8 sont les coordonnées habituelles. Ici, on compte en ${U} et en ${V}.`],[[2,-1],`${NW(`2${U} − ${V} = (−1, −1)`)}. Tu as les bons nombres, dans le mauvais ordre.`],[[1,2],`${NW(`${U} + 2${V} = (7, 12)`)}. Vérifie le signe de α.`]],
     sinon:`Écris une équation par coordonnée : ${NW('α + 3β = 5')} et ${NW('2α + 5β = 8')}.`},
   'carre-k':{cases:1,ex:'2',val:[1,0,0,1],p:{rv:1},bon:`${NW(`${K} × ${K}`)} a pour lignes <b>1 ; 0</b> et <b>0 ; 1</b> : ${NW(`<b>${K2} = I</b>`)}.`,
     pieges:[[[0,1,1,0],'Tu as mis chaque case au carré. Une case du produit utilise une ligne et une colonne.'],[[0,0,0,0],'La première ligne est (0 ; 1), la première colonne est (0 ; 1) : 0 × 0 + 1 × 1.']],
     sinon:'Première case : 0 × 0 + 1 × 1. Fais de même pour les trois autres.'},
-  'deux-lois':{champs:['3 ⊕ 2','3 ⊗ 2'],ex:'7',val:[4,-1],p:{n:4},bon:`${NW('3 ⊕ 2 = 3 + 2 − 1')} = <b>4</b> et ${NW('3 ⊗ 2 = 3 + 2 − 6')} = <b>−1</b>.`,
+  'deux-lois':{champs:['3 ⊕ 2','3 ⊗ 2'],ex:'7',val:[4,-1],p:{n:4},bon:`${NW('3 ⊕ 2 = 3 + 2 − 1 = <b>4</b>')} et ${NW('3 ⊗ 2 = 3 + 2 − 6 = <b>−1</b>')}.`,
     pieges:[[[5,6],'Ce sont 3 + 2 et 3 × 2. Chaque loi nouvelle a sa propre formule.'],[[4,6],`Pour ⊗, la formule est ${NW(`${X} + ${Y} − ${X}${Y}`)}, pas ${NW(`${X}${Y}`)}.`],[[4,1],'3 + 2 − 6 est négatif : attention au signe.']],
     sinon:`Remplace ${X} par 3 et ${Y} par 2 dans chaque formule.`},
   'zero-un':{nom:'l’élément',ex:'5',val:[1],p:{ht:1,lg:'le zéro est 1, l’unité est 0',lo:1},bon:`Le zéro de départ est 0, et ${NW('φ(0) = 1')} : le zéro du nouveau corps est <b>1</b>. En effet, ${NW(`1 ⊗ ${Y} = 1 + ${Y} − ${Y} = 1`)}, jamais l’unité, qui est ${NW('φ(1) = 0')}.`,

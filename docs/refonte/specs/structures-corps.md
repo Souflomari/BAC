@@ -218,3 +218,5 @@ La note accepte M × A × (N + P) = M × A × N + M × A × P. Le partage est le
 - La scène `axes` ne sert plus qu'à `zero-un` ; `seul-stable` et `seul-phi` utilisent la copie, plus lisible au téléphone.
 - G9 n'annonce pas « A² = λA » à calculer : l'égalité est donnée, car la dernière question l'aurait révélée. La loi T y remplace la question sur le corps.
 - Le catalogue ajoute seize conceptions `sc.*` et reprend celles de « Lois et groupes » (`sg.*`) quand c'est la même erreur.
+- Après les trois relectures (science, exercices, navigateur) : chaque ligne de la preuve de l'énigme porte sa raison (modulo 9, seule la raison de la ligne (4) est fausse) ; `atteindre` écarte *v* jusqu'à (−2, 1), pas (3, 5), pour que la trame couvre vraiment le plan ; un leurre avec √3 dans `bac-nul`, un leurre avec φ dans `bac-integre`.
+- G5 demande la première ligne d'une preuve, sans dire si la famille est libre : l'ancienne question b) donnait la moitié de a).
