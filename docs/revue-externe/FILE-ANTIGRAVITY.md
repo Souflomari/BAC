@@ -158,6 +158,7 @@ vers `claude/vibrant-fermi-v1lxj5` ; rien n'est corrigé dans la leçon.
 |---|---|---|---|---|---|---|
 | 1 | dosage | `antigravity/dosage` | rapport 20, sur la branche `antigravity/relecture-dosage` | fait | 20 | 14 bloquants et 19 à corriger du rapport 20 repris + 3 points au balayage ; contrôles, parcours (desktop/mobile) et batterie verte (`next build` laissé à la CI). |
 | 2 | acides-bases | `antigravity/acides-bases` | rapport 21, sur la branche `antigravity/relecture-acides-bases` (PR 22) | fermée (Claude écrit, ADR 0052) | 19 | Rapport 21 livré sur `antigravity/relecture-acides-bases` (PR 22, relue sous `next dev` en mouvement réel) : 9 bloquants, 11 à corriger, 4 à discuter (24 constats). |
+| 27 | Subduction, métamorphisme et magma | `geologie-subduction` | `antigravity/relecture-geologie-subduction` | à faire | | |
 
 ## Lot 2 — planifier (fermé : repris par Claude le 2026-12-03)
 

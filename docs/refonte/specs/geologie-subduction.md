@@ -52,7 +52,7 @@ surface, granodiorite en profondeur → 11. le bac.
 **Pourquoi cette leçon** : 1. deux exercices entiers du bac (2017 N et 2022 N) sont construits sur cette histoire · 2. lire une coupe à isothermes et un diagramme pression-température · 3. elle ferme l'énigme du Chenaillet, laissée ouverte par la leçon 1.
 **`BEATS`** : L'énigme · Ce qu'il faut savoir · La température sous terre · Dans la plaque qui s'enfonce · Sous les volcans · Au bac · Le retour. (Aucun titre ne dit « sans fondre » ni « ce qui fond » : ils répondraient.)
 
-**Valeurs de la leçon** (modèle, `outils`) : loin de la plaque, 500 °C à 40 km, 800 °C à 70 km, 1 000 °C à 100 km ; points à (300 °C ; 1,0 GPa) et (250 °C ; 0,8 GPa). Les nombres des sujets n'apparaissent pas avant l'étape 23.
+**Valeurs de la leçon** (modèle, `outils`) : loin de la plaque, 500 °C à 40 km, 800 °C à 70 km, 1 000 °C à 100 km ; points à (300 °C ; 1,0 GPa) et (380 °C ; 1,5 GPa). Les nombres des sujets n'apparaissent pas avant l'étape 23.
 
 ## 3. Les figures
 
@@ -75,7 +75,7 @@ pression ou la profondeur vers le bas ; jeux `axes`, `facies`, `trajet`, `solidu
 **Règles.** Pression et profondeur vers le bas, température en haut : c'est la forme des sujets. Une lecture se fait avec les deux repères en pointillé. Les trois domaines suivent le tracé de **2017 N, document 3a** (trois associations, celles de la leçon),
 et non 2017 R, dont les quatre domaines ne portent pas ces trois noms. Aucune figure n'écrit « froid » avant l'étape 6.
 
-**`outils`** : `DOMAINES` (2017 N, 3a), `SOLIDUS` (2017 N, 2a), `loin(km)`, `pression(km)` = 0,031 × km (2022 N : 2,5 GPa pour 80 km), `trajet(s)`, `domaineDe(T, P)`.
+**`outils`** : `DOMAINES` (2017 N, 3a), `SOLIDUS` (2022 N, document 2), `loin(km)`, `pression(km)` = 0,031 × km (2022 N : 2,5 GPa pour 80 km), `trajet(s)`, `domaineDe(T, P)`.
 
 ## 4. Les étapes
 
@@ -102,7 +102,7 @@ et non 2017 R, dont les quatre domaines ne portent pas ces trois noms. Aucune fi
 | 13 | `index` Q | Trois roches trouvées en surface | laquelle dit le mieux jusqu'où elle est descendue ? ✓ celle à glaucophane · ✗ celle à pyroxène · ✗ la plus sombre (COU). Après : minéral index, les trois faciès, la série |
 | 14 | `dynamique` M (curseur), Q | La descente, puis 2016 N, I-2 | les quatre options du sujet. Après : **métamorphisme dynamique** ; « basse » veut dire basse pour cette profondeur |
 | 15 | `eau` Q | Des pastilles « contient de l'eau » ; l'eau de mer est entrée dans la roche au fond de l'océan | l'eau ✓ quitte la roche · ✗ entre dans le grenat · ✗ disparaît |
-| 16 | `rappel` V, pause | (250 °C ; 0,8 GPa), sans noms. Que lui est-il arrivé ? | ✓ enfoncée, restée froide · ✗ enfoncée, très chauffée (CHA) · ✗ chauffée près de la surface |
+| 16 | `rappel` V, pause | (380 °C ; 1,5 GPa), sans noms. Que lui est-il arrivé ? | ✓ enfoncée, restée froide · ✗ enfoncée, très chauffée (CHA) · ✗ chauffée près de la surface |
 | | **4. Sous les volcans** | | |
 | 17 | `eau-monte` P | L'eau quitte la plaque | ◦ elle monte dans le manteau du dessus · ✗ elle descend dans la plaque · ✗ elle remonte le long de la plaque jusqu'à la mer |
 | 18 | `solidus` Q | De la péridotite sèche, 100 km, 1 000 °C | ✓ toute solide · ✗ toute liquide (TOT) · ✗ en partie liquide |

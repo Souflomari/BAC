@@ -319,6 +319,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au sommet de cette montagne, tu marches sur du basalte en coussins.</p><p class=\"say\" data-a=\"-1\">Une lave ne prend cette forme ronde que si elle coule sous l’eau.</p><p class=\"say fort\" data-a=\"-1\">Comment <span class=\"nw\">est-elle</span> arrivée à 2 634&nbsp;m ?</p></div>"
  },
+ "geologie-subduction": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le plancher d’un océan s’enfonce sous un continent. Loin de là, des volcans s’alignent.</p><p class=\"say\" data-a=\"-1\">Ils sont toujours <span class=\"nw\">au-dessus</span> de l’endroit où la plaque arrive vers 100 km de profondeur.</p><p class=\"say fort\" data-a=\"-1\">Pour nourrir ces volcans, <span class=\"nw\">qu’est-ce</span> qui fond ?</p></div>"
+ },
  "chute-verticale": {
   "partie": "01 — L’énigme",
   "tag": "",

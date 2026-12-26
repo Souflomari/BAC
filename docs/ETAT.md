@@ -25,7 +25,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     energie-ressort, rotation, pendules, satellites, atome, cinetique,
     transformations-non-totales, acides-bases, dosage, evolution-spontanee, piles, esterification ;
   - SVT, 18 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi (première leçon sur trois d'immunologie), geologie-chaines (première sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
+    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi (première leçon sur trois d'immunologie), geologie-chaines et geologie-subduction (les deux premières sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
@@ -48,7 +48,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   [arithmetique-fermat](refonte/specs/arithmetique-fermat.md), [structures-corps](refonte/specs/structures-corps.md),
   [integrales-sm](refonte/specs/integrales-sm.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md),
   [immunite-reponse](refonte/specs/immunite-reponse.md), [immunite-aides](refonte/specs/immunite-aides.md),
-  [geologie-subduction](refonte/specs/geologie-subduction.md) et [geologie-granites](refonte/specs/geologie-granites.md) (géologie : SVT et PC). Avant `geologie-granites`,
+  [geologie-granites](refonte/specs/geologie-granites.md) (géologie : SVT et PC). Avant `geologie-granites`,
   transcrire PC 2025 R, seul exercice lu sur le granite intrusif ; avant `immunite-aides`, SVT 2023 N et 2025 R.
 - **Le crédit de l'API** : à consommer avant le 6 janvier (demande du propriétaire, 25 décembre), en leçons du second semestre
   ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), 40 $ au plus par leçon). Livrées et relues : chute-verticale

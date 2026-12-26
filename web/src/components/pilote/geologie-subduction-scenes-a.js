@@ -19,7 +19,7 @@ export function scenesCoupe(ctx, O) {
   const X0 = 92;
   /** l'axe des profondeurs : un trait tous les 10 km, un nombre tous les 50 */
   function axe(g) {
-    E("rect", { x: 0, y: 100, width: X0, height: 620, class: "s-bg" }, g); E("line", { x1: X0, y1: Y0, x2: X0, y2: 706, class: "k-ink", "stroke-width": 4 }, g);
+    E("rect", { x: -400, y: 100, width: X0 + 400, height: 640, class: "s-bg" }, g); E("line", { x1: X0, y1: Y0, x2: X0, y2: 706, class: "k-ink", "stroke-width": 4 }, g);
     for (let km = 0; km <= 190; km += 10) E("line", { x1: X0 - (km % 50 ? 9 : 18), y1: yKm(km), x2: X0, y2: yKm(km), class: "k-ink", "stroke-width": 3 }, g);
     [0, 50, 100, 150].forEach((km) => fx(g, X0 - 24, yKm(km) + 11, km ? String(km) : "0", "ge-p s-ink", "end")); fx(g, 8, 128, "km", "ge-p s-ink");
   }
@@ -38,17 +38,17 @@ export function scenesCoupe(ctx, O) {
       T.f = E("g", {}, g); T.sol = E("line", { x1: X0, y1: Y0, x2: 1000, y2: Y0, class: "k-ink", "stroke-width": 5 }, T.f); T.nf = [fx(T.f, xt + 30, 128, "fosse", "ge-n s-ink", "middle"), fx(T.f, X_ARC + 30, 128, "volcans", "ge-n s-ink", "middle")];
       T.fo = FOYERS.map(() => [E("line", { class: "k-dim", "stroke-width": 3, "stroke-dasharray": "5 8" }, T.f), trait(T.f, "M-10 -10 L10 10 M-10 10 L10 -10", "k-a", 6)]);
       // les isothermes
-      T.i = E("g", {}, g); T.iso = ISOTHERMES.map(([v, km]) => { trait(T.i, "", "ge-halo", 12); const h = T.i.lastChild, l = trait(T.i, "", "k-ink", 5, "20 12"), t = fx(T.i, 990, yKm(km) - 12, `${fr(v)} °C`, "ge-n s-ink", "end"); return { v, h, l, t }; });
+      T.i = E("g", {}, g); T.iso = ISOTHERMES.map(([v, km]) => { trait(T.i, "", "ge-halo", 12); const h = T.i.lastChild, l = trait(T.i, "", "k-ink", 5, "20 12"), t = fx(T.i, 990, yKm(km) + 34, `${fr(v)} °C`, "ge-n s-ink", "end"); return { v, h, l, t }; });
       // un point à lire
       T.pt = E("g", {}, g); T.gd = E("g", {}, T.pt); trait(T.gd, `M${X0} ${yKm(70)} H560`, "k-a", 5, "10 10"); E("circle", { cx: 560, cy: yKm(70), r: 15, class: "s-a" }, T.pt); fx(T.pt, 560, yKm(70) + 56, "P", "ge-g s-ink", "middle");
       // deux points à 100 km
-      T.ec = E("g", {}, g); { const [x, y] = surPlaque(sA(100, 12), 12); trait(T.ec, `M${X0} ${yKm(100)} H920`, "k-dim", 3, "6 10"); E("circle", { cx: x, cy: y, r: 14, class: "s-a" }, T.ec); E("circle", { cx: 920, cy: yKm(100), r: 14, class: "s-ink" }, T.ec); fx(T.ec, x + 16, y + 58, "dans la plaque", "ge-n s-ink", "start"); fx(T.ec, 990, yKm(100) + 48, "à l’écart", "ge-n s-ink", "end"); }
+      T.ec = E("g", {}, g); { const [x, y] = surPlaque(sA(100, 12), 12); trait(T.ec, `M${X0} ${yKm(100)} H840`, "k-dim", 3, "6 10"); E("circle", { cx: x, cy: y, r: 14, class: "s-a" }, T.ec); E("circle", { cx: 840, cy: yKm(100), r: 14, class: "s-ink" }, T.ec); repere(T.ec, 270, 640, x, y, "dans la plaque"); fx(T.ec, 860, yKm(100) + 48, "à l’écart", "ge-n s-ink", "end"); }
       // le manteau en question
       T.qu = E("g", {}, g); { E("circle", { cx: 850, cy: yKm(80), r: 46, class: "s-bg k-a", "stroke-width": 6 }, T.qu); fx(T.qu, 850, yKm(80) + 16, "?", "ge-g s-ink", "middle"); }
       // deux lieux nommés
-      T.ab = E("g", {}, g); { const [x, y] = surPlaque(sA(120), 4); repere(T.ab, 330, 660, x, y, "plan de Bénioff"); repere(T.ab, 850, 300, X_ARC + 6, yKm(26), "sous l’arc", "ge-n s-ink"); }
+      T.ab = E("g", {}, g); { const [x, y] = surPlaque(sA(120), 4); repere(T.ab, 330, 660, x, y, "plan de Bénioff"); fx(T.ab, X_ARC + 6, 200, "arc volcanique", "ge-n s-ink", "middle"); }
       // le gabbro qui descend
-      T.q = E("g", {}, g); T.qo = E("circle", { r: 17, class: "s-a k-ink", "stroke-width": 4 }, T.q); T.qt = fx(T.q, 0, 0, "gabbro", "ge-n s-ink", "end");
+      T.q = E("g", {}, g); T.qo = E("circle", { r: 17, class: "s-a k-ink", "stroke-width": 4 }, T.q); T.qt = fx(T.q, 0, 0, "gabbro", "ge-n s-ink", "start");
       // l'eau, la poche, le conduit
       T.m = [];
       { const a = E("g", {}, g), [x1, y1] = surPlaque(330, 62), [x2, y2] = surPlaque(470, 62); fleche(a, x1, y1, x2, y2, "ink", 9); T.m.push(a); }
@@ -62,7 +62,7 @@ export function scenesCoupe(ctx, O) {
         T.fo.forEach(([l, c], i) => { const F = FOYERS[i], y = lerp(Y0, F.y, p.fr); c.setAttribute("transform", `translate(${f1(F.x)} ${f1(y)})`); l.setAttribute("x1", f1(F.x)); l.setAttribute("x2", f1(F.x)); l.setAttribute("y1", Y0); l.setAttribute("y2", f1(y)); show(l, 1 - pl); });
         show(T.i, p.i); T.iso.forEach((q) => { const d = isotherme(q.v, p.r); q.h.setAttribute("d", d); q.l.setAttribute("d", d); });
         show(T.pt, p.pt); show(T.gd, p.g); show(T.ec, p.ec); show(T.qu, p.qu); show(T.ab, p.ab); show(T.q, p.q);
-        { const [x, y] = surPlaque(sA(trajet(p.qs).km, 12), 12); T.qo.setAttribute("cx", f1(x)); T.qo.setAttribute("cy", f1(y)); T.qt.setAttribute("x", f1(x - 56)); T.qt.setAttribute("y", f1(y + 74)); }
+        { const [x, y] = surPlaque(sA(trajet(p.qs).km, 12), 12); T.qo.setAttribute("cx", f1(x)); T.qo.setAttribute("cy", f1(y)); T.qt.setAttribute("x", f1(x + 34)); T.qt.setAttribute("y", f1(y + 11)); }
         T.m.forEach((x, i) => show(x, clamp(p.m - i, 0, 1)));
         { const u = clamp(p.m - 2, 0, 1); T.go.forEach((q, i) => q.e.setAttribute("transform", `translate(${f1(q.x + 8 + u * 8)} ${f1(q.y - 14 - u * (34 + i * 8))})`)); const q = T.go[2]; T.gt.setAttribute("x", f1(q.x + 48)); T.gt.setAttribute("y", f1(q.y - 40)); }
       };
@@ -73,14 +73,14 @@ export function scenesCoupe(ctx, O) {
       return (p) => { const y = y0 + p.d * k, d = `M${x - 90} ${y0} H${x + 90} V${f1(y)} H${x - 90} Z`; L.forEach((q) => q.setAttribute("d", d)); pt.setAttribute("cy", f1(y)); setFx(h, ""); const m = (y0 + y) / 2; setFx(a, `${fr(p.d, 0)} km`); a.setAttribute("y", f1(m)); b.setAttribute("y", f1(m + 44)); };
     },
     cristaux(g) {
-      const C = [], cx = [260, 740], cy = 330, R = 170;
-      [["en surface", "la lave refroidit vite"], ["en profondeur", "le magma refroidit lentement"]].forEach(([a, b], i) => { fx(g, cx[i], 138, a, "ge-n s-ink", "middle"); E("circle", { cx: cx[i], cy, r: R, class: "s-bg k-ink", "stroke-width": 6 }, g); bloc(g, cx[i], 556, b, 17, "ge-p s-ink"); });
+      const C = [], cx = [260, 740], cy = 322, R = 160;
+      [["en surface", "la lave refroidit vite"], ["en profondeur", "le magma refroidit lentement"]].forEach(([a, b], i) => { fx(g, cx[i], 138, a, "ge-n s-ink", "middle"); E("circle", { cx: cx[i], cy, r: R, class: "s-bg k-ink", "stroke-width": 6 }, g); bloc(g, cx[i], 528, b, 30, "ge-p s-ink"); });
       // des grains dans la pâte ; des grains jointifs
       const A = E("g", {}, g), h = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-      for (let i = 0; i < 90; i++) { const r = Math.sqrt(h(i)) * 146, t = h(i + 200) * 6.283, x = cx[0] + r * Math.cos(t), y = cy + r * Math.sin(t), a = h(i + 400) * 3.14, l = 9; E("line", { x1: f1(x - Math.cos(a) * l), y1: f1(y - Math.sin(a) * l), x2: f1(x + Math.cos(a) * l), y2: f1(y + Math.sin(a) * l), class: "k-ink", "stroke-width": 4 }, A); }
+      for (let i = 0; i < 90; i++) { const r = Math.sqrt(h(i)) * 138, t = h(i + 200) * 6.283, x = cx[0] + r * Math.cos(t), y = cy + r * Math.sin(t), a = h(i + 400) * 3.14, l = 9; E("line", { x1: f1(x - Math.cos(a) * l), y1: f1(y - Math.sin(a) * l), x2: f1(x + Math.cos(a) * l), y2: f1(y + Math.sin(a) * l), class: "k-ink", "stroke-width": 4 }, A); }
       const B = E("g", {}, g), pts = [[-6, 10], [70, -58], [-78, -52], [84, 52], [-66, 78], [10, -165], [165, -20], [128, 110], [6, 168], [-140, 92], [-168, -6], [-116, -122], [118, -122], [24, 92]], S = [[0, 1], [0, 2], [0, 13], [1, 5], [1, 6], [2, 11], [2, 10], [13, 3], [3, 6], [3, 7], [13, 8], [0, 4], [4, 9], [4, 8], [1, 12], [2, 5]];
-      S.forEach(([a, b]) => E("line", { x1: cx[1] + pts[a][0], y1: cy + pts[a][1], x2: cx[1] + pts[b][0], y2: cy + pts[b][1], class: "k-ink", "stroke-width": 5 }, B));
-      const N = [["microlitique", "andésite"], ["grenue", "granodiorite"]].map(([a, b], i) => { const gg = E("g", {}, g); fx(gg, cx[i], 640, `structure ${a}`, "ge-n s-ink", "middle"); fx(gg, cx[i], 682, b, "ge-p s-ink", "middle"); return gg; });
+      const kr = R / 170; S.forEach(([a, b]) => E("line", { x1: f1(cx[1] + pts[a][0] * kr), y1: f1(cy + pts[a][1] * kr), x2: f1(cx[1] + pts[b][0] * kr), y2: f1(cy + pts[b][1] * kr), class: "k-ink", "stroke-width": 5 }, B));
+      const N = [["microlitique", "andésite"], ["grenue", "granodiorite"]].map(([a, b], i) => { const gg = E("g", {}, g); fx(gg, cx[i], 622, `structure ${a}`, "ge-n s-ink", "middle"); fx(gg, cx[i], 668, b, "ge-p s-ink", "middle"); return gg; });
       const V = [0, 1].map((i) => fx(g, cx[i], cy + 16, "?", "ge-g s-ink", "middle"));
       return (p) => { show(A, p.k); show(B, p.k); N.forEach((x) => show(x, p.k)); V.forEach((x) => show(x, 1 - p.k)); };
     },
@@ -112,7 +112,7 @@ export function scenesCoupe(ctx, O) {
       [[500, 236], [750, 288], [1000, 345]].forEach(([v, y]) => fx(g, 262, y, `${v}°C`, "ge-p s-ink", "end"));
       fleche(g, 500, 376, 544, 343, "ink", 7); fleche(g, 520, 398, 563, 364, "ink", 7); fx(g, 470, 330, "H₂O", "ge-n s-ink", "middle");
       repere(g, 250, 120, 318, 164, "fosse", "ge-p s-ink"); repere(g, 640, 92, 560, 112, "volcans", "ge-p s-ink", "start"); repere(g, 800, 128, 700, 172, "croûte continentale", "ge-p s-ink"); fx(g, 880, 260, "manteau", "ge-p s-ink", "middle");
-      repere(g, 830, 400, 596, 330, "zone de fusion partielle", "ge-p s-ink"); repere(g, 830, 520, 664, 552, "croûte océanique", "ge-p s-ink"); repere(g, 840, 690, 676, 640, "lithosphère océanique", "ge-p s-ink");
+      repere(g, 830, 416, 596, 330, "zone de fusion partielle", "ge-p s-ink"); repere(g, 830, 520, 664, 552, "croûte océanique", "ge-p s-ink"); repere(g, 840, 690, 676, 640, "lithosphère océanique", "ge-p s-ink");
       return () => {};
     },
   };

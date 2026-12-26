@@ -27,6 +27,7 @@ entries:
       [[figure:2022-n-x4-document-1]]
     questions:
       - id: "1"
+        revoir: pilote/geologie-subduction
         stem: |-
           **1.** À partir du document 1, **dégagez** quatre caractéristiques de la zone de subduction. **(1 pt)**
         corrige_officiel: |-
@@ -50,6 +51,7 @@ entries:
 
           **L'oubli fréquent :** les isothermes. Elles n'ont pas l'air d'une « caractéristique », et pourtant elles comptent.
       - id: "2"
+        revoir: pilote/geologie-subduction
         stem: |-
           Le document 2 présente :
 
@@ -87,6 +89,7 @@ entries:
 
           **L'oubli fréquent :** l'**eau**. C'est la première condition. Sans elle, les trois autres ne suffisent pas.
       - id: "3"
+        revoir: pilote/geologie-subduction
         stem: |-
           **3.** En exploitant les données du document 1, **montrez** que ces conditions se réalisent dans la zone de subduction. **(1 pt)**
         corrige_officiel: |-
@@ -200,6 +203,7 @@ entries:
 
           **Le piège :** la réponse a. La roche s'est bien **formée** lors de l'ouverture de l'océan. Mais la question porte sur sa **mise en place** sur le continent.
       - id: II-2
+        revoir: pilote/geologie-subduction
         points: 0.5
         stem: |-
           **2- Le magmatisme des zones de subduction a pour origine la fusion :**
@@ -224,6 +228,7 @@ entries:
 
           **Le piège :** croire que la plaque fond parce qu'elle s'enfonce. Elle donne l'eau ; c'est le manteau au-dessus d'elle qui fond.
       - id: II-3
+        revoir: pilote/geologie-subduction
         points: 0.5
         stem: |-
           **3- L'andésite est une roche :**
@@ -270,6 +275,7 @@ entries:
 
           **Le piège :** la réponse a. Elle convient au métamorphisme de collision, pas à celui de contact.
       - id: III
+        revoir: pilote/geologie-subduction
         stem: |-
           **III. Recopiez** sur votre feuille de rédaction le tableau ci-dessous et **adressez** à chacun des quatre numéros de l'ensemble **1** la lettre qui lui correspond parmi les cinq définitions proposées de l'ensemble **2**. **(1pt)**
 
@@ -349,6 +355,7 @@ entries:
         des points du IV n'est pas imprimé.
     questions:
       - id: I
+        revoir: pilote/geologie-subduction
         stem: |-
           **I. Définissez** les notions suivantes : **prisme d'accrétion - métamorphisme. (1pt)**
         corrige_officiel: |-
@@ -443,6 +450,7 @@ entries:
 
           **Le piège :** la confondre avec la faille **normale**. Elle a aussi un plan incliné, mais les blocs s'**éloignent** : c'est de l'étirement.
       - id: II-4
+        revoir: pilote/geologie-subduction
         points: 0.5
         stem: |-
           **4. Le refroidissement du magma en surface dans les zones de subduction entraine la formation de :**
@@ -617,6 +625,7 @@ entries:
 
           **Pour t'en souvenir :** quand une plaque océanique rencontre un continent, c'est elle qui plonge. Elle est la plus dense.
       - id: II-2
+        revoir: pilote/geologie-subduction
         points: 0.5
         stem: |-
           **2. Les zones de subduction sont caractérisées par un volcanisme andésitique lié à la fusion partielle de la péridotite:**
@@ -665,6 +674,7 @@ entries:
 
           **Le raccourci :** les trois autres réponses contiennent l'**andésite**. Or l'andésite est la lave des zones de subduction, elle n'appartient pas au plancher océanique. Tu peux donc les barrer d'un coup.
       - id: II-4
+        revoir: pilote/geologie-subduction
         points: 0.5
         stem: |-
           **4. Les zones de subduction, sont caractérisées par des anomalies thermiques:**
@@ -701,6 +711,7 @@ entries:
 
           **Le piège :** la phrase est à moitié juste. Une seule erreur suffit pour répondre « faux ».
       - id: III-b
+        revoir: pilote/geologie-subduction
         points: 0.25
         stem: |-
           **b** — Au niveau des zones de subduction, les foyers sismiques se répartissent selon un plan oblique au dessous de la plaque chevauchante.
@@ -737,7 +748,7 @@ entries:
 
           Un pli-faille est donc un pli **suivi** d'une faille. Le nom donne l'ordre : pli, puis faille.
       - id: IV
-        revoir: pilote/geologie-chaines
+        revoir: pilote/geologie-subduction
         stem: |-
           **IV. Recopiez** les couples (1, ….) ; (2, ….) ; (3, ….) ; (4, ….) et **adressez** à chaque numéro du groupe 1, la lettre correspondante du groupe 2. **(1 pt)**
 
@@ -857,7 +868,7 @@ entries:
 
           **Les points.** Le sujet a oublié de les imprimer. Le total de l'exercice est 3 : il reste 1 point pour cette question. Le corrigé compte autrement : 0,75 ici, et 0,5 à la question 3.b.
       - id: 3-a
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-subduction
         stem: |-
           - l'étude minéralogique d'un échantillon d'une roche R₁ est récolté de la région de Puebo, montre la présence de grenat et de jadéite. le document 3 présente un diagramme qui montre les domaines de stabilité de quelques associations de minéraux caractéristiques. Ces domaines de stabilité sont déterminés expérimentalement.
 
@@ -882,7 +893,7 @@ entries:
 
           **L'oubli fréquent :** les unités, GPa et °C.
       - id: 3-b
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-subduction
         stem: |-
           b - Sachant que la roche R₁ est le résultat d'un métamorphisme qui a affecté les roches de la croute océanique, **déduisez** le phénomène géologique responsable. (0,25 pt)
         corrige_officiel: |-
@@ -999,6 +1010,7 @@ entries:
 
           **Le piège :** écrire « l'une est épaisse » sans parler de l'autre. Une différence compare toujours les **deux**.
       - id: II-1
+        revoir: pilote/geologie-subduction
         points: 0.5
         stem: |-
           **II-** Pour chacune des données numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez,** les couples **(1 ; ...) – (2 ; ...) – (3 ; ...) – (4 ; ...)** et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2pts)**
@@ -1079,6 +1091,7 @@ entries:
 
           **Le piège :** la réponse c. Entre le schiste et le gneiss, on trouve le **micaschiste** : là, rien n'a encore fondu.
       - id: II-4
+        revoir: pilote/geologie-subduction
         points: 0.5
         stem: |-
           **4- Le magma andésitique se forme suite à une fusion partielle d'une roche nommée :**
@@ -1121,8 +1134,8 @@ entries:
 
           **Pour t'en souvenir :** cette phrase répond aussi à la question I-a. Relis toujours toute la partie I : une question en aide parfois une autre.
       - id: III-c
+        revoir: pilote/geologie-subduction
         points: 0.25
-        revoir: svt/granitisation-deformation
         stem: |-
           **c** — Les roches métamorphiques conservent toujours la même composition minéralogique que leur roche mère.
         corrige_officiel: |-
@@ -1134,6 +1147,7 @@ entries:
 
           **Le mot qui doit t'alerter :** « toujours ». Il suffit d'un contre-exemple pour rendre la phrase fausse.
       - id: III-d
+        revoir: pilote/geologie-subduction
         points: 0.25
         stem: |-
           **d** — Lors de la subduction, la lithosphère océanique subit un métamorphisme dynamique.
@@ -1196,6 +1210,7 @@ entries:
         Coquille gardée : « programable ».
     questions:
       - id: I-1
+        revoir: pilote/geologie-subduction
         points: 0.5
         stem: |-
           **I.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte.
@@ -1224,6 +1239,7 @@ entries:
 
           **Le piège :** la réponse c. La plaque enfouie **donne** l'eau, mais ce n'est pas elle qui fond : elle est restée froide.
       - id: I-2
+        revoir: pilote/geologie-subduction
         points: 0.5
         stem: |-
           **2 – Le métamorphisme qui caractérise les zones de subduction résulte d'une:**
@@ -1311,8 +1327,8 @@ entries:
 
           **Le piège :** écrire « faille » tout court, ou « faille normale ». La faille normale apparaît quand on **étire** : c'est l'inverse de la convergence.
       - id: II-b
+        revoir: pilote/geologie-subduction
         points: 0.5
-        revoir: svt/granitisation-deformation
         stem: |-
           **b. Définissez** la notion de métamorphisme. (0,5pt)
         corrige_officiel: |-
@@ -1379,6 +1395,7 @@ entries:
 
           **Le piège :** le début de la phrase est vrai. C'est le mot « **extrêmes** » qui la rend fausse.
       - id: IV
+        revoir: pilote/geologie-subduction
         stem: |-
           **IV.** La figure ci-contre représente un schéma simplifié de la subduction, **recopiez** le numéro de chaque élément et **donnez** le nom qui lui correspond. (1pt)
 
@@ -1488,8 +1505,8 @@ entries:
 
           **L'oubli fréquent :** les sédiments. « Ophiolites **et** sédiments océaniques » valent 0,5 point ensemble.
       - id: "3-a"
+        revoir: pilote/geologie-subduction
         points: 1
-        revoir: svt/granitisation-deformation
         stem: |-
           **Données 3 :** Le document 2 représente des schémas d'observations microscopiques d'un échantillon de gabbro de la dorsale océanique et des échantillons de Métagabbro (roche métamorphique provenant du Gabbro) relevés dans les trois sites ophiolitiques étudiés.
 
@@ -1529,8 +1546,8 @@ entries:
 
           **L'oubli fréquent :** citer la réaction 1. Sans elle, l'hydratation n'est pas démontrée.
       - id: "3-b"
+        revoir: pilote/geologie-subduction
         points: 1
-        revoir: svt/granitisation-deformation
         stem: |-
           **b- Déterminer** le faciès du Métagabbro de Queyras et le faciès du Métagabbro de Viso et **déduire** le type de métamorphisme responsable de leur formation. **(1 pt)**
         corrige_officiel: |-
@@ -1551,6 +1568,7 @@ entries:
 
           **Le piège :** choisir « thermodynamique ». Cette flèche-là passe par le schiste vert et l'amphibolite, jamais par le schiste bleu.
       - id: "4"
+        revoir: pilote/geologie-subduction
         points: 1.25
         stem: |-
           **Données 4 :** Le document 4 présente un modèle simplifié en trois phases expliquant la mise en place des ophiolites étudiées.
@@ -1655,7 +1673,7 @@ entries:
 
           **Le piège :** citer le lac Sevan comme reste de l'océan. C'est un lac d'aujourd'hui. L'océan, lui, a laissé des **roches**.
       - id: "2"
-        revoir: svt/chaines-de-montagnes
+        revoir: pilote/geologie-subduction
         stem: |-
           **Donnée 2 :** Dans les affleurements ophiolitiques de la zone étudiée, on observe des roches métamorphiques R₁, R₂ et R₃ dont la composition chimique est proche de celle du Gabbro, une roche caractéristique de la lithosphère océanique. Le document 2 présente quatre lames minces correspondant aux roches R₁, R₂, R₃ et au Gabbro, prélevés dans la région d'étude.
 
@@ -1692,7 +1710,7 @@ entries:
 
           **Le piège :** expliquer trop tôt. « Décrivez » demande ce qu'on voit. La cause vient à la question 3.
       - id: "3"
-        revoir: svt/chaines-de-montagnes
+        revoir: pilote/geologie-subduction
         stem: |-
           Le document 3 illustre le trajet proposé de l'évolution du Gabbro en fonction des conditions de température et de pression.
 
@@ -1793,8 +1811,8 @@ entries:
       Pour tester la validité de ces hypothèses, on présente les données suivantes:
     questions:
       - id: "1"
+        revoir: pilote/geologie-subduction
         points: 0.75
-        revoir: svt/chaines-de-montagnes
         stem: |-
           Le document 1 présente la répartition des isothermes dans une zone de subduction et l'emplacement de trois échantillons de roches : l'échantillon (A), l'échantillon (B) et l'échantillon (C).
 
@@ -1819,8 +1837,8 @@ entries:
 
           **Le piège :** suivre l'isotherme du mauvais côté. Les lignes 800 et 1000 s'enfoncent le long de la plaque ; la ligne 400 fait un crochet dedans. Garde le doigt sur la ligne.
       - id: 2-a
+        revoir: pilote/geologie-subduction
         points: 0.75
-        revoir: svt/chaines-de-montagnes
         stem: |-
           Le document 2 présente les résultats d'expériences sur les conditions de fusion de la péridotite anhydre (non hydratée) et de la péridotite hydratée d'une part (figure a) et celles de la fusion du basalte anhydre et du basalte hydraté d'autre part (figure b).
 
@@ -1851,8 +1869,8 @@ entries:
 
           **L'oubli fréquent :** relier chaque roche à son hypothèse. Écris-le : B teste la 2, C teste la 3.
       - id: 2-b
+        revoir: pilote/geologie-subduction
         points: 0.75
-        revoir: svt/chaines-de-montagnes
         stem: |-
           **b - Déterminez** le domaine auquel appartient l'échantillon de roche A et **testez** la validité de l'hypothèse 1 puis **montrez** la condition nécessaire à la fusion partielle de cette roche. **(0.75 pt)**
         corrige_officiel: |-
@@ -1875,8 +1893,8 @@ entries:
 
           **Le piège :** s'arrêter à « A est dans S+L ». Ce n'est vrai que pour la courbe en **pointillé**. C'est justement ce qui montre le rôle de l'eau.
       - id: "3"
+        revoir: pilote/geologie-subduction
         points: 0.75
-        revoir: svt/chaines-de-montagnes
         stem: |-
           Afin de déterminer l'origine de l'eau nécessaire à la genèse du magma dans la zone de subduction, on suit les transformations minéralogiques que subissent les roches de la croûte océanique plongeante (les roches R₁, R₂ et R₃) représentées dans le document 1. la figure (a) du document 3 présente les domaines de stabilité de quelques assemblages minéralogiques ainsi que les conditions de pression et de température de la formation des trois roches R₁, R₂ et R₃. la figure (b) du document 3 montre quelques réactions minéralogiques accompagnant le métamorphisme de ces roches.
 

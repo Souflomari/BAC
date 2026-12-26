@@ -82,7 +82,7 @@ export const GEOLOGIE_SUBDUCTION: CatalogueLecon = {
       },
     },
     "tester-hypothese": {
-      capacites: ["svt-svt 6.1.2", "svt-pc 4.1.2"], niveau: 2, optionsQcm: 2,
+      capacites: ["svt-svt 6.1.2", "svt-pc 4.1.2"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "le mauvais côté du solidus": "geo.cote-du-solidus",
         "une hypothèse jugée contre son résultat": "geo.hypothese-contre-resultat",
@@ -98,7 +98,7 @@ export const GEOLOGIE_SUBDUCTION: CatalogueLecon = {
       },
     },
     "conditions": {
-      capacites: ["svt-svt 6.1.1", "svt-pc 4.1.1", "svt-svt 6.1.2", "svt-pc 4.1.2"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 6.1.1", "svt-pc 4.1.1", "svt-svt 6.1.2", "svt-pc 4.1.2"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "un bord du domaine pris pour l’autre": "geo.axes-pression-profondeur",
         "le mauvais côté du solidus": "geo.cote-du-solidus",
