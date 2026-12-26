@@ -37,7 +37,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 14 | La rotation autour d’un axe fixe | `rotation` | `antigravity/relecture-rotation` | fait | 203 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 15 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
 | 16 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
-| 17 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
+| 17 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | fait | 204 | |
 | 18 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
 | 19 | Satellites et planètes | `satellites` | `antigravity/relecture-satellites` | fait | 202 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 20 | Estérification et hydrolyse | `esterification` | `antigravity/relecture-esterification` | fait | 195 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
@@ -51,7 +51,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 28 | Sommes de Riemann et suites d’intégrales (SM) | `integrales-sm-2` | `antigravity/relecture-integrales-sm-2` | à faire | | |
 | 29 | La réponse immunitaire spécifique | `immunite-reponse` | `antigravity/relecture-immunite-reponse` | à faire | | |
 | 30 | Allergie, SIDA, vaccins et sérums | `immunite-aides` | `antigravity/relecture-immunite-aides` | à faire | | |
-| 31 | L'énergie des pendules | `energie-pendules` | `antigravity/relecture-energie-pendules` | à faire | | |
+| 31 | L'énergie des pendules | `energie-pendules` | `antigravity/relecture-energie-pendules` | fait | 205 | |
 | 32 | La conductivité d’une solution | `conductivite` | `antigravity/relecture-conductivite` | à faire | | |
 | 33 | Anneaux, corps, espaces vectoriels | `structures-corps` | `antigravity/relecture-structures-corps` | à faire | | |
 | 34 | Contrôler l’évolution d’un système | `controle-evolution` | `antigravity/relecture-controle-evolution` | fait | 196 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |

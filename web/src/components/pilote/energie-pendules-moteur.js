@@ -556,7 +556,7 @@ return monterLecon(root, (ctx) => {
       sinon: "Simplifie par ½, m et ℓ. Isole θ̇_{max}. Mets *θ*_{0} en radians." },
     "pc25-em": { nom: "E_{m}", unite: "J", ex: "3,2 × 10^-3", val: P25.E, rel: 0.05, p: { rv: 1 },
       bon: `Quand θ̇ est au plus haut, le fil n’est pas tordu. Donc E_{m} = ½·J_{Δ}·θ̇_{max}² = ½ × 6,67.10⁻³ × 0,25² = <b>${sciF(P25.E, 1)} J</b>.`,
-      pieges: [[2 * P25.E, "Tu as oublié le ½."], [0.5 * P25.J * P25.V, "Tu as oublié le carré de la vitesse angulaire."], [0.5 * P25.J * 0.01, "0,1 est un nombre de l’axe. La crête est bien plus haute."], [0.5 * P25.J * 0.04, "Relis la crête : entre 0,2 et 0,3, chaque petit carreau vaut 0,01."]],
+      pieges: [[2 * P25.E, "Tu as oublié le ½."], [0.5 * P25.J * P25.V, "Tu as oublié le carré de la vitesse angulaire."], [0.5 * P25.J * 0.01, "0,1 est un nombre de l’axe. La crête est bien plus haute."], [0.5 * P25.J * 0.04, "Relis la crête : elle dépasse le trait de 0,2, et chaque petit carreau vaut 0,01."]],
       sinon: "Choisis l’instant où E_{pt} = 0 : là, E_{m} = ½·J_{Δ}·θ̇². Lis θ̇ sur la courbe." },
     "pc25-w": { nom: "W_{C}", unite: "J", ex: "3,2 × 10^-3", val: P25.W, rel: 0.11, p: { rv: 1, rw: 1 },
       bon: `W_{C} = −ΔE_{pt} = ΔE_{c}, car E_{m} est constante. À t_{1} = 0, θ̇ = 0. À t_{2} = 3,4 s, on lit θ̇ = 0,20. Donc W_{C} = ½ × 6,67.10⁻³ × 0,20² = <b>${sciF(P25.W, 1)} J</b>. Il est positif : le fil rend de l’énergie à la barre.`,

@@ -165,7 +165,7 @@ const GABARITS = [
       const rEffet = { t: quoi === "m" ? "La masse n’est pas dans la formule : la période ne change pas." : quoi === "a" ? "Pour de petits angles, l’amplitude n’est pas dans la formule : la période ne change pas." : `$${TZ}$ suit $\\sqrt{L/g}$, et $\\sqrt4=2$ : la période est ${quoi === "L" ? "multipliée" : "divisée"} par 2.` };
       if (direct) {
         const [astre, g] = h.pick([["sur Terre", 9.8], ["sur la Lune", 1.6], ["sur Mars", 3.7]]);
-        const t = tire(() => { const L = h.int(4, 40) / 20; return { L, T: simple(L, g) }; }, (s) => Math.abs(s.T - 1) > 0.08);
+        const t = tire(() => { const L = h.int(4, 40) / 20; return { L, T: simple(L, g) }; }, (s) => Math.abs(s.T - 1) > 0.08 && s.T <= 6);
         return {
           enonce: `<p>Une bille ponctuelle pend au bout d’un fil inextensible, sans masse, de longueur $L=${netT(t.L)}${M}$. Elle fait de petites oscillations ${astre}, où $g=${netT(g)}${MS2}$.</p>`,
           questions: [
@@ -176,7 +176,7 @@ const GABARITS = [
           correction: [{ tex: `${TZ}=2\\pi\\sqrt{\\dfrac Lg}=2\\pi\\sqrt{\\dfrac{${netT(t.L)}}{${netT(g)}}}${eg(t.T)}${SEC}` }, rEffet, { tex: `10\\,${TZ}${eg(10 * t.T, 3, [t.T])}${SEC}` }],
         };
       }
-      const t = tire(() => { const L = h.int(4, 30) / 20, g = h.pick([9.8, 3.7, 1.6, 8.9]), n = h.pick([10, 20]); const D = Number((n * simple(L, g)).toFixed(1)); return { L, n, D, g }; }, (s) => s.D >= 10);
+      const t = tire(() => { const L = h.int(4, 30) / 20, g = h.pick([9.8, 3.7, 1.6, 8.9]), n = h.pick([10, 20]); const D = Number((n * simple(L, g)).toFixed(1)); return { L, n, D, g }; }, (s) => s.D >= 10 && s.D <= 6 * s.n);
       const T = t.D / t.n, gg = (4 * PI * PI * t.L) / (T * T);
       return {
         enonce: `<p>Sur un astre, une bille ponctuelle pend au bout d’un fil inextensible, sans masse, de longueur $L=${netT(t.L)}${M}$. On chronomètre ${t.n} petites oscillations : elles durent $${netT(t.D)}${SEC}$.</p>`,
@@ -367,7 +367,7 @@ const GABARITS = [
           eq
             ? qcm(h, "Le mouvement de la charge vérifie…", `$\\ddot z+\\dfrac{K}{m+${JD}/R^2}\\,z=0$`, [[`$\\ddot z+\\dfrac{K}{m-${JD}/R^2}\\,z=0$`, "La poulie ajoute son inertie, elle n’en retire pas.", "signe en regroupant"], [`$\\ddot z+\\dfrac{K}{m+${JD}\\,R^2}\\,z=0$`, `$${TPP}=\\ddot z/R$, et la force agit au bord : on divise deux fois par $R$.`, "R mal placé"]], "l’équation du mouvement")
             : qcm(h, "$T_1$ est la tension côté ressort, $T_2$ côté charge. Quand la charge accélère vers le bas…", "$T_2>T_1$", [["$T_2=T_1$", "La poulie a une inertie : il faut un moment pour la faire tourner.", "inertie de la poulie oubliée"], ["$T_2<T_1$", "La poulie tournerait alors dans l’autre sens.", "signe en regroupant"]], "les deux tensions"),
-          nombre(`Calculer la période propre $${TZ}$.`, T, TOL, "s", "Calcule d’abord l’inertie totale, en kilogrammes.", [[periode(t.m, t.K), Math.abs(periode(t.m + t.J, t.K) / periode(t.m, t.K) - 1) < 0.03 ? `L’inertie de la poulie manque presque entièrement : c’est $${JD}/R^2$ qui s’ajoute à $m$, pas $${JD}$.` : "Tu as oublié l’inertie de la poulie.", "inertie de la poulie oubliée"], [periode(t.m + t.J, t.K), `$${JD}$ n’est pas une masse. C’est $${JD}/R^2$ qui s’ajoute à $m$.`, "R mal placé"], [t.q > t.m ? NaN : periode(t.m - t.q, t.K), "Les deux inerties s’ajoutent.", "signe en regroupant"], [T / (2 * PI), "Il manque $2\\pi$.", "2π oublié"], [(2 * PI * (t.m + t.q)) / t.K, "Tu as oublié la racine.", "racine oubliée"], [periode(t.K, t.m + t.q), "La fraction est retournée.", "fraction retournée"]], "la période d’un système composé"),
+          nombre(`Calculer la période propre $${TZ}$.`, T, TOL, "s", "Calcule d’abord l’inertie totale, en kilogrammes.", [[periode(t.m, t.K), Math.abs(periode(t.m + t.J, t.K) / periode(t.m, t.K) - 1) < 0.03 ? `L’inertie de la poulie manque presque entièrement : c’est $${JD}/R^2$ qui s’ajoute à $m$, pas $${JD}$.` : "Tu as oublié l’inertie de la poulie.", "inertie de la poulie oubliée"], [periode(t.m + t.J, t.K), `$${JD}$ n’est pas une masse. C’est $${JD}/R^2$ qui s’ajoute à $m$.`, "R mal placé"], [t.q >= t.m ? NaN : periode(t.m - t.q, t.K), "Les deux inerties s’ajoutent.", "signe en regroupant"], [T / (2 * PI), "Il manque $2\\pi$.", "2π oublié"], [(2 * PI * (t.m + t.q)) / t.K, "Tu as oublié la racine.", "racine oubliée"], [periode(t.K, t.m + t.q), "La fraction est retournée.", "fraction retournée"]], "la période d’un système composé"),
           qcm(h, `On prend une poulie de même rayon, plus ${lourde ? "lourde" : "légère"} et de même forme. La charge oscille…`, lourde ? "plus lentement" : "plus vite", [[lourde ? "plus vite" : "plus lentement", "Moins il y a d’inertie, plus le mouvement est rapide.", "effet inversé"], ["au même rythme", "La poulie tourne avec le fil : son inertie compte.", "inertie de la poulie oubliée"]], "l’effet de la poulie"),
         ],
         correction: [

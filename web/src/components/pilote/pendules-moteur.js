@@ -241,7 +241,7 @@ return monterLecon(root, (ctx) => {
         ...BET([
           ["de moins de 1 %", "Oui, et c’est ce qui va nous sauver.", 1],
           ["d’environ 10 %", "L’écart fond bien plus vite que l’angle."],
-          ["de plus de 30 %", `À ${fr(GRAND, 0)} rad, l’écart n’était déjà que de ${fr(100 * ecart(GRAND), 0)} %. Il diminue avec l’angle.`],
+          [`d’environ ${fr(100 * ecart(GRAND), 0)} %, comme à ${fr(GRAND, 0)} rad`, "L’écart n’est pas le même à tous les angles : il fond quand l’angle se referme."],
         ]),
         apres: { html: `<p>sin ${fr(PETIT, 2)} = ${fr(Math.sin(PETIT), 3)}. Pour un petit angle, en radians, on écrit sin *θ* ≈ *θ*.</p>` },
       } },
@@ -526,7 +526,7 @@ return monterLecon(root, (ctx) => {
           { t: "J’ai comparé avec la solution, et j’ai l’expression : T_{0} = 2π·√(J_{Δ}/((m_{1} + m_{2})·g_{0}·d)).", p: 0.25 },
           { t: `J’ai la valeur avec son unité : T_{0} = ${fr(N12.T, 1)} s.`, p: 0.25 },
         ],
-        note: `Le sujet compte ${pts(N12.bareme[0])} point pour l’équation et ${pts(N12.bareme[1])} pour la période. Le partage ligne par ligne est le nôtre. Le calcul : J_{Δ}/((m_{1} + m_{2})·g_{0}·d) = 0,098/0,98 = ${fr(N12.r, 1)} s². Si tu as trouvé 0,063 s, la masse était en grammes.` } },
+        note: `Le sujet compte ${pts(N12.bareme[0])} point pour l’équation et ${pts(N12.bareme[1])} pour la période. Le partage ligne par ligne est le nôtre. Le calcul : J_{Δ}/((m_{1} + m_{2})·g_{0}·d) = 0,098/(${fr(N12.m, 1)} × ${fr(N12.g, 1)} × ${fr(N12.d, 1)}) = ${fr(N12.r, 1)} s², en kilogrammes et en mètres. Si tu as trouvé 0,063 s, la masse était en grammes.` } },
 
     /* ===== 8. Retour et bilan ===== */
     { cle: "retour", beat: 8, scene: "mobile", set: R("rang", { cfg: "retour", tps: `0;${(3 * RET.T).toFixed(4)}`, tit: `La barre de ${cm(BAR.l)} et sa bille` }), sujet: "le fil synchrone de la barre et de sa bille",

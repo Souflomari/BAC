@@ -52,7 +52,7 @@ export const PENDULES: CatalogueLecon = {
     "lire-theta": { capacites: PHASE, juste: 0, options: [{ t: "−π/2", e: "aucune" }, { t: "+π/2", e: "pen.phase" }, { t: "0", e: "pen.phase" }] },
     bras: { capacites: EDPES, juste: 0, options: [{ t: "d·sin θ", e: "aucune" }, { t: "d", e: "pen.bras" }, { t: "d·cos θ", e: "pen.bras" }] },
     "ed-pesant": { capacites: EDPES, juste: 0, options: [{ t: "JΔ·θ̈ = −m·g·d·sin θ", e: "aucune" }, { t: "m·θ̈ = −m·g·sin θ", e: "pen.translation" }, { t: "JΔ·θ̈ = m·g·d·sin θ", e: "pen.signe" }] },
-    "petit-angle": { capacites: [], juste: null, options: [{ t: "de moins de 1 %", e: "aucune" }, { t: "d’environ 10 %", e: "aucune" }, { t: "de plus de 30 %", e: "aucune" }] },
+    "petit-angle": { capacites: [], juste: null, options: [{ t: "de moins de 1 %", e: "aucune" }, { t: "d’environ 10 %", e: "aucune" }, { t: "d’environ 19 %, comme à 1 rad", e: "aucune" }] },
     "ed-petit": { capacites: EDPES, juste: 0, options: [{ t: "θ̈ + (m·g·d/JΔ)·θ = 0", e: "aucune" }, { t: "θ̈ + (g/d)·θ = 0", e: "pen.tout-en-g" }, { t: "θ̈ + (JΔ/(m·g·d))·θ = 0", e: "pen.inverse" }] },
     "t0-pesant": { capacites: T0PES, juste: 0, options: [{ t: "2π·√(JΔ/(m·g·d))", e: "aucune" }, { t: "2π·√(d/g)", e: "pen.tout-en-g" }, { t: "2π·√(m·g·d/JΔ)", e: "pen.inverse" }] },
     "grand-angle": { capacites: PERPES, juste: 0, options: [{ t: "plus longue", e: "aucune" }, { t: "la même", e: "pen.petit-angle" }, { t: "plus courte", e: "pen.effet" }] },
