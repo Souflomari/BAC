@@ -290,6 +290,7 @@ entries:
       [[figure:2018-n-x4-figure-2]]
     questions:
       - id: q1
+        revoir: pilote/chute-verticale
         numero: "1"
         stem: |-
           **(1 pt)** En appliquant la deuxième loi de Newton, montrer que l'équation différentielle vérifiée par la vitesse s'écrit sous la forme : $\dfrac{dv_G}{dt} + \dfrac{1}{\tau}.v_G = A$, en précisant l'expression du temps caractéristique $\tau$ en fonction de $k$ et $m$ et l'expression de la constante $A$ en fonction de $g$, $m$, $\rho$ et $V$.
@@ -305,6 +306,7 @@ entries:
           - math: '\boxed{\frac{dv_G}{dt} + \frac{1}{\tau}\,v_G = A} \qquad \text{avec} \qquad \tau = \frac{m}{k} \qquad \text{et} \qquad A = g - \frac{\rho V g}{m}'
             note: "On identifie terme à terme : le coefficient de $v_{G}$ donne 1/τ (inchangé par rapport au chapitre 8), le terme constant donne A (qui, lui, contient désormais Archimède)."
       - id: q2
+        revoir: pilote/chute-verticale
         numero: "2"
         stem: |-
           **(0,5 pt)** Déterminer graphiquement la valeur de la vitesse limite $v_{Glim}$ et la valeur de $\tau$.
@@ -313,6 +315,7 @@ entries:
 
           $$v_{Glim} = 0{,}50\ \text{m.s}^{-1} \qquad \tau = 54\ \text{ms} = 0{,}054\ \text{s}$$
       - id: q3
+        revoir: pilote/chute-verticale
         numero: "3"
         stem: |-
           **(1 pt)** Trouver la valeur de $k$ et celle de $A$.
@@ -328,6 +331,7 @@ entries:
           - math: '\boxed{A \approx 9{,}26\ \text{m.s}^{-2}}'
             note: "Cohérent avec l'équation numérique donnée à la question suivante : le pont se referme."
       - id: q4
+        revoir: pilote/chute-verticale
         numero: "4"
         stem: |-
           **(1 pt)** L'équation différentielle du mouvement de G s'écrit sous la forme numérique : $\dfrac{dv_G}{dt} = 9{,}26 - 18{,}52.v_G$.
@@ -506,6 +510,7 @@ entries:
       **Données :** accélération de la pesanteur : $g = 10\ \text{m.s}^{-2}$ ; $m = 2{,}5 \cdot 10^{-2}\ \text{kg}$.
     questions:
       - id: q1
+        revoir: pilote/chute-verticale
         numero: "1"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton sur la bille, montrer que l'équation différentielle du mouvement du centre d'inertie $G$ s'écrit : $\dfrac{dv}{dt} + \dfrac{k}{m}\,v = g$.
@@ -521,6 +526,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} + \frac{k}{m}\,v = g}'
             note: "On range le terme en v à gauche : c'est la forme demandée."
       - id: q2
+        revoir: pilote/chute-verticale
         numero: "2"
         stem: |-
           **(0,25 pt)** Trouver l'expression de la vitesse limite $v_\ell$ de $G$ en fonction de $g$, $m$ et $k$.
@@ -532,6 +538,7 @@ entries:
           - math: '\boxed{v_\ell = \frac{mg}{k}}'
             note: "On isole la vitesse limite."
       - id: q3
+        revoir: pilote/chute-verticale
         numero: "3"
         stem: |-
           **(0,25 pt)** La courbe de la figure 2 représente l'évolution de la vitesse $v$ du centre d'inertie $G$ de la bille. Déterminer graphiquement la valeur de $v_\ell$.
@@ -542,6 +549,7 @@ entries:
 
           $$v_\ell \approx 1{,}5\ \text{m.s}^{-1}$$
       - id: q4
+        revoir: pilote/chute-verticale
         numero: "4"
         stem: |-
           **(0,5 pt)** Vérifier que, dans le système international d'unités, l'équation différentielle du mouvement de $G$ s'écrit ainsi : $\dfrac{dv}{dt} = 10 - 6{,}67\,v$.
@@ -553,6 +561,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} = g - \frac{k}{m}\,v = 10 - 6{,}67\,v}'
             note: "On substitue g = 10 et k/m = 6,67 : la forme annoncée est bien vérifiée."
       - id: q5a
+        revoir: pilote/chute-verticale
         numero: "5"
         stem: |-
           **(0,5 pt)** À l'aide des données du tableau ci-contre et de la méthode d'Euler, calculer l'accélération $a_1$ à l'instant $t_1$.
@@ -571,6 +580,7 @@ entries:
           - math: '\boxed{a_1 \approx 9{,}0\ \text{m.s}^{-2}}'
             note: "Un peu en dessous de g = 10 : la bille accélère encore, mais moins vite, car le frottement a commencé à agir."
       - id: q5b
+        revoir: pilote/chute-verticale
         numero: "5"
         stem: |-
           **(0,5 pt)** À l'aide des données du tableau ci-contre et de la méthode d'Euler, calculer la vitesse $v_3$ à l'instant $t_3$ sachant que le pas de calcul est : $\Delta t = 0{,}015\ \text{s}$.
@@ -629,6 +639,7 @@ entries:
       Le mouvement du système s'effectue en deux phases.
     questions:
       - id: q1a
+        revoir: pilote/chute-verticale
         stem: |-
           **1) Phase 1 : parachute fermé**
 
@@ -642,6 +653,7 @@ entries:
 
           Le mouvement de $G$ est rectiligne (trajectoire verticale) et uniformément accéléré : sa vitesse croît proportionnellement au temps (droite passant par l'origine sur la figure 2), donc son accélération est constante.
       - id: q1b
+        revoir: pilote/chute-verticale
         stem: |-
           **(0,5 pt)** Peut-on considérer que le mouvement du parachutiste, durant cette phase, est une chute libre ? Justifier votre réponse.
         reasoning: |-
@@ -649,6 +661,7 @@ entries:
 
           Oui : $a = 10\ \text{m.s}^{-2} = g$ sur toute la phase 1 (droite, jamais de courbure) — ce mouvement est assimilable à une chute libre.
       - id: q2a
+        revoir: pilote/chute-verticale
         stem: |-
           **2) Phase 2 : parachute ouvert**
 
@@ -667,6 +680,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} + \frac{\alpha}{m}\,v^2 = g}'
             note: "On divise par m et on range le terme en v² à gauche."
       - id: q2b
+        revoir: pilote/chute-verticale
         stem: |-
           **(0,25 pt)** Trouver l'expression de la vitesse limite $V_\ell$ du mouvement en fonction de $m$, $g$ et $\alpha$.
         reasoning: |-
@@ -677,6 +691,7 @@ entries:
           - math: '\boxed{V_\ell = \sqrt{\frac{mg}{\alpha}}}'
             note: "Racine carrée car le frottement dépend de v² (chapitre 8, cas quadratique) et non de v directement."
       - id: q2c
+        revoir: pilote/chute-verticale
         stem: |-
           **(0,25 pt)** Déterminer graphiquement $V_\ell$.
         reasoning: |-
@@ -684,6 +699,7 @@ entries:
 
           $$V_\ell \approx 5{,}0\ \text{m.s}^{-1}$$
       - id: q2d
+        revoir: pilote/chute-verticale
         stem: |-
           **(0,25 pt)** En déduire la valeur de $\alpha$.
         reasoning: |-
@@ -694,6 +710,7 @@ entries:
           - math: '\boxed{\alpha \approx 40\ \text{(unités SI)}}'
             note: "Ordre de grandeur cohérent pour un frottement quadratique dans l'air."
       - id: q3
+        revoir: pilote/chute-verticale
         numero: "3"
         stem: |-
           **(0,5 pt)** Sachant que la durée totale du mouvement de G depuis le début de la chute jusqu'à l'arrivée au sol est $\Delta t = 70\ \text{s}$, trouver la distance $d$ parcourue par G durant le régime initial de la phase 2.
@@ -970,6 +987,7 @@ entries:
       **Données :** $m = 10\ \text{g}$ ; $\rho_a = 7{,}8\ \text{g.cm}^{-3}$ ; $g = 10\ \text{m.s}^{-2}$.
     questions:
       - id: q1
+        revoir: pilote/chute-verticale
         numero: "1"
         stem: |-
           **(0,5 pt)** La courbe de la figure 2 présente deux zones. Attribuer à chaque zone le régime correspondant.
@@ -978,6 +996,7 @@ entries:
 
           $$\text{zone1} = \text{régime initial (transitoire)} \qquad \text{zone2} = \text{régime permanent}$$
       - id: q2
+        revoir: pilote/chute-verticale
         numero: "2"
         stem: |-
           **(0,75 pt)** Par application de la deuxième loi de Newton, montrer que l'équation différentielle du mouvement de $G$ s'écrit ainsi : $\dfrac{dv}{dt} + \dfrac{1}{\tau}.v = g\!\left(1 - \dfrac{\rho_r}{\rho_a}\right)$ où $\tau$ est le temps caractéristique du mouvement qu'on exprimera en fonction de $m$ et $k$.
@@ -995,6 +1014,7 @@ entries:
           - math: '\boxed{\frac{dv}{dt} + \frac{1}{\tau}v = g\left(1-\frac{\rho_r}{\rho_a}\right)} \qquad \text{avec} \qquad \tau = \frac{m}{k}'
             note: "On divise par m : le coefficient de v redonne 1/τ comme au chapitre 8 (inchangé par Archimède, qui ne dépend pas de v) ; le terme constant, lui, contient désormais $ρ_{r}$/$ρ_{a}$."
       - id: q3a
+        revoir: pilote/chute-verticale
         numero: "3"
         stem: |-
           **(0,5 pt)** Déterminer graphiquement la valeur de $\tau$ puis en déduire, dans le système international d'unités, la valeur de $k$.
@@ -1010,6 +1030,7 @@ entries:
           - math: '\boxed{k \approx 0{,}10\ \text{kg.s}^{-1}}'
             note: "Application numérique, en unités SI comme demandé."
       - id: q3b
+        revoir: pilote/chute-verticale
         numero: "3"
         stem: |-
           **(0,25 pt)** Déterminer graphiquement la valeur de la vitesse limite $V_\ell$.
@@ -1018,6 +1039,7 @@ entries:
 
           $$V_\ell \approx 0{,}880\ \text{m.s}^{-1}$$
       - id: q4
+        revoir: pilote/chute-verticale
         numero: "4"
         stem: |-
           **(0,75 pt)** Trouver l'expression de la masse volumique $\rho_r$ de l'huile de ricin en fonction de $\tau$, $g$, $\rho_a$ et $V_\ell$. Calculer sa valeur.
@@ -1197,6 +1219,7 @@ entries:
       **Données :** La masse : $m = 80\ \text{g}$ ; L'intensité de la pesanteur : $g = 10\ \text{m.s}^{-2}$.
     questions:
       - id: q1
+        revoir: pilote/chute-verticale
         numero: "1-1"
         stem: |-
           **1- Mouvement de la balle en chute libre**
@@ -1216,6 +1239,7 @@ entries:
           - math: '\boxed{z(t) = V_0\,t - \frac{1}{2}g\,t^2 = 12\,t - 5\,t^2}'
             note: "Seconde primitivation, avec z₀ = 0 au point de lancement O."
       - id: q2a
+        revoir: pilote/chute-verticale
         numero: "1-2-1"
         stem: |-
           **(0,5 pt)** En utilisant les équations $v_z(t)$ et $z(t)$ déterminer la hauteur maximale $h$ atteinte par $G$.
@@ -1229,6 +1253,7 @@ entries:
           - math: '\boxed{h \approx 7{,}2\ \text{m}}'
             note: "Hauteur maximale atteinte par G."
       - id: q2b
+        revoir: pilote/chute-verticale
         numero: "1-2-2"
         stem: |-
           **(0,5 pt)** En utilisant les équations $v_z(t)$ et $z(t)$ déterminer la valeur algébrique $v_{OZ}$ de la vitesse de $G$ lors de son passage vers le bas par le point $O$.
@@ -1242,6 +1267,7 @@ entries:
           - math: '\boxed{v_{OZ} \approx -12\ \text{m.s}^{-1}}'
             note: "Négative : G repasse par O en descendant, dans le sens opposé à l'axe Z (vers le haut)."
       - id: q3a
+        revoir: pilote/chute-verticale
         numero: "2-1"
         stem: |-
           **2- Mouvement de chute de la balle avec frottement**
@@ -1261,6 +1287,7 @@ entries:
           - math: '\boxed{\frac{dv_z}{dt} + \frac{1}{\tau}v_z + g = 0} \qquad \text{avec} \qquad \tau=\frac{m}{\lambda}'
             note: "On range tout à gauche : le +g (au lieu du =g du chapitre 8) vient uniquement du choix d'axe vers le haut — exactement la leçon du chapitre 2 sur l'arbitraire du signe."
       - id: q3b
+        revoir: pilote/chute-verticale
         numero: "2-2"
         stem: |-
           **(0,25 pt)** Déduire la norme de la vitesse limite du mouvement du centre d'inertie $G$ de la balle.
@@ -1274,6 +1301,7 @@ entries:
           - math: '\boxed{|v_\ell| = g\,\tau \approx 6{,}7\ \text{m.s}^{-1}}'
             note: "Norme de la vitesse limite demandée par l'énoncé."
       - id: q3c
+        revoir: pilote/chute-verticale
         numero: "2-3"
         stem: |-
           **(0,75 pt)** Déterminer, en utilisant la méthode d'Euler, la valeur algébrique $v_z(t_i)$ de la vitesse à l'instant $t_i$ sachant que l'accélération du mouvement à l'instant $t_{i-1}$ est $a_{i-1} = 5\ \text{m.s}^{-2}$ et on prend le pas de calcul $\Delta t = 66\ \text{ms}$.
@@ -1542,6 +1570,7 @@ entries:
       **Données :** Intensité de la pesanteur : $g = 10\ \text{m.s}^{-2}$ ; $m_B = 5{,}0\ \text{g}$ ; $\rho_B = 5{,}526 \times 10^{3}\ \text{kg.m}^{-3}$.
     questions:
       - id: q1
+        revoir: pilote/chute-verticale
         numero: "1"
         stem: |-
           **(0,75 pt)** En appliquant la deuxième loi de Newton, montrer que la vitesse $v_z(t)$ de $G$ obéit à l'équation différentielle : $\dfrac{dv_z}{dt} + \dfrac{1}{\tau}v_z = g\left(1-\dfrac{\rho_L}{\rho_B}\right)$ avec $\tau$ le temps caractéristique du mouvement de $(S)$.
@@ -1559,6 +1588,7 @@ entries:
           - math: '\boxed{\frac{dv_z}{dt} + \frac{1}{\tau}v_z = g\left(1-\frac{\rho_L}{\rho_B}\right)} \qquad \text{avec} \qquad \tau=\frac{m_B}{\mu}'
             note: "On divise par $m_{B}$ : le coefficient de $v_{z}$ redonne 1/τ, inchangé par Archimède."
       - id: q2a
+        revoir: pilote/chute-verticale
         numero: "2-1"
         stem: |-
           L'exploitation d'un enregistrement vidéo du mouvement de $G$ à l'aide d'un logiciel adéquat, a permis d'obtenir la courbe de la figure 2 représentant l'évolution temporelle de la vitesse $v_z(t)$ de $G$. Dans la figure 2, $(T)$ représente la tangente à la courbe au point d'abscisse $t_0 = 0$.
@@ -1571,6 +1601,7 @@ entries:
 
           $$v_\ell \approx 0{,}70\ \text{m.s}^{-1}$$
       - id: q2b
+        revoir: pilote/chute-verticale
         numero: "2-2"
         stem: |-
           **(0,25 pt)** Par exploitation de la courbe de la figure 2, déterminer la valeur de : $\tau$ le temps caractéristique du mouvement de $G$.
@@ -1579,6 +1610,7 @@ entries:
 
           $$\tau \approx 0{,}1000\ \text{s}$$
       - id: q2c
+        revoir: pilote/chute-verticale
         numero: "2-3"
         stem: |-
           **(0,5 pt)** Par exploitation de la courbe de la figure 2, déterminer la valeur de : l'accélération $a_0$ du mouvement de $G$ à l'instant $t_0 = 0$.
@@ -1592,6 +1624,7 @@ entries:
           - math: '\boxed{a_0 \approx 7{,}0\ \text{m.s}^{-2}}'
             note: "Cohérent avec la pente mesurée de la tangente (T) sur la figure 2."
       - id: q3
+        revoir: pilote/chute-verticale
         numero: "3"
         stem: |-
           **(1 pt)** Déduire la valeur de $\mu$ et celle de $\rho_L$.
@@ -2290,6 +2323,7 @@ entries:
       On rappelle que l'intensité de la poussée d'Archimède est égale au poids du liquide déplacé.
     questions:
       - id: q1
+        revoir: pilote/chute-verticale
         stem: |-
           **1-** (1 pt) Par application de la deuxième loi de Newton, montrer que l'équation différentielle du mouvement de $G$ s'écrit sous la forme :
           $$\frac{dv_G}{dt} + A.v_G = B$$
@@ -2310,6 +2344,7 @@ entries:
           - math: '\boxed{\frac{dv_G}{dt} + \frac{k}{m}\,v_G = g - \frac{\rho V g}{m}}'
             note: "Forme demandée : A = k/m, B = g - (ρ.V.g)/m."
       - id: q2
+        revoir: pilote/chute-verticale
         stem: |-
           **2-** (0,75 pt) Vérifier que l'expression
           $$v_G(t) = \frac{B}{A}\,.\,\left(1 - e^{-\frac{t}{\tau}}\right)$$
@@ -2340,6 +2375,7 @@ entries:
           - math: '\boxed{\frac{dv_G}{dt}+A\,v_G = B}'
             note: "Les deux termes exponentiels s'annulent exactement : l'expression proposée vérifie bien l'équation, pour tout t."
       - id: q3
+        revoir: pilote/chute-verticale
         stem: |-
           **3-** (0,5 pt) Écrire l'expression de la vitesse limite $V_{\ell im}$ du centre d'inertie de la bille en fonction de $A$ et $B$.
         reasoning: |-
@@ -2350,6 +2386,7 @@ entries:
           - math: '\boxed{V_{\ell im} = \frac{B}{A}}'
             note: "Cohérent avec la limite de $v_{G}$(t) quand t devient grand (question 2) : $e^{-t/τ}$ tend vers 0."
       - id: q4
+        revoir: pilote/chute-verticale
         stem: |-
           **4-** (1 pt) On obtient, à l'aide d'un matériel informatique convenable, la courbe de la figure 2, représentant les variations de la vitesse $v_G$ en fonction du temps.
 
@@ -2364,6 +2401,7 @@ entries:
           - math: '\boxed{\tau \approx 0{,}20\ \text{s}}'
             note: "Tangente à l'origine : coupe le palier $V_{\\mathrm{lim}}$ à cet instant (méthode du chapitre 8)."
       - id: q5
+        revoir: pilote/chute-verticale
         stem: |-
           **5-** (1 pt) Déterminer la valeur du coefficient $k$.
         reasoning: |-
@@ -2376,6 +2414,7 @@ entries:
           - math: '\boxed{k \approx 2{,}05\times10^{-2}\ \text{kg.s}^{-1}}'
             note: "Coefficient de frottement linéaire."
       - id: q6
+        revoir: pilote/chute-verticale
         stem: |-
           **6-** (0,25 pt) Le coefficient $k$ varie avec le rayon de la bille et la viscosité $\eta$ du liquide selon la relation suivante : $k = 6\pi.\eta.r$. Déterminer la valeur de $\eta$ du liquide utilisé dans cette expérience.
         reasoning: |-
@@ -2388,6 +2427,7 @@ entries:
           - math: '\boxed{\eta \approx 0{,}181\ \text{Pa.s}}'
             note: "Viscosité du liquide."
       - id: q7
+        revoir: pilote/chute-verticale
         stem: |-
           **7-** (1 pt) L'équation différentielle du mouvement de $G$ s'écrit sous la forme : $\dfrac{dv_G}{dt} = 7{,}57 - 5.v_G$. Par application de la méthode d'Euler, et les données du tableau, déterminer les valeurs de $a_1$ et $v_2$.
 
@@ -2651,6 +2691,7 @@ entries:
       On considère l'instant d'entrée de $(S)$ dans l'eau comme nouvelle origine des temps.
     questions:
       - id: q1
+        revoir: pilote/chute-verticale
         stem: |-
           **3-1-** (1 pt) Montrer que la vitesse $V(t)$ de $G$ vérifie l'équation différentielle suivante : $\dfrac{dV(t)}{dt} - 2.V^2 + 0{,}7 = 0$.
         reasoning: |-
@@ -2675,6 +2716,7 @@ entries:
           - math: '\boxed{\frac{dV}{dt} - 2\,V^2 + 0{,}7 = 0}'
             note: "Forme demandée, obtenue exactement."
       - id: q2
+        revoir: pilote/chute-verticale
         stem: |-
           **3-2-** (0,5 pt) Trouver la valeur de la vitesse limite $V_\ell$.
         reasoning: |-
@@ -2691,6 +2733,7 @@ entries:
           - math: '\boxed{V_\ell \approx -0{,}59\ \text{m.s}^{-1}}'
             note: "Vitesse limite, en valeur absolue environ 0,59 m/s vers le bas."
       - id: q3
+        revoir: pilote/chute-verticale
         stem: |-
           **3-3-** (1 pt) Déterminer à l'aide du tableau suivant, et par utilisation de la méthode d'Euler, les valeurs : $a_{i+1}$ et $V_{i+2}$.
 

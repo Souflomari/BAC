@@ -318,5 +318,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au sommet de cette montagne, tu marches sur du basalte en coussins.</p><p class=\"say\" data-a=\"-1\">Une lave ne prend cette forme ronde que si elle coule sous l’eau.</p><p class=\"say fort\" data-a=\"-1\">Comment <span class=\"nw\">est-elle</span> arrivée à 2 634&nbsp;m ?</p></div>"
+ },
+ "chute-verticale": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une goutte de pluie tombe d’un nuage, à 1500&nbsp;m. Elle tombe depuis longtemps.</p><p class=\"say fort\" data-a=\"-1\">Entre 500&nbsp;m d’altitude et le sol, sa vitesse…</p></div>"
  }
 }

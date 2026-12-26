@@ -33,6 +33,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   "evolution-spontanee": () => import("./evolution-spontanee.js"),
   cinetique: () => import("./cinetique.js"),
   "lois-de-newton": () => import("./lois-de-newton.js"),
+  "chute-verticale": () => import("./chute-verticale.js"),
   derivation: () => import("./derivation.js"),
   tvi: () => import("./tvi.js"),
   "equations-differentielles": () => import("./equations-differentielles.js"),

@@ -53,6 +53,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "particule-chargee": "La particule chargée dans un champ uniforme",
   "oscillateur-elastique": "L’oscillateur élastique",
   "energie-ressort": "L’énergie du ressort",
+  "chute-verticale": "La chute verticale",
   rotation: "La rotation",
   satellites: "Satellites et planètes",
   atome: "L’atome et Newton",

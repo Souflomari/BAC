@@ -32,6 +32,7 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   "evolution-spontanee": () => import("./evolution-spontanee").then((m) => m.EVOLUTION_SPONTANEE),
   cinetique: () => import("./cinetique").then((m) => m.CINETIQUE),
   "lois-de-newton": () => import("./lois-de-newton").then((m) => m.LOIS_DE_NEWTON),
+  "chute-verticale": () => import("./chute-verticale").then((m) => m.CHUTE_VERTICALE),
   derivation: () => import("./derivation").then((m) => m.DERIVATION),
   tvi: () => import("./tvi").then((m) => m.TVI),
   "equations-differentielles": () => import("./equations-differentielles").then((m) => m.EQUATIONS_DIFFERENTIELLES),

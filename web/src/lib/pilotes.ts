@@ -57,6 +57,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "rlc-force", matiere: "pc", chapitre: "rlc-serie", titre: "Le régime forcé (SM)", filieres: ["sm-a", "sm-b"] },
   { cle: "modulation", matiere: "pc", chapitre: "ondes-em-modulation", titre: "La modulation d’amplitude", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "lois-de-newton", matiere: "pc", chapitre: "lois-de-newton", titre: "Les lois de Newton" },
+  { cle: "chute-verticale", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "La chute verticale" },
   { cle: "mouvement-plan", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "Mouvement plan : le projectile" },
   { cle: "particule-chargee", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "La particule chargée dans un champ uniforme", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "satellites", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "Satellites et planètes", filieres: ["sm-a", "sm-b", "pc"] },
