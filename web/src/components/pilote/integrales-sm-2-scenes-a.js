@@ -118,7 +118,7 @@ const LIST = {
         courbes: [C(T.fU, "c1", { dom: [0, 1.08] })],
         regs: [R(T.fU, null, 0, 1, "r1")],
         polys: [PG(suite(n, (i) => rec(i / n, (i + 1) / n, T.fU((i + 1) / n))), "g1", VIDE), PG(suite(n, (i) => [[(i + 1) / n, 0], [(i + 1) / n, T.fU((i + 1) / n)]]), "g2", ROUGE)],
-        tx: [TX(`*n* = ${n}`, "x1", { at: [0.03, 0.12] , cls: HAL }), TX("aire π/4 ≈ 0,79", "x2", { at: [0.5, 0.4], anc: "middle", cls: GROS })],
+        tx: [TX(`*n* = ${n}`, "x1", { at: [1.04, 0.93], anc: "end" }), TX("aire π/4 ≈ 0,79", "x2", { at: [0.5, 0.4], anc: "middle", cls: GROS })],
       };
     } },
   rac: { titre: "Un autre segment", sous: "la courbe de √*x*", xl: "*x*", yl: "",
@@ -138,7 +138,7 @@ const LIST = {
         courbes: [C(T.fP(p.n), "c1", { dom: [0, 1] }), C(T.fP(p.n + 1), "c2", { cls: "k-a", dom: [0, 1] })],
         regs: [R(T.fP(p.n), null, 0, 1, "r1")],
         pts: [P(1, 0.5, "p1", { lab: "1/2", dx: -12, dy: -16, anc: "end" })],
-        tx: [TX(`*n* = ${Math.round(p.n)}`, "x1", { px: [256, 190] }), TX("rang *n*", "x2", { at: [0.7, T.fP(p.n)(0.7)], dx: -16, dy: -10, anc: "end" }), TX("rang *n* + 1", "x3", { at: [0.8, T.fP(p.n + 1)(0.8)], dx: 12, dy: 30, cls: ACC })],
+        tx: [TX(`*n* = ${Math.round(p.n)}`, "x1", { px: [256, 190] }), TX("rang *n*", "x2", { at: [0.7, T.fP(p.n)(0.7)], dx: -16, dy: -10, anc: "end" }), TX("rang *n* + 1", "x3", { at: [0.97, 0.2], anc: "end", cls: ACC })],
       };
     } },
   maj: { titre: "Majorer sous le signe ∫", sous: "la courbe de *x*^{*n*}/(1 + *x*), de 0 à 1", xl: "", yl: "",
@@ -157,7 +157,7 @@ const LIST = {
         courbes: [C(T.fD, "c1", { dom: [0, 3.3] })],
         regs: [R(T.fD, null, 1, 2, "r1")],
         polys: [PG([rec(1, 2, T.fD(1))], "g1", VIDE), PG([rec(1, 2, T.fD(2))], "g2", ROUGE)],
-        tx: [borne(1, "*k*", "x1"), borne(2, "*k* + 1", "x1"), TX("*f*(*k*)", "x2", { at: [1, T.fD(1)], dx: -14, dy: 40, anc: "end" }), TX("*f*(*k* + 1)", "x3", { at: [2, T.fD(2)], dx: 14, dy: -34, cls: ACC })],
+        tx: [borne(1, "*k*", "x1"), borne(2, "*k* + 1", "x1"), TX("*f*(*k*)", "x2", { at: [2, T.fD(1)], dx: 14, dy: 8 }), TX("*f*(*k* + 1)", "x3", { at: [1, T.fD(2)], dx: -14, dy: 8, anc: "end", cls: ACC })],
       };
     } },
   simp: { titre: "Des écarts qui s’empilent", sous: "une fonction décroissante, de 0 à 3", xl: "", yl: "",
@@ -195,7 +195,7 @@ const LIST = {
         courbes: [C(T.fPhi, "c1", { dom: [0, 1] })],
         regs: [R(T.fPhi, null, a, b, "r1")],
         polys: [PG([rec(a, b, T.fPhi(b))], "g1", ROUGE)],
-        tx: [borne(0, "0", "x1"), borne(1, "1", "x1"), borne(a, "(*k* − 1)/*n*", "x1"), borne(b, "*k*/*n*", "x1"), TX("φ(*k*/*n*)", "x2", { at: [b, T.fPhi(b)], dx: 14, dy: 74, cls: ACC })],
+        tx: [borne(0, "0", "x1"), borne(1, "1", "x1"), borne(a, "(*k* − 1)/*n*", "x1"), borne(b, "*k*/*n*", "x1"), TX("φ(*k*/*n*)", "x2", { at: [a, T.fPhi(b)], dx: -14, dy: 8, anc: "end", cls: ACC })],
       };
     } },
   /* 2022 N, partie E : les Δ_k, au-dessus de la courbe */
@@ -319,7 +319,7 @@ scene("aire", {
     this.pg.forEach((el, i) => {
       const q = (D.polys || [])[i], v = q ? V(q.vis) : 0;
       if (!q || !(v > 0)) { show(el, 0); return; }
-      el.setAttribute("d", q.sub.map((s) => "M" + s.map(([x, y]) => `${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join("L") + "Z").join(""));
+      el.setAttribute("d", q.sub.map((s) => "M" + s.map(([x, y]) => `${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join("L") + (s.length > 2 ? "Z" : "")).join(""));   // un segment fermé repasserait sur ses pointillés
       el.setAttribute("class", q.cls); el.setAttribute("stroke-width", q.w); el.setAttribute("stroke-dasharray", q.dash || "none");
       show(el, v);
     });

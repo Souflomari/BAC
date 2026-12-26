@@ -46,7 +46,7 @@ export const INTEGRALES_SM_2: CatalogueLecon = {
     tranche: { capacites: S, juste: 0, options: [{ t: "f(k + 1) ≤ Jk ≤ f(k)", e: "aucune" }, { t: "f(k) ≤ Jk ≤ f(k + 1)", e: "rs2.bords-inverses" }, { t: "0 ≤ Jk ≤ f(k + 1)", e: "rs2.bords-inverses" }] },
     "volume-oy": { capacites: [], juste: null, options: [{ t: "y", e: "aucune" }, { t: "y²", e: "aucune" }, { t: "√y", e: "aucune" }] },
     "bac-geste": { capacites: R, juste: 0, options: [{ t: "comparer wn à un", e: "aucune" }, { t: "sortir 1/n de wn", e: "aucune" }, { t: "calculer la limite des termes", e: "rs2.terme-a-terme" }] },
-    "bac-copie": { capacites: A, juste: 0, options: [{ t: "0 ≤ n/(n² + k²) ≤ 1", e: "aucune" }, { t: "n/(n² + k²) tend vers 0", e: "aucune" }, { t: "n/(n² + k²) ≥ 0", e: "aucune" }] },
+    "bac-copie": { capacites: A, juste: 0, options: [{ t: "0 ≤ n/(n² + k²) ≤ 1", e: "aucune" }, { t: "0 ≤ k/n ≤ 1", e: "aucune" }, { t: "0 ≤ un ≤ 1", e: "aucune" }] },
     "bac-tranche": { capacites: A, juste: 0, options: [{ t: "φ(x) ≥ φ(k/n)", e: "aucune" }, { t: "φ(x) ≤ φ(k/n)", e: "rs2.bords-inverses" }, { t: "φ(x) ≥ φ((k − 1)/n)", e: "rs2.bords-inverses" }] },
     "bac-majorer": { capacites: A, juste: 0, options: [{ t: "par 1/n", e: "aucune" }, { t: "par 1", e: "aucune" }, { t: "par 1/n²", e: "aucune" }] },
     "pas-beta": { capacites: R, juste: 0, options: [{ t: "(1/β) ∫ de 0 à β de F⁻¹(t) dt", e: "aucune" }, { t: "∫ de 0 à β de F⁻¹(t) dt", e: "rs2.segment-mal-lu" }, { t: "β ∫ de 0 à β de F⁻¹(t) dt", e: "rs2.segment-mal-lu" }] },

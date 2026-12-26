@@ -4,7 +4,7 @@
 > Étiquettes : [V] vérifié ; [DÉDUIT] notre lecture ou notre calcul.
 > Sujets : les transcriptions de `docs/sujets/_incoming/` (SM 2017 N, 2021 N, 2022 N, 2023 N, 2023 R, 2024 N, 2024 R, 2025 N) et 2019 N (`docs/sujets/maths/`). Aucun scan n'est au dépôt : la comparaison mot pour mot est faite avec ces transcriptions.
 
-**40 étapes**, « Vérifie » en 19ᵉ (47 %), douze nombres à taper, une question à rédiger. Neuf gabarits.
+**40 étapes**, « Vérifie » en 19ᵉ (47 %), onze nombres à taper, une question à rédiger. Neuf gabarits.
 
 ## 1. Portée
 
