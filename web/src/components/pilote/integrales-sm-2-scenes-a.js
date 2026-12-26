@@ -101,14 +101,14 @@ const LIST = {
           PG([rec(2 / 4, 3 / 4, f(3 / 4))], "g5", PLEIN),
         ],
         tx: [borne(0, "0", "x1"), borne(1 / 4, "1/4", "x1"), borne(2 / 4, "2/4", "x1"), borne(3 / 4, "3/4", "x1"), borne(1, "1", "x1"),
-          TX(`*n* = ${n}`, "x2", { px: [200, 190] }), TX("hauteur *f*(1) − *f*(0)", "x3", { at: [1, 0.62], dx: -PL.x1 / n * 0.8 - 14, anc: "end" })],
+          TX(`*n* = ${n}`, "x2", { px: [256, 190] }), TX("colonne : hauteur *f*(1) − *f*(0)", "x3", { px: [256, 240] })],
       };
     } },
   rect: { titre: "Un terme, un rectangle", sous: "*n* = 4 et *k* = 3", xl: "", yl: "",
     draw() {
       return {
         polys: [PG([rec(0.42, 0.62, 0.88, 0.12)], "g1", PLEIN)],
-        tx: [TX("aire 4/25", "x1", { at: [0.52, 0.5], dy: 8, anc: "middle", cls: GROS }), TX("largeur 1/4", "x2", { at: [0.52, 0.12], dy: 40, anc: "middle" }), TX("hauteur ?", "x3", { at: [0.42, 0.5], dx: -20, dy: 8, anc: "end" }), TX("hauteur 0,64", "x4", { at: [0.42, 0.5], dx: -20, dy: 8, anc: "end", cls: ACC })],
+        tx: [TX("aire 4/25", "x1", { at: [0.52, 0.5], dy: 8, anc: "middle", cls: GROS }), TX("largeur 1/4", "c2", { at: [0.52, 0.12], dy: 40, anc: "middle" }), TX("hauteur ?", "x3", { at: [0.42, 0.5], dx: -20, dy: 8, anc: "end" }), TX("hauteur 0,64", "x4", { at: [0.42, 0.5], dx: -20, dy: 8, anc: "end", cls: ACC })],
       };
     } },
   /* 1/(1 + x²) : les rectangles, ou les mêmes hauteurs sans largeur */
@@ -139,7 +139,7 @@ const LIST = {
         courbes: [C(T.fP(p.n), "c1", { dom: [0, 1] }), C(T.fP(p.n + 1), "c2", { cls: "k-a", dom: [0, 1] })],
         regs: [R(T.fP(p.n), null, 0, 1, "r1")],
         pts: [P(1, 0.5, "p1", { lab: "1/2", dx: -12, dy: -16, anc: "end" })],
-        tx: [TX(`*n* = ${Math.round(p.n)}`, "x1", { px: [200, 190] }), TX("rang *n*", "x2", { at: [0.7, T.fP(p.n)(0.7)], dx: -16, dy: -10, anc: "end" }), TX("rang *n* + 1", "x3", { at: [0.8, T.fP(p.n + 1)(0.8)], dx: 12, dy: 30, cls: ACC })],
+        tx: [TX(`*n* = ${Math.round(p.n)}`, "x1", { px: [256, 190] }), TX("rang *n*", "x2", { at: [0.7, T.fP(p.n)(0.7)], dx: -16, dy: -10, anc: "end" }), TX("rang *n* + 1", "x3", { at: [0.8, T.fP(p.n + 1)(0.8)], dx: 12, dy: 30, cls: ACC })],
       };
     } },
   maj: { titre: "Majorer sous le signe ∫", sous: "la courbe de *x*^{*n*}/(1 + *x*), de 0 à 1", xl: "", yl: "",
@@ -158,7 +158,7 @@ const LIST = {
         courbes: [C(T.fD, "c1", { dom: [0, 3.3] })],
         regs: [R(T.fD, null, 1, 2, "r1")],
         polys: [PG([rec(1, 2, T.fD(1))], "g1", VIDE), PG([rec(1, 2, T.fD(2))], "g2", ROUGE)],
-        tx: [borne(1, "*k*", "x1"), borne(2, "*k* + 1", "x1"), TX("*f*(*k*)", "x2", { at: [1, T.fD(1)], dx: -14, dy: 6, anc: "end" }), TX("*f*(*k* + 1)", "x3", { at: [2, T.fD(2)], dx: 14, dy: -34, cls: ACC })],
+        tx: [borne(1, "*k*", "x1"), borne(2, "*k* + 1", "x1"), TX("*f*(*k*)", "x2", { at: [1, T.fD(1)], dx: -14, dy: 40, anc: "end" }), TX("*f*(*k* + 1)", "x3", { at: [2, T.fD(2)], dx: 14, dy: -34, cls: ACC })],
       };
     } },
   simp: { titre: "Des écarts qui s’empilent", sous: "une fonction décroissante, de 0 à 3", xl: "", yl: "",
@@ -175,7 +175,7 @@ const LIST = {
       return {
         courbes: [C((t) => 1 / (1 + t), "c1", { dom: [0, 0.95] }), C((t) => 1 - t, "c2", { cls: "k-a", dom: [0, 0.95] }), C((t) => 1 - t + t * t, "c3", { cls: "k-dim", dom: [0, 0.95] })],
         regs: [R((t) => 1 / (1 + t), null, 0, 0.2, "r1")],
-        tx: [TX("1/(1 + *t*)", "x1", { at: [0.72, 1 / 1.72], dy: 34, anc: "middle" }), TX("1 − *t*", "x2", { at: [0.66, 0.34], dx: -14, dy: 14, anc: "end", cls: ACC }), TX("1 − *t* + *t*²", "x3", { at: [0.72, 1 - 0.72 + 0.72 ** 2], dy: -18, anc: "middle" })],
+        tx: [TX("1/(1 + *t*)", "x1", { at: [0.72, 1 / 1.72], dy: 34, anc: "middle" }), TX("1 − *t*", "x2", { at: [0.66, 0.34], dx: -28, dy: 26, anc: "end", cls: ACC }), TX("1 − *t* + *t*²", "x3", { at: [0.72, 1 - 0.72 + 0.72 ** 2], dy: -18, anc: "middle" })],
       };
     } },
   /* la région entre y = x² et l'axe des ordonnées, qui tourne autour de cet axe */
@@ -196,7 +196,7 @@ const LIST = {
         courbes: [C(T.fPhi, "c1", { dom: [0, 1] })],
         regs: [R(T.fPhi, null, a, b, "r1")],
         polys: [PG([rec(a, b, T.fPhi(b))], "g1", ROUGE)],
-        tx: [borne(0, "0", "x1"), borne(1, "1", "x1"), borne(a, "(*k* − 1)/*n*", "x1"), borne(b, "*k*/*n*", "x1"), TX("φ(*k*/*n*)", "x2", { at: [b, T.fPhi(b)], dx: 14, dy: 34, cls: ACC })],
+        tx: [borne(0, "0", "x1"), borne(1, "1", "x1"), borne(a, "(*k* − 1)/*n*", "x1"), borne(b, "*k*/*n*", "x1"), TX("φ(*k*/*n*)", "x2", { at: [b, T.fPhi(b)], dx: 14, dy: 74, cls: ACC })],
       };
     } },
   /* 2022 N, partie E : les Δ_k, au-dessus de la courbe */

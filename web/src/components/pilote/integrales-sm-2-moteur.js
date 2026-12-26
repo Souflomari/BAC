@@ -122,20 +122,20 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { n: 40 }, d: 2000 }],
         apres: { html: ix("*I* est entre les deux escaliers : *r*_{*n*} − *I* est donc plus petit que leur écart. L’escalier de gauche tend aussi vers *I*.") } } },
     { cle: "theoreme", beat: 2, scene: "aire", set: A("esc", { c1: 1, r1: 1, g2: 1, n: 20, x2: 1, t: "Une somme de Riemann" }), sujet: "le théorème des sommes de Riemann",
-      text: ["Voici le théorème. Si *f* est <b>continue</b> sur [0 ; 1], alors :"],
+      text: ["Quand on ajoute ainsi les aires de *n* rectangles, on calcule une [[riemann|somme de Riemann]].", "Voici le théorème. Si *f* est <b>continue</b> sur [0 ; 1], alors :"],
       tex: [[D`\frac1n\sum_{k=1}^{n}f\Big(\frac kn\Big)\ \to\ \int_0^1f(x)\,dx`, "(1/n) Σ f(k/n), k de 1 à n, tend vers ∫₀¹ f(x) dx"]],
-      html: () => ix("<p>Même limite pour *k* de 0 à *n* − 1. Une telle somme s’appelle une [[riemann|somme de Riemann]].</p><p>On l’a prouvé pour *f* croissante. Si *f* décroît, les inégalités se retournent. Pour *f* seulement continue, on l’admet. Au bac, tu cites le théorème.</p>") },
+      html: () => ix("<p>Même limite pour *k* de 0 à *n* − 1.</p><p>On l’a prouvé pour *f* croissante. Si *f* décroît, les inégalités se retournent. Pour *f* seulement continue, on l’admet. Au bac, tu cites le théorème.</p>") },
 
     /* ===== 3. lire une somme ===== */
-    { cle: "hauteur", beat: 3, scene: "aire", set: A("rect", { g1: 1, x1: 1, x2: 1, x3: 1 }), ctl: "calc", sujet: "lire un terme comme un rectangle",
+    { cle: "hauteur", beat: 3, scene: "aire", set: A("rect", { g1: 1, x1: 1, c2: 1, x3: 1 }), ctl: "calc", sujet: "lire un terme comme un rectangle",
       text: [`Retour à l’énigme, avec *n* = 4. Pour *k* = 3, le terme vaut ${M(D`\frac{4}{16+9}=\frac4{25}`, "4/(16 + 9) = 4/25")}.`, "On veut y voir l’aire d’un rectangle de largeur 1/4.", { t: "Calcule sa hauteur.", fort: true }] },
-    { cle: "lire-u", beat: 3, scene: "aire", set: A("rect", { g1: 1, x1: 1, x2: 1, x4: 1 }), sujet: "sortir 1/n et faire apparaître k/n",
+    { cle: "lire-u", beat: 3, scene: "aire", set: A("rect", { g1: 1, x1: 1, c2: 1, x4: 1 }), sujet: "sortir 1/n et faire apparaître k/n",
       text: [`Cas général : ${M(D`\frac{n}{n^2+k^2}`, "n/(n² + k²)")} est l’aire d’un rectangle de largeur 1/*n*.`, "Mets *n*² en facteur en bas. Contrôle avec *n* = 4 et *k* = 3 : tu dois trouver 0,64.", { t: "Quelle est sa hauteur ?", fort: true }],
       pari: { ...VF([
         [M(D`\dfrac{1}{1+\left(\frac kn\right)^2}`, "1/(1 + (k/n)²)"), true, "Oui : la hauteur est *f*(*k*/*n*), avec *f*(*x*) = 1/(1 + *x*²)."],
         [M(D`\dfrac{1}{1+k^2}`, "1/(1 + k²)"), false, "Tu as laissé *k* seul. En sortant *n*², *k*² devient *k*²/*n*².", "Remplace *k* par 3 : trouves-tu 0,64 ?"],
         [M(D`\dfrac{1}{1+\frac{k^2}{n}}`, "1/(1 + k²/n)"), false, "Tu as divisé *k*² par *n*, et non par *n*².", "Remplace *n* par 4 et *k* par 3 : trouves-tu 0,64 ?"]]),
-        reveal: [{ p: { f: "inv2", c1: 1, g1: 1, x1: 1, x2: 0, x4: 0, n: 4 }, d: 600 }, { p: { n: 20 }, d: 1800 }, { p: { r1: 1, x1: 0, x2: 1 }, d: 800 }],
+        reveal: [{ p: { f: "inv2", c1: 1, g1: 1, x1: 1, c2: 0, x4: 0, n: 4 }, d: 600 }, { p: { n: 20 }, d: 1800 }, { p: { r1: 1, x1: 0, x2: 1 }, d: 800 }],
         apres: { html: `<p>${ix(`*f* est continue sur [0 ; 1], donc *u*_{*n*} tend vers ${INT("f(x)\\,dx", "∫₀¹ f(x) dx")} = <b>π/4</b>. L’énigme est tranchée. C’est une question du bac, rattrapage 2024, 0,5 point :`)}</p>` + ENONCE([`Pour tout entier ${M(D`n \geq 1`, "n ≥ 1")}, on pose : ${M(D`u_n = \displaystyle\sum_{k=1}^{k=n} \frac{n}{n^2+k^2}`, "uₙ = Σ n/(n² + k²), k de 1 à n")}`, `Montrer que la suite ${M(D`(u_n)_{n\geq 1}`, "(uₙ), n ≥ 1")} est convergente puis déterminer sa limite.`]) } } },
     { cle: "lire-autre", beat: 3, scene: "aire", set: A("rien", { k: "aut", t: "Une autre somme", s: "*n* termes à ajouter", x1: 1 }), ctl: "calc", sujet: "reconnaître une somme de Riemann",
       text: [`Même méthode : ${M(D`t_n=\sum_{k=1}^{n}\frac{k}{n^2+k^2}`, "tₙ = Σ k/(n² + k²), k de 1 à n")}.`, "Sors 1/*n*, écris tout avec *k*/*n*, puis nomme *f*.", { t: "Calcule la limite de *t*_{*n*}, au centième.", fort: true }] },
@@ -256,7 +256,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>Le sujet donnait la réponse : il restait à la justifier.</p>" + ENONCE([`Montrer que la suite ${M(D`(S_n)_{n \in \mathbb{N}^{*}}`, "(Sₙ), n ∈ ℕ*")} est convergente de limite ${M(D`\ell = \dfrac{1}{\beta}\displaystyle\int_0^{\beta} F^{-1}(t)\,dt`, "ℓ = (1/β) ∫ de 0 à β de F⁻¹(t) dt")}`]) } } },
     { cle: "seul-somme", beat: 6, scene: "aire", set: A("rien", { k: "s23", t: "Bac 2023, session normale", x1: 1, x2: 1 }), tag: "Sujet SM 2023", sujet: "nommer la fonction d’une somme",
       text: ["Exercice 2. La question 2-a donne un encadrement de *S*_{*n*}. Les deux sommes utilisent la même fonction.", { t: "Quelle est cette fonction *f* ?", fort: true }],
-      html: () => ENONCE([M(D`\dfrac{1}{n}\displaystyle\sum_{k=0}^{n-1}\sqrt{1 + e^{\frac{2k}{n}}} \le S_n \le \dfrac{1}{n}\displaystyle\sum_{k=1}^{n}\sqrt{1 + e^{\frac{2k}{n}}}`, "(1/n) Σ √(1 + e^{2k/n}), k de 0 à n − 1 ≤ Sₙ ≤ (1/n) Σ √(1 + e^{2k/n}), k de 1 à n")]),
+      html: () => ENONCE([M(D`\dfrac{1}{n}\displaystyle\sum_{k=0}^{n-1}\sqrt{1 + e^{\frac{2k}{n}}} \le S_n`, "(1/n) Σ √(1 + e^{2k/n}), k de 0 à n − 1 ≤ Sₙ") + " " + M(D`\le \dfrac{1}{n}\displaystyle\sum_{k=1}^{n}\sqrt{1 + e^{\frac{2k}{n}}}`, "≤ (1/n) Σ √(1 + e^{2k/n}), k de 1 à n")]),
       pari: { ...VF([
         [M(D`f(x)=\sqrt{1+e^{2x}}`, "f(x) = √(1 + e^{2x})"), true, "Oui : 2*k*/*n* = 2 × (*k*/*n*), donc on remplace *k*/*n* par *x*."],
         [M(D`f(x)=\sqrt{1+e^{x}}`, "f(x) = √(1 + eˣ)"), false, "En *k*/*n*, tu aurais e^{*k*/*n*}. Il manque le 2.", "Calcule *f*(*k*/*n*) avec ta réponse, et compare."],
@@ -288,7 +288,7 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[D`S_1=\Delta_0=f(0)-\int_0^1f(t)\,dt`, "S₁ = Δ₀ = f(0) − ∫₀¹ f(t) dt"], [D`S_1=\frac12-(2\ln2-1)=\frac32-2\ln2`, "S₁ = 1/2 − (2 ln 2 − 1) = 3/2 − 2 ln 2"]], html: ix("À droite, *S*_{*n*} ≤ 1/2 pour tout *n*, donc ℓ ≤ 1/2.") } } },
     { cle: "bac-redige", beat: 6, scene: "aire", set: A("b25", { c1: 1 }), tag: "Sujet SM 2025", sujet: "rédiger la limite d’une somme de Riemann",
       text: ["Bac 2025, session normale, exercice 1, partie III. À toi d’écrire, sur papier.", "Les résultats des questions précédentes te sont donnés."],
-      html: () => `<p>${M(D`f(x)=\dfrac{e^x}{e^{2x}+e}`, "f(x) = eˣ/(e²ˣ + e)")} est continue sur ${M(D`\mathbb{R}`, "ℝ")}. On a trouvé ${M("f(1-x)=f(x)", "f(1 − x) = f(x)")}, puis ${M(D`\int_0^{1} f(x)\,dx = 2\int_0^{\frac{1}{2}} f(x)\,dx`, "∫₀¹ f(x) dx = 2∫₀^{1/2} f(x) dx")} et ${M(D`\int_0^{\frac{1}{2}} f(x)\,dx = \dfrac{1}{\sqrt{e}}\left(\arctan\left(\sqrt{e}\right) - \dfrac{\pi}{4}\right)`, "∫₀^{1/2} f(x) dx = (1/√e)(arctan(√e) − π/4)")}.</p><p>Question 1-a : ${M(D`(\forall n \in \mathbb{N}^{*})\ ;\ S_n = \dfrac{1}{n+1}\displaystyle\sum_{k=1}^{k=n} \dfrac{k}{n}\,f\!\left(\dfrac{k}{n}\right)`, "(∀ n ∈ ℕ*) ; Sₙ = 1/(n + 1) × Σ (k/n) f(k/n), k de 1 à n")}</p>` + ENONCE([
+      html: () => `<div class="rs-donnees"><p>${M(D`f(x)=\dfrac{e^x}{e^{2x}+e}`, "f(x) = eˣ/(e²ˣ + e)")} est continue sur ${M(D`\mathbb{R}`, "ℝ")}.</p><p>On a trouvé : ${M("f(1-x)=f(x)", "f(1 − x) = f(x)")}</p><p>${M(D`\displaystyle\int_0^{1} f(x)\,dx = 2\displaystyle\int_0^{\frac{1}{2}} f(x)\,dx`, "∫₀¹ f(x) dx = 2∫₀^{1/2} f(x) dx")}</p><p>${M(D`\displaystyle\int_0^{\frac{1}{2}} f(x)\,dx`, "∫₀^{1/2} f(x) dx")} ${M(D`= \dfrac{1}{\sqrt{e}}\left(\arctan\left(\sqrt{e}\right) - \dfrac{\pi}{4}\right)`, "= (1/√e)(arctan(√e) − π/4)")}</p><p>Question 1-a : ${M(D`(\forall n \in \mathbb{N}^{*})\ ;`, "(∀ n ∈ ℕ*) ;")} ${M(D`S_n = \dfrac{1}{n+1}\displaystyle\sum_{k=1}^{k=n} \dfrac{k}{n}\,f\!\left(\dfrac{k}{n}\right)`, "Sₙ = 1/(n + 1) × Σ (k/n) f(k/n), k de 1 à n")}</p></div>` + ENONCE([
         `1. b) (0,5) Montrer que : ${M(D`\displaystyle\int_0^{1} x\,f(x)\,dx = \int_0^{\frac{1}{2}} f(x)\,dx`, "∫₀¹ x f(x) dx = ∫₀^{1/2} f(x) dx")} (On pourra effectuer le changement de variables : ${M("t = 1 - x", "t = 1 − x")})`,
         `2. (0,5) Montrer que la suite ${M(D`(S_n)_{n \in \mathbb{N}}`, "(Sₙ), n ∈ ℕ")} est convergente et déterminer sa limite.`]),
       redige: {

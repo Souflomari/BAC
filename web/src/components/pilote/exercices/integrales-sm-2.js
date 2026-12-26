@@ -152,11 +152,11 @@ export const EXERCICES = [
         if (!m) return this.gen(h);
         const bas = F.x.startsWith("\\dfrac{1}{(") ? F.f(1) : Math.min(F.f(0), F.f(1)), B = Math.round(1 / bas);
         return {
-          enonce: `<p>Pour tout entier $n\\geq 1$, on pose :</p>$$u_n=${S(F.kn)}$$`,
-          questions: [{ type: "qcm", q: "Quand $n$ tend vers $+\\infty$, la suite $(u_n)$ tend vers :", options: h.melange([
-            { t: "$+\\infty$", ok: true, fb: `Oui : il n’y a pas de $\\dfrac1n$ devant. Les $n$ termes valent tous au moins $\\dfrac{1}{${B}}$.` },
-            { t: `$${int(0, 1, `${F.x}\\,dx`)}$`, fb: "Il faudrait $\\dfrac1n$ devant la somme. Ici, ce sont des hauteurs, pas des aires.", erreur: ER.largeur },
-            { t: "$0$", fb: "Les termes ne tendent pas vers 0, et leur nombre augmente.", erreur: ER.terme },
+          enonce: `<p>Pour tout entier $n\\geq 1$, on pose :</p>$$u_n=${S(F.kn)}$$<p>On note $f(x)=${F.x}$, continue sur $[0,1]$.</p>`,
+          questions: [{ type: "qcm", q: "Que fait $u_n$ quand $n$ tend vers l’infini ?", options: h.melange([
+            { t: "elle tend vers l’infini, car ses termes restent loin de zéro", ok: true, fb: `Oui : il n’y a pas de $\\dfrac1n$ devant. Les $n$ termes valent tous au moins $\\dfrac{1}{${B}}$.` },
+            { t: "elle tend vers l’intégrale de $f$, car $f$ est continue", fb: "Il faudrait $\\dfrac1n$ devant la somme. Ici, ce sont des hauteurs, pas des aires.", erreur: ER.largeur },
+            { t: "elle tend vers zéro, car ses termes deviennent petits", fb: "Les termes ne tendent pas vers 0, et leur nombre augmente.", erreur: ER.terme },
           ]) }],
           correction: [
             { t: `Pour $x$ dans $[0,1]$, $${F.x}\\geq\\dfrac{1}{${B}}$. Chaque terme vaut donc au moins $\\dfrac{1}{${B}}$.` },
@@ -305,7 +305,7 @@ export const EXERCICES = [
     erreurs: [ER.remplace, ER.prim, ER.signe],
     gen(h) {
       const cas = h.pick(["ln", "exp", "atan"]);
-      const x = h.pick(cas === "ln" ? [0.3, 0.4, 0.5, 0.6] : cas === "exp" ? [0.2, 0.3, 0.4, 0.5] : [0.3, 0.4, 0.5, 0.6]), X = dec(x), T = 0.0008;
+      const x = h.pick(cas === "ln" ? [0.3, 0.4, 0.5, 0.6] : cas === "exp" ? [0.2, 0.3, 0.4, 0.5] : [0.4, 0.5, 0.6, 0.7]), X = dec(x), T = 0.0008;
       const K = {
         ln: { g: "1-t", m: "\\dfrac{1}{1+t}", d: "1-t+t^2", nom: `\\ln ${dec(1 + x)}`, Pg: "t-\\dfrac{t^2}{2}", Pd: "t-\\dfrac{t^2}{2}+\\dfrac{t^3}{3}", lo: x - x * x / 2, hi: x - x * x / 2 + x ** 3 / 3, h0: 1 - x, h1: 1 - x + x * x, sd: x - x * x, se: x + x * x / 2, dd: x - x * x + x ** 3, de: x + x * x / 2 + x ** 3 / 3, pr: "Une primitive de $\\dfrac{1}{1+t}$ est $\\ln(1+t)$" },
         exp: { g: "1+t", m: "e^t", d: "1+t+t^2", nom: `e^{${X}}-1`, Pg: "t+\\dfrac{t^2}{2}", Pd: "t+\\dfrac{t^2}{2}+\\dfrac{t^3}{3}", lo: x + x * x / 2, hi: x + x * x / 2 + x ** 3 / 3, h0: 1 + x, h1: 1 + x + x * x, sd: x + x * x, se: x - x * x / 2, dd: x + x * x + x ** 3, de: x - x * x / 2 + x ** 3 / 3, pr: "Une primitive de $e^t$ est $e^t$" },
