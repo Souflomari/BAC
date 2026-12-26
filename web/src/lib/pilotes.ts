@@ -68,6 +68,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "rotation", matiere: "pc", chapitre: "rotation-axe-fixe", titre: "La rotation autour d’un axe fixe", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "oscillateur-elastique", matiere: "pc", chapitre: "systemes-oscillants", titre: "L’oscillateur élastique : solide et ressort" },
   { cle: "energie-ressort", matiere: "pc", chapitre: "aspects-energetiques", titre: "L’énergie de l’oscillateur solide-ressort" },
+  { cle: "ressort-incline", matiere: "pc", chapitre: "aspects-energetiques", titre: "Le ressort vertical ou incliné", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "atome", matiere: "pc", chapitre: "atome-mecanique-newton", titre: "L’atome et la mécanique de Newton", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "pendules", matiere: "pc", chapitre: "systemes-oscillants", titre: "Les pendules : torsion, pesant et simple", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "energie-pendules", matiere: "pc", chapitre: "aspects-energetiques", titre: "L’énergie des pendules", filieres: ["sm-a", "sm-b", "pc"] },

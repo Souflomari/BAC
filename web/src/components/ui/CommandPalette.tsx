@@ -88,6 +88,7 @@ const MOTS_LECON: Record<string, string> = {
   "mouvement-plan": "chute libre parabole",
   "chute-verticale": "chute libre frottement fluide vitesse limite temps caractéristique méthode d’Euler Archimède bille parachute",
   "oscillateur-elastique": "ressort pendule élastique raideur période propre amortissement résonance mécanique",
+  "ressort-incline": "ressort vertical incliné pente plan incliné allongement à l’équilibre pendule élastique vertical saut à l’élastique énergie potentielle de pesanteur état de référence",
   "energie-ressort": "ressort énergie potentielle élastique mécanique cinétique travail force de rappel conservation frottement diagramme",
   rotation: "poulie treuil cylindre moment d’inertie moment d’une force couple abscisse angulaire vitesse angulaire accélération angulaire RFD tension tours",
   esterification: "ester alcool acide carboxylique hydrolyse catalyseur rendement équilibre K nomenclature anhydride",
