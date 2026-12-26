@@ -63,6 +63,7 @@ import { EXERCICES as oscillateurElastique } from "./oscillateur-elastique.js";
 import { EXERCICES as energieRessort } from "./energie-ressort.js";
 import { EXERCICES as rotation } from "./rotation.js";
 import { EXERCICES as esterification } from "./esterification.js";
+import { EXERCICES as controleEvolution } from "./controle-evolution.js";
 import { EXERCICES as satellites } from "./satellites.js";
 import { EXERCICES as atome } from "./atome.js";
 import { EXERCICES as immuniteSoi } from "./immunite-soi.js";
@@ -138,6 +139,7 @@ export const CATALOGUE = {
   "energie-ressort": energieRessort,
   rotation,
   esterification,
+  "controle-evolution": controleEvolution,
   satellites,
   atome,
   "immunite-soi": immuniteSoi,

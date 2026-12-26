@@ -71,6 +71,7 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   "probabilites-sm": () => import("./probabilites-sm").then((m) => m.PROBABILITES_SM),
   rotation: () => import("./rotation").then((m) => m.ROTATION),
   esterification: () => import("./esterification").then((m) => m.ESTERIFICATION),
+  "controle-evolution": () => import("./controle-evolution").then((m) => m.CONTROLE_EVOLUTION),
   satellites: () => import("./satellites").then((m) => m.SATELLITES),
   atome: () => import("./atome").then((m) => m.ATOME),
   "immunite-soi": () => import("./immunite-soi").then((m) => m.IMMUNITE_SOI),

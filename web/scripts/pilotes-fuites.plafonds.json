@@ -71,5 +71,6 @@
   "arithmetique-fermat": 0,
   "immunite-reponse": 0,
   "structures-corps": 0,
-  "energie-pendules": 0
+  "energie-pendules": 0,
+  "controle-evolution": 0
 }

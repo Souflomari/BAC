@@ -54,6 +54,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 16 | L'énergie des pendules | `energie-pendules` | `antigravity/relecture-energie-pendules` | à faire | | |
 | 15 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
 | 16 | Anneaux, corps, espaces vectoriels | `structures-corps` | `antigravity/relecture-structures-corps` | à faire | | |
+| 27 | Contrôler l’évolution d’un système | `controle-evolution` | `antigravity/relecture-controle-evolution` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 

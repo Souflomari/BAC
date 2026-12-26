@@ -363,5 +363,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 80&nbsp;cm pend par son bout. On la lance d’en bas, à 5&nbsp;rad·s⁻¹. Elle monte jusqu’à 71°, puis elle revient.</p><p class=\"say\" data-a=\"-1\">On la lance maintenant deux fois plus vite, à 10&nbsp;rad·s⁻¹.</p></div>"
+ },
+ "controle-evolution": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au chapitre d’avant, un parfumeur mélangeait 1,00&nbsp;mol d’acide et 1,00&nbsp;mol d’éthanol. Il s’arrêtait à 0,67&nbsp;mol d’ester.</p><p class=\"say\" data-a=\"-1\">Maintenant, il veut transformer <b>tout</b> son éthanol, sans rien mettre en excès et sans retirer l’eau.</p><p class=\"say fort\" data-a=\"-1\">Il a le droit de changer une seule chose. Il change…</p></div>"
  }
 }
