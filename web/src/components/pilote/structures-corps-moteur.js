@@ -53,8 +53,8 @@ const CO=(c,n=avant(c))=>({c,n,rv:0});
 const CADRE=c=>[0,40,1000,T.dispo(c).bas-10];
 const FINI=c=>[{p:{rv:1},d:700},{p:{n:tout(c)},d:900}];
 // un état du plan : les réglages par défaut, puis ceux de l'étape
-const PL=o=>({vue:'pres',noms:'xy',vec:'',pts:'',pv:0,gr:0,vx:3,vy:5,ent:0,dr:0,t:1,cb:0,lg:'',lo:0,ti:'',su:'',...o});
-const TA=o=>({n:6,dg:0,full:0,hi:'',ro:0,lg:'',lo:0,ti:'',su:'',...o});
+const PL=o=>({vue:'pres',noms:'xy',vec:'',pts:'',pv:0,pz:0,gr:0,vx:3,vy:5,ent:0,dr:0,t:1,cb:0,lg:'',lo:0,ti:'',su:'',...o});
+const TA=o=>({n:6,dg:0,full:0,pz:0,hi:'',ro:0,lg:'',lo:0,ti:'',su:'',...o});
 
 const QUIZ=[
   {tag:'Une copie',big:['« Avec α = β = 0, on a α*u* + β*v* = 0.','Donc (*u*, *v*) est libre. »'],r:['toutes les familles passent ce test','on part de α*u* + β*v* = 0, et on montre α = β = 0']},
@@ -166,7 +166,7 @@ const STEPS=[
     ['17 est un nombre premier',true,'Oui : ℤ/17ℤ est un corps, donc un produit nul y a un facteur nul.'],
     ['17 n’est pas un carré',false,`6 n’est pas un carré non plus, et ${NW('2 × 3 ≡ 0')} modulo 6.`,'Il faut qu’aucun produit nul ne soit sans facteur nul. Teste ta raison avec 6.']]),
     reveal:[{p:{n:3},d:1100}],
-    apres:{html:`Modulo 9, seuls 0 et 1 sont égaux à leur carré, comme dans ℝ. Mais la raison de la ligne (4) n’y est plus vraie : ${NW('3 × 3 ≡ 0')}. <b>Un bon résultat ne rend pas la preuve juste.</b>`}}},
+    apres:{html:`Modulo 9, seuls 0 et 1 sont égaux à leur carré, comme dans ℝ. Mais la raison de la ligne (4), « un produit nul a un facteur nul », n’y est plus vraie : ${NW('3 × 3 ≡ 0')}. <b>Un bon résultat ne rend pas la preuve juste.</b>`}}},
 {cle:'prouver-corps',beat:3,scene:'copie',d:1,set:CO('prouver'),sujet:'prouver un corps commutatif',
   text:['Au bac, on te demande souvent l’autre sens : prouver qu’un ensemble <b>est</b> un corps commutatif. Deux lignes sont écrites.',{t:'Laquelle faut-il encore ?',fort:true}],
   pari:{...VF([
@@ -316,7 +316,7 @@ const STEPS=[
     ['φ(0) = 0, car 0 est le zéro',false,`${NW('φ(0) = 1')}. Le zéro de départ ne reste pas le zéro à l’arrivée.`,'φ emporte une structure du départ vers l’arrivée. Sur quels éléments, au juste ?'],
     ['⊕ est commutative, par sa formule',false,'C’est vrai, mais cela arrive tout seul : φ emporte la commutativité de +.','φ emporte une structure du départ vers l’arrivée. Sur quels éléments, au juste ?']]),
     reveal:FINI('transport'),
-    apres:{html:'La distributivité voyage avec le reste. <b>Un corps au départ, deux lois respectées, tout l’ensemble atteint : un corps à l’arrivée</b> (dès qu’il a au moins deux éléments).'}}},
+    apres:{html:'La distributivité voyage avec le reste. <b>Un corps au départ, deux lois respectées, tout l’ensemble atteint : un corps à l’arrivée</b> (si l’ensemble a au moins deux éléments).'}}},
 {cle:'zero-un',beat:6,scene:'axes',d:1,set:{k:'un',pt:'0,1',ht:0,lg:'',lo:0,ti:'Le zéro du nouveau corps',su:'(ℝ, ⊕, ⊗) est un corps commutatif'},ctl:'calc',etats:[{p:{ht:1,lg:'le zéro est 1, l’unité est 0',lo:1}}],sujet:'le zéro d’un corps transporté',
   text:['Dans un corps, un seul élément n’a pas d’inverse : son zéro, le neutre de la première loi.',{t:'Dans (ℝ, ⊕, ⊗), quel est cet élément ?',fort:true}]},
 
@@ -334,7 +334,7 @@ const STEPS=[
 {cle:'bac-anneau',beat:7,scene:'copie',d:1,set:CO('b3'),sujet:'la commutativité au bac',
   text:['Presque tout s’hérite ou vient des questions d’avant. Il reste le mot « commutatif ».'],html:()=>e22('1c'),
   pari:{label:`Pourquoi × est-elle commutative ?`,...VF([
-    ['la formule du produit reste la même si on échange',true,`Oui : ${NW(`${A}${C} + 3${B}${D}`)} et ${NW(`${A}${D} + ${B}${C}`)} restent les mêmes quand on échange les deux matrices.`],
+    ['échanger les matrices ne change pas la formule',true,`Oui : ${NW(`${A}${C} + 3${B}${D}`)} et ${NW(`${A}${D} + ${B}${C}`)} restent les mêmes quand on échange les deux matrices.`],
     [`× est commutative dans tout l’anneau ${M2}`,false,'L’énoncé dit le contraire : « non commutatif ». Et tu l’as vérifié avec deux matrices.','Que rappelle l’énoncé sur l’anneau des matrices ?'],
     [`+ est commutative dans ${E}, donc × l’est aussi`,false,'Ce sont deux lois différentes : l’une ne dit rien de l’autre.','De quelle loi parle la question b) ?']]),
     reveal:FINI('b3'),
@@ -360,7 +360,7 @@ const STEPS=[
 {cle:'bac-nul',beat:7,scene:'plan',d:1,set:PL({vue:'entiers',noms:'IK',ent:1,pts:'pres',t:3,ti:'Des points à coordonnées entières',su:'*E*, avec *K*^{2} = 3I'}),sujet:'un carré triple d’un carré',
   text:[`${NW(`φ(M(${A}, ${B})) = 0`)} donne ${NW(`${sup(A,2)} = 3${sup(B,2)}`)}. Suppose ${NW(`${B} ≠ 0`)}.`],html:()=>e22('4a'),
   pari:{label:'Quelle égalité impossible obtiens-tu ?',...VF([
-    [`√3 serait égal à |${A}|/|${B}|`,true,`Oui : un quotient de deux entiers est rationnel, et √3 est irrationnel. Donc ${NW(`${B} = 0`)}, puis ${NW(`${A} = 0`)}.`],
+    [`√3 serait égal à |${A}|/|${B}|`,true,`Oui : un quotient de deux entiers est rationnel, et on admet que √3 est irrationnel. Donc ${NW(`${B} = 0`)}, puis ${NW(`${A} = 0`)}.`],
     [`3 serait égal à ${A}/${B}`,false,`Il faut garder les carrés : ${NW(`3 = ${sup(`(${A}/${B})`,2)}`)}.`,`Divise ${NW(`${sup(A,2)} = 3${sup(B,2)}`)} par ${sup(B,2)}, puis prends la racine carrée.`],
     [`√3 serait égal à |${B}|/|${A}|`,false,`Le quotient est à l’envers : ${NW(`${sup(A,2)} = 3${sup(B,2)}`)} donne ${NW(`${sup(`(${A}/${B})`,2)} = 3`)}.`,`Divise ${NW(`${sup(A,2)} = 3${sup(B,2)}`)} par ${sup(B,2)}, puis prends la racine carrée.`]]),
     reveal:[{p:{dr:1},d:900},{p:{pv:2,lg:'M(2, 1), tout près : 2^{2} = 4, et 3 × 1^{2} = 3',lo:1},d:900},{p:{pz:1},d:2000},{p:{pv:3,lg:'M(7, 4) aussi : 7^{2} = 49, et 3 × 4^{2} = 48'},d:900}],

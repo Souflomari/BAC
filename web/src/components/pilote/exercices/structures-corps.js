@@ -68,8 +68,8 @@ export const EXERCICES = [
     erreurs: ["opposé pris pour l’inverse", "reste hors de la liste", "zéro pris pour un facteur non nul", "module composé pris pour un corps", "facteur donné au lieu du produit nul"],
     gen(h) {
       const R = this.erreurs; let n, a, y, d;
-      do { n = h.pick([15, 18, 20, 21, 22, 26]); a = h.int(3, n - 2); y = inverse(a, n); } while (!y || y === a || y === n - a);
-      do { d = h.int(2, n - 2); } while (pgcd(d, n) === 1 || n / pgcd(d, n) === d || (n === 15 && d === 6));
+      do { n = h.pick([18, 20, 21, 22, 26]); a = h.int(3, n - 2); y = inverse(a, n); } while (!y || y === a || y === n - a);
+      do { d = h.int(2, n - 2); } while (pgcd(d, n) === 1 || n / pgcd(d, n) === d);
       const g = pgcd(d, n), b = n / g, p = h.pick(PREMIERS), C = h.melange(COMPOSES).slice(0, 2);
       return {
         enonce: `On calcule modulo $${n}$, avec les nombres de $0$ à $${n - 1}$.`,

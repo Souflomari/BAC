@@ -116,8 +116,8 @@ P = pari ; Q = question à options, second essai après l'indice ; S = l'élève
 | 39 | `bac-phi` | Q | 2) (ac + 3bd)² − 3(ad + bc)² = ? | (a² − 3b²)(c² − 3d²) | la somme ; avec des + |
 | 40 | `bac-un` | Q | 3-b) φ(X) × φ(Y) = 1 : pourquoi φ(X) = 1 ? | ce sont des entiers naturels | des réels non nuls ; des nombres égaux |
 | 41 | `bac-inverse` | S | 3-c) l'inverse de M(2, 1) | 2, −3, −1, 2 | −2, −3, −1, −2 ; des 1/x (C11) |
-| 42 | `bac-nul` | Q | 4-a) a² = 3b² et b ≠ 0 : que dirait-on de √3 ? | √3 serait rationnel | √3 serait entier ; √3 serait nul |
-| 43 | `bac-integre` | Q | 4-b) X × Y = O : la ligne suivante ? | φ(X) × φ(Y) = φ(O) = 0 | X⁻¹ × X × Y = O (C4) ; X = O ou Y = O (C1) |
+| 42 | `bac-nul` | Q | 4-a) a² = 3b² et b ≠ 0 : que dirait-on de √3 ? | √3 = \|a\|/\|b\| | 3 = a/b ; √3 = \|b\|/\|a\| |
+| 43 | `bac-integre` | Q | 4-b) X × Y = O : la ligne suivante ? | φ(X) × φ(Y) = φ(O) = 0 | X⁻¹ × X × Y = O (C4) ; φ(X) + φ(Y) = φ(O) = 0 |
 | 44 | `bac-corps` | Q | 4-c) quelle matrice non nulle prouve que E n'est pas un corps ? | M(2, 0) | M(2, 1) ; M(7, 4) (C12) |
 | | **8. À toi** (2025 normale, ex. 4) | | | | |
 | 45 | `seul-inverse` | Q | 2-b) la première ligne | M(1/2) a un inverse | N a un inverse ; M(1/2) est nulle (C1) |
@@ -152,7 +152,7 @@ La note accepte M × A × (N + P) = M × A × N + M × A × P. Le partage est le
 
 | | Conception (id de `items.yaml`, préfixe `mc.math.structures_algebriques.`) | Étape qui la réfute | Aussi | Gabarit |
 |---|---|---|---|---|
-| C1 | Un produit nul a toujours un facteur nul [DÉDUIT] | `faux-pas` | `diviseur-zero`, `bon-signe`, `bac-integre`, `seul-inverse` | G1, G3 |
+| C1 | Un produit nul a toujours un facteur nul [DÉDUIT] | `faux-pas` | `diviseur-zero`, `bon-signe`, `seul-inverse` | G1, G3 |
 | C2 | On reste forcément dans l'ensemble (`cloture-non-verifiee`) | `anneau` | | G2 |
 | C3 | × est commutative, ou le devient parce que + l'est (`groupe-implique-commutatif`) | `deux-ordres` | `bac-anneau` | G7 |
 | C4 | Corps : « tout élément non nul a un inverse » oublié ou mal lu (`groupe-anneau`, `axiome-oublie`) | `corps`, `prouver-corps` | `integre`, `rappel`, `heritage`, `bac-integre` | G1, G2 |
@@ -192,7 +192,7 @@ La note accepte M × A × (N + P) = M × A × N + M × A × P. Le partage est le
 
 - **Lecture des scans** (25 décembre) : 2022 (NS 24F), 2025 (NS 24F) et 2017 (NS 25) comparés mot pour mot aux transcriptions. En 2017 et 2022, les lettres ℝ, ℤ, ℂ et φ sortent d'une police substituée, toujours le même signe pour la même lettre, et les phrases du sujet les fixent (« (ℤ, +, ×) est un anneau commutatif unitaire et intègre »). En 2023, plusieurs ensembles partagent un rectangle vide : illisible.
 - **Conventions** : « intègre » et « corps » varient d'un cours à l'autre. La leçon n'emploie « intègre » que pour un anneau commutatif unitaire non réduit à {0}, et écrit « corps commutatif » quand × commute. Aucun manuel marocain n'a été consulté **[À VÉRIFIER]** ; rien n'en est dit à l'élève.
-- √3 irrationnel est donné à l'élève, en le disant (4- a) de 2022).
+- √3 irrationnel est admis, et dit dans le retour de la question (4- a) de 2022).
 - **Histoire : aucune place dans le fil** (règle B8).
 
 **Dans `pilotes.ts`** : `{ cle: "structures-corps", matiere: "maths", chapitre: "structures-algebriques", titre: "Anneaux, corps, espaces vectoriels", filieres: ["sm-a", "sm-b"] }`.
