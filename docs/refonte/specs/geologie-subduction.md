@@ -69,7 +69,7 @@ pression ou la profondeur vers le bas ; jeux `axes`, `facies`, `trajet`, `solidu
 | 6 | `rappel` | `facies`, muet | un point seul |
 | 7 | `solidus` | `solidus` | une première courbe, la péridotite sèche |
 | 8 | `eau-pari` | la même ; `reveal` | la courbe se déplace vers le froid |
-| 9 | `geotherme` | la même | la courbe de la température sous les volcans |
+| 9 | `geotherme` | la même | la courbe de la température du manteau, au-dessus de la plaque |
 | 10 | `verdict` | `coupe`, `fusion` | l'eau monte, la poche apparaît, le conduit s'ouvre (`n` de 0 à 5) |
 
 **Règles.** Pression et profondeur vers le bas, température en haut : c'est la forme des sujets. Une lecture se fait avec les deux repères en pointillé. Les trois domaines suivent le tracé de **2017 N, document 3a** (trois associations, celles de la leçon),
@@ -107,7 +107,7 @@ et non 2017 R, dont les quatre domaines ne portent pas ces trois noms. Aucune fi
 | 17 | `eau-monte` P | L'eau quitte la plaque | ◦ elle monte dans le manteau du dessus · ✗ elle descend dans la plaque · ✗ elle remonte le long de la plaque jusqu'à la mer |
 | 18 | `solidus` Q | De la péridotite sèche, 100 km, 1 000 °C | ✓ toute solide · ✗ toute liquide (TOT) · ✗ en partie liquide |
 | 19 | `eau-pari` P | On ajoute de l'eau, sans chauffer | ✗ elle durcit (EAU) · ◦ elle commence à fondre · ✗ rien ne change (EAU) |
-| 20 | `geotherme` Q | La température sous les volcans, et deux solidus | quatre options, 2 × 2 : avec ou sans eau, à toute profondeur ou dans une zone (EAU) |
+| 20 | `geotherme` Q | La température du manteau au-dessus de la plaque, et deux solidus | quatre options, 2 × 2 : avec ou sans eau, à toute profondeur ou dans une zone (EAU) |
 | 21 | `verdict` M (`chaine`, un intrus) | L'histoire entière | intrus : la plaque fond en frottant (PLA). Après : la phrase du fil, le verdict du pari, 2023 R, II-2 |
 | 22 | `deux-vitesses` Q | Un même magma, deux chemins | ✓ trop petits pour l'œil · ✗ gros, tous visibles (GRE) · ✗ gros au centre… Après : microlitique (andésite), grenue (granodiorite) |
 | | **5. Au bac** | | |
@@ -216,3 +216,10 @@ sujet dans son exercice ; dans la figure de la leçon, garder « grenat + jadéi
 - 2026 N se fait en entier : les lames, puis les deux passages, dont celui où la température **baisse**.
 - Les domaines viennent de 2017 N ; les solidus n'ont plus de numéro ; les MPa sont enseignés ; la pression est une condition de fusion à part (2022 N).
 - **Laissé** : la leçon 1 dit, dans le retour d'une mauvaise option, que la plaque est « de la roche froide et solide ». C'est vrai, et peu d'élèves le liront ; cela affaiblit un peu le pari `froide`. À décider avec la leçon 1.
+
+**Pendant l'écriture et les relectures (science, exercices)**
+- `rappel` : le point est à (380 °C ; 1,5 GPa), comparé aux 580 °C du manteau à l'écart. À (250 °C ; 0,8 GPa), l'écart était trop petit pour se lire.
+- La poche de fusion est dessinée vers 95 km, dans la zone que donne `geotherme` (85 à 160 km), et la courbe rouge se nomme « dans le manteau » : à 100 km, juste sous les volcans, on est déjà sur la plaque froide.
+- Les isothermes remontent sous l'arc, comme dans le document 1 de 2022 N : sans cela, la figure donnait raison au leurre de l'anomalie négative.
+- Les minéraux changent dès 16 km dans le modèle : la plaque perd son eau tout au long de la descente.
+- Limite gardée : loin de la plaque, le modèle (500 °C à 40 km) traverse les domaines du glaucophane et du grenat entre 16 et 44 km. La vraie croûte y est plus chaude. Le tracé en pointillé, qui le montrait, est ôté.
