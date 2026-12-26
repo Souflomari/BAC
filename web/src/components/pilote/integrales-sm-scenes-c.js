@@ -9,7 +9,7 @@ const { E, clamp, show, scene } = ctx;
 const { fx, setFx } = O;
 
 scene("quiz", {
-  p: { qi: 0, rv: 0 },
+  p: { pas: 0, qi: 0, rv: 0 },
   build(g) {
     this.tag = fx(g, 500, 190, "", "t-sous", "middle");
     this.big = [0, 1, 2].map((i) => fx(g, 500, 270 + i * 60, "", "t-big2 s-ink", "middle"));

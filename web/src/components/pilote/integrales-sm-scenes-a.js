@@ -13,7 +13,7 @@ import * as T from "./integrales-sm-outils";
 const { fr, ent, FEN, NICE, fracTxt } = T;
 
 /** l'état complet d'une figure `aire` : tout est redit à chaque étape, rien n'est hérité */
-export const P_AIRE = { f: "enig", k: "sav", t: "", s: "",
+export const P_AIRE = { pas: 0, f: "enig", k: "sav", t: "", s: "",
     c1: 0, c2: 0, c3: 0, r1: 0, r2: 0, g1: 0, p1: 0, p2: 0, l1: 0, l2: 0, l3: 0, b1: 0, b2: 0,
     x1: 0, x2: 0, x3: 0, x4: 0, x5: 0, x6: 0, x7: 0, x8: 0, sn: 0, sp: 0, xb: 1, h: 0.3, tg: 1 };
 
@@ -100,7 +100,7 @@ const LIST = {
         polys: [PG([[[x, 0], [x + h, 0], [x + h, T.fE(x)], [x, T.fE(x)]]], "g1", { dash: "6 5" })],
         pts: [P(g, T.FE(g), "p1"), P(-1, T.FE(-1), "p2", { lab: "*F*(−1)", dx: 14, dy: 30 })],
         lines: [tang(g, T.FE(g), T.fE(g), 0.32, "l2"), vert(1, 0, T.fE(1), "l3", { cls: "k-ink" }), ...coteV(x - 0.06, 0, T.fE(x), "b2")],
-        tx: [TX("*x*", "x4", { at: [x, 0], dy: 32, anc: "middle" }), TX("*F*", "x3", { at: [1.33, T.FE(1.33)], dx: 10, dy: 34, anc: "middle", cls: ACC }),
+        tx: [TX("*x*", "x4", { at: [x, 0], dy: 32, anc: "middle" }), TX("*F*", "x3", { at: [-0.8, T.FE(-0.8)], dx: 18, dy: 30, anc: "start", cls: ACC }),
           TX("largeur *h*", "x6", { at: [x + h / 2, 0], dy: 66, anc: "middle" }), TX("hauteur e", "x7", { at: [x - 0.04, T.ENI.pente], dy: -10, anc: "end" }),
           TX(`pente de *F* en 1 : e ≈ ${fr(T.ENI.pente, 2)}`, "x1", { px: [196, 190] })],
       };

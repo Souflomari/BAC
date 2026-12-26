@@ -308,12 +308,17 @@ return monterLecon(root, (ctx) => {
       text: ["Des bornes comme 2*x*, 3*x* ou *x*² sont déjà tombées au bac : 2010, 2013, 2015. Tu sais les traiter."],
       html: () => `<div class="is-fin-tel">${FIN.map(([a, b]) => `<p><b>${ix(a)}</b><br>${ix(b)}</p>`).join("")}</div>${profileHTML()}` },
   ];
-  /* Quand la figure change, l’étape se pose d’un coup (d: 1). En glissant, les étiquettes qu’un calcul ou une révélation
-     avait allumées s’éteignaient sur la figure neuve, avec son contenu : la réponse se lisait une demi-seconde avant la question. */
+  /* Quand la figure change, tout l’état de l’étape se pose dès la première image. En glissant, les étiquettes qu’un calcul ou
+     une révélation avait allumées s’éteignaient sur la figure neuve, avec son contenu : la réponse se lisait une demi-seconde
+     avant la question. Seul `pas` glisse encore : le noyau range les textes une fois la scène à sa hauteur, comme ailleurs. */
   const FIG = { aire: ["f", "k", "t"], quiz: ["qi"] };
-  STEPS.forEach((st) => {
+  STEPS.forEach((st, i) => {
     const cles = FIG[st.scene];
-    if (cles) Object.defineProperty(st, "d", { get: () => (cles.some((c) => scenes[st.scene].p[c] !== st.base[c]) ? 1 : undefined) });
+    if (cles) {
+      let calcule = [];
+      st.set = { ...st.set, pas: i };
+      Object.defineProperty(st, "efface", { set(v) { calcule = v; }, get: () => (cles.some((c) => scenes[st.scene].p[c] !== st.base[c]) ? Object.keys(st.base).filter((c) => c !== "pas") : calcule) });
+    }
     st.text = st.text.map((t) => (typeof t === "string" ? ix(t) : { ...t, t: ix(t.t) }));
     if (st.ctl === "calc") { st.needLabel = "Calcule d’abord"; st.need = () => !!(S.calc[st.cle] && S.calc[st.cle].ok); }
   });
