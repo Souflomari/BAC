@@ -78,7 +78,7 @@ return monterLecon(root, (ctx) => {
     { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "Ce qui conduit", court: "Les ions" },
     { name: "Écrire σ, écrire G", court: "σ et G" },
-    { name: "De σ à l’acidité", court: "Vers le pH" },
+    { name: "De σ à l’acidité", court: "Acidité" },
     { name: "Une réaction suivie", court: "Suivre" },
     { name: "Au bac", court: "Au bac" },
     { name: "Bilan", court: "Bilan" },
