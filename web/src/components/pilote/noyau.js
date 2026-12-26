@@ -448,6 +448,12 @@ function voir(el,fin){
 // Au téléphone, la figure reprend sa taille en douceur après la réponse et repousse le texte : on vise de nouveau quand
 // elle a fini, sauf si l'élève a repris la main. Sans cela, le retour restait sous la barre après une erreur.
 const surFigure=e=>{if(e.target===e.currentTarget&&TEL.matches&&vise&&vise.el.isConnected&&performance.now()-vise.t<1200)voir(vise.el,vise.fin);},surMain=()=>{vise=null;};
+// un volet que l'élève ouvre au bas du panneau s'ouvrait sous la barre : on l'amène dans la vue. `toggle` se déclenche aussi pour
+// un volet déjà ouvert quand la page le pose : on ne suit que celui dont l'élève vient de toucher le titre.
+let voletTouche=null;
+const surTitreVolet=e=>{const t=e.target.closest&&e.target.closest('summary');voletTouche=t?t.parentElement:null;};
+const surVolet=e=>{if(e.target!==voletTouche)return;voletTouche=null;if(e.target.open)voir(e.target);};
+root.addEventListener('click',surTitreVolet,true);root.addEventListener('toggle',surVolet,true);
 $('.stage-wrap').addEventListener('transitionend',surFigure);['touchmove','wheel'].forEach(n=>root.addEventListener(n,surMain,{passive:true}));
 // « il reste du texte sous la barre » : un fondu au bas du panneau, seulement quand c'est vrai
 function majSuite(){
@@ -725,6 +731,7 @@ return function demonter(){
   if(document.fonts&&document.fonts.removeEventListener)document.fonts.removeEventListener('loadingdone',surPolice);
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
   window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);window.removeEventListener('resize',surTaille);window.removeEventListener('resize',rangerBarre);if(obsBarre)obsBarre.disconnect();if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
+  root.removeEventListener('click',surTitreVolet,true);root.removeEventListener('toggle',surVolet,true);
   $('.stage-wrap').removeEventListener('transitionend',surFigure);['touchmove','wheel'].forEach(n=>root.removeEventListener(n,surMain));
   $('#next').removeEventListener('click',next);$('#prev').removeEventListener('click',surRetour);
   $('#voice').removeEventListener('click',surVoix);$('#why').removeEventListener('click',surPourquoi);btRejouer.forEach(b=>b.removeEventListener('click',rejouer));

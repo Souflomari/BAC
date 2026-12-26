@@ -442,7 +442,7 @@ const CTL={
   saut:{html:()=>'<div id="saut"></div>',init(){majSaut();}},
   // a : le module (trois crans) et l'argument (quatre crans) de a ; z = 1 + i ; « Montre-moi » après deux essais ou vingt secondes
   a:{html:()=>`<div class="ctl"><label class="sl"><span>Module de <i>a</i> : <output id="oam"></output></span><input id="ram" type="range" min="0" max="${T.CRAN_R.length-1}" step="1"></label><label class="sl"><span>Argument de <i>a</i> : <output id="oaa"></output></span><input id="raa" type="range" min="0" max="${T.CRAN_K.length-1}" step="1"></label></div><p class="ctl-note" id="afb"></p><button type="button" class="ctl-btn alt${S.aDispo&&!S.aOk&&!S.aMontre?'':' lg-cache'}" id="montre"${S.aMontre||S.aOk?' disabled hidden':''}>Montre-moi</button>`,
-    init(){const sc=scenes.plan,rm=$('#ram'),ra=$('#raa'),bt=$('#montre');
+    init(st){const sc=scenes.plan,rm=$('#ram'),ra=$('#raa'),bt=$('#montre');
       const dispo=()=>{if(S.aOk||S.aMontre)return;S.aDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
       const sync=()=>{const c=T.curseur(+rm.value,+ra.value);$('#oam').innerHTML=ty(T.modStr(T.CRAN_R.map(q=>Q(q[0]**2,q[1]**2))[+rm.value],'html'));$('#oaa').innerHTML=ty(AH(T.CRAN_K[+ra.value]));
         sc.p.t1=c.ta;sc.p.t2=c.taz;sc.p.lv=1;sc.p.rk=T.CRAN_RK[+rm.value];sc.p.rth=T.CRAN_AK[+ra.value];sc.p.sub=c.ts;sc.render();
@@ -453,7 +453,7 @@ const CTL={
       const essai=()=>{if(S.aOk||S.aMontre)return;const m=+rm.value,a=+ra.value;if(!S.aMod.includes(m))S.aMod.push(m);if(!S.aArg.includes(a))S.aArg.push(a);S.aEssais++;if(S.aEssais>=2)dispo();if(S.aMod.length>=2&&S.aArg.length>=2){S.aOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();sync();}};
       rm.addEventListener('change',essai);ra.addEventListener('change',essai);
       bt.addEventListener('click',()=>{if(S.aOk||S.aMontre)return;S.aMontre=true;bt.disabled=true;bt.hidden=true;ctx.majNav();rm.value=0;ra.value=3;joue();});
-      sync();
+      sync();['t1','t2','lv','rk','rth','sub'].forEach(k=>{st.base[k]=sc.p[k];}); // sinon l'entrée glisse vers les étiquettes de l'étape d'avant (OM, OM′)
       clearTimeout(minuteur);minuteur=setTimeout(()=>{const st=ctx.etape();if(st&&st.cle==='fois-a-curseur')dispo();},20000);}},
 };
 // « Passer à l'énigme » ; après un choix (clic ou touche), le noyau a rendu la réponse
