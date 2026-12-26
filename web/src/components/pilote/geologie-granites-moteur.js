@@ -228,10 +228,10 @@ const STEPS = [
 { cle: "migmatite", beat: 4, scene: "coupe", tag: "SVT, 2025 normale", set: LIEU("roches", "Le gneiss qui a fondu en partie", "dessin simplifié", { a: "migma", na: "migmatite" }), sujet: "la migmatite",
   text: ["La partie fondue a durci sur place : ce sont les poches claires. Le reste a gardé ses lits.", "Cette roche s’appelle une [[migmatite]].", { t: "« La migmatite est une roche intermédiaire entre : »", fort: true }],
   pari: { label: "Réponds", ...VF([
-    ["le gneiss et le granite.", true, "Oui : des lits de gneiss, et des poches à gros cristaux, comme un granite."],
-    ["le granite et le basalte.", false, "Le basalte est une lave sombre. Rien ici n’est sorti d’un volcan.", "Regarde les deux parties du dessin, l’une après l’autre."],
+    ["le gneiss et le granite", true, "Oui : des lits de gneiss, et des poches à gros cristaux, comme un granite."],
+    ["le granite et le basalte", false, "Le basalte est une lave sombre. Rien ici n’est sorti d’un volcan.", "Regarde les deux parties du dessin, l’une après l’autre."],
     ["le gneiss et le schiste", false, "Le gneiss, oui. Mais les poches claires ont de gros cristaux serrés.", "À quelle roche ressemblent les poches claires ?"],
-    ["le schiste et le micaschiste.", false, "Ces deux roches n’ont pas fondu du tout.", "Regarde les deux parties du dessin, l’une après l’autre."]]) } },
+    ["le schiste et le micaschiste", false, "Ces deux roches n’ont pas fondu du tout.", "Regarde les deux parties du dessin, l’une après l’autre."]]) } },
 { cle: "anatexie", beat: 4, scene: "coupe", tag: "SVT, 2016 normale", set: LIEU("naitre", "Une coupe dans la croûte épaissie"), sujet: "l’anatexie",
   text: ["La fusion partielle des roches de la croûte, en profondeur, s’appelle l’[[anatexie]].", { t: "« L’anatexie accompagnée de la formation de la migmatite est un phénomène qui : »", fort: true }],
   pari: { label: "Réponds", apres: { html: "<p>Si la fusion va plus loin, les poches se rejoignent : on obtient un massif de granite, sans bord net. C’est le [[granite-anatexie|granite d’anatexie]].</p>" }, ...VF([
@@ -458,7 +458,7 @@ const CTL = {
     bien: "Oui : une partie a fondu, le reste est encore solide.", suite: "<p>Le quartz et les feldspaths fondent les premiers : le liquide est clair. Les minéraux sombres restent. C’est une <b>fusion partielle</b>.</p>" }),
   marcher: regler({ nom: "Vers le granite", moins: "S’éloigner", plus: "S’approcher", scene: "coupe", etat: (x) => ({ s: x }), lire: (b) => b.s || 0,
     dire: (x) => (x >= 1 ? "Tu touches le granite." : `Tu es à ${fr(distance(x))} km du granite.`), question: "En approchant, que deviennent les feuillets du schiste ?",
-    OPT: [["Ils deviennent des lits clairs et sombres", "C’est le gneiss qui a des lits. Reviens en arrière, et regarde la roche de près."], ["Ils restent les mêmes jusqu’au bout", "Retourne tout près du granite, et regarde la roche de près."], ["Ils se tachent, puis disparaissent", ""]],
+    OPT: [["Ils deviennent des lits clairs et sombres", "C’est le gneiss qui a des lits. La roche du dessin, au contact, en a-t-elle ?"], ["Ils restent les mêmes jusqu’au bout", "Regarde la roche du dessin, au contact : vois-tu encore des feuillets ?"], ["Ils se tachent, puis disparaissent", ""]],
     bien: "Oui : des taches d’abord, puis la cornéenne, dure et sans feuillets.", suite: "<p>Un granite qui est monté dans d’autres roches s’appelle un [[granite-intrusif|granite intrusif]]. Les roches qu’il a traversées, ici les schistes, sont ses roches <b>encaissantes</b>.</p>" }),
   // six cartes, deux colonnes
   tri: { html: () => `<p class="ctl-note" id="gedit" aria-live="polite"></p><div class="ctl ge-deux" id="gechx" role="group" aria-label="Les deux granites"></div><div class="ge-suite" id="gefin"></div>`,
