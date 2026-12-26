@@ -51,7 +51,7 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
     supposer: { capacites: PRE, juste: 0, options: [{ t: "Supposons que 11 divise x", e: "aucune" }, { t: "Supposons que x est premier", e: "ari.premier-pour-premiers-entre-eux" }, { t: "D’après Fermat, x10 ≡ 1 [11]", e: "ari.fermat-sans-conditions" }] },
     rappel: { capacites: PUI, juste: 0, options: [{ t: "4", e: "aucune" }, { t: "1", e: "inattention" }, { t: "3", e: "ari.exposant-modulo-p" }] },
     "racine-un": { capacites: PRE, juste: 0, options: [{ t: "7 divise y − 1 ou y + 1", e: "aucune" }, { t: "7 divise y − 1 et y + 1", e: "ari.premier-divise-produit" }, { t: "7 divise seulement y − 1", e: "ari.premier-divise-produit" }] },
-    moitie: { capacites: PUI, juste: 0, options: [{ t: "a puissance p − 1", e: "aucune" }, { t: "a(p−1)²/4", e: "ari.exposants-mal-combines" }, { t: "a(p+3)/2", e: "ari.exposants-mal-combines" }] },
+    moitie: { capacites: PUI, juste: 0, options: [{ t: "ap−1", e: "aucune" }, { t: "a(p−1)²/4", e: "ari.exposants-mal-combines" }, { t: "a(p+3)/2", e: "ari.exposants-mal-combines" }] },
     litteral: { capacites: PUI, juste: 0, options: [{ t: "(p − 1)/2", e: "aucune" }, { t: "p − 1", e: "ari.exposants-mal-combines" }, { t: "p − 2", e: "ari.exposants-mal-combines" }] },
     "deux-exposants": { capacites: PUI, juste: 0, options: [{ t: "x21", e: "aucune" }, { t: "x17", e: "aucune" }, { t: "x14", e: "aucune" }] },
     fondre: { capacites: PRE, juste: 0, options: [{ t: "35", e: "aucune" }, { t: "12", e: "ari.modules-mal-reunis" }, { t: "70", e: "aucune" }] },
@@ -124,6 +124,7 @@ export const ARITHMETIQUE_FERMAT: CatalogueLecon = {
         "écart trop grand entre deux solutions": "ari.modules-mal-reunis",
         "modules additionnés au lieu d’être multipliés": "ari.modules-mal-reunis",
         "facteur commun compté deux fois": "ari.modules-mal-reunis",
+        "un multiple du PPCM donné à la place du PPCM": "inattention",
       },
     },
     "sans-solution": {

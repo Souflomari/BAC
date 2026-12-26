@@ -196,7 +196,7 @@ const STEPS = [
     ["*a*^{*p*} ≡ 1 et *a* ≡ 1", false, "Si *p* divise *a*, alors *a* ≡ 0.", "Teste *p* = 3 et *a* = 6."]]) } },
 { cle: "restes", beat: 4, scene: "horloge", d: 1, set: { ...H0, md: "13", S: TOUR10, f: 3, k: 3, pi: 1, L: ["10 × 1 = 10", "10 × 10 ≡ 9", "10 × 9 ≡ 12", "!10 × 12 ≡ 3", "!10 × 3 ≡ 4", "!10 × 4 ≡ 1"], n: 3, ti: "Les restes de 1 ÷ 13", su: "On part de 1, on multiplie par 10" }, ctl: "calc",
   text: ["Retour à l’énigme. Quand tu poses 1 ÷ 13, tu abaisses un 0 : le reste est multiplié par 10, puis réduit modulo 13.", "Les restes sont 1, 10, 9, 12…", { t: "Quel est le reste suivant ?", fort: true }] },
-{ cle: "retour-periode", beat: 4, scene: "copie", d: 1, sujet: "la longueur du motif", set: { ...L0, L: ["Après *k* chiffres, le reste est 10^{*k*} modulo 41.", "Fermat : 10^{40} ≡ 1 [41].", "*d* : le plus petit exposant > 0 avec 10^{*d*} ≡ 1.", "40 = *dq* + *r*, avec *r* < *d*.", "10^{40} = (10^{*d*})^{*q*} × 10^{*r*}, donc 10^{*r*} ≡ 1.", "!Donc *r* = 0 : *d* divise 40."], n: 5, ti: "Le motif de 1 ÷ 41", su: "*d* : la longueur du motif" },
+{ cle: "retour-periode", beat: 4, scene: "copie", d: 1, sujet: "la longueur du motif", set: { ...L0, L: ["Après *k* chiffres, le reste est 10^{*k*} modulo 41.", "Fermat : 10^{40} ≡ 1 [41].", "*d* : le plus petit exposant > 0 avec 10^{*d*} ≡ 1.", "40 = *dq* + *r*, avec 0 ≤ *r* < *d*.", "10^{40} = (10^{*d*})^{*q*} × 10^{*r*}, donc 10^{*r*} ≡ 1.", "!Donc *r* = 0 : *d* divise 40."], n: 5, ti: "Le motif de 1 ÷ 41", su: "*d* : la longueur du motif" },
   text: ["Le motif recommence quand le reste revient à 1. Sa longueur est donc le plus petit *d* > 0 avec 10^{*d*} ≡ 1 [41].", { t: "Quel fait oblige le reste *r* à être nul ?", fort: true }],
   pari: { reveal: [{ p: { n: 6 }, d: 900 }], apres: { html: "<b>*d* divise 40.</b> Ni 6 ni 7 ne divise 40 : il reste 5. Et en effet, 10^{5} = 41 × 2439 + 1. De même, 6 divise 12 pour 13, et 3 divise 36 pour 37." }, ...VF([
     ["Un motif plus court est impossible", true, "Oui : sinon, on aurait 10^{*r*} ≡ 1 avec 0 < *r* < *d*. Or *d* est le plus petit."],
@@ -227,7 +227,7 @@ const STEPS = [
 { cle: "moitie", beat: 5, scene: "copie", d: 1, sujet: "la moitié de l’exposant de Fermat", set: { ...L0, L: ["*p* est premier, impair, et ne divise pas *a*.", "*p* − 1 est pair : (*p* − 1)/2 est un entier.", "On pose *y* = *a*^{(*p*−1)/2}.", "!*y*² = *a*^{*p*−1} ≡ 1 [*p*]", "!Donc *y* ≡ 1 ou *y* ≡ −1 [*p*]."], n: 3, ti: "Avec *p* en lettre", su: "" },
   text: ["Au bac, *p* est souvent une lettre. Les idées restent les mêmes.", { t: "On pose *y* = *a*^{(*p*−1)/2}. Que vaut *y*² ?", fort: true }],
   pari: { reveal: [{ p: { n: 5 }, d: 1500 }], apres: { tex: [["a^{\\frac{p-1}{2}}\\equiv 1\\ [p]\\ \\text{ ou }\\ a^{\\frac{p-1}{2}}\\equiv -1\\ [p]", "a puissance (p − 1)/2 est congru à 1 ou à −1 modulo p"]], html: "C’est l’étape précédente, avec *p* à la place de 7." }, ...VF([
-    [M("a^{p-1}", "a puissance p − 1"), true, "Oui : élever au carré double l’exposant. Et Fermat donne *y*² ≡ 1 [*p*]."],
+    ["*a*^{*p*−1}", true, "Oui : élever au carré double l’exposant. Et Fermat donne *y*² ≡ 1 [*p*]."],
     ["*a*^{(*p*−1)²/4}", false, "Tu as mis l’exposant au carré. (*a*^{3})² = *a*^{6}, pas *a*^{9}.", "Teste *p* = 7 : que vaut (*a*^{3})² ?"],
     ["*a*^{(*p*+3)/2}", false, "Tu as ajouté 2 à l’exposant. (*a*^{3})² = *a*^{6}, pas *a*^{5}.", "Teste *p* = 7 : que vaut (*a*^{3})² ?"]]) } },
 { cle: "aucune", beat: 5, scene: "copie", d: 1, set: { ...L0, L: ["Supposons *x*² ≡ 3 [7].", "7 ne divise pas *x* : sinon, 7 diviserait 3.", "Fermat : *x*^{6} ≡ 1 [7].", "!Or *x*^{6} = (*x*²)^{3} ≡ 27 ≡ 6 [7].", "!1 ≡ 6 [7] est faux : aucune solution."], n: 3, ti: "Existe-t-il *x* avec *x*² ≡ 3 [7] ?", su: "" }, ctl: "calc",
@@ -315,7 +315,7 @@ const STEPS = [
   text: ["La première ligne vient de la partie II. Regarde l’exposant de la seconde.", { t: "Que donne Fermat, pour tout entier *x* ?", fort: true }],
   pari: { reveal: [{ p: { n: 4 }, d: 1400 }], apres: { html: "L’autre voie est juste aussi : 47 ne divise pas *x* (sinon 47 diviserait 10), donc *x*^{46} ≡ 1, puis *x*^{47} ≡ *x*." }, ...VF([
     ["*x*^{47} ≡ *x* [47]", true, "Oui : c’est la seconde forme, *a*^{*p*} ≡ *a* [*p*]. Elle n’a pas de condition sur *x*."],
-    ["*x*^{46} ≡ 1 [47]", false, "Pas pour tout *x* : si 47 divise *x*, cette puissance est congrue à 0.", "Teste *x* = 47 dans chaque ligne."],
+    ["*x*^{46} ≡ 1 [47]", false, "Pas pour tout *x* : si 47 divise *x*, cette puissance est congrue à 0.", "Teste *x* = 47 dans cette ligne."],
     ["*x*^{46} ≡ *x* [47]", false, "Il manque un facteur *x* : c’est l’exposant 47 qui rend *x*.", "Quand 47 ne divise pas *x*, que vaut *x*^{46} ?"]]) } },
 { cle: "seul-527", beat: 8, scene: "copie", d: 1, tag: TAG21, sujet: "réunir les deux modules, seul", set: { ...L0, L: ["*x* ≡ 11 [43] et *x* ≡ 10 [47]", "527 = 43 × 12 + 11 = 47 × 11 + 10", "!43 et 47 divisent donc *x* − 527.", "!43 ∧ 47 = 1, donc 43 × 47 divise *x* − 527.", "!43 × 47 = 2021 : *x* ≡ 527 [2021]."], n: 2, ti: "Partie III, question 1 b)", su: "" },
   html: () => enonce(E21_3, E21_31, `b) (0,5) En déduire que : ${nw(M("x\\equiv 527\\ [2021]", "x ≡ 527 [2021]"))} (On pourra utiliser la partie I)`),
@@ -331,7 +331,7 @@ const STEPS = [
     ["*x*^{41} ≡ 11^{41} [43]", true, "Oui. Et 11^{41} ≡ 4 [43] : tu l’as prouvé à la partie II."],
     ["*x*^{41} ≡ 41 × 11 [43]", false, "41 est l’exposant, pas un facteur.", "Remplace *x* par son reste modulo 43, sans toucher à l’exposant."],
     ["*x*^{41} ≡ 10^{41} [43]", false, "10 est le reste modulo 47. Modulo 43, le reste de *x* est 11.", "Remplace *x* par son reste modulo 43, sans toucher à l’exposant."]]) } },
-{ cle: "bac-redige", beat: 8, scene: "copie", d: 1, tag: TAG17, sujet: "rédiger une preuve avec Fermat", set: { ...L0, L: ["2017 est premier : *p* ne divise pas *y*.", "!Donc *y*^{*p*−1} ≡ 1 [*p*] (Fermat).", "!Or *px* ≡ 0, donc 2017 ≡ 1 [*p*].", "!*p* divise 2016, et *p* ≥ 5 : *p* = 7."], n: 0, ti: "Exercice 3, question 1", su: "" },
+{ cle: "bac-redige", beat: 8, scene: "copie", d: 1, tag: TAG17, sujet: "rédiger une preuve avec Fermat", set: { ...L0, L: ["Si *p* divise *y* : *p* = 2017, or *p* < 2017.", "!Donc *y*^{*p*−1} ≡ 1 [*p*] (Fermat).", "!Or *px* ≡ 0, donc 2017 ≡ 1 [*p*].", "!*p* divise 2016, et *p* ≥ 5 : *p* = 7."], n: 0, ti: "Exercice 3, question 1", su: "" },
   text: ["Une question neuve, à rédiger seul. On a trouvé, au a) : *p* < 2017."],
   html: () => enonce(`On admet que ${M("2017", "2017")} est un nombre premier, et que ${nw(M("2016=2^5\\,3^2\\,7", "2016 = 2⁵ 3² 7"))}`, `Soit ${P_} <b>un nombre premier supérieur ou égal à 5</b>`, `1. Soit le couple ${M("(x,y)", "(x, y)")} de ${NN} tel que : ${nw(M("px+y^{p-1}=2017", "px + y puissance (p − 1) = 2017"))}`,
     `b) (0,5) Montrer que : ${P_} ne divise pas ${M("y", "y")}`, `c) (0,75) Montrer que : ${nw(M("y^{p-1}\\equiv 1\\ [p]", "y puissance (p − 1) ≡ 1 [p]"))} et en déduire que ${P_} divise ${M("2016", "2016")}`, `d) (0,5) Montrer que : ${nw(M("p=7", "p = 7"))}`),

@@ -14,7 +14,7 @@ const L = {
   "une seule des deux congruences respectée": "-", "modules additionnés au lieu d’être multipliés": MO, "pas la plus petite solution": "i", "k donné à la place de x": "i",
   "mauvaise puissance pour retrouver l’exposant de Fermat": CE, "mauvaise impossibilité": "-", "« et » au lieu de « ou »": DP, "une solution perdue": DP, "reste négatif": RE, "carré donné à la place de la solution": "i",
   "nombre donné à la place de son inverse": IN, "exposants additionnés ou mal combinés": CE, "raison qui ne suffit pas": GA,
-  "dernier essai pris pour un diviseur": BO, "1 ou le nombre lui-même oublié": "i", "un nombre de trop dans le PGCD": "i", "exposant réduit donné à la place du reste": PU, "valeur connue donnée à la place du second calcul": "-", "signe perdu": "i", "écart trop grand entre deux solutions": MO,
+  "dernier essai pris pour un diviseur": BO, "1 ou le nombre lui-même oublié": "i", "un nombre de trop dans le PGCD": "i", "exposant réduit donné à la place du reste": PU, "valeur connue donnée à la place du second calcul": "-", "signe perdu": "i", "un multiple du PPCM donné à la place du PPCM": "i", "écart trop grand entre deux solutions": MO,
 };
 const { EXERCICES } = await import("../../src/components/pilote/exercices/arithmetique-fermat.js");
 export default {

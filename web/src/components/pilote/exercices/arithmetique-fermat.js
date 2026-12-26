@@ -21,7 +21,7 @@ const E = {
   une: "une seule des deux congruences respectée", somme: "modules additionnés au lieu d’être multipliés", petite: "pas la plus petite solution", kx: "k donné à la place de x",
   puissance: "mauvaise puissance pour retrouver l’exposant de Fermat", contradiction: "mauvaise impossibilité", et: "« et » au lieu de « ou »", perdue: "une solution perdue", signe: "reste négatif", carre: "carré donné à la place de la solution",
   inverse: "nombre donné à la place de son inverse", plus: "exposants additionnés ou mal combinés", raison: "raison qui ne suffit pas",
-  dernier: "dernier essai pris pour un diviseur", bords: "1 ou le nombre lui-même oublié", trop: "un nombre de trop dans le PGCD", arret: "exposant réduit donné à la place du reste", connue: "valeur connue donnée à la place du second calcul", oppose: "signe perdu", ecart: "écart trop grand entre deux solutions",
+  dernier: "dernier essai pris pour un diviseur", bords: "1 ou le nombre lui-même oublié", trop: "un nombre de trop dans le PGCD", arret: "exposant réduit donné à la place du reste", connue: "valeur connue donnée à la place du second calcul", oppose: "signe perdu", multiple: "un multiple du PPCM donné à la place du PPCM", ecart: "écart trop grand entre deux solutions",
 };
 const tirer = (f, bon = () => true) => { for (let i = 0; i < 4000; i++) { const r = f(); if (r && bon(r)) return r; } throw new Error("arithmetique-fermat : aucun tirage valide"); };
 /** une valeur trouvée de deux façons */
@@ -102,7 +102,7 @@ export const EXERCICES = [
     erreurs: [E.expo, E.reste, E.arret, E.fact, E.reduit, E.signe],
     gen(h) {
       const tir = (evite) => tirer(() => { const p = h.pick([7, 11, 13, 17, 19, 23]), a = h.int(2, Math.min(p - 2, 9)), N = h.int(50, 500); return { p, a, N, r: N % (p - 1), v: puis(a, N, p) }; },
-        ({ p, a, N, r, v }) => r >= 2 && r <= 5 && a ** r > p && a ** r <= 700 && v !== r && v !== a && v !== mod(a * r, p) && p !== evite && v !== 1 && v !== puis(a, N % p, p) && v !== mod(a * N, p) && !(p === 13 && a === 2) && !(p === 11 && a === 3));
+        ({ p, a, N, r, v }) => r >= 2 && r <= 5 && a ** r > p && a ** r <= 700 && v !== r && v !== a && v !== mod(a * r, p) && p !== evite && v !== 1 && v !== puis(a, N % p, p) && puis(a, N % p, p) !== 1 && v !== mod(a * N, p) && !(p === 13 && a === 2) && !(p === 11 && a === 3));
       const { p, a, N, r, v } = tir(0), U = tir(p), k = h.int(2, 5), c = k * U.p + U.a; sur(puis(a, r, p), v); sur(puis(c, U.N, U.p), U.v);
       const cor = (base, t) => ({ tex: `${base}^{${t.N}}=(${base}^{${t.p - 1}})^{${(t.N - t.r) / (t.p - 1)}}\\times ${base}^{${t.r}}\\equiv ${suite(t.a ** t.r, t.v)}\\ [${t.p}]`, r: `$${t.N}=${t.p - 1}\\times ${(t.N - t.r) / (t.p - 1)}+${t.r}$, et $${base}^{${t.p - 1}}\\equiv 1\\ [${t.p}]$ d’après Fermat.` });
       const pg = (t) => [[1, `Les tours complets donnent $1$, mais il reste des facteurs.`, E.reste], [puis(t.a, t.N % t.p, t.p), `Tu as divisé l’exposant par $${t.p}$. Quel exposant Fermat donne-t-il ?`, E.expo], [t.a ** t.r, `Le calcul est bon. Il reste à diviser ce nombre par $${t.p}$.`, E.reduit], [mod(t.a * t.N, t.p), "L’exposant n’est pas un facteur.", E.fact], [t.r, "C’est le reste de l’exposant. Il faut encore calculer la puissance.", E.arret], [mod(t.a * t.r, t.p), "L’exposant n’est pas un facteur : on élève à la puissance.", E.fact], [t.v - t.p, `C’est congru, mais un reste est entre $0$ et $${t.p - 1}$.`, E.signe]];
@@ -150,7 +150,7 @@ export const EXERCICES = [
   /* 5 — deux modules à la fois */
   {
     id: "systeme", titre: "Réunir deux congruences", niveau: 2, filieres: SM, capacites: C(7, 8),
-    erreurs: [E.une, E.somme, E.petite, E.kx, E.produit, E.signe, E.ecart],
+    erreurs: [E.une, E.somme, E.petite, E.kx, E.produit, E.signe, E.ecart, E.multiple],
     gen(h) {
       const { m, n, a, b, x } = tirer(() => { const m = h.int(4, 11), n = h.int(5, 13), a = h.int(1, m - 1), b = h.int(1, n - 1); return { m, n, a, b, x: pgcd(m, n) === 1 ? cherche(m * n, (t) => t % m === a && t % n === b)[0] : -1 }; },
         ({ m, n, a, b, x }) => m !== n && m % n !== 1 && a !== b && x > Math.max(m, n) && !(m === 5 && n === 7) && !(m === 7 && n === 5));
@@ -161,7 +161,7 @@ export const EXERCICES = [
         questions: [
           entier("Quelle est la plus petite solution positive de $(S)$ ?", x, [[k, `C’est peut-être la valeur de $k$ dans $x={${m}k+${a}}$. Calcule $x$.`, E.kx], [x + m * n, "C’est une solution, mais il y en a une plus petite.", E.petite], [x - m * n, "Cette solution est négative.", E.signe], ...cherche(m * n, (t) => t !== x && (t % m === a) !== (t % n === b)).map((t) => [t, "Ce nombre ne vérifie qu’une des deux congruences.", E.une])], `Écris $x={${m}k+${a}}$, puis porte cela dans la seconde congruence.`),
           qcm(h, `$x_0$ est cette solution. Que faut-il lui ajouter pour obtenir toutes les solutions ?`, `Les multiples de $${m * n}$`, h.melange([[`Les multiples de $${m + n}$`, `Ajouter $${m + n}$ change le reste dans la division par $${m}$.`, E.somme], [`Les multiples de $${Math.max(m, n)}$`, `Ajouter $${Math.max(m, n)}$ change le reste dans la division par $${Math.min(m, n)}$.`, E.une], [`Les multiples de $${2 * m * n}$`, "Tu perds une solution sur deux.", E.ecart]]).slice(0, 2), `L’écart entre deux solutions est divisible par $${m}$ et par $${n}$.`),
-          qcm(h, `Une autre question : $${c}$ et $${d}$ divisent un entier non nul $N$. Quel nombre divise $N$ à coup sûr ?`, `$${M}$`, [[`$${c * d}$`, `$${c}\\wedge ${d}=${pgcd(c, d)}$ : ils ont un facteur commun. $N=${M}$ convient, et $${c * d}$ ne le divise pas.`, E.produit], h.r() < 0.5 ? [`$${c + d}$`, `$N=${M}$ convient, et $${c + d}$ ne le divise pas.`, E.somme] : [`$${(pgcd(c, d) === 2 ? 3 : 2) * M}$`, `$N=${M}$ convient, et ce nombre est plus grand que lui.`, E.produit]], `$${c}$ et $${d}$ ont-ils un facteur commun ?`),
+          qcm(h, `Une autre question : $${c}$ et $${d}$ divisent un entier non nul $N$. Quel nombre divise $N$ à coup sûr ?`, `$${M}$`, [[`$${c * d}$`, `$${c}\\wedge ${d}=${pgcd(c, d)}$ : ils ont un facteur commun. $N=${M}$ convient, et $${c * d}$ ne le divise pas.`, E.produit], h.r() < 0.5 ? [`$${c + d}$`, `$N=${M}$ convient, et $${c + d}$ ne le divise pas.`, E.somme] : [`$${(pgcd(c, d) === 2 ? 3 : 2) * M}$`, `$N=${M}$ convient, et ce nombre est plus grand que lui.`, E.multiple]], `$${c}$ et $${d}$ ont-ils un facteur commun ?`),
         ],
         correction: [
           { tex: `x=${m}k+${a},\\quad ${m}k\\equiv ${suite(b - a, mod(b - a, n))}\\ [${n}]`, r: "On porte la première congruence dans la seconde." },

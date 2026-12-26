@@ -28,7 +28,7 @@ export const AUTREMENT = {
   "seul-premiers": "Si 43 divise *x*, il divise *x* × *x* × *x*… Le reste de *x*^{41} vaut alors 0. Compare avec le reste que donne l’équation. Que faudrait-il pour que les deux soient d’accord ?",
   "seul-lineaire": "Aligne 41 facteurs *x*. Ajoute un facteur au bout de la file. Combien en as-tu ? Par quoi le produit a-t-il été multiplié ?",
   "seul-ensemble": "Tu ne sais pas calculer 11^{41}, mais tu connais son voisin, une marche plus haut. Que fait-on pour monter d’une marche ? Compare ensuite avec 11 × 4.",
-  "seul-47": "Fermat a deux visages. L’un donne 1, avec l’exposant juste avant *p*. L’autre a l’exposant *p*. Avec un facteur *x* de plus, que devient le 1 ?",
+  "seul-47": "Fermat a deux visages. L’un donne 1, avec l’exposant juste avant *p*. L’autre a l’exposant *p*. Lequel des deux marche encore quand *p* divise *x* ?",
   "seul-527": "Deux nombres ont le même reste modulo 43. Que dire de leur différence ? Et s’ils ont aussi le même reste modulo 47 ? Quels sont ces deux nombres, ici ?",
   "seul-fin": "Dans une puissance, on peut remplacer le nombre du bas par son reste. Pas l’exposant. Quel est le reste de 527 modulo 43 ? Ensuite, relis la partie II.",
 };
