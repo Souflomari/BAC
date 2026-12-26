@@ -29,17 +29,19 @@ export function scenesC(ctx, O, { FIN }) {
     aide: [0, 0, 0, 0, "", [[422, 222, 280, 222], [578, 222, 720, 222]], ["lt4", "lt4"]],
     ac: [170, 328, 280, 52, "anticorps", [[170, 250, 170, 300]], ["lb"]],
     ltc: [830, 328, 280, 52, "LTc", [[830, 250, 830, 300]], ["lt8"]],
-    mem: [500, 412, 380, 52, "lymphocytes mémoire", [[272, 250, 408, 382], [728, 250, 592, 382]], ["lb", "lt8"]],
+    mem: [500, 412, 410, 52, "lymphocytes mémoire", [[272, 250, 408, 382], [728, 250, 592, 382]], ["lb", "lt8"]],
   };
   scene("schema", {
-    p: { jeu: "machine", k: "bac19-deduire", n: 0, r: 0, mo: 1, lb: 1, lt4: 1, lt8: 1, aide: 1, ac: 1, ltc: 1, mem: 1, x4: 0, xm: 0, ser: 0, neu: 0, vac: 0, gre: 0, q: 0, mq: 0, tg: 0, ti: "", su: "" },
+    p: { jeu: "machine", k: "bac19-deduire", n: 0, r: 0, mo: 1, lb: 1, lt4: 1, lt8: 1, aide: 1, ac: 1, ltc: 1, mem: 1, x4: 0, xm: 0, ser: 0, neu: 0, vac: 0, gre: 0, q: 0, mq: 0, pa: 0, pl: 0, tg: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g); this.G = {}; const J = (k) => (this.G[k] = E("g", {}, g));
       let G = J("machine"); this.m = {};
       for (const k in BLOCS) { const [x, y, w, h, t, F, D] = BLOCS[k], V = E("g", {}, G), P = E("g", {}, G); if (w) { vide(V, x, y, w, h); const v = fx(V, x, y + 10, t, "im-p s-dim", "middle"); if (k === "mem") this.mv = v; bloc(P, x, y, w, h, t, "im-n s-ink"); } const fl = F.map((f, i) => { const gg = E("g", {}, P); fleche(gg, ...f, k === "aide" ? "a" : "ink", 5); return [gg, D[i]]; }); this.m[k] = { V, P, fl }; }
       this.ai = fx(G, 500, 278, "interleukines", "im-p s-a", "middle"); this.x4 = E("g", {}, G); croix(this.x4, 612, 222, 44, 44); this.xm = E("g", {}, G); croix(this.xm, 686, 116, 44, 44);
       this.se = E("g", {}, G); fleche(this.se, 60, 426, 112, 360, "a", 7); fx(this.se, 22, 466, "sérum reçu", "im-n s-a", "start"); this.ne = E("g", {}, G); fx(this.ne, 500, 340, "toxine arrêtée", "im-n s-a", "middle"); this.va = E("g", {}, G); fleche(this.va, 98, 116, 140, 188, "a", 7); fx(this.va, 22, 98, "vaccin", "im-n s-a", "start");
-      this.gr = E("g", {}, G); fleche(this.gr, 812, 116, 662, 116, "a", 7); fx(this.gr, 822, 126, "don", "im-n s-a", "start"); this.qq = fx(G, 350, 344, "?", "im-g s-a", "middle");
+      this.gr = E("g", {}, G); fleche(this.gr, 812, 116, 662, 116, "a", 7); fx(this.gr, 822, 126, "don", "im-n s-a", "start"); this.qq = E("g", {}, G); bloc(this.qq, 170, 328, 280, 52, "?", "im-g s-dim", "k-dim");
+      /* sans les LT4 : il en reste, mais peu */
+      this.pe = [["ac", 170, "peu d’anticorps", "pa"], ["ltc", 830, "peu de LTc", "pl"]].map(([k, x, t, q]) => { const gg = E("g", {}, G); bloc(gg, x, 328, 280, 52, t, "im-p s-dim", "k-dim"); fleche(gg, x, 250, x, 300, "ink", 3); return [k, q, gg]; });
       /* le schéma de synthèse : ce qui touche chaque bloc, posé l'un après l'autre */
       this.tg = [[500, 286, "VIH"], [22, 390, "allergie : IgE"], [500, 470, "vaccin"], [22, 430, "sérum"], [668, 100, "greffe de moelle"]].map(([x, y, t], i) => fx(G, x, y, t, "im-n s-a", i === 0 || i === 2 ? "middle" : "start"));
       /* le chemin de l'information */
@@ -57,7 +59,7 @@ export function scenesC(ctx, O, { FIN }) {
     },
     render() {
       const p = this.p, r = clamp(p.r, 0, 1); this.T.set(p.ti, p.su); for (const k in this.G) show(this.G[k], k === p.jeu ? 1 : 0);
-      for (const k in this.m) { show(this.m[k].P, p[k]); show(this.m[k].V, 1 - p[k]); this.m[k].fl.forEach(([x, d]) => show(x, p[d])); } setFx(this.mv, p.mq ? "?" : "lymphocytes mémoire"); show(this.ai, p.aide * (1 - p.tg)); show(this.x4, p.x4); show(this.xm, p.xm); show(this.se, p.ser); show(this.ne, p.neu); show(this.va, p.vac); show(this.gr, p.gre); show(this.qq, p.q);
+      for (const k in this.m) { show(this.m[k].P, p[k]); show(this.m[k].V, 1 - p[k]); this.m[k].fl.forEach(([x, d]) => show(x, p[d])); } setFx(this.mv, p.mq ? "?" : "lymphocytes mémoire"); show(this.ai, p.aide * (1 - p.tg)); show(this.x4, p.x4); show(this.xm, p.xm); show(this.se, p.ser); show(this.ne, p.neu); show(this.va, p.vac); show(this.gr, p.gre); show(this.qq, p.q); if (p.q > 0) { show(this.m.ac.P, p.ac * (1 - p.q)); show(this.m.ac.V, (1 - p.ac) * (1 - p.q)); } this.pe.forEach(([k, q, x]) => { show(x, p[q]); if (p[q] > 0) { show(this.m[k].P, 1 - p[q]); show(this.m[k].V, 0); } });
       this.tg.forEach((x, i) => show(x, p.tg * clamp(p.n - i, 0, 1))); show(this.gf, r * 2 - 1); show(this.gq, 1 - r * 2); this.vr.forEach((x, i) => show(x, clamp(p.n - i, 0, 1))); show(this.rq, 1 - r * 2); show(this.rf, r * 2 - 1);
       for (const k in this.ch) { show(this.ch[k].K, k === p.k ? 1 : 0); this.ch[k].L.forEach((x, i) => show(x, clamp(p.n - i, 0, 1))); }
     },

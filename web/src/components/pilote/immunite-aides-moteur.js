@@ -94,7 +94,7 @@ const RELIER = {
   "vih-carte": { q: (a) => `${a} : que fait-${/ARN$/.test(a) ? "il" : "elle"} ?`, f: (a, b) => `${a} : <b>${b}</b>`, paires: [["1. La gp120", "se fixe au récepteur CD4"], ["2. L’enveloppe", "entoure le virus, comme une membrane"], ["3. La capside", "protège l’ARN, au centre"], ["4. L’ARN", "porte les gènes du virus, en deux copies"], ["5. La transcriptase inverse", "copie l’ARN en ADN"]], X: [["fabrique l’énergie du virus", "Un virus ne fabrique pas d’énergie. Il utilise la cellule."]], ordre: [2, 5, 0, 4, 1, 3], P: N_(5),
     non: ["Elle dépasse, à la surface. Qui touche-t-elle en premier ?", "Regarde sa place : c’est le cercle le plus grand.", "Elle est au centre, autour de quelque chose.", "Où sont écrites les instructions d’un virus ?", "Son nom le dit : l’inverse de la transcription."], fini: "<b>Cinq noms, cinq rôles.</b>",
     suite: "<p>L’enveloppe vient de la membrane de la cellule d’où le virus est sorti. La transcriptase inverse, elle, est déjà dans le virus quand il arrive.</p>" },
-  "sans-chef": { q: (a) => a, f: (a, b) => `${a} <b>${b[0].toUpperCase()}${b.slice(1)}.</b>`, paires: [["Que font les LB, sans interleukines ?", "ils donnent peu d’anticorps"], ["Et les LT8 ?", "ils donnent peu de LTc"], ["Alors, que risque le malade ?", "des microbes d’habitude sans danger"]], X: [["ils sont infectés à leur tour", "Reprends le tableau : LB et LT8 ne portent pas CD4. Le virus n’y entre pas."]], ordre: [2, 3, 1, 0], P: [{ ac: 0 }, { ltc: 0 }, { mem: 0 }],
+  "sans-chef": { q: (a) => a, f: (a, b) => `${a} <b>${b[0].toUpperCase()}${b.slice(1)}.</b>`, paires: [["Que font les LB, sans interleukines ?", "ils donnent peu d’anticorps"], ["Et les LT8 ?", "ils donnent peu de LTc"], ["Alors, que risque le malade ?", "des microbes d’habitude sans danger"]], X: [["ils sont infectés à leur tour", "Reprends le tableau : LB et LT8 ne portent pas CD4. Le virus n’y entre pas."]], ordre: [2, 3, 1, 0], P: [{ pa: 1 }, { pl: 1 }, {}],
     non: ["Suis la flèche vers le bas : que devait donner un LB ?", "De l’autre côté du schéma : que devait donner un LT8 ?", "Les deux armes manquent. Qui en profite ?"], fini: "<b>Un seul maillon manque, et tout faiblit.</b>",
     suite: "<p>Ces infections sont des [[opportuniste|maladies opportunistes]]. Quand elles se déclarent, on parle de [[sida|SIDA]].</p><p>Aujourd’hui, des médicaments bloquent la multiplication du virus. Ils ne guérissent pas, mais les LT4 remontent, et la personne peut vivre longtemps en bonne santé.</p>" },
   comparer: { q: (a) => a, f: (a, b) => `${a} <b>${b}</b>`, paires: [["Que reçoit-on ?", "vaccin : un antigène ; sérum : des anticorps"], ["Quand est-on protégé ?", "vaccin : après des semaines ; sérum : aussitôt"], ["Pour combien de temps ?", "vaccin : souvent des années ; sérum : peu de temps"], ["Le corps en garde-t-il une mémoire ?", "vaccin : oui ; sérum : non"]], X: [["vaccin : aussitôt ; sérum : après des semaines", "C’est l’inverse. Lequel des deux donne une arme toute prête ?"]], ordre: [3, 1, 4, 0, 2], P: N_(4),
@@ -132,7 +132,7 @@ const chaineFaite = (k) => () => S.irCh[k].pose.length >= CHAINES[k].M.length;
 const relierFait = (k) => () => S.irRe[k].n >= RELIER[k].paires.length;
 const SCHEMA = "schéma : tailles non réelles";
 /** la machine, au repos ou au travail : ce qu'on ne nomme pas est éteint */
-const REPOS = { jeu: "machine", n: 0, tg: 0, mo: 1, lb: 0, lt4: 0, lt8: 0, aide: 0, ac: 0, ltc: 0, mem: 0, x4: 0, xm: 0, ser: 0, neu: 0, vac: 0, gre: 0, q: 0, mq: 0 };
+const REPOS = { jeu: "machine", n: 0, tg: 0, mo: 1, lb: 0, lt4: 0, lt8: 0, aide: 0, ac: 0, ltc: 0, mem: 0, x4: 0, xm: 0, ser: 0, neu: 0, vac: 0, gre: 0, q: 0, mq: 0, pa: 0, pl: 0 };
 const PLEIN = { ...REPOS, lb: 1, lt4: 1, lt8: 1, aide: 1, ac: 1, ltc: 1, mem: 1 };
 const BASSE = [10, 10, 980, 480];
 
@@ -204,19 +204,19 @@ const STEPS = [
   text: ["Un virus rencontre un LT4. Un jour plus tard environ, des virus en sortent.", { t: "Que s’est-il passé entre les deux ?", fort: true }] },
 { cle: "silence-pari", beat: 3, scene: "courbe", tag: "2019 normale", set: { jeu: "vih19", r: 0, ax: 0, n: 0, ti: "Le virus dans le sang, sans traitement", su: "" }, sujet: "les années sans signe",
   text: ["Après un pic, il y a bien moins de virus dans le sang. Pendant des années, la personne se sent en bonne santé.", { t: "Pendant ces années, que devient le nombre de LT4 ?", fort: true }],
-  pari: { reveal: [{ p: { r: 1 }, d: 1000 }], apres: { html: "On appelle ces années la phase de latence. Le mot trompe : « latent » veut dire caché, pas arrêté. Dans les cellules, le virus se copie toujours." }, ...BET([
+  pari: { reveal: [{ p: { r: 1, ax: 1 }, d: 1000 }], apres: { html: "On appelle ces années la phase de latence. Le mot trompe : « latent » veut dire caché, pas arrêté. Dans les cellules, le virus se copie toujours." }, ...BET([
     ["Il revient à son départ : le virus a presque disparu", "La courbe en tirets descend. Il reste du virus, et il entre encore dans des LT4."],
     ["Il baisse peu à peu : le virus se copie toujours", "Oui : année après année, sans aucun signe.", 1],
     ["Il ne bouge plus : le virus dort dans les cellules", "La courbe en tirets descend sans arrêt. Le virus est rare, mais il travaille."]]) } },
 { cle: "deux-morts", beat: 3, scene: "cellule", tag: "2017 normale", set: { jeu: "mort", r: 0, n: 0, ti: "Un LT4 infecté", su: SCHEMA }, sujet: "la mort des LT4",
   text: ["Le virus fatigue la cellule qui le fabrique, et elle peut en mourir. Mais elle montre aussi, sur son CMH de classe I, un morceau du virus.", { t: "Quelle cellule du corps va la détruire ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r: 1 }, d: 1000 }], apres: { html: `Au bac 2017 (0,5 pt) : « Citez deux mécanismes différents de destruction des lymphocytes T4 suite à une infection par le VIH. » Deux suffisent, parmi ceux du corrigé :${cite("« destruction des LT4 infectées par les lymphocytes LTc ; »", "« Multiplication du VIH dans les LT4 ce qui cause leur mort. »", "« Fixation des anticorps spécifiques au VIH sur les LT4 infectées. »", "« Formation de syncytiums à partir des LT4. »", "« Mort des LT4 infectées par apoptose. »")}Un [[syncytium|syncytium]] : des cellules qui ont fusionné.` }, ...VF([
-    ["Un LTc, qui lit ce morceau", true, "Oui. En se défendant, le corps détruit ses propres LT4 infectés."],
+    ["Un LTc, qui perce sa membrane", true, "Oui : il lit ce morceau, puis il perce la cellule. En se défendant, le corps détruit ses propres LT4 infectés."],
     ["Un mastocyte, qui vide ses grains", false, "Le mastocyte réagit à un allergène. Ses grains ne percent pas une cellule.", "Quelle cellule lit un peptide sur un CMH de classe I ?"],
-    ["Un plasmocyte, qui la perce", false, "Un plasmocyte sécrète des anticorps. Il ne perce rien.", "Quelle cellule porte des perforines ?"]]) } },
+    ["Un plasmocyte, qui avale le virus", false, "Un plasmocyte sécrète des anticorps. Il n’avale rien.", "Quelle cellule porte des perforines ?"]]) } },
 { cle: "sans-chef", beat: 3, scene: "schema", cadreToile: BASSE, set: { ...PLEIN, lt4: 0, aide: 0, x4: 1, ti: "La défense, sans LT4", su: "" }, ctl: "relier", need: relierFait("sans-chef"), needLabel: "Suis les conséquences", sujet: "l’effet du manque de LT4",
   text: ["Voici la machine de la leçon d’avant. Le VIH en a retiré un bloc : les LT4, et leurs messages. Suis les flèches.", { t: "Que deviennent les autres ?", fort: true }] },
-{ cle: "seropositif", beat: 3, scene: "table", cadreToile: [20, 10, 960, 430], tag: "2017 normale", set: { T: "sero", res: 1, n: 0 }, ctl: "chaine", need: chaineFaite("seropositif"), needLabel: "Compose la définition", sujet: "définir la séropositivité",
+{ cle: "seropositif", beat: 3, scene: "table", cadreToile: [20, 10, 960, 460], tag: "2017 normale", set: { T: "sero", res: 1, n: 0 }, ctl: "chaine", need: chaineFaite("seropositif"), needLabel: "Compose la définition", sujet: "définir la séropositivité",
   text: ["Cette personne se sent bien. Le médecin lui dit pourtant qu’elle est séropositive.", "La question du bac 2017 (0,5 pt) : « Qu’est ce qu’une séropositivité vis-à-vis du VIH ? »", { t: "Compose la réponse.", fort: true }] },
 
 /* ===== 4. lire deux courbes ===== */
@@ -260,9 +260,9 @@ const STEPS = [
     ["Des restes du vaccin, gardés dans le bras", false, "Le produit du vaccin est éliminé. Que laisse-t-il derrière lui ?", "Le texte dit ce que devient le vaccin."],
     ["Des lymphocytes mémoire, propres au microbe", true, "Oui : nombreux, et prêts à répondre vite."],
     ["Des mastocytes, armés contre le microbe", false, "Les mastocytes armés d’IgE, c’est l’allergie.", "Quelle cellule fait une seconde réponse rapide et forte ?"]]) } },
-{ cle: "behring-pari", beat: 5, scene: "schema", cadreToile: BASSE, tag: "Behring et Kitasato, 1890", set: { ...REPOS, ser: 1, ac: 1, ti: "Un animal reçoit un sérum", su: "" }, sujet: "le principe du sérum",
+{ cle: "behring-pari", beat: 5, scene: "schema", cadreToile: BASSE, tag: "Behring et Kitasato, 1890", set: { ...REPOS, ser: 1, ti: "Un animal reçoit un sérum", su: "" }, sujet: "le principe du sérum",
   text: ["Un animal est immunisé contre une [[toxine|toxine]]. On prend son sérum, et on le donne à un second animal, qui n’a jamais vu cette toxine.", "Aussitôt après, on donne la toxine au second.", { t: "Que devient-il ?", fort: true }],
-  pari: { reveal: [{ p: { neu: 1 }, d: 900 }], apres: { html: `C’est la <b>sérothérapie</b> : soigner avec un sérum. Au bac 2017 (0,5 pt), elle assure au corps :${cite("« Une protection instantanée contre les antigènes; »")}` }, ...BET([
+  pari: { reveal: [{ p: { ac: 1, neu: 1 }, d: 900 }], apres: { html: `C’est la <b>sérothérapie</b> : soigner avec un sérum. Au bac 2017 (0,5 pt), elle assure au corps :${cite("« Une protection instantanée contre les antigènes; »")}` }, ...BET([
     ["Il survit : les anticorps reçus arrêtent la toxine", "Oui : des anticorps tout faits agissent aussitôt.", 1],
     ["Il survit : ce sérum lui fait produire des anticorps", "Il survit, oui. Mais il n’a pas eu le temps d’en produire : cela demande des jours."],
     ["Il meurt : son corps n’a pas appris à se défendre", "Il n’a rien appris, c’est vrai. Mais les anticorps reçus font le travail à sa place."]]) } },
@@ -278,13 +278,13 @@ const STEPS = [
     ["Le sérum seul : il agit ce soir, et il dure", false, "Il agit ce soir, oui. Mais ses anticorps s’usent en quelques mois.", "Repense à l’animal, six mois plus tard."],
     ["Le vaccin seul : il agit ce soir, et il dure", false, "Il dure, oui. Mais il faut des semaines pour être bien protégé.", "Combien de temps faut-il pour fabriquer ses propres anticorps ?"],
     ["Les deux : l’un agit ce soir, l’autre dure", true, "Oui : le sérum pour maintenant, le vaccin pour plus tard."]]) } },
-{ cle: "comparer", beat: 5, scene: "table", cadreToile: [20, 10, 960, 470], set: { T: "comparer", res: 0, n: 0 }, ctl: "relier", need: relierFait("comparer"), needLabel: "Remplis le tableau", sujet: "vaccin et sérum",
+{ cle: "comparer", beat: 5, scene: "table", cadreToile: [20, 10, 960, 500], set: { T: "comparer", res: 0, n: 0 }, ctl: "relier", need: relierFait("comparer"), needLabel: "Remplis le tableau", sujet: "vaccin et sérum",
   text: ["Ce tableau revient souvent au bac. Tu as déjà vu chaque ligne.", { t: "Remplis-le, de haut en bas.", fort: true }] },
 
 /* ===== 6. refaire la source ===== */
 { cle: "moelle-pari", beat: 6, scene: "schema", cadreToile: BASSE, set: { ...REPOS, mo: 0, xm: 1, ti: "Une moelle osseuse qui ne marche plus", su: "" }, sujet: "le principe de la greffe",
   text: ["Chez ce malade, la moelle osseuse ne fait plus de lymphocytes. Aucune défense spécifique ne se forme.", "On cherche un seul don, qui serve toute la vie.", { t: "Que lui donne-t-on ?", fort: true }],
-  pari: { reveal: [{ p: { xm: 0, gre: 1, mo: 1, lb: 1, lt4: 1, lt8: 1, aide: 1, ac: 1, ltc: 1, mem: 1 }, d: 1400 }], apres: { html: "La moelle osseuse contient des [[souche|cellules souches]]. Elles se divisent toute la vie, et donnent toutes les cellules du sang." }, ...BET([
+  pari: { reveal: [{ p: { xm: 0, gre: 1, mo: 1, lb: 1, lt4: 1, lt8: 1, aide: 1, ac: 1, ltc: 1, mem: 1, ti: "Une moelle osseuse saine" }, d: 1400 }], apres: { html: "La moelle osseuse contient des [[souche|cellules souches]]. Elles se divisent toute la vie, et donnent toutes les cellules du sang." }, ...BET([
     ["Un sérum riche en anticorps", "Ces anticorps s’useraient en quelques mois. Il faudrait recommencer sans fin."],
     ["De la moelle osseuse saine", "Oui : on ne remplace pas les défenses, on remplace leur source.", 1],
     ["Des lymphocytes adultes sains", "Ils aideraient un temps. Mais chacun ne vise qu’un antigène, et rien ne les renouvelle."]]) } },
@@ -331,6 +331,9 @@ const STEPS = [
 { cle: "fin", beat: 8, scene: "end", cadreToile: [40, 10, 900, 540], set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3000, w: 300 }],
   text: ["Une même défense peut se tromper, s’éteindre, ou être aidée.", { t: "Devant un document, cherche toujours quel maillon a changé.", fort: true }], html: () => finHTML() },
 ];
+/* À l'entrée d'une étape, ce que la précédente a révélé dans la même scène s'efface d'un coup au lieu de glisser. Le moteur le fait pour les
+   questions ; il ne le sait pas pour une chaîne ou un tableau, que l'élève remplit après coup (`garder`) : la réponse d'avant se lisait une demi-seconde. */
+STEPS.forEach((st) => { if (!st.ctl && !st.pari) return; let e = []; Object.defineProperty(st, "efface", { configurable: true, enumerable: true, set: (v) => { e = v; }, get: () => [...new Set([...e, ...["n", "r", "ax", "res"].filter((k) => typeof st.base[k] === "number")])] }); });
 
 /* ---------- les mots ---------- */
 const mots = {
