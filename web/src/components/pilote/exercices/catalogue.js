@@ -73,6 +73,7 @@ import { EXERCICES as arithmetiqueBezout } from "./arithmetique-bezout.js";
 import { EXERCICES as denombrement } from "./denombrement.js";
 import { EXERCICES as conditionnelles } from "./conditionnelles.js";
 import { EXERCICES as variableAleatoire } from "./variable-aleatoire.js";
+import { EXERCICES as probabilitesSm } from "./probabilites-sm.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -142,6 +143,7 @@ export const CATALOGUE = {
   denombrement,
   conditionnelles,
   "variable-aleatoire": variableAleatoire,
+  "probabilites-sm": probabilitesSm,
 };
 
 export { SEANCES } from "./seances.js";

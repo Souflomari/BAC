@@ -333,5 +333,10 @@
   "partie": "01 — Un atoll sans couleurs",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.</p><p class=\"say\" data-a=\"-1\">Vers 1775, un typhon n’y a laissé qu’une vingtaine de survivants.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi tant de malades aujourd’hui ?</p></div>"
+ },
+ "probabilites-sm": {
+  "partie": "01 — Trois numéros",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Tu attends trois boules : 1, 2 et 3.</p><p class=\"say\" data-a=\"-1\">On compte les tirages.</p><p class=\"say fort\" data-a=\"-1\">Combien de tirages <span class=\"nw\">faut-il</span> pour avoir plus d’une chance sur deux de les tenir toutes les trois ?</p></div>"
  }
 }

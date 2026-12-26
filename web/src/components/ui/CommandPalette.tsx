@@ -118,6 +118,7 @@ const MOTS_LECON: Record<string, string> = {
   denombrement: "probabilité probabilités urne boules tirage combinaison arrangement factorielle simultanément remise équiprobabilité événement contraire",
   conditionnelles: "probabilité conditionnelle probabilités sachant que arbre pondéré arbre des possibilités probabilités totales indépendance événements indépendants incompatibles Bayes Monty Hall faux positif",
   "variable-aleatoire": "variable aléatoire loi de probabilité espérance variance écart type moyenne loi binomiale paramètres n et p épreuve répétée Bernoulli jeu équitable gain planche de Galton probabilités",
+  "probabilites-sm": "probabilités probabilité fonction de répartition F(x) escalier variable aléatoire fréquence binomiale loi avec n paramètre rang d’arrêt tirages consécutivement ordre boules numérotées",
 };
 
 /** L'intérieur des leçons (scripts/index-recherche.mjs) : l = leçon, p = parties, m = mots des fiches, [étape, texte]. */

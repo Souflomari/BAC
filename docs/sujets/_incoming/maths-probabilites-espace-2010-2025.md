@@ -1,11 +1,15 @@
-# Probabilités et géométrie dans l'espace : 18 exercices transcrits du scan (sas)
+# Probabilités et géométrie dans l'espace : 19 exercices transcrits du scan (sas)
 
 > **Second lecteur passé le 24 décembre 2026 pour trois exercices seulement**, mot pour mot sur les images : SExp 2018 rattrapage (ex. 3),
 > SExp 2022 rattrapage (ex. 4), SExp 2025 normale (ex. 3). Conformes, sauf un point final ajouté dans 2018 et dans 2025, retiré ici.
 > **Puis, le même jour, pour la leçon « La variable aléatoire » :** SExp 2017 rattrapage (ex. 2), SExp 2023 rattrapage (ex. 4), et de nouveau SExp 2025
 > normale (ex. 3, question 2), mot pour mot sur les images. Conformes ; une seule correction, l'en-tête du tableau de 2025.
 >
-> **Statut : non vérifié par un second lecteur, sauf ces cinq exercices et la géométrie de 2018, 2022, 2023 et 2024 (rattrapages), notée sous leur titre.** Transcrit le 24 décembre 2026 pour les six plans de
+> **Le 25 décembre 2026, pour la leçon « Compléments pour les SM » :** SM 2010 rattrapage (ex. 3), SM 2018 rattrapage (ex. 3) et SM 2019
+> rattrapage (ex. 2), relus mot pour mot sur les images par une autre séance : conformes. SM 2017 rattrapage (ex. 2) transcrit le même jour,
+> une seule lecture sur l'image. Les images des sujets SM sont sous `course-436`, pas `course-438`.
+>
+> **Statut : non vérifié par un second lecteur, sauf ces huit exercices et la géométrie de 2018, 2022, 2023 et 2024 (rattrapages), notée sous leur titre.** Transcrit le 24 décembre 2026 pour les six plans de
 > [`demande-probabilites-espace.md`](../../refonte/specs/demande-probabilites-espace.md). Chaque page a été lue deux fois par la même
 > séance, et chaque valeur imprimée a été recalculée par script (dénombrement complet des tirages, calcul formel pour la géométrie) : toutes
 > concordent. Ce n'est pas la vérification indépendante que demande le [`README.md`](README.md) ; elle reste à faire avant toute banque.
@@ -182,6 +186,20 @@ II-On réalise l'expérience aléatoire suivante en trois étapes : Etape 1 :On 
 - b) (0,5) Calculer la probabilité de l'événement $B_V$ sachant que l'événement $B_U$ est réalisé.
 - 3- (1) Montrer que la probabilité de l'événement $B_V$ est : $\frac{13}{21}$
 - 4- (0,5) En déduire la probabilité de l'événement $R_V$ .
+
+## SM 2017, session de rattrapage (code RS 24F, p. 2 et 3)
+
+> Lu une fois sur l'image du PDF `examen-national-mathematiques-sciences-maths-2017-rattrapage-sujet.pdf` (alloschool.com). Le signe ℕ* sort brouillé
+> du scan : il est rétabli. Page 1 : « L'usage de la calculatrice n'est pas autorisé ».
+
+**Exercice 2 : (3 pts)** Un sac contient $2n$ boules ( $n$ dans $\mathbb N^*$ ) , dont $n$ sont blanches et $n$ sont noires. Toutes les boules sont indiscernables au toucher. Un jeu consiste à tirer une boule du sac à noter sa couleur et à la remettre dans le sac, puis à tirer du même sac une nouvelle boule et à noter aussi sa couleur. La règle du jeu indique que : - Si les deux boules tirées sont blanches, on gagne 20 points . - Si les deux boules tirées sont noires, on perd 20 points . - Si les deux boules tirées sont de couleurs différentes, le gain est nul .
+- 1- (0,75) Calculer la probabilité de gagner 20 points , la probabilité de perdre 20 points et la probabilité de réaliser un gain nul.
+- 2- On répète 5 fois le jeu précédent.
+- a) (0,5) Calculer la probabilité de gagner 100 points.
+- b) (1) Calculer la probabilité de gagner 40 points.
+- 3- Au cours d'un seul jeu ,on considère la variable aléatoire X qui prend uniquement les valeurs -20 si on perd , 0 si le gain est nul et +20 si on gagne.
+- a) (0,5) Déterminer la loi de probabilité de la variable aléatoire X
+- b) (0,25) Calculer l'espérance mathématique de la variable aléatoire X
 
 ## SM 2018, session de rattrapage (element/65512, p. 3)
 

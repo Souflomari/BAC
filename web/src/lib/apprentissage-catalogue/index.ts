@@ -74,6 +74,7 @@ import { ARITHMETIQUE_BEZOUT } from "./arithmetique-bezout";
 import { DENOMBREMENT } from "./denombrement";
 import { CONDITIONNELLES } from "./conditionnelles";
 import { VARIABLE_ALEATOIRE } from "./variable-aleatoire";
+import { PROBABILITES_SM } from "./probabilites-sm";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -143,6 +144,7 @@ export const LECONS: CatalogueLecon[] = [
   DENOMBREMENT,
   CONDITIONNELLES,
   VARIABLE_ALEATOIRE,
+  PROBABILITES_SM,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
