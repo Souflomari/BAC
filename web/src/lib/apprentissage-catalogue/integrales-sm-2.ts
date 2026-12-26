@@ -42,7 +42,7 @@ export const INTEGRALES_SM_2: CatalogueLecon = {
     rappel: { capacites: R, juste: 0, options: [{ t: "ln 2", e: "aucune" }, { t: "1 − ln 2", e: "rs2.f-mal-lue" }, { t: "π/4", e: "rs2.f-mal-lue" }] },
     suite: { capacites: [], juste: null, options: [{ t: "vers 0", e: "aucune" }, { t: "vers 1/2", e: "aucune" }, { t: "vers un nombre entre les deux", e: "aucune" }] },
     "suite-sens": { capacites: S, juste: 0, options: [{ t: "xn+1 ≤ xn, donc In+1 ≤ In", e: "aucune" }, { t: "xn+1 ≥ xn, donc In+1 ≥ In", e: "rs2.exposants-compares" }, { t: "xn+1 ≤ xn, donc In+1 ≥ In", e: "aucune" }] },
-    "suite-borne": { capacites: S, juste: 0, options: [{ t: "par xn, plus grand", e: "aucune" }, { t: "par x, plus grand", e: "rs2.majorant-inutile" }, { t: "par xn/2, plus petit", e: "aucune" }] },
+    "suite-borne": { capacites: S, juste: 0, options: [{ t: "par xn", e: "aucune" }, { t: "par x", e: "rs2.majorant-inutile" }, { t: "par xn/2", e: "aucune" }] },
     tranche: { capacites: S, juste: 0, options: [{ t: "f(k + 1) ≤ Jk ≤ f(k)", e: "aucune" }, { t: "f(k) ≤ Jk ≤ f(k + 1)", e: "rs2.bords-inverses" }, { t: "0 ≤ Jk ≤ f(k + 1)", e: "rs2.bords-inverses" }] },
     "volume-oy": { capacites: [], juste: null, options: [{ t: "y", e: "aucune" }, { t: "y²", e: "aucune" }, { t: "√y", e: "aucune" }] },
     "bac-geste": { capacites: R, juste: 0, options: [{ t: "comparer wn à un", e: "aucune" }, { t: "sortir 1/n de wn", e: "aucune" }, { t: "calculer la limite des termes", e: "rs2.terme-a-terme" }] },
@@ -96,7 +96,7 @@ export const INTEGRALES_SM_2: CatalogueLecon = {
     "rs-suite": {
       capacites: ["maths-sm 1.4.7"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "exposants comparés au lieu des fonctions": "rs2.exposants-compares",
+        "facteur x − 1 oublié dans la différence": "inattention",
         "ordre des intégrales inversé": "inattention",
         "minorant pris pour majorant": "inattention",
         "majorant qui ne tend pas vers 0": "rs2.majorant-inutile",
@@ -117,6 +117,7 @@ export const INTEGRALES_SM_2: CatalogueLecon = {
         "t remplacé sans intégrer": "rs2.remplace-sans-integrer",
         "primitive mal calculée": "inattention",
         "signe perdu en intégrant": "inattention",
+        "nombre du milieu donné pour la borne": "inattention",
       },
     },
     "rs-volume": {
@@ -124,14 +125,14 @@ export const INTEGRALES_SM_2: CatalogueLecon = {
       erreurs: {
         "rotation autour de l’autre axe": "rs2.rayon-mal-lu",
         "carré du rayon oublié": "rs2.rayon-mal-lu",
+        "volume non divisé par π": "inattention",
         "bornes de x gardées pour y": "rs2.rayon-mal-lu",
       },
     },
     "rs-rediger": {
       capacites: ["maths-sm 1.4.6"], niveau: 3, optionsQcm: 3,
       erreurs: {
-        "écart pris pour la suite": "rs2.majorant-inutile",
-        "limite des termes prise pour celle de la somme": "rs2.terme-a-terme",
+        "limite de l’écart mal lue": "rs2.ecart-mal-lu",
         "hauteur au bout prise pour l’aire": "rs2.hauteur-pour-aire",
         "fonction mal reconnue": "rs2.f-mal-lue",
         "hypothèse de continuité absente": "rs2.continuite-absente",

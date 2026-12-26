@@ -25,7 +25,7 @@ const ER = {
   depart: "départ du segment oublié",
   pas: "pas du segment mal lu",
   facteur: "facteur non accordé au pas",
-  exposant: "exposants comparés au lieu des fonctions",
+  exposant: "facteur x − 1 oublié dans la différence",
   ordre: "ordre des intégrales inversé",
   minorant: "minorant pris pour majorant",
   majorant: "majorant qui ne tend pas vers 0",
@@ -35,11 +35,13 @@ const ER = {
   remplace: "t remplacé sans intégrer",
   prim: "primitive mal calculée",
   signe: "signe perdu en intégrant",
+  milieu: "nombre du milieu donné pour la borne",
   carre: "carré du rayon oublié",
+  pi: "volume non divisé par π",
   bornes: "bornes de x gardées pour y",
   axe: "rotation autour de l’autre axe",
   hypothese: "hypothèse de continuité absente",
-  ecart: "écart pris pour la suite",
+  ecart: "limite de l’écart mal lue",
 };
 const n = (x) => String(x);
 const pgcd = (a, b) => (b ? pgcd(b, a % b) : a);
@@ -51,10 +53,12 @@ const valeur = (a, b, d = 2) => {
   const juste = Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-9;
   return `\\dfrac{${A}}{${B}}${juste ? "=" : "\\approx "}${juste ? frTex(v, d).replace(/0+$/, "") : frTex(v, d)}`;
 };
+/** « = 0,2 » si le décimal est exact au millième, « ≈ 0,272 » sinon */
+const eq = (v, d = 3) => (Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-9 ? `=${dec(v, d)}` : `\\approx ${frTex(v, d)}`);
 /** un décimal sans zéro inutile */
 const dec = (v, d = 4) => { const t = frTex(v, d); return Number.isInteger(+v.toFixed(d)) ? n(Math.round(v)) : t.replace(/0+$/, ""); };
-/** les pièges trop proches de la réponse, ou l'un de l'autre, s'en vont */
-const pieges = (rep, L, tol = 0.006) => { const vus = [rep]; return L.filter((p) => Number.isFinite(p.v) && !vus.some((v) => Math.abs(v - p.v) <= 2.5 * tol) && (vus.push(p.v), true)); };
+/** les pièges trop proches de la réponse, ou l'un de l'autre, s'en vont ; les tirages de FAM sont choisis pour qu'aucune fonction fausse n'y tombe */
+const pieges = (rep, L, tol = 0.006) => { const vus = [rep]; return L.filter((p) => Number.isFinite(p.v) && !vus.some((v) => Math.abs(v - p.v) <= 1.15 * tol) && (vus.push(p.v), true)); };
 const int = (a, b, f) => `\\displaystyle\\int_{${a}}^{${b}} ${f}`;
 const S = (t, a = 1, b = "n") => `\\displaystyle\\sum_{k=${a}}^{${b}}${t}`;
 const co = (k) => (k === 1 ? "" : n(k));
@@ -63,9 +67,9 @@ const KN = "\\frac{k}{n}";
 
 /* des fonctions continues sur [0,1] : l'écriture en x, en k/n, l'écriture cachée du terme (1/n)f(k/n), l'intégrale, deux lectures fausses */
 const FAM = [
-  (h) => { const q = h.int(2, 5); return { f: (x) => 1 / (q + x), x: `\\dfrac{1}{${q}+x}`, kn: `\\dfrac{1}{${q}+${KN}}`, cache: `\\dfrac{1}{${q}n+k}`, I: Math.log((q + 1) / q), prim: `\\Big[\\ln(${q}+x)\\Big]_0^1=\\ln ${q + 1}-\\ln ${q}`, val: `\\approx ${frTex(Math.log((q + 1) / q), 2)}`,
+  (h) => { const q = h.int(2, 4); return { f: (x) => 1 / (q + x), x: `\\dfrac{1}{${q}+x}`, kn: `\\dfrac{1}{${q}+${KN}}`, cache: `\\dfrac{1}{${q}n+k}`, I: Math.log((q + 1) / q), prim: `\\Big[\\ln(${q}+x)\\Big]_0^1=\\ln ${q + 1}-\\ln ${q}`, val: `\\approx ${frTex(Math.log((q + 1) / q), 2)}`,
     faux: [{ x: `\\dfrac{1}{${q}+x^2}`, f: (x) => 1 / (q + x * x), fb: "Le nombre $k$ n’est pas au carré." }, { x: `\\dfrac{x}{${q}+x}`, f: (x) => x / (q + x), fb: "Il n’y a pas de $k$ au numérateur." }] }; },
-  (h) => { const q = h.pick([2, 3]); return { f: (x) => 1 / (q * q + x * x), x: `\\dfrac{1}{${q * q}+x^2}`, kn: `\\dfrac{1}{${q * q}+\\left(${KN}\\right)^2}`, cache: `\\dfrac{n}{${q * q}n^2+k^2}`, I: Math.atan(1 / q) / q, prim: `\\Big[\\dfrac{1}{${q}}\\arctan\\dfrac{x}{${q}}\\Big]_0^1=\\dfrac{1}{${q}}\\arctan\\dfrac{1}{${q}}`, val: `\\approx ${frTex(Math.atan(1 / q) / q, 2)}`,
+  () => { const q = 2; return { f: (x) => 1 / (q * q + x * x), x: `\\dfrac{1}{${q * q}+x^2}`, kn: `\\dfrac{1}{${q * q}+\\left(${KN}\\right)^2}`, cache: `\\dfrac{n}{${q * q}n^2+k^2}`, I: Math.atan(1 / q) / q, prim: `\\Big[\\dfrac{1}{${q}}\\arctan\\dfrac{x}{${q}}\\Big]_0^1=\\dfrac{1}{${q}}\\arctan\\dfrac{1}{${q}}`, val: `\\approx ${frTex(Math.atan(1 / q) / q, 2)}`,
     faux: [{ x: `\\dfrac{1}{${q * q}+x}`, f: (x) => 1 / (q * q + x), fb: "Le nombre $k$ est au carré : il donne $x^2$." }, { x: `\\dfrac{x}{${q * q}+x^2}`, f: (x) => x / (q * q + x * x), fb: "Il n’y a pas de $k$ au numérateur." }] }; },
   (h) => { const q = h.int(2, 5), I = Math.log((q + 1) / q) / 2; return { f: (x) => x / (q + x * x), x: `\\dfrac{x}{${q}+x^2}`, kn: `\\dfrac{${KN}}{${q}+\\left(${KN}\\right)^2}`, cache: `\\dfrac{k}{${q}n^2+k^2}`, I, prim: `\\Big[\\dfrac12\\ln(${q}+x^2)\\Big]_0^1=\\dfrac12(\\ln ${q + 1}-\\ln ${q})`, val: `\\approx ${frTex(I, 2)}`,
     faux: [{ x: `\\dfrac{1}{${q}+x^2}`, f: (x) => 1 / (q + x * x), fb: "Le $k$ du numérateur fait partie de la fonction : il donne $x$." }, { x: `\\dfrac{x^2}{${q}+x^2}`, f: (x) => (x * x) / (q + x * x), fb: "Au numérateur, $k$ n’est pas au carré." }] }; },
@@ -99,7 +103,7 @@ export const EXERCICES = [
       const N = h.int(3, 6); let k = h.int(2, N - 1); if (F.x === "x^2" && N === 4 && k === 3) k = 2;
       const v = F.f(k / N) / N, T = 0.0008;
       return {
-        enonce: `<p>On coupe $[0,1]$ en $${N}$ bandes de même largeur. Dans chaque bande, on dresse un rectangle. Sa hauteur est $f(x)=${F.x}$, prise <b>au bord droit</b> de la bande.</p>`,
+        enonce: `<p>On coupe $[0,1]$ en $${N}$ bandes de même largeur. Dans chaque bande, on dresse un rectangle. Sa hauteur est $f(x)=${F.x}$, prise <b>au bord droit</b> de la bande. On numérote les rectangles de gauche à droite, à partir de 1.</p>`,
         questions: [
           num(v, { q: `Calcule l’aire du rectangle numéro $${k}$ (une fraction, ou au millième).`, tol: { abs: T }, indice: `Le bord droit de la bande numéro $${k}$ est en $x=\\dfrac{${k}}{${N}}$.`, pieges: pieges(v, [
             { v: F.f(k / N), fb: "C’est la hauteur. Il manque la largeur de la bande.", erreur: ER.largeur },
@@ -114,7 +118,8 @@ export const EXERCICES = [
         ],
         correction: [
           { t: `La largeur est $\\dfrac{1}{${N}}$. Le bord droit de la bande numéro $${k}$ est en $\\dfrac{${k}}{${N}}$.` },
-          { tex: `\\dfrac{1}{${N}}\\times f\\left(\\dfrac{${k}}{${N}}\\right)\\approx ${frTex(v, 3)}`, r: "largeur fois hauteur" },
+          { tex: `f\\left(\\dfrac{${k}}{${N}}\\right)${eq(F.f(k / N))}`, r: "la hauteur" },
+          { tex: `\\dfrac{1}{${N}}\\times f\\left(\\dfrac{${k}}{${N}}\\right)${eq(v)}`, r: "largeur fois hauteur" },
           { t: `Sur $[0,1]$, $f$ est ${F.m ? "croissante : le bord droit est le plus haut, chaque rectangle dépasse la courbe" : "décroissante : le bord droit est le plus bas, chaque rectangle reste sous la courbe"}.` },
         ],
       };
@@ -123,7 +128,7 @@ export const EXERCICES = [
 
   /* 2 — la forme directe : 1/n est déjà sorti */
   {
-    id: "rs-directe", titre: "Une somme de Riemann, forme directe", niveau: 1, filieres: SM, capacites: C6,
+    id: "rs-directe", titre: "La limite d’une somme", niveau: 1, filieres: SM, capacites: C6,
     erreurs: [ER.fausse, ER.hauteur, ER.terme],
     gen(h) {
       const F = h.pick(FAM)(h);
@@ -142,7 +147,7 @@ export const EXERCICES = [
 
   /* 3 — la forme cachée */
   {
-    id: "rs-cachee", titre: "Une somme de Riemann bien cachée", niveau: 2, filieres: SM, capacites: C6,
+    id: "rs-cachee", titre: "La limite d’une somme de n termes", niveau: 2, filieres: SM, capacites: C6,
     erreurs: [ER.fausse, ER.hauteur, ER.terme, ER.largeur],
     gen(h) {
       const cas = h.pick(["cache", "cache", "np1", "sans"]);
@@ -167,7 +172,7 @@ export const EXERCICES = [
       }
       if (cas === "np1") return {
         enonce: `<p>Pour tout entier $n\\geq 1$, on pose :</p>$$u_n=\\dfrac{1}{n+1}${S(F.kn)}$$`,
-        questions: [limite(F, { q: "Calcule la limite de $u_n$, au centième.", indice: "Écris $\\dfrac{1}{n+1}=\\dfrac{n}{n+1}\\times\\dfrac1n$." })],
+        questions: [limite(F, { q: "Calcule la limite de $u_n$, au centième.", indice: "Par quoi multiplier $\\dfrac1n$ pour obtenir $\\dfrac{1}{n+1}$ ?" })],
         correction: [
           { tex: `u_n=\\dfrac{n}{n+1}\\times\\dfrac1n${S(F.kn)}`, r: "on fait apparaître $\\frac1n$" },
           { t: `$f(x)=${F.x}$ est continue sur $[0,1]$ : la somme de Riemann tend vers son intégrale. Et $\\dfrac{n}{n+1}$ tend vers 1.` },
@@ -206,12 +211,13 @@ export const EXERCICES = [
         const P = pieges(rep, [
           { v: accord ? I / Lg : I, fb: accord ? `Le facteur $\\dfrac{${Lg}}{n}$ est déjà le pas. Il n’y a rien à corriger.` : `Le pas est $\\dfrac{${Lg}}{n}$, mais il n’y a que $\\dfrac1n$ devant la somme.`, erreur: ER.facteur },
           { v: G.I(G.x === "\\dfrac1x" ? NaN : 0, Lg) / (accord ? 1 : Lg), fb: `Tu as pris $[0,${Lg}]$. Remplace $k$ par 0 : on part de $${a}$.`, erreur: ER.depart },
-          { v: G.I(a, a + 1) * (accord ? 1 : 1), fb: `Remplace $k$ par $n$ : on arrive en $${b}$.`, erreur: ER.pas },
+          { v: accord ? NaN : I * Lg, fb: `Tu as multiplié par $${Lg}$. Pour passer de $\\dfrac{${Lg}}{n}$ à $\\dfrac1n$, on divise.`, erreur: ER.facteur },
+          { v: G.I(a, a + 1), fb: `Remplace $k$ par $n$ : on arrive en $${b}$.`, erreur: ER.pas },
         ]);
         return {
           enonce: `<p>Pour tout entier $n\\geq 1$, on pose :</p>$$u_n=\\dfrac{${accord ? Lg : 1}}{n}${S(G.k(`${a}+\\frac{${Lg}k}{n}`))}$$`,
           questions: [
-            { type: "qcm", q: `Quand $k$ va de $0$ à $n$, le nombre $${a}+\\dfrac{${Lg}k}{n}$ parcourt :`, options: h.melange([
+            { type: "qcm", q: `On ajoute le premier bord, $k=0$. Quand $k$ va de $0$ à $n$, le nombre $${a}+\\dfrac{${Lg}k}{n}$ parcourt :`, options: h.melange([
               { t: `$[${a},${b}]$`, ok: true, fb: `Oui : $k=0$ donne $${a}$, et $k=n$ donne $${a}+${Lg}$.` },
               { t: `$[0,${Lg}]$`, fb: `Remplace $k$ par 0 : tu trouves $${a}$, pas 0.`, erreur: ER.depart },
               { t: `$[${a},${a + 1}]$`, fb: `Remplace $k$ par $n$ : tu trouves $${a}+${Lg}$.`, erreur: ER.pas },
@@ -247,20 +253,21 @@ export const EXERCICES = [
       return {
         enonce: `<p>Pour tout entier $n\\geq 1$, on pose :</p>$$I_n=${int(0, 1, `${G.t}\\,dx`)}$$`,
         questions: [
-          { type: "qcm", q: "Pour tout $x$ de $[0,1]$, quelle ligne est juste ?", options: h.melange([
-            { t: "$x^{n+1}\\le x^n$, donc $I_{n+1}\\le I_n$", ok: true, fb: `Oui : on multiplie par $${G.g}>0$, puis on intègre de 0 à 1.` },
-            { t: "$x^{n+1}\\ge x^n$, donc $I_{n+1}\\ge I_n$", fb: "Entre 0 et 1, un exposant plus grand donne un nombre plus petit.", erreur: ER.exposant },
-            { t: "$x^{n+1}\\le x^n$, donc $I_{n+1}\\ge I_n$", fb: "De 0 à 1, une fonction plus petite a une intégrale plus petite.", erreur: ER.ordre },
+          { type: "qcm", q: `On écrit $I_{n+1}-I_n=${int(0, 1, `x^n(x-1)\\,g(x)\\,dx`)}$, avec $g(x)=${G.g}>0$. Quelle ligne est juste ?`, options: h.melange([
+            { t: "$x-1\\le 0$, donc $(I_n)$ est décroissante", ok: true, fb: "Oui : sur $[0,1]$, $x^n\\ge0$, $g(x)>0$ et $x-1\\le0$. La différence est négative ou nulle." },
+            { t: "$x^n\\ge 0$, donc $(I_n)$ est croissante", fb: "Il y a un autre facteur : quel est le signe de $x-1$ sur $[0,1]$ ?", erreur: ER.exposant },
+            { t: "$x-1\\le 0$, donc $(I_n)$ est croissante", fb: "Une fonction négative a une intégrale négative, de 0 à 1. Donc $I_{n+1}\\le I_n$.", erreur: ER.ordre },
           ]) },
           num(rep, { q: `Sur $[0,1]$, on majore $${G.g}$ par sa plus grande valeur. Calcule le majorant obtenu pour $I_{${p}}$ (une fraction, ou au millième).`, tol: { abs: T }, indice: "Trouve la plus grande valeur, sors-la de l’intégrale, puis intègre $x^n$.", pieges: pieges(rep, [
             { v: G.m / (p + 1), fb: "Tu as pris la plus petite valeur : elle donne un minorant.", erreur: ER.minorant },
-            { v: G.M, fb: `Il reste à multiplier par l’intégrale de $x^{${p}}$.`, erreur: ER.majorant },
-            { v: G.M / p, fb: `Une primitive de $x^{${p}}$ est $\\dfrac{x^{${p + 1}}}{${p + 1}}$.`, erreur: ER.rang },
+            { v: G.M, fb: `Il reste à multiplier par l’intégrale de $${p === 1 ? "x" : `x^{${p}}`}$.`, erreur: ER.majorant },
+            { v: G.M / p, fb: `Une primitive de $${p === 1 ? "x" : `x^{${p}}`}$ est $\\dfrac{x^{${p + 1}}}{${p + 1}}$.`, erreur: ER.rang },
           ], T) }),
         ],
         correction: [
-          { t: `Pour $x$ dans $[0,1]$ : $x^{n+1}\\le x^n$. On multiplie par $${G.g}>0$, on intègre : $(I_n)$ est décroissante.` },
+          { t: "Sur $[0,1]$ : $x^n\\ge0$, $x-1\\le0$ et $g(x)>0$. Donc $I_{n+1}-I_n\\le0$ : $(I_n)$ est décroissante." },
           { t: `Sur $[0,1]$, la plus grande valeur de $${G.g}$ est $${G.Mt}$, atteinte en $${G.y}$.` },
+          { tex: `0\\le ${G.t}\\le ${G.Mt === "1" ? "" : G.Mt}x^n`, r: "on multiplie par $x^n\\ge0$" },
           { tex: `0\\le I_n\\le ${G.Mt === "1" ? "" : G.Mt}${int(0, 1, "x^n\\,dx")}=${G.Mt === "1" ? "" : `${G.Mt}\\times`}\\dfrac{1}{n+1}`, r: "on intègre l’encadrement" },
           { tex: `I_{${p}}\\le ${G.Mt === "1" ? "" : `${G.Mt}\\times`}\\dfrac{1}{${p + 1}}${Math.abs(rep * 1000 - Math.round(rep * 1000)) < 1e-9 ? "=" : "\\approx "}${Math.abs(rep * 1000 - Math.round(rep * 1000)) < 1e-9 ? dec(rep, 3) : frTex(rep, 3)}`, r: `on remplace $n$ par ${p}. Quand $n$ tend vers $+\\infty$, le majorant tend vers 0, donc $I_n$ aussi` },
         ],
@@ -277,7 +284,7 @@ export const EXERCICES = [
       const f = cr ? `\\dfrac{${a}t}{t+${q}}` : `${a}+\\dfrac{1}{t+${q}}`, fn = "f(n)", fc = `f(n+${c})`, rep = c * a;
       const [B, H] = cr ? [fn, fc] : [fc, fn];
       return {
-        enonce: `<p>On pose $f(t)=${f}$ pour $t\\ge 0$. La fonction $f$ est ${cr ? "croissante" : "décroissante"} sur $\\left[0,+\\infty\\right[$. Pour tout entier $n$, on pose :</p>$$u_n=${int("n", `n+${c}`, "f(t)\\,dt")}$$`,
+        enonce: `<p>On pose $f(t)=${f}$ pour $t\\ge 0$. La fonction $f$ est ${cr ? "croissante" : "décroissante"} sur $\\left[0,+\\infty\\right[$. Pour tout entier naturel $n$, on pose :</p>$$u_n=${int("n", `n+${c}`, "f(t)\\,dt")}$$`,
         questions: [
           { type: "qcm", q: "Quel encadrement est juste pour tout $n$ ?", options: h.melange([
             { t: `$${c}\\,${B}\\le u_n\\le ${c}\\,${H}$`, ok: true, fb: `Oui : on encadre $f(t)$ sur la tranche, puis on intègre sur une largeur $${c}$.` },
@@ -292,7 +299,7 @@ export const EXERCICES = [
         correction: [
           { tex: `n\\le t\\le n+${c}\\ \\Rightarrow\\ ${B}\\le f(t)\\le ${H}`, r: `$f$ est ${cr ? "croissante" : "décroissante"}` },
           { tex: `${c}\\,${B}\\le u_n\\le ${c}\\,${H}`, r: `on intègre sur une largeur $${c}$` },
-          { t: `Quand $t$ tend vers $+\\infty$, $f(t)$ tend vers $${a}$ : $f(n)$ et $f(n+${c})$ tendent vers $${a}$.` },
+          { t: `${cr ? `On écrit $f(t)=\\dfrac{${a}}{1+\\frac{${q}}{t}}$. ` : ""}Quand $t$ tend vers $+\\infty$, $f(t)$ tend vers $${a}$ : $f(n)$ et $f(n+${c})$ tendent vers $${a}$.` },
           { tex: `\\lim_{n\\to+\\infty}u_n=${c}\\times ${a}=${rep}`, r: "théorème des gendarmes" },
         ],
       };
@@ -302,19 +309,22 @@ export const EXERCICES = [
   /* 7 — une valeur approchée */
   {
     id: "rs-approcher", titre: "Une valeur approchée, avec une intégrale", niveau: 2, filieres: SM, capacites: C4,
-    erreurs: [ER.remplace, ER.prim, ER.signe],
+    erreurs: [ER.remplace, ER.prim, ER.signe, ER.milieu],
     gen(h) {
       const cas = h.pick(["ln", "exp", "atan"]);
-      const x = h.pick(cas === "ln" ? [0.3, 0.4, 0.5, 0.6] : cas === "exp" ? [0.2, 0.3, 0.4, 0.5] : [0.4, 0.5, 0.6, 0.7]), X = dec(x), T = 0.0008;
+      const x = h.pick(cas === "ln" ? [0.3, 0.4, 0.5, 0.6] : cas === "exp" ? [0.2, 0.3, 0.4, 0.5] : [0.6, 0.7, 0.8]), X = dec(x), T = 0.0008;
       const K = {
         ln: { g: "1-t", m: "\\dfrac{1}{1+t}", d: "1-t+t^2", nom: `\\ln ${dec(1 + x)}`, Pg: "t-\\dfrac{t^2}{2}", Pd: "t-\\dfrac{t^2}{2}+\\dfrac{t^3}{3}", lo: x - x * x / 2, hi: x - x * x / 2 + x ** 3 / 3, h0: 1 - x, h1: 1 - x + x * x, sd: x - x * x, se: x + x * x / 2, dd: x - x * x + x ** 3, de: x + x * x / 2 + x ** 3 / 3, pr: "Une primitive de $\\dfrac{1}{1+t}$ est $\\ln(1+t)$" },
         exp: { g: "1+t", m: "e^t", d: "1+t+t^2", nom: `e^{${X}}-1`, Pg: "t+\\dfrac{t^2}{2}", Pd: "t+\\dfrac{t^2}{2}+\\dfrac{t^3}{3}", lo: x + x * x / 2, hi: x + x * x / 2 + x ** 3 / 3, h0: 1 + x, h1: 1 + x + x * x, sd: x + x * x, se: x - x * x / 2, dd: x + x * x + x ** 3, de: x - x * x / 2 + x ** 3 / 3, pr: "Une primitive de $e^t$ est $e^t$" },
         atan: { g: "1-t^2", m: "\\dfrac{1}{1+t^2}", d: "1-t^2+t^4", nom: `\\arctan ${X}`, Pg: "t-\\dfrac{t^3}{3}", Pd: "t-\\dfrac{t^3}{3}+\\dfrac{t^5}{5}", lo: x - x ** 3 / 3, hi: x - x ** 3 / 3 + x ** 5 / 5, h0: 1 - x * x, h1: 1 - x * x + x ** 4, sd: x - x ** 3, se: x + x ** 3 / 3, dd: x - x ** 3 + x ** 5, de: x + x ** 3 / 3 + x ** 5 / 5, pr: "Une primitive de $\\dfrac{1}{1+t^2}$ est $\\arctan t$" },
       }[cas];
+      const mil = cas === "ln" ? Math.log(1 + x) : cas === "exp" ? Math.exp(x) - 1 : Math.atan(x);
+      const bas = Math.floor(K.lo * 1000 + 1e-9) / 1000, haut = Math.ceil(K.hi * 1000 - 1e-9) / 1000;
       const Q = (rep, cote, a, b, c) => num(rep, { q: `Calcule le nombre obtenu à ${cote}, au millième.`, tol: { abs: T }, indice: "Cherche une primitive, puis prends-la entre 0 et $" + X + "$.", pieges: pieges(rep, [
         { v: a, fb: `Tu as remplacé $t$ par $${X}$, sans intégrer.`, erreur: ER.remplace },
         { v: b, fb: "Reprends la primitive : quand l’exposant augmente de 1, on divise par le nouvel exposant.", erreur: ER.prim },
         { v: c, fb: "Relis les signes du polynôme avant d’intégrer.", erreur: ER.signe },
+        { v: mil, fb: `C’est le nombre du milieu. On demande celui de ${cote}.`, erreur: ER.milieu },
       ], T) });
       const ex = (v) => Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-9 ? `=${dec(v, 3)}` : `\\approx ${frTex(v, 3)}`;
       return {
@@ -324,7 +334,7 @@ export const EXERCICES = [
           { t: `${K.pr} : au milieu, on trouve bien $${K.nom}$.` },
           { tex: `\\Big[${K.Pg}\\Big]_0^{${X}}${ex(K.lo)}`, r: "à gauche" },
           { tex: `\\Big[${K.Pd}\\Big]_0^{${X}}${ex(K.hi)}`, r: "à droite" },
-          { t: `Le nombre $${K.nom}$ est entre ces deux valeurs : on a une valeur approchée, et on connaît l’erreur maximale.` },
+          { tex: `${dec(bas, 3)}\\le ${K.nom}\\le ${dec(haut, 3)}`, r: `on arrondit à gauche au-dessous, à droite au-dessus : l’erreur est au plus $${dec(haut - bas, 3)}$` },
         ],
       };
     },
@@ -333,7 +343,7 @@ export const EXERCICES = [
   /* 8 — un volume autour de l'axe des ordonnées */
   {
     id: "rs-volume", titre: "Un volume autour de l’axe des ordonnées", niveau: 1, filieres: SM, capacites: C3,
-    erreurs: [ER.carre, ER.bornes, ER.axe],
+    erreurs: [ER.carre, ER.bornes, ER.axe, ER.pi],
     gen(h) {
       const cas = h.pick(["para", "lin", "cube", "ln"]);
       let k = 1, b, K;
@@ -347,7 +357,7 @@ export const EXERCICES = [
         K = { c: `${k}x`, d: k * b, ok: `x^2=${y}`, f1: `x^2=\\dfrac{y}{${k}}`, f2: `x^2=${k * k}y^2`, rep: (k * b ** 3) / 3, I: `${y}\\,dy`, p: [(k * b * b) / 2, b ** 3 / (3 * k * k), (k * k * b ** 3) / 3], prim: `\\dfrac{y^3}{${3 * k * k}}`, e: `=${valeur(k * b ** 3, 3)}` };
       } else if (cas === "cube") {
         b = h.int(1, 2);
-        K = { c: "x^3", d: b ** 3, ok: "x^2=y^{\\frac23}", f1: "x^2=y^{\\frac13}", f2: "x^2=y^6", rep: (3 * b ** 5) / 5, I: "y^{\\frac23}\\,dy", p: [(3 * b ** 4) / 4, b === 1 ? NaN : 0.6 * b ** (5 / 3), b ** 7 / 7], prim: "\\dfrac35y^{\\frac53}", e: `=${valeur(3 * b ** 5, 5)}` };
+        K = { c: "x^3", d: b ** 3, ok: "x^2=y^{\\frac23}", f1: "x^2=y^{\\frac13}", f2: "x^2=y^6", rep: (3 * b ** 5) / 5, I: "y^{\\frac23}\\,dy", p: [(3 * b ** 4) / 4, b === 1 ? NaN : 0.6 * b ** (5 / 3), b ** 7 / 7], prim: "\\dfrac35y^{\\frac53}", e: b === 1 ? `=${valeur(3, 5)}` : "=\\dfrac35\\times32=19,2".replace("19,2", dec(19.2, 1)) };
       } else {
         b = h.int(2, 6);
         K = { c: "\\ln x", d: `\\ln ${b}`, a: 1, ok: "x^2=e^{2y}", f1: "x^2=e^{y}", f2: "x^2=(\\ln y)^2", rep: (b * b - 1) / 2, I: "e^{2y}\\,dy", p: [b - 1, (Math.exp(2 * b) - Math.exp(2)) / 2, simpson((x) => Math.log(x) ** 2, 1, b)], prim: "\\dfrac{e^{2y}}{2}", e: `=\\dfrac{${b * b}-1}{2}=${dec((b * b - 1) / 2, 1)}` };
@@ -359,12 +369,13 @@ export const EXERCICES = [
           { type: "qcm", q: "À la hauteur $y$, la tranche est un disque de rayon $x$. Quel est le carré du rayon ?", options: h.melange([
             { t: `$${K.ok}$`, ok: true, fb: "Oui : on part de l’équation de la courbe, et on isole $x$." },
             { t: `$${K.f1}$`, fb: "C’est le rayon $x$, pas son carré.", erreur: ER.carre },
-            { t: `$${K.f2}$`, fb: "Tu as calculé $f(y)$. On connaît la hauteur $y$, on cherche $x$.", erreur: ER.axe },
+            { t: `$${K.f2}$`, fb: "Tu as pris $f(y)$ pour rayon. On connaît la hauteur $y$, on cherche $x$.", erreur: ER.axe },
           ]) },
           num(K.rep, { q: "Calcule $\\dfrac{V}{\\pi}$ (une fraction, ou au centième).", indice: `La hauteur $y$ va de $0$ à $${K.d}$.`, pieges: pieges(K.rep, [
             { v: K.p[0], fb: "Tu as oublié le carré du rayon.", erreur: ER.carre },
             { v: K.p[1], fb: `Tu as gardé les bornes de $x$. La hauteur $y$ va de $0$ à $${K.d}$.`, erreur: ER.bornes },
-            { v: K.p[2], fb: "C’est une rotation autour de l’axe des abscisses. Ici, l’axe est vertical.", erreur: ER.axe },
+            { v: K.rep * Math.PI, fb: "C’est $V$. La méthode est bonne : donne $\\dfrac{V}{\\pi}$.", erreur: ER.pi },
+            { v: K.p[2], fb: "Tu as pris l’intégrale de $f(x)^2$ : c’est la formule de l’axe des abscisses. Ici, l’axe est vertical.", erreur: ER.axe },
           ]) }),
         ],
         correction: [
@@ -379,7 +390,7 @@ export const EXERCICES = [
   /* 9 — rédiger comme au bac */
   {
     id: "rs-rediger", titre: "La copie du bac, ligne par ligne", niveau: 3, filieres: SM, capacites: C6,
-    erreurs: [ER.hypothese, ER.ecart, ER.terme, ER.hauteur, ER.fausse],
+    erreurs: [ER.hypothese, ER.ecart, ER.hauteur, ER.fausse],
     gen(h) {
       const LI = (l) => l.map((x, i) => `<p><b>${i + 1}.</b> ${x}</p>`).join("");
       const F = h.pick(FAM)(h), c = h.int(2, 9), trou = h.pick([1, 4, 5]), I = int(0, 1, `${F.x}\\,dx`);
@@ -399,11 +410,16 @@ export const EXERCICES = [
           { t: `Donc $w_n-u_n$ tend vers ${c}`, fb: `Le majorant $\\dfrac{${c}}{n}$ ne tend pas vers $${c}$.`, erreur: ER.ecart }],
         5: [{ t: "$w_n$ a la même limite que $u_n$", ok: true, fb: "Oui : leur écart tend vers 0." },
           { t: "$w_n$ tend vers 0, comme l’écart", fb: "L’écart tend vers 0. Il faut encore ajouter la limite de $u_n$.", erreur: ER.ecart },
-          { t: "$w_n$ tend vers 0, comme ses termes", fb: "Des termes qui tendent vers 0 ne disent rien de la somme.", erreur: ER.terme }],
+          { t: `$w_n$ a pour limite celle de $u_n$, plus ${c}`, fb: `$\\dfrac{${c}}{n}$ tend vers 0, pas vers $${c}$.`, erreur: ER.ecart }],
       };
       return {
-        enonce: `<p>Pour $n\\geq 1$, on pose $u_n=\\dfrac1n${S(F.kn)}$. Une autre suite $(w_n)$ vérifie $0\\le w_n-u_n\\le\\dfrac{${c}}{n}$ pour tout $n\\geq 1$ : c’est la question d’avant. On cherche la limite de $w_n$. Voici une copie, avec une ligne effacée :</p>${LI(lignes.map((x, i) => (i === trou - 1 ? "<b>…</b>" : trou !== 5 && i === 4 ? "Donc $w_n=u_n+(w_n-u_n)$ a la même limite que $u_n$." : x)))}`,
-        questions: [{ type: "qcm", q: `Que faut-il écrire à la ligne ${trou} ?`, options: h.melange(opts[trou]) }, { ...limite(F), q: "Calcule la limite de $w_n$, au centième." }],
+        enonce: `<p>On note $f(x)=${F.x}$. Pour $n\\geq 1$, on pose $u_n=\\dfrac1n${S(F.kn)}$. Une autre suite $(w_n)$ vérifie $0\\le w_n-u_n\\le\\dfrac{${c}}{n}$ pour tout $n\\geq 1$ (résultat admis). On cherche la limite de $w_n$. Voici une copie, avec une ligne effacée :</p>${LI(lignes.map((x, i) => (i === trou - 1 ? "<b>…</b>" : trou !== 5 && i === 4 ? "Donc $w_n=u_n+(w_n-u_n)$ a la même limite que $u_n$." : x)))}`,
+        questions: [{ type: "qcm", q: `Que faut-il écrire à la ligne ${trou} ?`, options: h.melange(opts[trou]) }, num(F.I, { q: "Calcule la limite de $w_n$, au centième.", indice: "C’est l’intégrale de $f$ sur $[0,1]$.", pieges: pieges(F.I, [
+          { v: 0, fb: "C’est la limite de $w_n-u_n$. Ajoute celle de $u_n$.", erreur: ER.ecart },
+          { v: F.I + c, fb: `$\\dfrac{${c}}{n}$ tend vers 0, pas vers $${c}$.`, erreur: ER.ecart },
+          { v: F.f(1), fb: "C’est la hauteur en $x=1$, pas l’aire.", erreur: ER.hauteur },
+          ...F.faux.map((g) => ({ v: simpson(g.f, 0, 1), fb: `Tu as intégré une autre fonction. Relis $f(x)=${F.x}$.`, erreur: ER.fausse })),
+        ]) })],
         correction: [...lignes.map((t, i) => ({ t: `<b>Ligne ${i + 1}.</b> ${t}` })), { tex: `${F.prim}`, r: "l’intégrale de $f$ sur $[0,1]$" }, { tex: `\\lim_{n\\to+\\infty}w_n${F.val}`, r: "au centième" }],
       };
     },

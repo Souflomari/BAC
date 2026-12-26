@@ -66,7 +66,6 @@ const RIEN = {
   pas: ["(3*k*/*n*)²,  pour *k* de 1 à *n*", "devant la somme : 1/*n*"],
   rap: ["1/(*n* + 1) + 1/(*n* + 2) + … + 1/(*n* + *n*)"],
   aut: ["*k*/(*n*² + *k*²),  pour *k* de 1 à *n*"],
-  geste: ["on compare *w*_{*n*} et *u*_{*n*}", "*u*_{*n*} tend vers π/4"],
   copie: ["3-b : 0 ≤ e^{*x*} − 1 − *x* ≤ (e/2) *x*²", "pour tout *x* de [0,1]"],
   beta: ["*F*^{−1} est continue sur [0 ; β]", "devant la somme : 1/*n*"],
   s23: ["2-a : *S*_{*n*} est entre deux sommes", "la même fonction *f* dans les deux"],
@@ -191,7 +190,7 @@ const LIST = {
     } },
   phi: { titre: "Bac 2024, rattrapage", sous: "la courbe de φ, de 0 à 1", xl: "", yl: "",
     draw() {
-      const a = 0.42, b = 0.72;
+      const a = 1 / 3, b = 2 / 3;
       return {
         courbes: [C(T.fPhi, "c1", { dom: [0, 1] })],
         regs: [R(T.fPhi, null, a, b, "r1")],

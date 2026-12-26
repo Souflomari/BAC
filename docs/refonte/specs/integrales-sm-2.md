@@ -149,4 +149,6 @@ La fonction de 2025 N, rédigée dans la leçon, n'est tirée nulle part. « À 
 - 2023 N : les signes ≤ et ℕ sont restitués par le vérificateur de la transcription ; 2023 N et 2024 N ont été vérifiés avant les quatre contrôles anti-cache.
 - Aucun corrigé officiel au dépôt : le partage ligne par ligne est le nôtre, et la leçon le dit.
 
+**Après les relectures de la leçon écrite.** `seul-somme` impose la forme (1/n) Σ f(k/n) : sans elle, √(1+eˣ) sur [0 ; 2] se défendait. Les hypothèses (continuité, repère orthonormé, f positive à `indices`) sont dites. G2, G3, G9 : tirages où la fonction fausse donnait la même réponse arrondie retirés. G5 : la question du sens part de la différence, et ne répète plus l'étape de la leçon.
+
 **Histoire** (hors leçon) : Riemann présente cette définition à Göttingen en 1854, publiée en 1868 ([Riemann integral](https://en.wikipedia.org/wiki/Riemann_integral)).
