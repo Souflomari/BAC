@@ -108,14 +108,14 @@ const LIST = {
   /* la figure-clé : f(t) = 2 − t, la région se remplit, F laisse sa trace */
   dr: { titre: (p) => p.t || "La borne avance", sous: (p) => p.s || "*f*(*t*) = 2 − *t*, de 0 à 4", xl: "*t*", yl: "",
     draw(p) {
-      const x = p.xb, lu = Math.round(x * 10) / 10, cp = Math.min(x, 2) * 0.4, cn = 2 + (x - 2) * 0.66;   // un signe se pose au milieu de sa région, quand elle est assez large
+      const x = p.xb, lu = Math.round(x * 10) / 10, cp = Math.min(x, 2) * 0.65, cn = 2 + (x - 2) * 0.66;   // un signe se pose au milieu de sa région, quand elle est assez large
       return {
         courbes: [C(T.fD, "c1", { dom: [0, 4] }), C(T.FD, "c2", { cls: "k-a", dom: [0, x], plein: true })],
         regs: [R(T.fD, null, 0, Math.min(x, 2), "r1"), R(T.fD, null, 2, x, "r1", { cls: "f-b" })],
         pts: [P(x, T.FD(x), "p1")],
         lines: [vert(x, T.fD(x), T.FD(x), "l1")],
         tx: [TX(x > 0.7 ? "+" : "", "sp", { at: [cp, T.fD(cp) / 2], dy: 8, anc: "middle", cls: GROS }), TX(x > 3 ? "−" : "", "sn", { at: [cn, T.fD(cn) / 2], dy: 8, anc: "middle", cls: GROS }),
-          TX(`*F*(${n1(lu)}) ${Math.abs(T.FD(lu) * 100 - Math.round(T.FD(lu) * 100)) < 1e-6 ? "=" : "≈"} ${n2(T.FD(lu))}`, "x1", { px: [930, 184], anc: "end", cls: ACC }), TX("*f*", "x2", { at: [0.2, T.fD(0.2)], dx: 16, dy: -8, anc: "start" }), borne(x, "*x*", "x4", { dy: x > 2.05 ? -18 : 32 })],
+          TX(`*F*(${n1(lu)}) ${Math.abs(T.FD(lu) * 100 - Math.round(T.FD(lu) * 100)) < 1e-6 ? "=" : "≈"} ${n2(T.FD(lu))}`, "x1", { px: [930, 184], anc: "end", cls: ACC }), TX("*f*", "x2", { at: [0.2, T.fD(0.2)], dx: 16, dy: -8, anc: "start" }), borne(x, "*x*", "x4", { dy: x > 2.05 ? -18 : 32, dx: x > 3.6 && x < 3.98 ? 20 : 0 })],
       };
     } },
   gau: { titre: "Une autre fonction", sous: "*f*(*t*) = *t* − 3, de 0 à 4", xl: "*t*", yl: "",
@@ -243,7 +243,7 @@ const LIST = {
         courbes: [C(T.f22, "c1", { dom: [0, 1.9] })],
         regs: [R(T.f22, null, p.xb, 1, "r1")],
         pts: [P(0, 0.5, "p1", { lab: "1/2", dx: 16, dy: -12 })],
-        tx: [borneBout(p.xb, "x4"), borne(1, "1", "x5"), TX(p.k === "cm" ? `≈ ${fr(T.B22.cm2, 2)} cm²` : "2 ln 2 − 1", "x1", { at: [0.5, 0.18], anc: "middle", cls: HAL })],
+        tx: [borneBout(p.xb, "x4"), borne(1, p.k === "cm" ? "" : "1", "x5"), TX(p.k === "cm" ? `≈ ${fr(T.B22.cm2, 2)} cm²` : "2 ln 2 − 1", "x1", { at: [0.5, 0.18], anc: "middle", cls: HAL })],
       };
     } },
   b12: { titre: "Bac 2012, rattrapage", sous: "la courbe de ln *t*/(1 + *t*²)", xl: "*t*", yl: "",

@@ -368,7 +368,9 @@ return monterLecon(root, (ctx) => {
         const K = CALC[st.cle], c = S.calc[st.cle] || (S.calc[st.cle] = { ok: false, vu: false, val: "", essais: 0 }), inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene];
         const dire = (h) => { fb.innerHTML = h; ctx.renderMath(fb); };
         const fini = () => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); Object.assign(sc.p, K.p); sc.render(); ctx.majNav(); };
-        if (c.ok) { inp.value = c.val || montre(K); dire(mef(K.bon)); fini(); }
+        if (c.ok) { inp.value = c.val || montre(K); dire(mef(K.bon)); fini();
+          // revue, l’étape se pose sur l’état de départ juste après : le résultat déjà trouvé revient sur la figure
+          queueMicrotask(() => { if (ctx.etape() === st) { Object.assign(sc.p, st.base, K.p); sc.render(); } }); }
         inp.addEventListener("input", () => { ok.disabled = !inp.value.trim(); });
         const tester = () => {
           const v = lireNombre(inp.value.replace(/^[^=≈]*[=≈]/, "").replace(/\s*cm\s*(²|2|\^2)?\s*$/i, "").replace(/\.\s*$/, "").trim()), rel = K.rel;
