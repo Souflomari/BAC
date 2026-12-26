@@ -393,5 +393,10 @@
   "partie": "01 — Le chien de Richet",
   "tag": "Richet et Portier, 1902",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Richet et Portier étudient un poison d’anémone de mer. Ils en injectent une petite dose à un chien : il la supporte bien.</p><p class=\"say\" data-a=\"-1\">Trois semaines plus tard, ils injectent la même dose.</p><p class=\"say fort\" data-a=\"-1\">Que devient le chien ?</p></div>"
+ },
+ "geologie-granites": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux massifs de granite : mêmes minéraux, mêmes gros cristaux.</p><p class=\"say\" data-a=\"-1\">Le premier a un bord net, et une ceinture de roches très dures. Le second n’a pas de bord : le gneiss devient granite peu à peu.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi leurs bords <span class=\"nw\">sont-ils</span> si différents ?</p></div>"
  }
 }

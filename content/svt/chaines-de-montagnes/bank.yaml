@@ -160,7 +160,7 @@ entries:
           **L'oubli fréquent :** la distance. Un simple chevauchement déplace peu les roches. Une nappe de charriage les transporte **loin**.
       - id: I-b
         points: 0.5
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **b.** Migmatite.
         corrige_officiel: |-
@@ -252,6 +252,7 @@ entries:
 
           L'andésite est volcanique, donc microlitique : **b**.
       - id: II-4
+        revoir: pilote/geologie-granites
         points: 0.5
         stem: |-
           **4- Le métamorphisme de contact résulte de :**
@@ -381,7 +382,7 @@ entries:
           **L'oubli fréquent :** « à l'état solide ». Ces mots séparent le métamorphisme de la fusion. Si la roche fond, on obtient un magma : ce n'est plus du métamorphisme.
       - id: II-1
         points: 0.5
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule proposition correcte. **Recopiez**, sur votre feuille de rédaction, les couples (1 ; …) ; (2 ; …) ; (3 ; …) ; (4 ; …) et **donnez** à chaque numéro la lettre qui correspond à la proposition correcte. **(2pts)**
 
@@ -405,7 +406,7 @@ entries:
           Réponse **d**.
       - id: II-2
         points: 0.5
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **2. La séquence métamorphique résultant de la transformation progressive d'une roche argileuse selon un gradient croissant de température et de pression est :**
 
@@ -474,6 +475,7 @@ entries:
 
           **À retenir :** refroidissement lent, en profondeur → gros cristaux → structure **grenue** (granite, gabbro). Refroidissement rapide, en surface → structure **microlitique** (andésite, basalte).
       - id: III
+        revoir: pilote/geologie-granites
         stem: |-
           **III. Reliez** chaque élément de l'ensemble **1** à la définition qui lui convient dans l'ensemble 2 en **recopiant** le tableau ci-dessous et en le **complétant** avec les lettres convenables. **(1pt)**
 
@@ -956,7 +958,7 @@ entries:
     questions:
       - id: I-a
         points: 0.5
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **I- Citez** deux différences entre : **(1pt)**
 
@@ -1037,6 +1039,7 @@ entries:
 
           **Le piège :** la réponse a. Le nom de la roche est juste, mais pas sa structure. L'indice est dans la question : « en surface ».
       - id: II-2
+        revoir: pilote/geologie-granites
         points: 0.5
         stem: |-
           **2- Le métamorphisme qui caractérise les zones de collision résulte d'une :**
@@ -1069,7 +1072,7 @@ entries:
           **Le piège :** la réponse b. C'est le métamorphisme de la **subduction** : la plaque froide plonge vite, elle n'a pas le temps de chauffer.
       - id: II-3
         points: 0.5
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **3- La migmatite est une roche intermédiaire entre :**
 
@@ -1124,7 +1127,7 @@ entries:
           **Ne confonds pas** avec la **subduction**, où elle passe **sous** le continent. « Sub » veut dire « sous ».
       - id: III-b
         points: 0.25
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **b** — Le granite d'anatexie se forme par fusion partielle des roches métamorphiques en profondeur.
         corrige_officiel: |-
@@ -1285,7 +1288,7 @@ entries:
           **Pour t'en souvenir :** **sub**duction, dessous (comme un **sub**marin). **Ob**duction, c'est l'inverse.
       - id: I-4
         points: 0.5
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **4- L'anatexie accompagnée de la formation de la migmatite est un phénomène qui :**
 
@@ -1346,7 +1349,7 @@ entries:
           **L'oubli fréquent :** « à l'état solide ». C'est ce qui sépare le métamorphisme de la fusion : si la roche fond, on parle de magma.
       - id: III-a
         points: 0.25
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **III. Recopiez** la lettre qui correspond à chaque proposition parmi les propositions suivantes, et **écrivez** devant chacune d'elles « vrai » ou « faux ». (1pt)
 
@@ -1381,7 +1384,7 @@ entries:
           **À voir :** c'est la réponse de la question II-a, écrite dans l'énoncé. Relis toujours toute la partie I avant de répondre.
       - id: III-d
         points: 0.25
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **d** — La schistosité est une structure caractéristique des roches métamorphiques qui apparait dans les conditions extrêmes du métamorphisme.
         corrige_officiel: |-
@@ -1983,7 +1986,7 @@ entries:
           **Le piège :** citer le granite ou le schiste. Ce sont des **roches**, pas des déformations.
       - id: "2"
         points: 1
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **Donnée 2 :** Afin de vérifier la proposition des chercheurs, une étude de cinq roches du massif de l'Arize a été réalisée. Le document 2 présente un extrait simplifié d'une carte géologique de ce massif. Le tableau du document 3 montre certains minéraux index des roches de ce massif.
 
@@ -2030,7 +2033,7 @@ entries:
           **Le piège :** comparer $R2$ à $R3$. Le tableau y est identique, et la question ne le demande pas.
       - id: "3"
         points: 1.5
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **Donnée 3 :** A partir de la composition minéralogique des roches de ce massif, les chercheurs ont pu déterminer les conditions de pression et de température dans lesquelles sont formées ces roches. Le document 4 présente l'emplacement des roches de ce massif selon les conditions de pression et de température ainsi que les domaines de stabilité de certains minéraux index.
 
@@ -2066,7 +2069,7 @@ entries:
           **L'oubli fréquent :** de $R3$ à $R4$, il y a **deux** courbes à citer.
       - id: "4"
         points: 1
-        revoir: svt/granitisation-deformation
+        revoir: pilote/geologie-granites
         stem: |-
           **Donnée 4 :** La migmatite $R5$ est caractérisée par deux structures : une structure qui ressemble à celle de du gneiss et une structure qui ressemble à celle du granite (roche magmatique).
 
@@ -2092,6 +2095,7 @@ entries:
 
           **Le piège :** écrire que tout le gneiss a fondu. On aurait alors un granite, sans feuillets. La fusion est **partielle**.
       - id: "5"
+        revoir: pilote/geologie-granites
         points: 1
         stem: |-
           **Données 5 :** Les roches de $R1$ à $R5$ gardent, par leurs compositions minéralogiques, une mémoire des conditions de pression et de température qu'a subit la région de l'Arize. Afin d'expliquer l'évolution de ces conditions, le document 5 montre le gradient géothermique dans différentes zones du globe terrestre.

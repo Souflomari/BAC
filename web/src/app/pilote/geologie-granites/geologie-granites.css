@@ -1,0 +1,86 @@
+/* Leçon « Deux granites, deux histoires » : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="geologie-granites"] ; couleurs : jetons seulement. */
+
+/* texte de scène, grand : la scène se lit à 360 px (échelle 0,36 environ) */
+.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-ti { font-size: 32px; font-weight: 700; }
+.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-su { font-size: 31px; font-weight: 400; }
+.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-p { font-size: 31px; font-weight: 400; }
+.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-n { font-size: 31px; font-weight: 700; }
+.pilote[data-pilote="geologie-granites"] [data-pilote-scene] .ge-g { font-size: 44px; font-weight: 700; }
+.pilote[data-pilote="geologie-granites"] [data-pilote-scene] text { stroke-width: 9px; }
+.pilote[data-pilote="geologie-granites"] .ge-oph { fill: var(--st-c); }
+.pilote[data-pilote="geologie-granites"] .ge-halo { fill: none; stroke: var(--st-bg); stroke-linecap: round; stroke-linejoin: round; }
+.pilote[data-pilote="geologie-granites"] .ge-lit { fill: color-mix(in srgb, var(--st-c) 28%, var(--st-bg)); }
+.pilote[data-pilote="geologie-granites"] .ge-dom { fill: color-mix(in srgb, var(--st-c) 12%, var(--st-bg)); }
+.pilote[data-pilote="geologie-granites"] .ge-dom2 { fill: color-mix(in srgb, var(--st-c) 16%, transparent); }
+.pilote[data-pilote="geologie-granites"] .ge-zone { fill: var(--st-fa); }
+.pilote[data-pilote="geologie-granites"] .ge-change { fill: var(--st-fa); }
+.pilote[data-pilote="geologie-granites"] .ge-hl { fill: var(--st-fa); stroke: var(--st-a); stroke-width: 4; }
+
+/* les boutons du panneau : en contour, le noir plein est réservé à « Suivant » */
+.pilote[data-pilote="geologie-granites"] .ctl-btn, .pilote[data-pilote="geologie-granites"] .ge-pas { font: 600 1rem var(--font-ui); min-height: 48px; padding: 10px 16px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+.pilote[data-pilote="geologie-granites"] .ge-pas { min-width: 48px; padding: 0; font-size: 1.25rem; border-width: 1px; }
+.pilote[data-pilote="geologie-granites"] .ctl-btn:hover:not(:disabled), .pilote[data-pilote="geologie-granites"] .ge-pas:hover { background: var(--color-surface-container-low); }
+.pilote[data-pilote="geologie-granites"] .ctl-btn.alt { border-color: transparent; text-decoration: underline; font-weight: 400; }
+.pilote[data-pilote="geologie-granites"] :is(.ctl-btn, .ge-pas):disabled { opacity: .35; cursor: default; }
+
+.pilote[data-pilote="geologie-granites"] :is(.ctl-btn, .ge-pas, .ge-cur input):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* les maillons à choisir, l'un sous l'autre, puis la chaîne posée */
+.pilote[data-pilote="geologie-granites"] .ge-pile { display: grid; gap: 8px; margin-top: 8px; }
+.pilote[data-pilote="geologie-granites"] .ge-pile:empty { display: none; }
+.pilote[data-pilote="geologie-granites"] .ge-choix.ctl-btn { margin: 0; padding: 8px 12px; border-width: 1px; font-weight: 400; text-align: left; line-height: 1.35; }
+.pilote[data-pilote="geologie-granites"] .ge-chaine { margin: 12px 0 4px; padding-left: 26px; list-style: decimal; display: grid; gap: 6px; font-size: 1rem; line-height: 1.4; }
+.pilote[data-pilote="geologie-granites"] .ge-phrase { margin: 12px 0 4px; padding-left: 14px; border-left: 3px solid var(--color-text-primary); font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="geologie-granites"] .ge-suite:not(:empty) { margin: 12px 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="geologie-granites"] .ge-suite p { margin: 8px 0; }
+
+/* le curseur à régler */
+.pilote[data-pilote="geologie-granites"] .ge-regle { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 10px; align-items: end; margin-top: 12px; }
+.pilote[data-pilote="geologie-granites"] .ge-cur { display: grid; gap: 2px; min-width: 0; font-size: 0.9375rem; text-align: center; }
+.pilote[data-pilote="geologie-granites"] .ge-cur input[type="range"] { width: 100%; min-width: 0; height: 44px; accent-color: var(--color-text-primary); }
+
+/* l'énoncé et les lignes d'un corrigé */
+.pilote[data-pilote="geologie-granites"] .ge-enonce { margin-top: 12px; }
+.pilote[data-pilote="geologie-granites"] .ge-enonce p, .pilote[data-pilote="geologie-granites"] .ge-enonce ul { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="geologie-granites"] .ge-enonce ul { padding-left: 20px; list-style: disc; }
+.pilote[data-pilote="geologie-granites"] .ge-note, .pilote[data-pilote="geologie-granites"] .ge-enonce .ge-note { font-size: 0.9375rem; color: var(--color-text-secondary); }
+.pilote[data-pilote="geologie-granites"] .ge-cite { margin: 10px 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="geologie-granites"] .ge-cite p { margin: 4px 0; }
+
+/* la liste à cocher, devant la feuille de l'élève */
+.pilote[data-pilote="geologie-granites"] .ge-liste { margin: 6px 0 12px; padding: 0; list-style: none; }
+.pilote[data-pilote="geologie-granites"] .ge-liste label { display: flex; gap: 10px; align-items: center; min-height: 40px; font-size: 1rem; line-height: 1.4; cursor: pointer; }
+.pilote[data-pilote="geologie-granites"] .ge-liste input { flex: none; width: 20px; height: 20px; accent-color: var(--color-text-primary); }
+
+.pilote[data-pilote="geologie-granites"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="geologie-granites"] .ge-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="geologie-granites"] .ge-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }
+
+
+/* au téléphone, une coupe légendée ne se lit plus sous 224 px : la scène garde cette hauteur, même quand le texte est long */
+@media (max-width: 899px) {
+  .pilote[data-pilote="geologie-granites"] .stage-wrap { height: max(var(--scene-tel), min(224px, 34svh)); }
+}
+.pilote[data-pilote="geologie-granites"] .ge-regle[hidden] { display: none; }
+
+/* les trois métamorphismes, du plus clair au plus soutenu ; la zone en cours */
+.pilote[data-pilote="geologie-granites"] .ge-z1 { fill: color-mix(in srgb, var(--st-c) 26%, var(--st-bg)); }
+.pilote[data-pilote="geologie-granites"] .ge-z2 { fill: color-mix(in srgb, var(--st-c) 12%, var(--st-bg)); }
+.pilote[data-pilote="geologie-granites"] .ge-z3 { fill: var(--st-bg); }
+
+/* une roche vue de près : « clair » et « sombre » veulent dire la même chose dans les deux thèmes */
+.dark .pilote[data-pilote="geologie-granites"] .ge-fixe { --st-bg: var(--color-text-primary); --st-ink: var(--color-surface-base); --st-dim: var(--color-border-field); --st-c: var(--color-border-soft); }
+
+/* deux colonnes, un nombre à écrire, une figure dans l'énoncé */
+.pilote[data-pilote="geologie-granites"] .ge-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.pilote[data-pilote="geologie-granites"] .ge-deux:empty { display: none; }
+.pilote[data-pilote="geologie-granites"] .ge-deux .ge-choix.ctl-btn { text-align: center; font-weight: 600; }
+.pilote[data-pilote="geologie-granites"] .ge-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.pilote[data-pilote="geologie-granites"] .ge-form[hidden] { display: none; }
+.pilote[data-pilote="geologie-granites"] .ge-form .alt { order: 9; }
+.pilote[data-pilote="geologie-granites"] .ge-form label { flex: 1 0 100%; font-weight: 600; }
+.pilote[data-pilote="geologie-granites"] .ge-nb { width: 110px; min-height: 48px; padding: 8px 12px; font: 600 1.125rem var(--font-ui); color: var(--color-text-primary); background: var(--color-surface-base); border: 2px solid var(--color-text-primary); }
+.pilote[data-pilote="geologie-granites"] .ge-nb:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="geologie-granites"] .ge-lus { margin: 8px 0 0; padding: 0; list-style: none; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="geologie-granites"] .ge-fig { display: block; width: 100%; max-width: 440px; height: auto; margin: 10px auto; font-family: var(--font-ui); }

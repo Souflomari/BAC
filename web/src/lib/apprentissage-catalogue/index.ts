@@ -59,6 +59,7 @@ import { PRODUIT_VECTORIEL } from "./produit-vectoriel";
 import { CLIMAT } from "./climat";
 import { GEOLOGIE_CHAINES } from "./geologie-chaines";
 import { GEOLOGIE_SUBDUCTION } from "./geologie-subduction";
+import { GEOLOGIE_GRANITES } from "./geologie-granites";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 import { PARTICULE_CHARGEE } from "./particule-chargee";
 import { OSCILLATEUR_ELASTIQUE } from "./oscillateur-elastique";
@@ -140,6 +141,7 @@ export const LECONS: CatalogueLecon[] = [
   CLIMAT,
   GEOLOGIE_CHAINES,
   GEOLOGIE_SUBDUCTION,
+  GEOLOGIE_GRANITES,
   MOUVEMENT_PLAN,
   PARTICULE_CHARGEE,
   DECHETS,

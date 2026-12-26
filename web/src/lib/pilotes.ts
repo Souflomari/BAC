@@ -103,6 +103,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "climat", matiere: "svt", unite: "Utilisation des matières organiques et inorganiques", titre: "L’air, le climat et l’énergie nucléaire", filieres: ["pc"] },
   { cle: "geologie-chaines", matiere: "svt", chapitre: "chaines-de-montagnes", titre: "Chaînes de montagnes et déformations", filieres: ["svt", "pc"] },
   { cle: "geologie-subduction", matiere: "svt", chapitre: "chaines-de-montagnes", titre: "Subduction, métamorphisme et magma", filieres: ["svt", "pc"] },
+  { cle: "geologie-granites", matiere: "svt", chapitre: "chaines-de-montagnes", titre: "Métamorphisme de collision et granites", filieres: ["svt", "pc"] },
 ];
 
 export function pilotesDuChapitre(matiere: SubjectId, chapitre: string): LeconPilote[] {
