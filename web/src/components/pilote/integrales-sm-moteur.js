@@ -28,11 +28,11 @@ return monterLecon(root, (ctx) => {
   const O = outilsScene(ctx);
 
   const COPIES = [
-    { tag: "Copie 1 sur 2", copie: ["*K*(*x*) = ∫_{*x*²}^{3} *f*(*t*) d*t*", "*K*′(*x*) = −*f*(*x*²)"], lignes: ["*K*(*x*) = *G*(3) − *G*(*x*²)", "*K*′(*x*) = −2*x* *f*(*x*²)"] },
-    { tag: "Copie 2 sur 2", copie: ["*F*(*x*) = (e² − 1) − (e^{2*x*} − 1)/*x*,  0 < *x* ≤ 1", "*f* est continue sur [0 ; 1]", "∫_{0}^{1} *f*(*t*) d*t* = ?"], lignes: ["quand *x* tend vers 0, (e^{2*x*} − 1)/*x* tend vers 2", "∫_{0}^{1} *f*(*t*) d*t* = (e² − 1) − 2 = e² − 3"] },
+    { tag: "Copie 1 sur 2", copie: ["*K*(*x*) = ∫ *f*(*t*) d*t*, de *x*² à 3", "*K*′(*x*) = −*f*(*x*²)"], lignes: ["*K*(*x*) = *G*(3) − *G*(*x*²)", "*K*′(*x*) = −2*x* *f*(*x*²)"] },
+    { tag: "Copie 2 sur 2", copie: ["*F*(*x*) = (e² − 1) − (e^{2*x*} − 1)/*x*,  0 < *x* ≤ 1", "*f* est continue sur [0 ; 1]", "Intégrale de *f*, de 0 à 1 : ?"], lignes: ["quand *x* tend vers 0, (e^{2*x*} − 1)/*x* tend vers 2", "l’intégrale vaut (e² − 1) − 2 = e² − 3"] },
   ];
   const FIN = [
-    ["*F*(*x*) = ∫_{*a*}^{*x*} *f*(*t*) d*t* donne *F*′(*x*) = *f*(*x*)", "si *f* est continue sur un intervalle qui contient *a*"],
+    ["*F*(*x*) = ∫ *f*(*t*) d*t*, de *a* à *x*, donne *F*′(*x*) = *f*(*x*)", "si *f* est continue sur un intervalle qui contient *a*"],
     ["Une borne *u*(*x*) donne *u*′(*x*) *f*(*u*(*x*)) ; en bas, signe moins", "avec deux bornes, une différence"],
     ["Au bout, *F* est continue : la valeur est une limite", "la formule s’arrête, la fonction non"],
     ["Changer de variable : les bornes, d*x*, puis la fonction", "contrôle : si *a* < *b*, une fonction positive a une intégrale positive de *a* à *b*"],
@@ -108,7 +108,7 @@ return monterLecon(root, (ctx) => {
     { cle: "bande", beat: 3, scene: "aire", set: A("enig", { c1: 1, r1: 1, r2: 1, x6: 1, xb: 1, h: 0.3 }), sujet: "trouver la pente de F avec une bande",
       text: [`Retour à l’énigme : *F*(*x*) = ${I(0, "x", "e^{t^2}dt", "∫₀ˣ e^{t²} dt")}. La borne passe de 1 à 1 + *h*.`, "*F* gagne la bande de largeur *h*. La pente de *F* en 1, c’est l’aire de la bande divisée par *h*, quand *h* devient très petit.", { t: "Combien vaut *F*′(1) ?", fort: true }],
       pari: { ...BET([["e", "Bien vu : la bande devient un rectangle de hauteur e^{1²} = e.", 1], ["2e", "2e est la pente de la courbe de e^{*t*²} en 1. Ici, on cherche la pente de l’aire."], ["e − 1", "Tu as retiré la hauteur en 0. Mais la bande est posée au bord, en 1 : elle ignore ce qui se passe en 0."]]),
-        reveal: [{ p: { g1: 1, x7: 1 }, d: 900 }, { p: { h: 0.08 }, d: 1600 }, { p: { c2: 1, p1: 1, l2: 1 }, d: 900 }],
+        reveal: [{ p: { g1: 1, x7: 1 }, d: 900 }, { p: { h: 0.08 }, d: 1600 }, { p: { c2: 1, p1: 1, l2: 1, x3: 1 }, d: 900 }],
         apres: { tex: [[D`F'(x)=f(x)`, "F′(x) = f(x)"]], html: ix(`La largeur *h* se simplifie, il reste la hauteur. L’énigme est tranchée : la pente en 1 vaut exactement e. La valeur, elle, n’a pas de formule : *F*(1) ≈ ${fr(T.ENI.F1, 2)}.`) + CURS("h", "<i>h</i>", 0.02, 0.4, 0.02, 0.08) } } },
     { cle: "pourquoi", beat: 3, scene: "aire", set: A("rien", { k: "preuve", t: "La preuve", x1: 1, x2: 1, x3: 1 }), sujet: "comprendre la preuve de F′ = f",
       text: ["La figure donne l’idée. La preuve tient en trois lignes, avec une [[primitive|primitive]] *G*.", "On dérive la troisième ligne : *G*′ = *f*, et *G*(*a*) disparaît.", { t: "Pourquoi *G*(*a*) disparaît-il ?", fort: true }],
@@ -161,8 +161,8 @@ return monterLecon(root, (ctx) => {
       pari: { ...BET([["elle augmente", "La région s’élargit, c’est vrai. Mais elle devient aussi moins haute."], ["elle diminue", "La courbe descend, c’est vrai. Mais la région s’élargit en même temps."], ["elle ne change pas", "Bien vu : la région s’élargit et s’abaisse, et les deux effets se compensent.", 1]]),
         reveal: [{ p: { xb: 2.1 }, d: 2600 }, { p: { x1: 1 }, d: 500 }],
         apres: { tex: [[D`L'(x)=2f(2x)-f(x)=\frac{2}{2x}-\frac1x=0`, "L′(x) = 2f(2x) − f(x) = 2/(2x) − 1/x = 0"]], html: ix("Le bord droit ajoute, le bord gauche retire. La dérivée est nulle sur ]0 ; +∞[ : *L* est constante, égale à *L*(1) = ln 2.") } } },
-    { cle: "rappel", beat: 4, scene: "aire", set: A("rien", { k: "rap", t: "Une borne qui bouge, en bas", x1: 1 }), sujet: "dériver avec une borne 3x en bas",
-      text: ["On fait le point. La borne qui bouge est 3*x*, et elle est en bas.", { t: "Que vaut *M*′(1) ?", fort: true }],
+    { cle: "rappel", beat: 4, scene: "aire", set: A("rien", { k: "rap", t: "On fait le point", x1: 1 }), sujet: "dériver avec une borne 3x en bas",
+      text: [`On fait le point avec *M*(*x*) = ${I("3x", 5, D`\sqrt{16+t^2}\,dt`, "∫ de 3x à 5 de √(16 + t²) dt")}.`, "La borne qui bouge est 3*x*.", { t: "Que vaut *M*′(1) ?", fort: true }],
       verifie: { label: "Vérifie", ...VF([
         ["−15", true, "Oui : la borne du bas donne le signe moins, elle avance de 3*h*, et la hauteur en 3 est √(16 + 9) = 5."],
         ["15", false, "Tu as oublié le signe : 3*x* est la borne du bas, avancer enlève une bande.", "Quand *x* avance, la région gagne-t-elle ou perd-elle une bande ?"],
@@ -263,7 +263,7 @@ return monterLecon(root, (ctx) => {
         [I(1, D`\sqrt e`, D`\frac{t\,dt}{t^2+e}`, "∫ de 1 à √e de t dt/(t² + e)"), false, "Tu as compté e^{*x*} deux fois : il est déjà dans d*t*.", "Le bloc e^{*x*} d*x* devient quoi, exactement ?"]]),
         reveal: [{ p: { c2: 1, r2: 1, x2: 1, x3: 1, x4: 1 }, d: 1200 }],
         apres: { html: "Le sujet, question I-5-a :" + ENONCE([`En effectuant le changement de variables : ${M("t=e^x", "t = eˣ")}, montrer que : ${M(D`\int_0^{\frac12}f(x)dx=\int_1^{\sqrt e}\frac{dt}{t^2+e}`, "∫₀^{1/2} f(x) dx = ∫ de 1 à √e de dt/(t² + e)")}`]) } } },
-    { cle: "seul-arctan", beat: 7, scene: "aire", set: A("b25", { c2: 1, r2: 1, x2: 1 }), tag: "Sujet SM 2025", sujet: "trouver une primitive avec arctan",
+    { cle: "seul-arctan", beat: 7, scene: "aire", set: A("b25", { s: "la courbe de 1/(*t*² + e)", c2: 1, r2: 1, x2: 1 }), tag: "Sujet SM 2025", sujet: "trouver une primitive avec arctan",
       text: ["La suite vaut 0,5 point. Tu connais une primitive de 1/(*t*² + 1) : c’est arctan *t*.", { t: `Quelle est une primitive de ${M(D`\frac1{t^2+e}`, "1/(t² + e)")} ?`, fort: true }],
       pari: { ...VF([
         [M(D`\frac1{\sqrt e}\arctan\frac t{\sqrt e}`, "(1/√e) arctan(t/√e)"), true, "Oui : en la dérivant, on retrouve 1/(*t*² + e)."],
@@ -273,7 +273,7 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[D`\Big[\tfrac1{\sqrt e}\arctan\tfrac t{\sqrt e}\Big]_1^{\sqrt e}=\tfrac1{\sqrt e}\Big(\tfrac\pi4-\arctan\tfrac1{\sqrt e}\Big)`, "[(1/√e) arctan(t/√e)] de 1 à √e = (1/√e)(π/4 − arctan(1/√e))"]],
           html: ix("Pour *x* > 0, arctan *x* + arctan(1/*x*) a une dérivée nulle : elle est constante, et vaut π/2 (prends *x* = 1). Donc <span class=\"nw\">arctan(1/√e)</span> = π/2 − arctan √e, et on arrive au résultat du sujet :") + ENONCE([M(D`\int_0^{\frac12}f(x)dx=\frac{1}{\sqrt e}\left(\arctan(\sqrt e)-\frac\pi4\right)`, "∫₀^{1/2} f(x) dx = (1/√e)(arctan(√e) − π/4)")]) } } },
     { cle: "bac-redige", beat: 7, scene: "aire", set: A("b17", { c1: 1, r1: 1 }), tag: "Sujet SM 2017", sujet: "rédiger la continuité de F et une intégrale au bout",
-      text: ["Bac 2017, session normale, exercice 4. À toi d’écrire, sans aide.", "Deux résultats du sujet te sont donnés : la partie 1, et la question 2-b."],
+      text: ["Bac 2017, session normale, exercice 4. À toi d’écrire, sur papier.", "Deux résultats du sujet te sont donnés : la partie 1, et la question 2-b."],
       html: () => `<p>${M("f(0)=0", "f(0) = 0")} et, pour ${M("x>0", "x > 0")}, ${M(D`f(x)=\Big(1+\frac1x\Big)e^{-\frac1x}`, "f(x) = (1 + 1/x)e^{−1/x}")}. Partie 1 : ${M("f", "f")} est continue à droite en 0 et dérivable sur ${M(D`]0,+\infty[`, "]0, +∞[")}. Question 2-b : pour ${M("x>0", "x > 0")}, ${M(D`F(x)=e^{-1}-xe^{-\frac1x}`, "F(x) = e⁻¹ − x e^{−1/x}")}.</p>` + ENONCE([
         `On considère la fonction numérique ${M("F", "F")} définie sur ${M(D`[0,+\infty[`, "[0, +∞[")} par : ${M(D`F(x)=\int_x^1 f(t)dt`, "F(x) = ∫ₓ¹ f(t) dt")}`,
         `1. (0,25) Montrer que la fonction ${M("F", "F")} est continue sur l’intervalle ${M(D`[0,+\infty[`, "[0, +∞[")}`,
@@ -308,7 +308,12 @@ return monterLecon(root, (ctx) => {
       text: ["Des bornes comme 2*x*, 3*x* ou *x*² sont déjà tombées au bac : 2010, 2013, 2015. Tu sais les traiter."],
       html: () => `<div class="is-fin-tel">${FIN.map(([a, b]) => `<p><b>${ix(a)}</b><br>${ix(b)}</p>`).join("")}</div>${profileHTML()}` },
   ];
+  /* Quand la figure change, l’étape se pose d’un coup (d: 1). En glissant, les étiquettes qu’un calcul ou une révélation
+     avait allumées s’éteignaient sur la figure neuve, avec son contenu : la réponse se lisait une demi-seconde avant la question. */
+  const FIG = { aire: ["f", "k", "t"], quiz: ["qi"] };
   STEPS.forEach((st) => {
+    const cles = FIG[st.scene];
+    if (cles) Object.defineProperty(st, "d", { get: () => (cles.some((c) => scenes[st.scene].p[c] !== st.base[c]) ? 1 : undefined) });
     st.text = st.text.map((t) => (typeof t === "string" ? ix(t) : { ...t, t: ix(t.t) }));
     if (st.ctl === "calc") { st.needLabel = "Calcule d’abord"; st.need = () => !!(S.calc[st.cle] && S.calc[st.cle].ok); }
   });

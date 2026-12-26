@@ -91,7 +91,7 @@ export const EXERCICES = [
         enonce: `<p>On considère la fonction $F$ définie sur $\\mathbb{R}$ par :</p>$$F(x)=${F}$$`,
         questions: [
           { type: "qcm", q: "Que vaut $F'(x)$ ?", options: h.melange(opts) },
-          num(a, { q: "Pour quelle valeur de $x$ a-t-on $F(x)=0$ ?", indice: "Quand les deux bornes sont égales, que vaut l’intégrale ?",
+          num(a, { q: "Pour quelle valeur de $x$ a-t-on ${F(x)=0}$ ?", indice: "Quand les deux bornes sont égales, que vaut l’intégrale ?",
             pieges: pieges(a, [{ v: 0, fb: `En $x=0$, l’intégrale va de $${bas ? 0 : a}$ à $${bas ? a : 0}$ : la région n’est pas vide.`, erreur: ER.depart }]) }),
         ],
         correction: [
@@ -302,7 +302,7 @@ export const EXERCICES = [
         return {
           enonce: `<p>On considère la fonction $A$ définie sur $\\left[0,+\\infty\\right[$ par :</p>$$A(x)=${ent(0, "x", `e^{-${k}t}\\,dt`)}$$`,
           questions: [num(rep, { q: "Calcule $A(1)$, au centième.", indice: `Une primitive de $e^{-${k}t}$ est $-\\dfrac{1}{${k}}e^{-${k}t}$.`, pieges: pieges(rep, [{ v: k * (1 - Math.exp(-k)), fb: `Tu as multiplié par $${k}$. En cherchant une primitive, on divise.`, erreur: ER.primExp }, { v: Math.exp(-k), fb: "C’est la hauteur de la courbe en 1, pas l’aire.", erreur: ER.zero }, { v: -rep, fb: "Le signe : l’aire est positive. Reprends la valeur en haut moins la valeur en bas.", erreur: ER.echange }]) }), Q(0)],
-          correction: [{ tex: `A(x)=\\Big[-\\dfrac{e^{-${k}t}}{${k}}\\Big]_0^x=\\dfrac{1}{${k}}-\\dfrac{e^{-${k}x}}{${k}}`, r: "valeur en haut moins valeur en bas" }, { tex: `A(1)\\approx ${frTex(rep, 2)}`, r: "on remplace $x$ par 1" }, { tex: `\\lim_{x\\to+\\infty}A(x)=\\dfrac{1}{${k}}`, r: `$e^{-${k}x}$ tend vers 0` }],
+          correction: [{ tex: `A(x)=\\Big[-\\dfrac{e^{-${k}t}}{${k}}\\Big]_0^x=\\dfrac{1}{${k}}-\\dfrac{e^{-${k}x}}{${k}}`, r: "valeur en haut moins valeur en bas" }, { tex: `A(1)=\\dfrac{1}{${k}}-\\dfrac{e^{-${k}}}{${k}}\\approx ${frTex(rep, 3)}`, r: "on remplace $x$ par 1" }, { tex: `\\lim_{x\\to+\\infty}A(x)=\\dfrac{1}{${k}}`, r: `$e^{-${k}x}$ tend vers 0` }],
         };
       }
       const [r, c, p] = h.pick([[2, 2, 8], [2, 2, 5], [2, 4, 10], [2, 5, 20], [3, 1, 2], [3, 1, 5], [4, 1, 2]]), D = (r - 1) * c ** (r - 1), rep = 1 / D - 1 / ((r - 1) * p ** (r - 1));

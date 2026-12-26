@@ -85,8 +85,8 @@ const RIEN = {
   sav: ["*G*′ = *f* sur [0 ; 2]", "*G*(0) = 3", "*G*(2) = 5"],
   savc: ["*h*(*x*) = ln(1 + *x*^{2})"],
   preuve: ["*f* est continue sur *I*, *a* est dans *I*", "*G* est une primitive de *f* sur *I*", "*F*(*x*) = *G*(*x*) − *G*(*a*)", "*F*′(*x*) = *f*(*x*)"],
-  rap: ["*M*(*x*) = ∫_{3*x*}^{5} √(16 + *t*^{2}) d*t*"],
-  d22: ["*f*(0) = 1/2", "*f*(*x*) = (*x* − ln(1 + *x*)) / *x*^{2},  *x* > 0", "*F*(*x*) = ∫_{*x*}^{1} *f*(*t*) d*t*"],
+  rap: ["*M*(*x*) = ∫ √(16 + *t*^{2}) d*t*, de 3*x* à 5"],
+  d22: ["*f*(0) = 1/2", "*f*(*x*) = (*x* − ln(1 + *x*)) / *x*^{2},  *x* > 0", "*F*(*x*) = ∫ *f*(*t*) d*t*, de *x* à 1"],
 };
 
 const LIST = {
@@ -101,21 +101,21 @@ const LIST = {
         pts: [P(g, T.FE(g), "p1"), P(-1, T.FE(-1), "p2", { lab: "*F*(−1)", dx: 14, dy: 30 })],
         lines: [tang(g, T.FE(g), T.fE(g), 0.32, "l2"), vert(1, 0, T.fE(1), "l3", { cls: "k-ink" }), ...coteV(x - 0.06, 0, T.fE(x), "b2")],
         tx: [TX("*x*", "x4", { at: [x, 0], dy: 32, anc: "middle" }), TX("*F*", "x3", { at: [1.33, T.FE(1.33)], dx: 10, dy: 34, anc: "middle", cls: ACC }),
-          TX("largeur *h*", "x6", { at: [x + h / 2, 0], dy: 66, anc: "middle" }), TX("hauteur e", "x7", { at: [x - 0.1, 3.6], anc: "end" }),
+          TX("largeur *h*", "x6", { at: [x + h / 2, 0], dy: 66, anc: "middle" }), TX("hauteur e", "x7", { at: [x - 0.04, T.ENI.pente], dy: -10, anc: "end" }),
           TX(`pente de *F* en 1 : e ≈ ${fr(T.ENI.pente, 2)}`, "x1", { px: [196, 190] })],
       };
     } },
   /* la figure-clé : f(t) = 2 − t, la région se remplit, F laisse sa trace */
   dr: { titre: (p) => p.t || "La borne avance", sous: (p) => p.s || "*f*(*t*) = 2 − *t*, de 0 à 4", xl: "*t*", yl: "",
     draw(p) {
-      const x = p.xb, lu = Math.round(x * 10) / 10;
+      const x = p.xb, lu = Math.round(x * 10) / 10, cp = Math.min(x, 2) * 0.4, cn = 2 + (x - 2) * 0.66;   // un signe se pose au milieu de sa région, quand elle est assez large
       return {
-        courbes: [C(T.fD, "c1", { dom: [0, 4] }), C(T.FD, "c2", { cls: "k-a", dom: [0, x] })],
+        courbes: [C(T.fD, "c1", { dom: [0, 4] }), C(T.FD, "c2", { cls: "k-a", dom: [0, x], plein: true })],
         regs: [R(T.fD, null, 0, Math.min(x, 2), "r1"), R(T.fD, null, 2, x, "r1", { cls: "f-b" })],
         pts: [P(x, T.FD(x), "p1")],
         lines: [vert(x, T.fD(x), T.FD(x), "l1")],
-        tx: [TX("+", "sp", { at: [0.6, 0.5], dy: 8, anc: "middle", cls: GROS }), TX(x > 3.1 ? "−" : "", "sn", { at: [3.45, -0.55], dy: 8, anc: "middle", cls: GROS }),
-          TX(`*F*(${n1(lu)}) ${Math.abs(T.FD(lu) * 100 - Math.round(T.FD(lu) * 100)) < 1e-6 ? "=" : "≈"} ${n2(T.FD(lu))}`, "x1", { px: [930, 184], anc: "end", cls: ACC }), TX("*f*", "x2", { at: [0.2, T.fD(0.2)], dx: 16, dy: -8, anc: "start" }), borne(x, "*x*", "x4", { dy: 62 })],
+        tx: [TX(x > 0.7 ? "+" : "", "sp", { at: [cp, T.fD(cp) / 2], dy: 8, anc: "middle", cls: GROS }), TX(x > 3 ? "−" : "", "sn", { at: [cn, T.fD(cn) / 2], dy: 8, anc: "middle", cls: GROS }),
+          TX(`*F*(${n1(lu)}) ${Math.abs(T.FD(lu) * 100 - Math.round(T.FD(lu) * 100)) < 1e-6 ? "=" : "≈"} ${n2(T.FD(lu))}`, "x1", { px: [930, 184], anc: "end", cls: ACC }), TX("*f*", "x2", { at: [0.2, T.fD(0.2)], dx: 16, dy: -8, anc: "start" }), borne(x, "*x*", "x4", { dy: x > 2.05 ? -18 : 32 })],
       };
     } },
   gau: { titre: "Une autre fonction", sous: "*f*(*t*) = *t* − 3, de 0 à 4", xl: "*t*", yl: "",
@@ -132,10 +132,10 @@ const LIST = {
     draw(p) {
       const x = p.xb;
       return {
-        courbes: [C(T.fB, "c1", { dom: [0, 1.3] }), C(T.KB, "c2", { cls: "k-a", dom: [0, x] })],
+        courbes: [C(T.fB, "c1", { dom: [0, 1.3] }), C(T.KB, "c2", { cls: "k-a", dom: [0, x], plein: true })],
         regs: [R(T.fB, null, x, 1, "r1"), bande(T.fB, x - p.h, p.h, { hach: false })],
         pts: [P(x, T.KB(x), "p1")],
-        tx: [borne(x, "*x*", "x4"), TX("*f*", "x2", { at: [1.15, T.fB(1.15)], dx: 14, dy: -8, anc: "start" }), TX("*K*", "x3", { at: [0.12, T.KB(0.12)], dx: 8, dy: 34, anc: "start", cls: ACC })],
+        tx: [borne(x, "*x*", "x4"), TX("*f*", "x2", { at: [1.15, T.fB(1.15)], dx: 14, dy: -8, anc: "start" }), TX("*K*", "x3", { at: [0.12, T.KB(0.12)], dx: 16, dy: -12, anc: "start", cls: ACC })],
       };
     } },
   et: { titre: "Étudier sans calculer", sous: "*f*(*t*) = (*t* − 1) e^{*t*²}, à partir de 0", xl: "*t*", yl: "",
@@ -193,7 +193,7 @@ const LIST = {
     draw(p) {
       const x = p.xb;
       return {
-        courbes: [C(T.fV, "c1", { dom: [0, 1.3] }), C(T.FV, "c2", { cls: "k-a", dom: [x, 1] })],
+        courbes: [C(T.fV, "c1", { dom: [0, 1.3] }), C(T.FV, "c2", { cls: "k-a", dom: [x, 1], plein: true })],
         regs: [R(T.fV, null, x, 1, "r1")],
         pts: [P(x, T.FV(x), "p1", { lab: p.xb < 0.02 ? `≈ ${fr(T.BOUT.v, 3)}` : "", dx: 20, dy: -14 })],
         tx: [borneBout(x, "x4"), TX("*f*", "x2", { at: [1.12, T.fV(1.12)], dx: -12, dy: -10, anc: "end" }), TX("*F*", "x3", { at: [0.75, T.FV(0.75)], dx: 0, dy: 34, anc: "middle", cls: HAL })],
@@ -203,7 +203,7 @@ const LIST = {
     draw(p) {
       const x = p.xb;
       return {
-        courbes: [C(T.fL, "c1", { dom: [1, 12] }), C(T.AL, "c2", { cls: "k-a", dom: [1, x] })],
+        courbes: [C(T.fL, "c1", { dom: [1, 12] }), C(T.AL, "c2", { cls: "k-a", dom: [1, x], plein: true })],
         regs: [R(T.fL, null, 1, x, "r1")],
         pts: [P(x, T.AL(x), "p1")],
         lines: [L({ h: 1 }, "l1", { cls: "k-dim", w: 1.8, dash: "6 5" })],
@@ -225,7 +225,7 @@ const LIST = {
       return {
         courbes: [C(T.CHG.f, "c1", { dom: [-0.2, 1.35] }), C(T.CHG.g, "c2", { cls: "k-a", dom: [0.9, 3.3] })],
         regs: [R(T.CHG.f, null, 0, T.CHG.b, "r1", { cls: "f-b" }), R(T.CHG.g, null, 1, 3, "r2")],
-        tx: [borne(0, "0", "x1", { dy: 34 }), borne(T.CHG.b, "ln 3", "x1", { dy: 34 }), borne(1, "*t* = 1", "x2", { dy: 116, cls: ACC }), borne(3, "*t* = 3", "x2", { dy: 116, cls: ACC }),
+        tx: [borne(T.CHG.b, "ln 3", "x1", { dy: 34 }), borne(1, "*t* = 1", "x2", { dy: 116, cls: ACC }), borne(3, "*t* = 3", "x2", { dy: 116, cls: ACC }),
           TX("en *x*", "x3", { at: [0.52, 0.3], anc: "middle" }), TX("en *t*", "x4", { at: [2, 0.15], anc: "middle" })],
       };
     } },
@@ -252,11 +252,11 @@ const LIST = {
       return {
         courbes: [C(T.f12, "c1", { dom: [0.05, 4] })],
         regs: [R(T.f12, null, 1 / x, 1, "r1", { cls: "f-b" }), R(T.f12, null, 1, x, "r1")],
-        tx: [borne(1 / x, "1/*x*", "x4", { dy: -16 }), borne(x, "*x*", "x4", { dy: 36 }), TX("−", "sn", { at: [0.62, -0.17], dy: 8, anc: "middle", cls: GROS }), TX("+", "sp", { at: [1.95, 0.3], anc: "middle", cls: GROS }),
-          TX(`deux aires ≈ ${fr(T.B12.aire, 2)}`, "x1", { br: true, row: 1, cls: ACC })],
+        tx: [borne(1 / x, "1/*x*", "x4", { dy: -16 }), borne(x, "*x*", "x4", { dy: 36 }), TX("−", "sn", { at: [0.62, -0.17], dy: 8, anc: "middle", cls: GROS }), TX("+", "sp", { at: [1.95, 0.065], dy: 9, anc: "middle", cls: HAL }),
+          TX(`chaque aire ≈ ${fr(T.B12.aire, 2)}`, "x1", { br: true, row: 1, cls: ACC })],
       };
     } },
-  b25: { titre: "Bac 2025, session normale", sous: "la courbe de e^{*x*}/(e^{2*x*} + e)", xl: "", yl: "",
+  b25: { titre: "Bac 2025, session normale", sous: (p) => p.s || "la courbe de e^{*x*}/(e^{2*x*} + e)", xl: "", yl: "",
     draw() {
       return {
         courbes: [C(T.B25.f, "c1", { dom: [-0.12, 0.8] }), C(T.B25.g, "c2", { cls: "k-a", dom: [0.9, 1.9] })],
@@ -350,7 +350,7 @@ scene("aire", {
         e.s = s; pool.set(v, e);
       }
       if (vert) { const yy = fi(Y(v)); e.l.setAttribute("x1", PL.x0 - 6); e.l.setAttribute("x2", PL.x0); e.l.setAttribute("y1", yy); e.l.setAttribute("y2", yy); e.t.setAttribute("x", PL.x0 - 12); e.t.setAttribute("y", fi(Y(v) + 5)); }
-      else { const xx = fi(X(v)); e.l.setAttribute("x1", xx); e.l.setAttribute("x2", xx); e.t.setAttribute("x", xx); e.t.setAttribute("y", PL.y1 + 28); }
+      else { const xx = fi(X(v)); e.l.setAttribute("x1", xx); e.l.setAttribute("x2", xx); e.t.setAttribute("x", xx); e.t.setAttribute("y", PL.y1 + 8); e.t.setAttribute("dy", "0.74em"); }
       if (Math.abs(e.s - s) > 1e-12) { e.s = s; setFx(e.t, etiq(v, s)); }
       show(e.l, a); show(e.t, a);
     };
@@ -386,7 +386,7 @@ scene("aire", {
       el.setAttribute("d", this.chemin(c, W, X, Y));
       el.setAttribute("class", `${c.cls} nofill`); el.setAttribute("stroke-width", c.w);
       el.setAttribute("stroke-dasharray", "1000 1000"); el.setAttribute("pathLength", 1000);
-      const v = V(c.vis); el.style.strokeDashoffset = 1000 * (1 - v); show(el, v > 0 ? 1 : 0);
+      const v = V(c.vis); el.style.strokeDashoffset = c.plein ? 0 : 1000 * (1 - v); show(el, c.plein ? clamp(v * 6, 0, 1) : v > 0 ? 1 : 0);   // plein : c’est la borne qui trace, le point reste au bout de la courbe
     });
     // les traits : verticales, tangentes, cotes
     this.ln.forEach((el, i) => {
