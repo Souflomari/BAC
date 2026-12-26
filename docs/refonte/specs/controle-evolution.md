@@ -10,7 +10,9 @@
 > - l'énigme ouvre la leçon, « Ce qu'il faut savoir » la suit (B11) ; l'énigme ne souffle plus « sans eau » ; les questions dont la réponse se lisait à l'étape d'avant sont refaites ;
 > - quatre calculs se tapent (`rendement`, `savon-masse`, `bac17-tau`, `bac10-r2`) et t½ se lit et se tape ; un curseur (`soude-curseur`) ;
 > - une réponse écrite, `bac-redige`, sur PC 2015 N 2-3 et 2-4 ; l'ancienne étape `bac15-reactif`, qui la donnait, est retirée ;
-> - fondues ou retirées : `anhydride-fleche`, `reflux-role`, `cat-bilan`, `trois-gestes`, `bac10-limitant`, `bac10-choix` ;
+> - fondues ou retirées : `anhydride-fleche`, `reflux-role`, `cat-bilan`, `trois-gestes`, `bac10-limitant` ;
+> - à l'écriture (26 décembre) : `bac10-choix` (PC 2010 R, 1-3) reprend sa place après `bac10-r2`, sinon le retour du calcul donnait la réponse d'une
+>   question que l'élève n'avait pas pu essayer ; 2.1 de PC 2017 N passe après `reflux-eau`, là où on vient d'apprendre le reflux ; la leçon a donc 36 étapes ;
 > - les montages demandent la fonction d'une partie, un choix entre deux montages et la raison d'une étape.
 
 ## 1. Portée
@@ -128,7 +130,7 @@ Scène `courbe` (celle d'`esterification`), **jeu nouveau `controle`** : quantit
 | 28 | `bac17-demi` C | PC 2017 N, énoncé et figure, 2.1 rédigée. 2.2 : lire t½ de la première expérience | 8 min ; pièges 35 (moitié du cadre), 14 (lu à 0,15 mol). La suite : 2 min pour la seconde, la plus rapide |
 | 29 | `bac17-tau` C | 2.3 : le taux de la première expérience | 0,67 ; pièges 0,20 (avancement), 1. La suite : 1 pour la seconde, totale |
 | 30 | `bac17-eq` Q | 2.4, R = CH₃–CH₂–CH₂ | ✓ R–CO–O–CH₂–CH₃ + R–CO–OH, → · ✗ les mêmes, ⇄ (DBL) · ✗ ester + H₂O, → (EQ) |
-| 31 | `bac10-r2` C | PC 2010 R, 1-2, données | 85 % ; pièges 42 % (excès), 111 % (masses). La suite rédige le limitant et 1-3 |
+| 31 | `bac10-r2` C | PC 2010 R, 1-2, données | 85 % ; pièges 42 % (excès), 111 % (masses). La suite rédige le limitant |
 | 32 | `bac25-vf` Q | PC 2025 N, 2-3, les trois courbes | ✓ vrai : ni θ ni le catalyseur ne déplacent x_f · ✗ faux : trois hauteurs à droite (+13) · ✗ faux : l'expérience (3) a un catalyseur (CAT) |
 | 33 | `bac-redige` | PC 2015 N, 2-3 et 2-4, 1,5 point | cinq lignes de barème |
 | | **7. Bilan** | | |

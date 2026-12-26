@@ -212,7 +212,7 @@ export const EXERCICES = [
     id: "ctl-catalyseur",
     titre: "Ce que change un geste",
     niveau: 1,
-    capacites: CAP(5, 8),
+    capacites: CAP(8, 5),
     erreurs: ["catalyseur qui déplace le palier", "changement de réactif cru sans effet sur le palier", "réaction crue limitée", "catalyseur cru consommé", "catalyseur cru sans choix"],
     gen(h) {
       const n0 = h.pick([0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4]);
@@ -302,7 +302,7 @@ export const EXERCICES = [
             { t: `la courbe ${nC}`, ok: true },
             { t: `la courbe ${nS}`, fb: "Le catalyseur fait arriver plus tôt au palier.", erreur: "courbe attribuée à la vitesse seule" },
             { t: "l’une ou l’autre", fb: "Une des deux arrive au palier bien avant l’autre.", erreur: "courbe attribuée à la vitesse seule" }]) },
-          { type: "nombre", q: `Quel avancement final la courbe ${nS} atteindra-t-elle, en mol ?`, reponse: xa, tol: { rel: 0.05 }, unite: "mol", pieges: pieges(xa, { rel: 0.05 }, [
+          { type: "nombre", q: "Quel sera l’avancement final du mélange sans catalyseur, en mol ?", reponse: xa, tol: { rel: 0.05 }, unite: "mol", pieges: pieges(xa, { rel: 0.05 }, [
             { v: sans(tmax), fb: "Au bord du cadre, cette courbe monte encore : ce n’est pas un palier.", erreur: "courbe coupée prise pour un palier" },
             { v: n0, fb: "Tout aurait réagi. Regarde le palier de l’autre courbe : même mélange, même palier.", erreur: "réaction crue totale" }]) },
         ],
@@ -321,10 +321,10 @@ export const EXERCICES = [
       const E = "raison d’une étape ignorée";
       const [t1, t2] = [h.int(50, 90), h.int(110, 160)];
       const B = h.pick([
-        { e: "Une réaction est lente à froid. On doit garder le mélange à ébullition pendant une heure.", k: 0, q: "À quoi sert l’eau froide du réfrigérant ?", ok: "à rendre les vapeurs liquides", d: [["à refroidir le mélange du ballon", "Le mélange doit rester chaud. Ce sont les vapeurs qu’on refroidit."], ["à retirer l’eau formée", "Dans ce montage, tout retombe dans le ballon."]] },
-        { e: `Un mélange contient deux liquides. L’un bout à ${t1} °C, l’autre à ${t2} °C. On veut les séparer.`, k: 1, q: "Lequel recueille-t-on en premier ?", ok: `celui qui bout à ${t1} °C`, d: [[`celui qui bout à ${t2} °C`, "En chauffant peu à peu, on atteint d’abord la température la plus basse."], ["les deux en même temps", "Ils ne se vaporisent pas à la même température."]] },
-        { e: "Un solide contient des impuretés. Il se dissout bien à chaud, et presque pas à froid. On veut le purifier.", k: 2, q: "Que fait-on après l’avoir dissous à chaud ?", ok: "on laisse refroidir", d: [["on chauffe encore", "Chaud, il reste dissous : aucun cristal ne se forme."], ["on filtre aussitôt", "Tout est dissous : le solide passerait à travers le filtre."]] },
-        { e: "Des cristaux baignent dans un liquide froid. On veut les recueillir vite, et presque secs.", k: 3, q: "Pourquoi aspire-t-on l’air sous le filtre ?", ok: "pour entraîner le liquide", d: [["pour refroidir les cristaux", "Les cristaux sont déjà froids. L’air aspiré emporte le liquide."], ["pour dissoudre les impuretés", "Elles sont déjà dissoutes dans le liquide, qui s’en va."]] },
+        { e: "Une réaction est lente à froid. On doit garder le mélange à ébullition pendant une heure, sans rien perdre.", k: 0, q: "Où doivent aller les vapeurs ?", ok: "dans le ballon, redevenues liquides", d: [["dans l’air, par le haut du montage", "Le mélange se viderait peu à peu."], ["dans un second récipient, à part", "On garderait la matière, mais elle ne réagirait plus avec le reste."]], r: "Les vapeurs refroidies redeviennent liquides et retombent : on ne perd rien, et tout continue à réagir." },
+        { e: `Un mélange contient deux liquides. L’un bout à ${t1} °C, l’autre à ${t2} °C. On veut les séparer.`, k: 1, q: "Lequel recueille-t-on en premier ?", ok: `celui qui bout à ${t1} °C`, d: [[`celui qui bout à ${t2} °C`, "En chauffant peu à peu, on atteint d’abord la température la plus basse."], ["les deux en même temps", "Ils ne se vaporisent pas à la même température."]], r: `En chauffant peu à peu, on atteint d’abord ${t1} °C : ce liquide part le premier.` },
+        { e: "Un solide contient un peu d’impuretés, qui restent dissoutes même à froid. Lui se dissout bien à chaud, et presque pas à froid. On veut le purifier.", k: 2, q: "Quand le solide pur apparaît-il ?", ok: "quand on refroidit", d: [["quand on chauffe", "Chaud, il se dissout : il disparaît dans le liquide."], ["quand on ajoute du liquide", "Plus de liquide en dissout davantage."]], r: "En refroidissant, le solide ne tient plus dans le liquide : il forme des cristaux. Les impuretés restent dissoutes." },
+        { e: "On vient de purifier un solide : ses cristaux baignent dans un liquide froid. On veut les recueillir vite, et presque secs.", k: 3, q: "Où sont les impuretés à ce moment ?", ok: "dissoutes dans le liquide", d: [["enfermées dans les cristaux", "Alors les cristaux ne seraient pas purs. Elles sont restées dissoutes."], ["parties avec les vapeurs", "Le liquide est froid : rien ne s’est vaporisé."]], r: "Les impuretés sont dissoutes dans le liquide. En l’aspirant à travers le filtre, on les emporte avec lui." },
       ]);
       const FB = ["Le reflux garde tout le mélange dans le ballon : il ne sépare rien.", "La distillation sépare des liquides qui ne bouillent pas à la même température.", "La cristallisation purifie un solide dissous à chaud.", "La filtration sous vide recueille un solide déjà formé."];
       const autres = h.melange([0, 1, 2, 3].filter((k) => k !== B.k)).slice(0, 2);
@@ -339,7 +339,7 @@ export const EXERCICES = [
           { type: "qcm", q: B.q, options: opt(h, { t: B.ok }, B.d.map(([t, fb]) => ({ t, fb, erreur: E }))) },
           { type: "qcm", q: secu.q, options: opt(h, { t: secu.ok }, secu.d.map(([t, fb]) => ({ t, fb, erreur: "règle de sécurité inversée" }))) },
         ],
-        correction: [{ t: `On choisit ${TECH[B.k]}. ${FB[B.k]}` }, { t: `Ensuite : ${B.ok}.` }, { t: secu.r }],
+        correction: [{ t: `On choisit ${TECH[B.k]}. ${FB[B.k]}` }, { t: B.r }, { t: secu.r }],
       };
     },
   },

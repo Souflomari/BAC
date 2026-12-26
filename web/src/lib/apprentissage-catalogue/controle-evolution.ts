@@ -63,7 +63,7 @@ export const CONTROLE_EVOLUTION: CatalogueLecon = {
     securite: { capacites: SECU, juste: 0, options: [{ t: "la soude, peu à peu, dans l’eau", e: "aucune" }, { t: "l’eau, peu à peu, dans la soude", e: "ce.secu" }, { t: "les deux, d’un seul coup, ensemb", e: "ce.secu" }] },
     "bac17-eq": { capacites: EQUA, juste: 0, options: [{ t: "→ R–CO–O–CH₂–CH₃ + R–CO–OH", e: "aucune" }, { t: "⇄ R–CO–O–CH₂–CH₃ + R–CO–OH", e: "ce.fleche" }, { t: "→ R–CO–O–CH₂–CH₃ + H₂O", e: "ce.eq" }] },
     "bac10-choix": { capacites: TOT, juste: 0, options: [{ t: "la deuxième : rapide et totale", e: "aucune" }, { t: "la première : lente donc complèt", e: "ce.vite" }, { t: "les deux : même catalyseur utili", e: "ce.cat" }] },
-    "bac25-vf": { capacites: CATA, juste: 0, options: [{ t: "vrai : seule la durée change", e: "aucune" }, { t: "faux : les courbes finissent à t", e: "ce.coupe" }, { t: "faux : le catalyseur augmente le", e: "ce.cat" }] },
+    "bac25-vf": { capacites: CATA, juste: 0, options: [{ t: "vrai : seule la durée change", e: "aucune" }, { t: "faux : trois hauteurs finales", e: "ce.coupe" }, { t: "faux : (3) donnera plus d’ester", e: "ce.cat" }] },
     retour: { capacites: EQUA, juste: 0, options: [{ t: "assez de soude, chauffée à reflu", e: "aucune" }, { t: "de l’eau et de l’acide sulfuriqu", e: "ce.cat" }, { t: "de l’eau, chauffée à reflux", e: "ce.sapo-lim" }] },
   },
   gabarits: {
@@ -113,7 +113,7 @@ export const CONTROLE_EVOLUTION: CatalogueLecon = {
       },
     },
     "ctl-catalyseur": {
-      capacites: ["pc-pc 2.4.2.5", "pc-sm 2.4.2.5", "pc-svt 2.4.9.5", "pc-pc 2.4.2.8", "pc-sm 2.4.2.8", "pc-svt 2.4.9.8"], niveau: 1, optionsQcm: 3,
+      capacites: ["pc-pc 2.4.2.8", "pc-sm 2.4.2.8", "pc-svt 2.4.9.8", "pc-pc 2.4.2.5", "pc-sm 2.4.2.5", "pc-svt 2.4.9.5"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "catalyseur qui déplace le palier": "ce.cat",
         "changement de réactif cru sans effet sur le palier": "ce.reactif",
