@@ -368,5 +368,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au chapitre d’avant, un parfumeur mélangeait 1,00&nbsp;mol d’acide et 1,00&nbsp;mol d’éthanol. Il s’arrêtait à 0,67&nbsp;mol d’ester.</p><p class=\"say\" data-a=\"-1\">Maintenant, il veut transformer <b>tout</b> son éthanol, sans rien mettre en excès et sans retirer l’eau.</p><p class=\"say fort\" data-a=\"-1\">Il a le droit de changer une seule chose. Il change…</p></div>"
+ },
+ "geologie-subduction": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le plancher d’un océan s’enfonce sous un continent. Loin de là, des volcans s’alignent.</p><p class=\"say\" data-a=\"-1\">En général, sous ces volcans, la plaque est arrivée vers 100&nbsp;km de profondeur.</p><p class=\"say fort\" data-a=\"-1\">Pour nourrir ces volcans, <span class=\"nw\">qu’est-ce</span> qui fond ?</p></div>"
  }
 }

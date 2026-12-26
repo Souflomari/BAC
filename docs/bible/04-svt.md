@@ -156,7 +156,7 @@ l'auteur [À VÉRIFIER]. État : dossier `content/svt/<slug>` existant, ou « ab
 | I5 | Aides : vaccination, sérothérapie, greffe de moelle | ✓ | — | — | idem | 2019 N (vaccin) | faible à moyenne | partielle : `dysfonctionnements-immunitaires` R4-R6 (sans greffe de moelle) |
 | Geo1 | Chaînes de subduction, d'obduction, de collision | ✓ | ✓ | — | SVT : 15-20 ou 25 % ; PC 25 % | domaine géologie dans 7/10 sujets + 2026 N (Petit Caucase) ; PC 2026 (Partie I) | moyenne | `chaines-de-montagnes` (sans obduction nommée) |
 | Geo2 | Déformations : plis, failles, nappes de charriage | ✓ | ✓ | — | idem | 2026 N (failles inverses, chevauchements) ; PC 2026 (nappe de charriage) | moyenne | partielle : `granitisation-deformation` R1, `chaines-de-montagnes` R4 |
-| Geo3 | Métamorphisme | ✓ | ✓ | — | idem | 2026 N (glaucophane, jadéite) ; PC 2026 (minéral index) | haute | partielle (pas de minéraux index) |
+| Geo3 | Métamorphisme | ✓ | ✓ | — | idem | 2026 N (glaucophane, jadéite) ; PC 2026 (minéral index) | haute | leçon v3 `geologie-subduction` (31 étapes : minéraux index, haute pression) ; collision et contact à `geologie-granites` |
 | Geo4 | Granitisation : anatexie et granite intrusif | ✓ | ✓ | — | idem | dans les Parties I de géologie [PROPRE, à recompter] | moyenne | partielle : `granitisation-deformation` (sans granite intrusif) |
 | M1 | Ordures ménagères | — | ✓ | — | 25 % (C-S2 p. 19) | PC 2024 R (Partie I) | faible | **absente** |
 | M2 | Pollutions des milieux naturels | — | ✓ | — | 25 % | PC 2024 R (margines, barrage Sahla), PC 2026 N (pergélisol) | moyenne | **absente** |
