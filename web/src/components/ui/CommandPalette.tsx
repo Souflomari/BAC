@@ -94,6 +94,7 @@ const MOTS_LECON: Record<string, string> = {
   atome: "photon Planck niveaux d’énergie électronvolt spectre de raies raie hydrogène néon transition absorption émission quantifiée Coulomb force électrostatique",
   pendules: "pendule de torsion pendule pesant pendule simple synchrone constante de torsion couple de rappel ressort spiral isochronisme petites oscillations",
   piles: "pile Daniell zinc cuivre pont salin électrode anode cathode borne f.é.m. force électromotrice faraday quantité d’électricité ampèremètre COM demi-équation schéma conventionnel oxydation réduction",
+  electrolyse: "électrolyse transformation forcée anode cathode faraday masse déposée volume de gaz purification du cuivre recharge accumulateur galvanoplastie chromage argenture",
   "particule-chargee": "Lorentz électron Thomson déflexion plaques",
   cinetique: "vitesse de réaction avancement",
   dosage: "titrage pH équivalence",

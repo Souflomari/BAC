@@ -68,6 +68,7 @@ import { ATOME } from "./atome";
 import { IMMUNITE_SOI } from "./immunite-soi";
 import { PENDULES } from "./pendules";
 import { PILES } from "./piles";
+import { ELECTROLYSE } from "./electrolyse";
 import { EVOLUTION_POPULATIONS } from "./evolution-populations";
 import { DECHETS } from "./dechets";
 import { ARITHMETIQUE_BEZOUT } from "./arithmetique-bezout";
@@ -140,6 +141,7 @@ export const LECONS: CatalogueLecon[] = [
   ARITHMETIQUE_BEZOUT,
   PENDULES,
   PILES,
+  ELECTROLYSE,
   EVOLUTION_POPULATIONS,
   DENOMBREMENT,
   CONDITIONNELLES,
