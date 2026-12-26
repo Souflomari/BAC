@@ -35,7 +35,7 @@ return monterLecon(root, (ctx) => {
 
   const FIN = [
     ["Au repos : *K*·Δ*ℓ*_{0} = *m*·*g*", "sur une pente : *m*·*g*·sin *α*"],
-    ["Allongement = Δ*ℓ*_{0} + *z*", "ce n’est plus l’écart ; le signe dépend de l’axe et de la place du ressort"],
+    ["Allongement = Δ*ℓ*_{0} + *z*", "le signe suit l’axe et la place du ressort"],
     ["Somme des forces = −*K*·*z*", "ce n’est pas la force du ressort seule"],
     ["*T*_{0} = 2π·√(*m*/*K*)", "à plat, sur une pente, à la verticale"],
     ["Ressort en bas de la pente : comprimé", "son allongement est négatif"],
