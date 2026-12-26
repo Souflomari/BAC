@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-74 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
+75 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -24,8 +24,8 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     rlc-libre, rlc-force, modulation, lois-de-newton, chute-verticale, mouvement-plan, particule-chargee, oscillateur-elastique,
     energie-ressort, rotation, pendules, energie-pendules, satellites, atome, cinetique,
     transformations-non-totales, acides-bases, dosage, evolution-spontanee, piles, esterification, controle-evolution ;
-  - SVT, 19 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi et immunite-reponse (deux leçons sur trois d'immunologie), geologie-chaines (première sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
+  - SVT, 20 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+    heredite-sexe, genetique-humaine, genetique-populations, evolution-populations (SVT et SM-A), immunite-soi et immunite-reponse (deux leçons sur trois d'immunologie), geologie-chaines et geologie-subduction (deux leçons sur trois de géologie, SVT et PC), biometrie et cycles (SM-A),
     dechets, eaux et climat (Sciences Physiques : les trois leçons de « Utilisation des matières organiques et inorganiques »).
   - À écrire : voir « En cours », 2. Le second semestre reste en grande partie à l'ancien format.
 - **L'accueil** ([ADR 0055](decisions/0055-accueil-enigme-continuer-revoir.md)) : une énigme à la première visite, puis « Continuer » et
@@ -42,13 +42,12 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **Toute l'année** (souhait du propriétaire, 24 décembre) : après le premier semestre, continuer jusqu'à couvrir le second.
   Mesuré le 24 décembre, points de capacité des cadres officiels pondérés par les poids des domaines, puis par les coefficients
   (philosophie, anglais et sciences de l'ingénieur hors compte) : SM-A 71 %, SM-B 69 %, PC 78 %, SVT 77 %. Il reste environ
-  6 leçons. En séances filles le 26 décembre : [electrolyse](refonte/specs/electrolyse.md), [geologie-subduction](refonte/specs/geologie-subduction.md),
-  [ressort-incline](refonte/specs/ressort-incline.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md) et [immunite-aides](refonte/specs/immunite-aides.md).
-  Pas commencée : [geologie-granites](refonte/specs/geologie-granites.md) (SVT et PC), après geologie-subduction ; transcrire d'abord PC 2025 R, seul
+  5 leçons. En séances filles le 26 décembre : [electrolyse](refonte/specs/electrolyse.md), [ressort-incline](refonte/specs/ressort-incline.md), [integrales-sm-2](refonte/specs/integrales-sm-2.md) et [immunite-aides](refonte/specs/immunite-aides.md).
+  Pas commencée : [geologie-granites](refonte/specs/geologie-granites.md) (SVT et PC) ; transcrire d'abord PC 2025 R, seul
   exercice lu sur le granite intrusif.
 - **Le crédit de l'API est épuisé** (26 décembre, [ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md)). Il a payé chute-verticale (31,44 $),
   esterification (34,77 $) et l'écriture d'electrolyse (6,70 $), finie sur l'abonnement.
-- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 74 leçons l'ont. Énoncés
+- **Une réponse de bac écrite et notée par leçon** ([consigne](refonte/specs/reponse-ecrite.md)) : les 75 leçons l'ont. Énoncés
   comparés aux banques et aux transcriptions, pas tous aux scans ; aucun essai avec un élève ni sur un vrai téléphone.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
 
