@@ -55,8 +55,8 @@ export function scenesB(ctx, O) {
       rev(a, (r) => { lab(r, 500, 500, "pas d’acide : pas de retour", "ce-l s-a", "middle", 34); });
 
       a = groupe("tri");
-      formule(a, 230, [["CH₂–O–CO–R"]], 46); formule(a, 310, [["CH–O–CO–R"]], 46); formule(a, 390, [["CH₂–O–CO–R"]], 46);
-      L(a, "k-ink", 4, 384, 246, 384, 272); L(a, "k-ink", 4, 384, 326, 384, 352);
+      [["CH₂–O–CO–R", 230], ["CH–O–CO–R", 310], ["CH₂–O–CO–R", 390]].forEach(([t, y]) => { formule(a, y, [[t]], 46, 370).setAttribute("text-anchor", "start"); });
+      L(a, "k-ink", 4, 387, 241, 387, 264); L(a, "k-ink", 4, 387, 321, 387, 344);
       lab(a, 500, 456, "R : une longue chaîne de carbones", "ce-s s-c", "middle", 26);
       rev(a, (r) => { lab(r, 500, 536, "3 groupes ester, donc 3 HO⁻", "ce-l s-a", "middle", 34); });
 
@@ -115,14 +115,14 @@ export function scenesB(ctx, O) {
       re(G, 40, 126, 920, 506, "cell", { "stroke-width": 2 });
       lab(G, 66, 170, "eau", "ce-l s-ink", "start", 29);
       E("circle", { cx: 560, cy: 380, r: 126, class: "s-bg k-ink", "stroke-width": 4 }, G);
-      q = E("g", { transform: "translate(96 560)" }, G); ion(q, 130, 18); lab(G, 66, 610, "un ion du savon", "ce-s s-ink", "start", 25);
-      this.ions = Array.from({ length: 8 }, (_, i) => { const w = on(G); ion(w, 84, 17); return { w, a: (i * Math.PI) / 4 + Math.PI / 8 }; });
+      q = E("g", { transform: "translate(96 560)" }, G); ion(q, 130, 18); lab(G, 66, 526, "tête", "ce-s s-ink", "start", 25); lab(G, 170, 526, "chaîne", "ce-s s-ink", "start", 25); lab(G, 66, 610, "un ion du savon", "ce-s s-ink", "start", 25);
+      this.ions = Array.from({ length: 8 }, (_, i) => { const w = E("g", {}, G); ion(w, 84, 17); return { w, a: (i * Math.PI) / 4 + Math.PI / 8 }; });
       lab(G, 560, 389, "huile", "ce-l s-ink", "middle", 29);
 
       /* le briquet de Döbereiner */
       G = J("briquet");
       bloc(G, 190, 300, 270, 90, ["hydrogène"], "s-bg k-ink"); bloc(G, 190, 440, 270, 90, ["air"], "s-bg k-ink");
-      bloc(G, 545, 370, 250, 130, ["mousse", "de platine"], "cell k-ink"); fleche(G, 330, 306, 412, 344); fleche(G, 330, 434, 412, 396);
+      bloc(G, 545, 370, 250, 130, ["mousse", "de platine"], "s-bg k-ink"); fleche(G, 330, 306, 412, 344); fleche(G, 330, 434, 412, 396);
       fleche(G, 676, 370, 752, 370); bloc(G, 858, 370, 196, 90, ["flamme"], "s-bg k-ink");
       q = on(G); lab(q, 545, 490, "masse : la même", "ce-l s-a", "middle", 30);
 
@@ -137,7 +137,7 @@ export function scenesB(ctx, O) {
 
       /* le chauffage à reflux, en trois blocs */
       G = J("reflux");
-      const bas = (H) => { bloc(H, 500, 580, 330, 76, ["chauffe-ballon"], "s-bg k-ink"); bloc(H, 500, 450, 330, 104, ["ballon : mélange", "qui bout"], "cell k-ink"); };
+      const bas = (H) => { bloc(H, 500, 580, 330, 76, ["chauffe-ballon"], "s-bg k-ink"); bloc(H, 500, 450, 330, 104, ["ballon : mélange", "qui bout"], "s-bg k-ink"); };
       bas(G); fleche(G, 420, 390, 420, 326, "ink");
       q = off(G); lab(q, 420, 300, "vapeurs perdues", "ce-l s-ink", "middle", 28);
       q = on(G); bloc(q, 500, 262, 330, 104, ["réfrigérant :", "eau froide"], "s-bg k-a"); fleche(q, 580, 320, 580, 390, "a"); lab(q, 606, 364, "liquide", "ce-l s-a", "start", 28); lab(q, 396, 364, "vapeurs", "ce-l s-ink", "end", 28); lab(q, 500, 168, "ouvert en haut", "ce-s s-c", "middle", 26);
@@ -150,16 +150,16 @@ export function scenesB(ctx, O) {
       /* deux montages */
       G = J("montages");
       lab(G, 235, 160, "montage A", "ce-l s-ink", "middle", 30); lab(G, 725, 160, "montage B", "ce-l s-ink", "middle", 30); L(G, "k-dim", 2, 440, 140, 440, 620);
-      bloc(G, 235, 580, 250, 72, ["on chauffe"], "s-bg k-ink"); bloc(G, 235, 460, 250, 80, ["ballon"], "cell k-ink"); bloc(G, 235, 250, 250, 90, ["réfrigérant"], "s-bg k-ink"); fleche(G, 180, 412, 180, 302); fleche(G, 290, 302, 290, 412);
-      bloc(G, 580, 580, 220, 72, ["on chauffe"], "s-bg k-ink"); bloc(G, 580, 460, 220, 80, ["ballon"], "cell k-ink"); bloc(G, 580, 330, 220, 90, ["colonne"], "s-bg k-ink"); fleche(G, 580, 418, 580, 380);
-      fleche(G, 580, 282, 580, 236); bloc(G, 730, 208, 420, 50, ["réfrigérant"], "s-bg k-ink"); fleche(G, 860, 236, 860, 404); bloc(G, 860, 460, 220, 100, ["récipient"], "cell k-ink");
+      bloc(G, 235, 580, 250, 72, ["on chauffe"], "s-bg k-ink"); bloc(G, 235, 460, 250, 80, ["ballon"], "s-bg k-ink"); bloc(G, 235, 250, 250, 90, ["réfrigérant"], "s-bg k-ink"); fleche(G, 180, 412, 180, 302); fleche(G, 290, 302, 290, 412);
+      bloc(G, 580, 580, 220, 72, ["on chauffe"], "s-bg k-ink"); bloc(G, 580, 460, 220, 80, ["ballon"], "s-bg k-ink"); bloc(G, 580, 330, 220, 90, ["colonne"], "s-bg k-ink"); fleche(G, 580, 418, 580, 380);
+      fleche(G, 580, 282, 580, 236); bloc(G, 730, 208, 420, 50, ["réfrigérant"], "s-bg k-ink"); fleche(G, 860, 236, 860, 404); bloc(G, 860, 460, 220, 100, ["récipient"], "s-bg k-ink");
       q = on(G); lab(q, 860, 560, `à ${TEB.ester} °C`, "ce-l s-a", "middle", 30); lab(q, 860, 600, "d’abord", "ce-l s-a", "middle", 30);
 
       /* purifier un solide */
       G = J("cristaux");
-      [[230, "à chaud"], [770, "à froid"]].forEach(([x, t]) => { becher(G, x - 150, 220, 300, 270); lab(G, x, 550, t, "ce-l s-ink", "middle", 30); });
+      const bords = [[230, "à chaud"], [770, "à froid"]]; bords.forEach(([x]) => { becher(G, x - 150, 220, 300, 270); });
       q = off(G); lab(q, 230, 400, "?", "ce-t s-a", "middle", 50); lab(q, 770, 400, "?", "ce-t s-a", "middle", 50);
-      q = on(G); lab(q, 230, 400, "tout se dissout", "ce-s s-ink", "middle", 27); fleche(q, 420, 360, 580, 360); for (let i = 0; i < 14; i++) cristal(q, 650 + (i % 7) * 40, 470 - Math.floor(i / 7) * 28); lab(q, 770, 380, "des cristaux", "ce-l s-a", "middle", 29);
+      q = on(G); bords.forEach(([x, t]) => lab(q, x, 550, t, "ce-l s-ink", "middle", 30)); lab(q, 230, 400, "tout se dissout", "ce-s s-ink", "middle", 27); fleche(q, 420, 360, 580, 360); for (let i = 0; i < 14; i++) cristal(q, 650 + (i % 7) * 40, 470 - Math.floor(i / 7) * 28); lab(q, 770, 380, "des cristaux", "ce-l s-a", "middle", 29);
 
       /* la filtration sous vide */
       G = J("filtre");
@@ -187,8 +187,8 @@ export function scenesB(ctx, O) {
       this.T.set(p.ti, p.su);
       Object.keys(this.G).forEach((j) => show(this.G[j], j === p.jeu ? 1 : 0));
       this.on.forEach((q) => show(q, clamp(2 * k - 1, 0, 1))); this.off.forEach((q) => show(q, clamp(1 - 2 * k, 0, 1)));
-      // les ions arrivent de l'eau, la chaîne tournée vers l'huile
-      this.ions.forEach(({ w, a }) => { const d = 168 + 60 * (1 - k); w.setAttribute("transform", `translate(${(560 + d * Math.cos(a)).toFixed(1)} ${(380 + d * Math.sin(a)).toFixed(1)}) rotate(${((a * 180) / Math.PI + 180).toFixed(1)})`); });
+      // les ions arrivent de l'eau, de travers, puis tournent leur chaîne vers l'huile
+      this.ions.forEach(({ w, a }) => { show(w, clamp(4 * k, 0, 1)); const d = 168 + 24 * (1 - k); w.setAttribute("transform", `translate(${(560 + d * Math.cos(a)).toFixed(1)} ${(380 + d * Math.sin(a)).toFixed(1)}) rotate(${((a * 180) / Math.PI + 180 - 130 * (1 - k)).toFixed(1)})`); });
     },
   });
 

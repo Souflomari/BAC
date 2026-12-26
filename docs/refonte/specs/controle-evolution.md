@@ -4,7 +4,7 @@
 > [`08`](../08-kit-de-lecon.md), [`09`](../09-regles-du-mouvement.md). Fiche : bible C11 (`docs/bible/03-chimie.md` l. 874-946). Leçon minée, non portée :
 > `content/pc/controle-catalyse/`. Avant : [`esterification`](esterification.md), **prérequis strict**. Après : rien, c'est le dernier chapitre de chimie.
 >
-> **35 étapes**, 8 gabarits. **Aucune scène d'un type nouveau** (§3).
+> **36 étapes**, 8 gabarits. **Aucune scène d'un type nouveau** (§3).
 >
 > **Révisé le 26 décembre** après deux critiques (pédagogie, fidélité au bac) et relecture des cinq scans. Ce qui a changé :
 > - l'énigme ouvre la leçon, « Ce qu'il faut savoir » la suit (B11) ; l'énigme ne souffle plus « sans eau » ; les questions dont la réponse se lisait à l'étape d'avant sont refaites ;
@@ -131,11 +131,12 @@ Scène `courbe` (celle d'`esterification`), **jeu nouveau `controle`** : quantit
 | 29 | `bac17-tau` C | 2.3 : le taux de la première expérience | 0,67 ; pièges 0,20 (avancement), 1. La suite : 1 pour la seconde, totale |
 | 30 | `bac17-eq` Q | 2.4, R = CH₃–CH₂–CH₂ | ✓ R–CO–O–CH₂–CH₃ + R–CO–OH, → · ✗ les mêmes, ⇄ (DBL) · ✗ ester + H₂O, → (EQ) |
 | 31 | `bac10-r2` C | PC 2010 R, 1-2, données | 85 % ; pièges 42 % (excès), 111 % (masses). La suite rédige le limitant |
-| 32 | `bac25-vf` Q | PC 2025 N, 2-3, les trois courbes | ✓ vrai : ni θ ni le catalyseur ne déplacent x_f · ✗ faux : trois hauteurs à droite (+13) · ✗ faux : l'expérience (3) a un catalyseur (CAT) |
-| 33 | `bac-redige` | PC 2015 N, 2-3 et 2-4, 1,5 point | cinq lignes de barème |
+| 32 | `bac10-choix` Q | PC 2010 R, 1-3 : la réaction qui convient le mieux | ✓ la deuxième, au meilleur rendement |
+| 33 | `bac25-vf` Q | PC 2025 N, 2-3, les trois courbes | ✓ vrai : ni θ ni le catalyseur ne déplacent x_f · ✗ faux : trois hauteurs à droite (+13) · ✗ faux : l'expérience (3) a un catalyseur (CAT) |
+| 34 | `bac-redige` | PC 2015 N, 2-3 et 2-4, 1,5 point | cinq lignes de barème |
 | | **7. Bilan** | | |
-| 34 | `retour` Q | 1,00 mol d'un ester ; on veut récupérer tout l'alcool. | ✓ une solution avec 1,00 mol de HO⁻ · ✗ de l'eau avec de l'acide sulfurique (CAT) · ✗ de l'eau, chauffée à reflux (SAP) |
-| 35 | `fin`, scène `end` | Ce que tu as compris, en sept lignes ; renvois piège par piège | |
+| 35 | `retour` Q | 1,00 mol d'un ester ; on veut récupérer tout l'alcool. | ✓ une solution avec 1,00 mol de HO⁻ · ✗ de l'eau avec de l'acide sulfurique (CAT) · ✗ de l'eau, chauffée à reflux (SAP) |
+| 36 | `fin`, scène `end` | Ce que tu as compris, en sept lignes ; renvois piège par piège | |
 
 ## 5. Conceptions → étapes (B5)
 

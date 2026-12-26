@@ -56,7 +56,10 @@ function figure(courbes, tmax, u, nb) {
 }
 const expo = (xf, T) => (t) => xf * (1 - Math.exp(-t / T));
 
-export const EXERCICES = [
+/* un nombre ne se sépare pas de son unité en fin de ligne */
+const UN = (t) => (typeof t === "string" ? t.replace(/(\d) (mol|min|g|mL|°C|%)(?![a-zà-ÿ])/g, "$1\u00a0$2").replace(/ (g·mol)/g, "\u00a0$1") : t);
+
+const GABARITS = [
   {
     id: "ctl-anhydride",
     titre: "Un anhydride et un alcool",
@@ -265,7 +268,7 @@ export const EXERCICES = [
     id: "ctl-deux-courbes",
     titre: "Lire deux courbes",
     niveau: 2,
-    capacites: CAP(5, 6, 8),
+    capacites: CAP(6, 5, 8),
     erreurs: ["courbes échangées", "paliers non comparés", "moitié de la durée au lieu de la moitié du palier", "palier de l’autre courbe", "avancement pris pour le taux", "courbe coupée prise pour un palier", "réaction crue totale"],
     gen(h) {
       const u = h.pick([0.1, 0.2, 0.3, 0.4]), n0 = 3 * u, xa = 2 * u, tmax = 70;
@@ -350,3 +353,5 @@ export const EXERCICES = [
     },
   },
 ];
+
+export const EXERCICES = GABARITS.map((ex) => ({ ...ex, gen(h) { const e = ex.gen(h); return { ...e, enonce: UN(e.enonce), questions: e.questions.map((q) => ({ ...q, q: UN(q.q) })) }; } }));

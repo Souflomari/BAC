@@ -125,7 +125,7 @@ export const CONTROLE_EVOLUTION: CatalogueLecon = {
       },
     },
     "ctl-deux-courbes": {
-      capacites: ["pc-pc 2.4.2.5", "pc-sm 2.4.2.5", "pc-svt 2.4.9.5", "pc-pc 2.4.2.6", "pc-sm 2.4.2.6", "pc-svt 2.4.9.6", "pc-pc 2.4.2.8", "pc-sm 2.4.2.8", "pc-svt 2.4.9.8"], niveau: 2, optionsQcm: 3,
+      capacites: ["pc-pc 2.4.2.6", "pc-sm 2.4.2.6", "pc-svt 2.4.9.6", "pc-pc 2.4.2.5", "pc-sm 2.4.2.5", "pc-svt 2.4.9.5", "pc-pc 2.4.2.8", "pc-sm 2.4.2.8", "pc-svt 2.4.9.8"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "paliers non comparés": "aucune",
         "courbes échangées": "aucune",

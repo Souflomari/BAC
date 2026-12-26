@@ -91,7 +91,8 @@ const CALC = {
 };
 
 // dans ces retours tapés à la main, une valeur ne se sépare ni de son unité ni de son signe
-const INS = (t) => t.replace(/ ([:;?!»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (mol|min|g)\b/g, '$1\u00a0$2');
+const INS = (t) => t.replace(/ ([:;?!»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (mol|min|g)(?![a-zà-ÿ])/g, '$1\u00a0$2');
+const UN = (t) => t.replace(/(\d) (mol|min|g|°C|%)(?![a-zà-ÿ])/g, '$1\u00a0$2');
 for (const C of Object.values(CALC)) { C.bon = INS(C.bon); C.sinon = INS(C.sinon); C.pieges = C.pieges.map(([v, t]) => [v, INS(t)]); }
 
 const CTL = {
@@ -99,7 +100,7 @@ const CTL = {
     html: (st) => { const C = CALC[st.cle]; return `<div class="ctl"><label class="saisie"><span>${C.nom} =</span><input id="cin" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="par exemple ${C.ex}">${C.unite ? `<span class="unite">${C.unite}</span>` : ''}</label><div class="ctl-btns"><button type="button" class="ctl-btn" id="cok" disabled>Vérifier</button><button type="button" class="ctl-btn alt" id="cvoir">Voir le calcul</button></div></div><p class="ctl-note" id="cfb" aria-live="polite"></p>`; },
     init(st) {
       const C = CALC[st.cle], c = S.calc[st.cle] || (S.calc[st.cle] = { ok: false, val: '' }), inp = $('#cin'), ok = $('#cok'), voir = $('#cvoir'), fb = $('#cfb'), sc = scenes[st.scene];
-      const fini = () => { inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); Object.assign(sc.p, st.pre, C.p); sc.render(); ctx.majNav(); };
+      const fini = () => { inp.placeholder = ''; inp.disabled = ok.disabled = voir.disabled = ok.hidden = voir.hidden = true; ctx.stop(); Object.assign(sc.p, st.pre, C.p); sc.render(); ctx.majNav(); };
       if (c.ok) { inp.value = c.val; fb.innerHTML = C.bon; fini(); }
       inp.addEventListener('input', () => { ok.disabled = !inp.value.trim(); });
       const tester = () => {
@@ -345,16 +346,16 @@ const STEPS = [
     ['vrai : seule la durée change', true, 'Oui : ni le catalyseur ni, pour cette réaction, la température ne déplacent le palier.'],
     ['faux : trois hauteurs finales', false, 'Les courbes (b) et (c) sont coupées par le cadre : elles montent encore. Ce ne sont pas des paliers.', 'Au bord droit, chaque courbe est-elle devenue plate ?'],
     ['faux : (3) donnera plus d’ester', false, 'Le catalyseur fait arriver plus tôt, au même palier.', 'Qu’a changé la double dose de catalyseur : la durée, ou le palier ?']]),
-    apres: { html: '<p class="small">Rédigé : « Vrai. Les quantités de départ sont les mêmes. La température et le catalyseur changent la vitesse. <i>K</i> ne dépend pas du catalyseur, et presque pas de la température pour une estérification : <i>x</i><sub>f</sub> est le même. »</p>' } } },
+    apres: { html: '<p class="small">Rédigé : « Vrai. Les quantités de départ sont les mêmes. La température et le catalyseur changent la vitesse. <i>K</i> ne dépend pas du catalyseur, et presque pas de la température pour une estérification : <i>x</i><sub>f</sub> est le même. » Sur la figure, (a) est l’expérience (3), (b) la (2), (c) la (1).</p>' } } },
 { cle: 'bac-redige', beat: 6, scene: 'carte', set: md('b15'), sujet: 'rendement et changement de réactif, rédigés',
   text: ['PC 2015, normale. « On obtient à la fin de la réaction une quantité de masse <i>m</i><sub>e</sub> = 2,25 g de benzoate d’éthyle. Calculer le rendement de cette réaction. » (1 pt)',
     '« Pour améliorer le rendement de synthèse de benzoate d’éthyle, on remplace l’acide benzoïque par un autre réactif. Donner le nom de ce réactif et écrire da formule semi-développée. » (0,5 pt)'],
   redige: { sur: 1.5, consigne: 'Prends une feuille et réponds aux deux questions. Ensuite, on compare. Les données sont sur la carte ; « da » est une coquille du sujet.',
     indices: ['Pour le rendement, compare d’abord les quantités des deux réactifs. Un volume donne une masse avec ρ.', 'Pour le réactif, pense à ce que le parfumeur a changé.'],
     lignes: [
-      { t: `J’ai les deux quantités, 2,00·10⁻² mol d’acide et ${fr(B15N.nB, 2)} mol d’éthanol, et j’ai écrit que l’acide est limitant.`, p: 0.5 },
-      { t: `J’ai la masse maximale d’ester, ${fr(B15N.mMax, 2)} g (ou 2,00·10⁻² mol).`, p: 0.25 },
-      { t: `J’ai la valeur : <i>r</i> = ${P(B15N.r)} %.`, p: 0.25 },
+      { t: `J’ai 2,44/122 = 2,00·10⁻² mol d’acide et 0,78 × 10/46 = ${fr(B15N.nB, 2)} mol d’éthanol, et j’ai écrit que l’acide est limitant.`, p: 0.5 },
+      { t: `J’ai la masse maximale d’ester : 2,00·10⁻² × 150 = ${fr(B15N.mMax, 2)} g.`, p: 0.25 },
+      { t: `J’ai la valeur : <i>r</i> = 2,25/3,00 = ${P(B15N.r)} %.`, p: 0.25 },
       { t: 'J’ai nommé l’anhydride benzoïque.', p: 0.25 },
       { t: 'J’ai écrit sa formule : C₆H₅–CO–O–CO–C₆H₅.', p: 0.25 }],
     note: 'Le sujet compte 1 point pour le rendement et 0,5 point pour le réactif. Le partage ligne par ligne est le nôtre. Un calcul mené en moles compte autant qu’un calcul en masses.' } },
@@ -402,6 +403,10 @@ function profileHTML() {
 }
 
 STEPS.forEach((st) => {
+  // un nombre ne se sépare pas de son unité en fin de ligne (les options gardent leur texte : le catalogue les cite)
+  if (Array.isArray(st.text)) st.text = st.text.map((t) => (typeof t === 'string' ? UN(t) : t));
+  [st.verifie, st.pari].forEach((v) => v && (v.opts || []).forEach((o) => { if (typeof o.fb === 'string') o.fb = UN(o.fb); }));
+  if (st.redige) st.redige.lignes.forEach((l) => { l.t = UN(l.t); });
   if (typeof st.html === 'function' && st.cle !== 'fin') { const h = st.html; st.html = () => INS(h()); }
   if (st.ctl === 'calc') { st.need = () => !!(S.calc[st.cle] && S.calc[st.cle].ok); st.etats = [{ p: CALC[st.cle].p }]; }
   if (st.ctl === 'soude') { st.need = () => S.ohOk; st.etats = [{ p: { b: 0.1 } }, { p: { b: 0.7 } }, { p: { b: OH_MAX } }]; }
