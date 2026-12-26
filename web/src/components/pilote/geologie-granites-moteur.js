@@ -479,7 +479,7 @@ const CTL = {
       sync("");
     } },
   // quatre nombres à lire et à écrire
-  nombres: { html: () => ty(`<div id="gezone"><ul class="ge-lus" id="gelus"></ul><p class="ctl-note" id="gedit" aria-live="polite"></p><form class="ctl ge-form" id="geform" novalidate><label for="genb" id="gelab"></label><input type="text" inputmode="decimal" autocomplete="off" id="genb" class="ge-nb"><span id="geu"></span><button type="submit" class="ctl-btn">Vérifier</button><button type="button" class="ctl-btn alt" id="gemontre" hidden disabled>Montre-moi</button></form></div><div class="ge-suite" id="gefin"></div>`),
+  nombres: { html: () => ty(`<div id="gezone"><ul class="ge-lus" id="gelus"></ul><p class="ctl-note" id="gedit" aria-live="polite"></p><form class="ctl ge-form" id="geform" novalidate><button type="button" class="ctl-btn alt" id="gemontre" hidden disabled>Montre-moi</button><label for="genb" id="gelab"></label><input type="text" inputmode="decimal" autocomplete="off" id="genb" class="ge-nb"><span id="geu"></span><button type="submit" class="ctl-btn">Vérifier</button></form></div><div class="ge-suite" id="gefin"></div>`),
     init(st) {
       const G = S.geNb, N = LECTURES.length, sc = scenes[st.scene];
       const voir = () => {

@@ -2095,6 +2095,7 @@ entries:
 
           **Le piège :** écrire que tout le gneiss a fondu. On aurait alors un granite, sans feuillets. La fusion est **partielle**.
       - id: "5"
+        revoir: pilote/geologie-granites
         points: 1
         stem: |-
           **Données 5 :** Les roches de $R1$ à $R5$ gardent, par leurs compositions minéralogiques, une mémoire des conditions de pression et de température qu'a subit la région de l'Arize. Afin d'expliquer l'évolution de ces conditions, le document 5 montre le gradient géothermique dans différentes zones du globe terrestre.

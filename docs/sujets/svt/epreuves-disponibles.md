@@ -29,8 +29,8 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 | **2020 normale** | oui | oui | **tout, en mode examen** | — |
 | **2020 rattrapage** | oui | oui | **tout, en mode examen** | — |
 | **2019 normale** | oui | oui | **tout, en mode examen** | — |
-| 2019 rattrapage | oui | oui | rien | carte du Massif armoricain et migmatite, très chargées (exercice 4) |
-| 2018 normale | oui | oui | exercice 3 ([`_incoming`](../_incoming/svt-2018-n-immunologie.md)) | aspect des reins (illustration) ; carte de l'Agly |
+| 2019 rattrapage | oui | oui | exercice 4 ([`_incoming`](../_incoming/svt-2019-r-geologie.md)) | carte du Massif armoricain et migmatite, très chargées (exercice 4) |
+| 2018 normale | oui | oui | exercice 3 ([`_incoming`](../_incoming/svt-2018-n-immunologie.md)) et géologie ([`_incoming`](../_incoming/svt-2018-n-geologie.md)) | aspect des reins (illustration) ; carte de l'Agly |
 | 2018 rattrapage | oui | oui | exercice 4 ([`_incoming`](../_incoming/svt-2018-r-immunologie.md)) | **photos** de noyaux et de coquilles (exercices 2 et 3) |
 | **2017 normale** | oui, scan pâle | oui, image sans texte | **tout, en mode examen** | — |
 | **2017 rattrapage** | oui | oui | **tout, en mode examen** | — |
@@ -54,7 +54,7 @@ Ce que l'examen y demande, question par question : [`matieres-organiques-pc.md`]
 | 2026 normale | sujet et corrigé trouvés le 24 décembre (tawjih.pro, svtsciences.com ; image, page 1 absente) : carte de Yamal (exercice 3) |
 | 2026 rattrapage | sujet trouvé le 24 décembre (tawjih.pro, image), **corrigé introuvable** : carte de l'Himalaya, dessin des moules |
 | 2025 normale | plante et cobayes (illustrations) ; carte des puits de Triffa |
-| 2025 rattrapage | carte et coupe des Vosges, nombreux diagrammes (exercice 4) |
+| 2025 rattrapage | carte et coupe des Vosges, nombreux diagrammes (exercice 4, transcrit : [`_incoming`](../_incoming/svt-pc-2025-r-geologie.md)) |
 | **2024 normale** | fait |
 | **2024 rattrapage** | fait |
 | **2023 normale** | **tout, en mode examen** (filière `SVT-PC`) |

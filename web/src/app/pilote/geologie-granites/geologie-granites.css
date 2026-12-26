@@ -75,6 +75,7 @@
 .pilote[data-pilote="geologie-granites"] .ge-deux .ge-choix.ctl-btn { text-align: center; font-weight: 600; }
 .pilote[data-pilote="geologie-granites"] .ge-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
 .pilote[data-pilote="geologie-granites"] .ge-form[hidden] { display: none; }
+.pilote[data-pilote="geologie-granites"] .ge-form .alt { order: 9; }
 .pilote[data-pilote="geologie-granites"] .ge-form label { flex: 1 0 100%; font-weight: 600; }
 .pilote[data-pilote="geologie-granites"] .ge-nb { width: 110px; min-height: 48px; padding: 8px 12px; font: 600 1.125rem var(--font-ui); color: var(--color-text-primary); background: var(--color-surface-base); border: 2px solid var(--color-text-primary); }
 .pilote[data-pilote="geologie-granites"] .ge-nb:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
