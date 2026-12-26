@@ -193,7 +193,7 @@ export function scenesB(ctx, O) {
         ["Encore faut-il assez d’ions.", "Sinon le dépôt s’arrête avant."],
       ];
       this.items = I.map((l, i) => {
-        const gg = E("g", {}, g), y = 140 + i * 82;
+        const gg = E("g", {}, g), y = 126 + i * 76;
         lab(gg, 70, y + 14, String(i + 1), "el-g s-ink", "start", 28);
         lab(gg, 118, y, l[0], "el-l s-ink", "start", 26);
         lab(gg, 118, y + 34, l[1], "el-s s-c", "start", 25);

@@ -114,10 +114,10 @@ export function scenesA(ctx, O) {
       cuve(C, 500, CY, CW, CH, 0.16);
       path(C, `M${EG} 340 L${EG} 200 L458 200`); path(C, `M542 200 L${ED} 200 L${ED} 340`);
       // les électrodes : le graphite est plein, un métal est marqué de son nom
-      this.elecs = [EG, ED].map((x) => E("rect", { x: x - 24, y: 330, width: 48, height: 250, class: "s-ink k-ink", "stroke-width": 3 }, C));
-      this.depR = E("rect", { y: 392, height: 190, class: "f-a k-a", "stroke-width": 2.5 }, C);
-      this.depT = lab(C, 0, 630, "", "el-g s-a", "middle", 28);
-      this.mT = [EG, ED].map((x) => lab(C, x, 312, "", "el-s s-ink", "middle", 25));
+      this.elecs = [EG, ED].map((x) => E("rect", { x: x - 24, y: 330, width: 48, height: 220, class: "s-ink k-ink", "stroke-width": 3 }, C));
+      this.depR = E("rect", { y: 392, height: 160, class: "f-a k-a", "stroke-width": 2.5 }, C);
+      this.depT = lab(C, 0, 420, "", "el-g s-a", "middle", 28);
+      this.mT = [lab(C, EG - 36, 300, "", "el-s s-ink", "end", 25), lab(C, ED + 36, 300, "", "el-s s-ink", "start", 25)];
       this.eT = [lab(C, EG - 46, 300, "E_{1}", "el-g s-ink", "end", 28), lab(C, ED + 46, 300, "E_{2}", "el-g s-ink", "start", 28)];
       this.G = generateur(C, 500, 200, 42);
       this.solT = lab(C, 500, 590, "", "el-s s-ink", "middle", 26);
@@ -127,7 +127,7 @@ export function scenesA(ctx, O) {
       this.cElF = fleche(C, 330, 162, 410, 162); this.cElT = lab(C, 312, 170, "e^{−}", "el-g s-ink", "end", 28);
       this.cCiF = fleche(C, 670, 162, 590, 162, true); this.cCiT = lab(C, 688, 170, "*I*", "el-g s-a", "start", 28);
       // les ions de la solution
-      this.ions = ["cat", "cat", "cat", "an", "an", "an"].map((k, i) => ({ k, i, t: lab(C, 0, k === "cat" ? 440 + (i % 2) * 44 : 530 - (i % 2) * 34, "", k === "cat" ? "el-s s-a" : "el-s s-ink", "middle", 26) }));
+      this.ions = ["cat", "cat", "cat", "an", "an", "an"].map((k, i) => ({ k, i, t: lab(C, 0, k === "cat" ? 432 + (i % 2) * 32 : 506 + (i % 2) * 34, "", k === "cat" ? "el-s s-a" : "el-s s-ink", "middle", 26) }));
       // les bulles
       this.bul = [0, 1].map(() => Array.from({ length: 7 }, () => rond(C, 0, 0, 9, "s-bg k-ink")));
       this.bulT = [lab(C, 0, 370, "", "el-g s-ink", "middle", 28), lab(C, 0, 370, "", "el-g s-ink", "middle", 28)];
@@ -167,8 +167,8 @@ export function scenesA(ctx, O) {
         lab(gg, 440, y + 6, "+", "el-g s-ink", "middle", 28); lab(gg, 560, y + 6, "−", "el-g s-ink", "middle", 28);
         [390, 610].forEach((x) => E("rect", { x: x - 14, y: y + 82, width: 28, height: 76, class: "s-ink k-ink", "stroke-width": 2 }, gg));
         lab(gg, 140, y + 100, n, "el-t s-ink", "middle", 40);
-        lab(gg, 318, y + 134, "Cl_{2}", "el-s s-ink", "middle", 28);
-        lab(gg, 682, y + 134, "Sn", "el-s s-a", "middle", 28);
+        lab(gg, 270, y + 134, "Cl_{2}", "el-s s-ink", "middle", 28);
+        lab(gg, 730, y + 134, "Sn", "el-s s-a", "middle", 28);
         const enA = i !== 1;                                  // le courant : dans B, la flèche est retournée
         fleche(gg, enA ? 385 : 315, y + 6, enA ? 315 : 385, y + 6, true);
         lab(gg, 292, y + 14, "*I*", "el-g s-a", "end", 28);
@@ -220,7 +220,8 @@ export function scenesA(ctx, O) {
       const dep = clamp(p.dep, 0, 1), dw = 48 + 56 * dep;
       this.depR.setAttribute("x", (caX - dw / 2).toFixed(1)); this.depR.setAttribute("width", dw.toFixed(1));
       show(this.depR, dep > 0.02 ? 1 : 0);
-      this.depT.setAttribute("x", caX);
+      this.depT.setAttribute("x", caX < 500 ? caX - dw / 2 - 12 : caX + dw / 2 + 12);
+      this.depT.setAttribute("text-anchor", caX < 500 ? "end" : "start");
       setFx(this.depT, p.ion === "Sn" && dep > 0.5 ? "Sn" : ""); show(this.depT, clamp(dep * 2 - 1, 0, 1));
       setFx(this.solT, p.sol); setFx(this.cptT, p.cpt); show(this.cptT, p.cpt ? 1 : 0);
       // les électrons : le long du fil, de l’anode à la cathode
@@ -251,7 +252,7 @@ export function scenesA(ctx, O) {
         const cote = x < 500 ? -1 : 1;
         this.bul[k].forEach((b, i) => {
           const h = ((i / 7 + p.u * 1.5) % 1 + 1) % 1;
-          b.setAttribute("cx", (x + cote * (40 + (i % 2) * 16)).toFixed(1)); b.setAttribute("cy", (560 - h * 180).toFixed(1));
+          b.setAttribute("cx", (x + cote * (40 + (i % 2) * 16)).toFixed(1)); b.setAttribute("cy", (536 - h * 156).toFixed(1));
           show(b, o);
         });
         this.bulT[k].setAttribute("x", x + cote * 62);

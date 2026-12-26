@@ -4,6 +4,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">L’<span class=\"nw\"><span class=\"mot\">hélianthine</span></span> est rouge dans l’acide chlorhydrique (pH 1,0) et jaune dans la soude (pH 13,0).</p><p class=\"say\" data-a=\"-1\">Ce troisième flacon contient une solution acide, de pH 5,0.</p><p class=\"say\" data-a=\"-1\">Deux gouttes d’hélianthine dans ce flacon : quelle teinte <span class=\"nw\">prend-il</span> ?</p></div>"
  },
+ "arithmetique-bezout": {
+  "partie": "01 — L’astuce du 19",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Combien de fois <span class=\"nw\">faut-il</span> ajouter le chiffre barré ?</p></div>"
+ },
  "atome": {
   "partie": "01 — L’énigme",
   "tag": "",
@@ -13,6 +18,11 @@
   "partie": "01 — L’énigme",
   "tag": "1903 · Johannsen",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">En 1903, Johannsen sème les graines les plus lourdes d’un lot de haricots.</p><p class=\"say\" data-a=\"-1\">Refais son geste sur un lot d’étude : le lot pèse en moyenne 64,7 cg, les graines semées 92,3 cg.</p><p class=\"say fort\" data-a=\"-1\">Que pèseront, en moyenne, les graines de leurs descendants ?</p></div>"
+ },
+ "chute-verticale": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une goutte de pluie tombe d’un nuage, à 1500&nbsp;m. Elle tombe depuis longtemps.</p><p class=\"say fort\" data-a=\"-1\">Entre 500&nbsp;m d’altitude et le sol, sa vitesse…</p></div>"
  },
  "cinetique": {
   "partie": "01 — L’énigme",
@@ -89,6 +99,11 @@
   "tag": "Moulouya, 2011",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">En 2011, la Moulouya rejette des tonnes de poissons morts sur ses rives.</p><p class=\"say\" data-a=\"-1\">En amont, un affluent reçoit les eaux d’une sucrerie et de la ville de Zaio.</p><p class=\"say fort\" data-a=\"-1\">Quelle mesure <span class=\"nw\">ferais-tu</span> en premier dans cette eau ?</p></div>"
  },
+ "electrolyse": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La pile <span class=\"nw\">zinc-cuivre</span> a déjà servi : sa lame de zinc a maigri. On enlève la résistance et on branche à sa place un générateur.</p><p class=\"say fort\" data-a=\"-1\">Il pousse le courant dans l’autre sens.</p></div>"
+ },
  "energie-ressort": {
   "partie": "01 — L’énigme",
   "tag": "",
@@ -98,6 +113,16 @@
   "partie": "01 — L’énigme et le champ",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un café est posé à 90&nbsp;°C dans une pièce à 20&nbsp;°C. Au bout de 5 minutes, il est à 62,5&nbsp;°C (modèle idéalisé : tasse très exposée, valeurs arrondies).</p><p class=\"say fort\" data-a=\"-1\">Sur ces 5 premières minutes, il a baissé en moyenne de…</p></div>"
+ },
+ "esterification": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un parfumeur mélange 1,00 mol d’acide et 1,00 mol d’alcool pour obtenir un <span class=\"nw\"><span class=\"mot\">ester</span></span> qui sent bon. Après des mois, il a 0,67 mol d’ester, et plus rien ne bouge.</p><p class=\"say\" data-a=\"-1\">Il peut chauffer, ajouter un <span class=\"nw\"><span class=\"mot\">catalyseur</span>,</span> doubler l’alcool, ou enlever l’eau à mesure qu’elle se forme.</p><p class=\"say fort\" data-a=\"-1\">Pour avoir plus d’ester à la fin, il peut…</p></div>"
+ },
+ "evolution-populations": {
+  "partie": "01 — Un atoll sans couleurs",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.</p><p class=\"say\" data-a=\"-1\">Vers 1775, un typhon n’y a laissé qu’une vingtaine de survivants.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi tant de malades aujourd’hui ?</p></div>"
  },
  "evolution-spontanee": {
   "partie": "01 — L’énigme",
@@ -129,10 +154,20 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\"><i>Agrobacterium tumefaciens</i>, une bactérie du sol, entre dans une tige par une blessure : une galle pousse.</p><p class=\"say\" data-a=\"-1\">Dans les cellules de la galle, on ne trouve aucune bactérie.</p><p class=\"say fort\" data-a=\"-1\"><span class=\"nw\">Qu’est-ce</span> qui les fait se diviser sans arrêt ?</p></div>"
  },
+ "geologie-chaines": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au sommet de cette montagne, tu marches sur du basalte en coussins.</p><p class=\"say\" data-a=\"-1\">Une lave ne prend cette forme ronde que si elle coule sous l’eau.</p><p class=\"say fort\" data-a=\"-1\">Comment <span class=\"nw\">est-elle</span> arrivée à 2 634&nbsp;m ?</p></div>"
+ },
  "heredite-sexe": {
   "partie": "01 — Les mouches de Morgan",
   "tag": "1910 · Morgan",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Dans un élevage de drosophiles, un mâle naît avec des yeux blancs. Thomas Morgan le croise avec ses sœurs, aux yeux rouges, et compte 1 237 mouches aux yeux rouges en F₁.</p><p class=\"say fort\" data-a=\"-1\">Que dit cette F₁ des deux allèles ?</p></div>"
+ },
+ "immunite-soi": {
+  "partie": "01 — Le rein du jumeau",
+  "tag": "Boston, 23 décembre 1954",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chirurgien donne à Richard un rein de Ronald, son vrai jumeau. Richard vivra huit ans de plus.</p><p class=\"say\" data-a=\"-1\">À l’époque, le rein d’un inconnu est détruit par le corps qui le reçoit.</p><p class=\"say fort\" data-a=\"-1\">Que lit le corps, pour faire la différence ?</p></div>"
  },
  "integration-parties": {
   "partie": "01 — L’énigme",
@@ -214,6 +249,16 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Voici deux couloirs de 8,0&nbsp;cm. Un électron entre dans chacun. Le premier est électrique : la force y est constante, comme un poids. Le second est magnétique.</p><p class=\"say\" data-a=\"-1\">À l’entrée, la force a la même valeur dans les deux. (Le couloir électrique est hors examen PC.)</p></div>"
  },
+ "pendules": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 60&nbsp;cm pend par son bout. À côté, trois billes pendent à trois fils.</p><p class=\"say\" data-a=\"-1\">On écarte tout du même petit angle, puis on lâche au même instant.</p></div>"
+ },
+ "piles": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une lame de zinc plonge dans une solution bleue de sulfate de cuivre. Du cuivre rouge se dépose sur le zinc, et le bleu pâlit. Cette réaction libère de l’énergie.</p></div>"
+ },
  "plans-spheres": {
   "partie": "01 — L’orange",
   "tag": "",
@@ -223,6 +268,11 @@
   "partie": "01 — L’énigme",
   "tag": "Archimède",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au IIIᵉ siècle av. J.-C., Archimède compare ce segment de parabole, entre l’arc et la corde, au triangle inscrit de même base et de même hauteur.</p><p class=\"say fort\" data-a=\"-1\">Le segment, comparé au triangle…</p></div>"
+ },
+ "probabilites-sm": {
+  "partie": "01 — Trois numéros",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Tu attends trois boules : 1, 2 et 3.</p><p class=\"say\" data-a=\"-1\">On compte les tirages.</p><p class=\"say fort\" data-a=\"-1\">Combien de tirages <span class=\"nw\">faut-il</span> pour avoir plus d’une chance sur deux de les tenir toutes les trois ?</p></div>"
  },
  "produit-vectoriel": {
   "partie": "01 — Trois points",
@@ -259,6 +309,16 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Deux cylindres ont la même masse et le même rayon. L’un est plein. L’autre est creux : toute sa matière est au bord.</p><p class=\"say\" data-a=\"-1\">Sur chacun, un fil enroulé porte la même charge de 1,0&nbsp;kg. On lâche tout au même instant.</p></div>"
  },
+ "satellites": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La station spatiale tourne autour de la Terre, à environ 400&nbsp;km d’altitude. À bord, un astronaute lâche un stylo : il flotte.</p></div>"
+ },
+ "structures-groupes": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Pour user un matelas également, on change sa position. Il y en a quatre : deux faces, deux bouts.</p><p class=\"say fort\" data-a=\"-1\">Répète un même geste, deux fois ou plus. <span class=\"nw\">Fais-le</span> avec deux gestes.</p></div>"
+ },
  "suites": {
   "partie": "01 — L’énigme",
   "tag": "",
@@ -283,60 +343,5 @@
   "partie": "01 — Un jeu",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">On lance un dé. Un 6 te donne 20 points.</p><p class=\"say\" data-a=\"-1\">Avec une autre face, tu perds 5 points.</p><p class=\"say fort\" data-a=\"-1\">Tu joues 600 fois. Comment <span class=\"nw\">finis-tu</span> ?</p></div>"
- },
- "immunite-soi": {
-  "partie": "01 — Le rein du jumeau",
-  "tag": "Boston, 23 décembre 1954",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un chirurgien donne à Richard un rein de Ronald, son vrai jumeau. Richard vivra huit ans de plus.</p><p class=\"say\" data-a=\"-1\">À l’époque, le rein d’un inconnu est détruit par le corps qui le reçoit.</p><p class=\"say fort\" data-a=\"-1\">Que lit le corps, pour faire la différence ?</p></div>"
- },
- "arithmetique-bezout": {
-  "partie": "01 — L’astuce du 19",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une astuce reconnaît les multiples de 19 : barre le dernier chiffre, ajoute son double, recommence.</p><p class=\"say\" data-a=\"-1\">1387 mène à 19 : c’est un multiple de 19. 1386 mène à 15 : ce n’en est pas un.</p><p class=\"say fort\" data-a=\"-1\">On veut la même astuce pour 23. Combien de fois <span class=\"nw\">faut-il</span> ajouter le chiffre barré ?</p></div>"
- },
- "pendules": {
-  "partie": "01 — L’énigme",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une barre de 60&nbsp;cm pend par son bout. À côté, trois billes pendent à trois fils.</p><p class=\"say\" data-a=\"-1\">On écarte tout du même petit angle, puis on lâche au même instant.</p></div>"
- },
- "structures-groupes": {
-  "partie": "01 — L’énigme",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Pour user un matelas également, on change sa position. Il y en a quatre : deux faces, deux bouts.</p><p class=\"say fort\" data-a=\"-1\">Répète un même geste, deux fois ou plus. <span class=\"nw\">Fais-le</span> avec deux gestes.</p></div>"
- },
- "satellites": {
-  "partie": "01 — L’énigme",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La station spatiale tourne autour de la Terre, à environ 400&nbsp;km d’altitude. À bord, un astronaute lâche un stylo : il flotte.</p></div>"
- },
- "piles": {
-  "partie": "01 — L’énigme",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une lame de zinc plonge dans une solution bleue de sulfate de cuivre. Du cuivre rouge se dépose sur le zinc, et le bleu pâlit. Cette réaction libère de l’énergie.</p></div>"
- },
- "geologie-chaines": {
-  "partie": "01 — L’énigme",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Au sommet de cette montagne, tu marches sur du basalte en coussins.</p><p class=\"say\" data-a=\"-1\">Une lave ne prend cette forme ronde que si elle coule sous l’eau.</p><p class=\"say fort\" data-a=\"-1\">Comment <span class=\"nw\">est-elle</span> arrivée à 2 634&nbsp;m ?</p></div>"
- },
- "chute-verticale": {
-  "partie": "01 — L’énigme",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Une goutte de pluie tombe d’un nuage, à 1500&nbsp;m. Elle tombe depuis longtemps.</p><p class=\"say fort\" data-a=\"-1\">Entre 500&nbsp;m d’altitude et le sol, sa vitesse…</p></div>"
- },
- "esterification": {
-  "partie": "01 — L’énigme",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Un parfumeur mélange 1,00 mol d’acide et 1,00 mol d’alcool pour obtenir un <span class=\"nw\"><span class=\"mot\">ester</span></span> qui sent bon. Après des mois, il a 0,67 mol d’ester, et plus rien ne bouge.</p><p class=\"say\" data-a=\"-1\">Il peut chauffer, ajouter un <span class=\"nw\"><span class=\"mot\">catalyseur</span>,</span> doubler l’alcool, ou enlever l’eau à mesure qu’elle se forme.</p><p class=\"say fort\" data-a=\"-1\">Pour avoir plus d’ester à la fin, il peut…</p></div>"
- },
- "evolution-populations": {
-  "partie": "01 — Un atoll sans couleurs",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">À Pingelap, un atoll du Pacifique, beaucoup de gens ne voient aucune couleur. La maladie est héréditaire et récessive.</p><p class=\"say\" data-a=\"-1\">Vers 1775, un typhon n’y a laissé qu’une vingtaine de survivants.</p><p class=\"say fort\" data-a=\"-1\">Pourquoi tant de malades aujourd’hui ?</p></div>"
- },
- "probabilites-sm": {
-  "partie": "01 — Trois numéros",
-  "tag": "",
-  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Tu attends trois boules : 1, 2 et 3.</p><p class=\"say\" data-a=\"-1\">On compte les tirages.</p><p class=\"say fort\" data-a=\"-1\">Combien de tirages <span class=\"nw\">faut-il</span> pour avoir plus d’une chance sur deux de les tenir toutes les trois ?</p></div>"
  }
 }
