@@ -338,5 +338,10 @@
   "partie": "01 — Trois numéros",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Tu attends trois boules : 1, 2 et 3.</p><p class=\"say\" data-a=\"-1\">On compte les tirages.</p><p class=\"say fort\" data-a=\"-1\">Combien de tirages <span class=\"nw\">faut-il</span> pour avoir plus d’une chance sur deux de les tenir toutes les trois ?</p></div>"
+ },
+ "integrales-sm": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Regarde l’aire sous la courbe de e<sup><i>t</i>²</sup>, de 0 à <i>x</i>. On l’appelle <i>F</i>(<i>x</i>).</p><p class=\"say\" data-a=\"-1\">Aucune formule ne donne <i>F</i> avec les fonctions que tu connais : c’est démontré.</p><p class=\"say fort\" data-a=\"-1\">Que <span class=\"nw\">peut-on</span> quand même connaître exactement ?</p></div>"
  }
 }

@@ -1667,6 +1667,7 @@ entries:
 
           On place ces repères — le repère est ORTHOGONAL non normé, $2\,cm$ en ordonnée pour $1\,cm$ en abscisse, donc la courbe apparaît visuellement plus « haute » qu'elle ne l'est en unités réelles — puis on relie par une courbe montant jusqu'au sommet en $x=\frac12$ puis redescendant, symétrique par rapport à cet axe, s'aplatissant contre l'axe des abscisses des deux côtés.
       - id: qI-4a
+        revoir: pilote/integrales-sm
         numero: "4-a (partie I)"
         stem: |-
           **(0,5 pt)** Montrer que : $\displaystyle\int_0^{\frac{1}{2}} f(x)\,dx = \int_{\frac{1}{2}}^{1} f(x)\,dx$
@@ -1709,6 +1710,7 @@ entries:
           - math: '\int_0^1 f(x)\,dx = 2\int_0^{1/2} f(x)\,dx'
             note: "On additionne deux quantités égales : c'est le double de l'une d'elles."
       - id: qI-5a
+        revoir: pilote/integrales-sm
         numero: "5-a (partie I)"
         stem: |-
           **(0,25 pt)** En effectuant le changement de variables : $t = e^{x}$, montrer que :
@@ -1734,6 +1736,7 @@ entries:
           - math: '\int_0^{1/2} f(x)\,dx = \int_1^{\sqrt e} \dfrac{dt}{t^{2}+e}'
             note: "On reporte les bornes transformées."
       - id: qI-5b
+        revoir: pilote/integrales-sm
         numero: "5-b (partie I)"
         stem: |-
           **(0,5 pt)** Montrer que : $\displaystyle\int_0^{\frac{1}{2}} f(x)\,dx = \dfrac{1}{\sqrt{e}}\left(\arctan\left(\sqrt{e}\right) - \dfrac{\pi}{4}\right)$
@@ -1985,6 +1988,7 @@ entries:
           - math: 'S_n = \dfrac{1}{n(n+1)}\times n\sum_{k=1}^n \dfrac kn\,f\!\left(\dfrac kn\right) = \dfrac{1}{n+1}\sum_{k=1}^n \dfrac kn\,f\!\left(\dfrac kn\right)'
             note: "Le facteur n sort de la somme et se simplifie avec le n du dénominateur n(n+1)."
       - id: qIII-1b
+        revoir: pilote/integrales-sm
         numero: "1-b (partie III)"
         stem: |-
           **(0,5 pt)** Montrer que : $\displaystyle\int_0^{1} x\,f(x)\,dx = \int_0^{\frac{1}{2}} f(x)\,dx$
@@ -2231,6 +2235,7 @@ entries:
 
           On place ces repères — l'origine, $I\left(\frac13,0{,}2\right)$, le point $\left(1,0{,}7\right)$, et l'asymptote $y=1$ — puis on relie par une courbe strictement croissante, convexe sur $\left[0,\frac13\right]$, concave sur $\left[\frac13,+\infty\right[$, s'aplatissant contre $y=1$.
       - id: q2-1
+        revoir: pilote/integrales-sm
         numero: "1 (partie 2)"
         stem: |-
           **Partie 2 :** On considère la fonction numérique $F$ définie sur $[0, +\infty[$ par :
@@ -2304,6 +2309,7 @@ entries:
           - math: '\Rightarrow\ \int_x^1\left(1+\dfrac1t\right)e^{-1/t}\,dt = e^{-1}-x\,e^{-1/x}'
             note: "Les deux intégrales en 1 sur t fois e restent s'annulent : c'était le but de l'IPP précédente."
       - id: q2-2c
+        revoir: pilote/integrales-sm
         numero: "2-c (partie 2)"
         stem: |-
           **(0,5 pt)** Montrer que : $\displaystyle\int_0^{1} f(t)\,dt = e^{-1}$
@@ -2875,6 +2881,7 @@ entries:
           - math: 'A(t) = \Big[2x-2\ln(1+e^x)\Big]_0^t = 2t-2\ln(1+e^t)+2\ln2 \quad (cm^2)'
             note: "On évalue la primitive entre 0 et t ; ln(1+e⁰) vaut ln(2)."
       - id: q5b
+        revoir: pilote/integrales-sm
         numero: "5-b"
         stem: |-
           **(0,5 pt)** Calculer $\lim\limits_{t \to +\infty} A(t)$

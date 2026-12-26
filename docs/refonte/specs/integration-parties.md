@@ -38,7 +38,7 @@ se tire de l'ordre (`encadrer-pari`). **De `/pilote/derivation`** : (uv)′ = u�
 `reciproque`, l. 422). **De `/pilote/logarithme`** : ln 1 = 0, ln e = 1, ln′(x) = 1/x. `sav-test` redonne tout
 cela en sept lignes.
 
-**Ce que la leçon suivante attend de celle-ci.** Leçon C (`/pilote/integrale-sm`, SM) : l'intégration par
+**Ce que la leçon suivante attend de celle-ci.** Leçon C (`/pilote/integrales-sm` puis `/pilote/integrales-sm-2`, SM) : l'intégration par
 parties sur des bornes variables (SM 2017 N, partie 2, 2-a ; SM 2022 N, D-2a ; SM 2023 R, III 1-b, §7.3) ; la
 double intégration par parties (partie 9 ici) ; le volume, dont elle ajoute l'axe des ordonnées.
 

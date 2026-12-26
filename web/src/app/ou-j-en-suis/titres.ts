@@ -62,6 +62,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "immunite-soi": "Le soi, le non-soi et la première défense",
   pendules: "Les pendules",
   piles: "Les piles",
+  "integrales-sm": "Fonctions définies par une intégrale",
   dechets: "Les ordures ménagères",
   "arithmetique-bezout": "Diviser, Bézout, Gauss",
   denombrement: "Compter un tirage",

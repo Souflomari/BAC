@@ -69,6 +69,7 @@ import { IMMUNITE_SOI } from "./immunite-soi";
 import { PENDULES } from "./pendules";
 import { PILES } from "./piles";
 import { EVOLUTION_POPULATIONS } from "./evolution-populations";
+import { INTEGRALES_SM } from "./integrales-sm";
 import { DECHETS } from "./dechets";
 import { ARITHMETIQUE_BEZOUT } from "./arithmetique-bezout";
 import { DENOMBREMENT } from "./denombrement";
@@ -141,6 +142,7 @@ export const LECONS: CatalogueLecon[] = [
   PENDULES,
   PILES,
   EVOLUTION_POPULATIONS,
+  INTEGRALES_SM,
   DENOMBREMENT,
   CONDITIONNELLES,
   VARIABLE_ALEATOIRE,

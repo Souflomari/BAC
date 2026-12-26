@@ -164,7 +164,7 @@ Le chapitre (fiches A9 et A10, `sexp 1.2.14`-`1.3.4`, `sm 1.3.8`, `1.4.1`-`1.4.7
 - Conceptions : `ipp-mauvais-choix-ou-signe`, `inegalite-moyenne-sans-longueur`, les cinq `volume-*` et
   `conversion-unites-volume` (`items.yaml` l. 67, 87, 134-183), bible A9 « IPP mal choisie ».
 
-**Leçon C, SM seulement, route proposée `/pilote/integrale-sm`** (~30 étapes ; même solution que
+**Leçon C, SM seulement, route proposée `/pilote/integrales-sm` puis `/pilote/integrales-sm-2`** (~30 étapes ; même solution que
 `complexes-4`, ADR 0052 point 3).
 - Capacités : `sm 1.4.3` (axe des ordonnées), `1.4.5`, `1.4.6`, `1.4.7` ; le changement de variable [DÉDUIT].
 - Contenu : F(x) = ∫ₐˣ f(t) dt est la primitive de f qui s'annule en a ; F(x) = ∫ₐ^{u(x)} f(t) dt,

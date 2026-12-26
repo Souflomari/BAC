@@ -1975,6 +1975,7 @@ entries:
 
           **La lecture d'ensemble, qui referme la Partie II.** La question 1-c avait montré que $f_n(\beta) \to 0$ en tout $\beta$ fixé de $]1,e[$ : les courbes s'écrasent vers $0$ sur cet intervalle. Pour que $f_n$ continue à valoir $1$ quelque part, le point où elle le fait doit donc fuir vers la seule borne où elle ne s'écrase pas — l'extrémité $e$, où $f_n(e) = \sqrt e$ reste constant. Le résultat $\ell = e$ n'est pas une surprise : c'était annoncé dès la première section de la partie, et la démonstration par l'absurde ne fait que le rendre rigoureux.
       - id: q6a
+        revoir: pilote/integrales-sm
         stem: |-
           **Partie III :**
 
@@ -2058,6 +2059,7 @@ entries:
 
           **Le piège nommé de cette question.** Perdre le signe moins au report de la seconde IPP : c'est l'erreur qui produit $-\frac{x^2}{2}\ln x$ au lieu de $+\frac{x^2}{2}\ln x$, et le test en $x=1$ ne la détecte pas (le terme s'annule là). Le second piège : mal choisir $u$ et $v'$, en intégrant le logarithme au lieu de le dériver — l'exposant monterait au lieu de descendre, et la seconde IPP serait pire que la première.
       - id: q7a
+        revoir: pilote/integrales-sm
         stem: |-
           **2- a)** (0,5 pt) Calculer $\displaystyle\lim_{\substack{x \to 0 \\ x > 0}} F(x)$
         reasoning: |-
@@ -2079,6 +2081,7 @@ entries:
 
           **La remarque qui montre qu'on a compris.** Les deux termes qui portaient un logarithme s'évanouissent tous les deux : c'est le facteur $x^2$ qui gagne à chaque fois. Le comportement de $F$ en $0$ est donc entièrement dicté par le terme **polynomial**, celui qui ne contient aucun logarithme. Cette victoire systématique de la puissance sur le logarithme est le fil rouge de tout le problème, depuis la première question.
       - id: q7b
+        revoir: pilote/integrales-sm
         stem: |-
           **2- b)** (0,25 pt) En déduire la valeur de $F(0)$
         reasoning: |-
@@ -4602,6 +4605,7 @@ entries:
           - math: '\lim_{n\to+\infty} |u_n-\alpha| = 0 \quad (\text{gendarmes}) \implies \boxed{\lim_{n\to+\infty} u_n = \alpha}'
             note: "Théorème des gendarmes, puis définition de la limite d'une suite."
       - id: q8
+        revoir: pilote/integrales-sm
         stem: |-
           **D-** Pour tout $x \in I$, on pose : $F(x) = \displaystyle\int_x^{1} f(t)\,dt$
 
@@ -4682,6 +4686,7 @@ entries:
           - math: '\boxed{F(x) = 2\ln2-\left(1+\dfrac1x\right)\ln(1+x)}'
             note: "Rassemblement des deux morceaux et factorisation de ln(1+x)."
       - id: q9b
+        revoir: pilote/integrales-sm
         stem: |-
           **2- b)** (0,5 pt) Calculer $\displaystyle\lim_{x \to 0^{+}} F(x)$, puis en déduire que : $\displaystyle\int_0^{1} f(t)\,dt = 2\ln 2 - 1$
         reasoning: |-
@@ -4716,6 +4721,7 @@ entries:
           - math: 'F \text{ continue en } 0 \ (\text{question 1}) \implies F(0) = \lim_{x\to0^+}F(x), \quad F(0)=\int_0^1 f(t)\,dt \implies \boxed{\int_0^1 f(t)\,dt = 2\ln2-1}'
             note: "Continuité de F en 0, puis identification de F(0) à l'intégrale demandée."
       - id: q9c
+        revoir: pilote/integrales-sm
         stem: |-
           **2- c)** (0,5 pt) Calculer, en $cm^2$, l'aire du domaine plan limité par la courbe $(C)$, l'axe des abscisses, l'axe des ordonnées et la droite d'équation $x = 1$.
         reasoning: |-
