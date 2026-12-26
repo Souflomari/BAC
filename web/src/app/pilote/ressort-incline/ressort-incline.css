@@ -57,5 +57,5 @@
 .pilote[data-pilote="ressort-incline"] .saisie input:disabled { color: var(--color-text-secondary); }
 
 /* les lignes d'une copie modèle */
-.pilote[data-pilote="ressort-incline"] .ri-copie { margin: 4px 0 0; padding-left: 1.4rem; }
+.pilote[data-pilote="ressort-incline"] .ri-copie { margin: 4px 0 0; padding-left: 1.4rem; list-style: decimal; }
 .pilote[data-pilote="ressort-incline"] .ri-copie li { margin: 4px 0; }

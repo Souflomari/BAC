@@ -47,6 +47,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 24 | Diviser, Bézout, Gauss | `arithmetique-bezout` | `antigravity/relecture-arithmetique-bezout` | à faire | | |
 | 25 | Chaînes de montagnes et déformations | `geologie-chaines` | `antigravity/relecture-geologie-chaines` | à faire | | |
 | 26 | La chute verticale | `chute-verticale` | `antigravity/relecture-chute-verticale` | à faire | | |
+| 27 | Le ressort vertical ou incliné | `ressort-incline` | `antigravity/relecture-ressort-incline` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 

@@ -41,7 +41,7 @@ export const RESSORT_INCLINE: CatalogueLecon = {
     ecarte: { capacites: [], juste: null, options: [{ t: "plus grande que le poids", e: "aucune" }, { t: "égale au poids", e: "aucune" }, { t: "plus petite que le poids", e: "aucune" }] },
     allongement: { capacites: FORCE, juste: 0, options: [{ t: "Δℓ0 + z", e: "aucune" }, { t: "z", e: "ri.ecart" }, { t: "Δℓ0 − z", e: "ri.signe" }] },
     ed: { capacites: EQ, juste: 0, options: [{ t: "m·g − K·(Δℓ0 + z)", e: "aucune" }, { t: "m·g − K·z", e: "ri.ecart" }, { t: "−K·(Δℓ0 + z)", e: "ri.pesanteur" }] },
-    pourquoi: { capacites: EQ, juste: 0, options: [{ t: "compensé par K·Δℓ0 à tout instan", e: "aucune" }, { t: "compensé par F⃗ au repos seuleme", e: "ri.rythme" }, { t: "très petit à côté de K·z, donc n", e: "ri.rythme" }] },
+    pourquoi: { capacites: EQ, juste: 0, options: [{ t: "compensé, à tout instant, par un", e: "aucune" }, { t: "compensé par F⃗, au repos seulem", e: "ri.rythme" }, { t: "très petit à côté de K·z, donc n", e: "ri.rythme" }] },
     pente: { capacites: REPOS, juste: 0, options: [{ t: "m·g·sin α/K", e: "aucune" }, { t: "m·g·cos α/K", e: "ri.angle" }, { t: "m·g/K", e: "ri.angle" }] },
     "ressort-en-bas": { capacites: FORCE, juste: 0, options: [{ t: "comprimé", e: "aucune" }, { t: "étiré", e: "ri.deformation" }, { t: "à vide", e: "ri.deformation" }] },
     "allongement-bas": { capacites: FORCE, juste: 0, options: [{ t: "Δℓ0 − x", e: "aucune" }, { t: "Δℓ0 + x", e: "ri.signe" }, { t: "−x", e: "ri.ecart" }] },

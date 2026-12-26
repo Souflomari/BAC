@@ -12,7 +12,8 @@
  *           axe    l'axe et l'origine O            vide  le repère « à vide »         eq  la cote Δℓ₀       ec  la cote de l'écart
  *           P T R  les flèches des forces (0 → 1) ; S leur somme, en accent           Px  la part du poids le long de la pente
  *           cache  1 : un carton cache le ressort   ang  l'angle α
- *   saut    le saut à l'élastique (SM 2025 N) : d l'allongement de la corde, en mètres ; cote (0 → 1) les longueurs
+ *           mg k   le poids (N) et la raideur (N/m) du montage dessiné : ils règlent la longueur des flèches
+ *   saut    le saut à l'élastique (SM 2025 N) : d l'allongement de la corde, en mètres ; cote (0 → 1) les longueurs, 2 : sans d
  */
 import { fr, rad, K, M, G, DL, DLP, T0, ZM, S25 } from "./ressort-incline-outils";
 import { outilsDessin } from "./lois-de-newton-dessin";
@@ -112,10 +113,10 @@ export function scenesA(ctx, O) {
     setL(m.o, ...e0, ...e1); m.o.style.opacity = Math.max(ou(o.axe), ou(o.eq));
     const cq = o.h / 2 + 74, cA = V(kv, cq), cB = V(eq, cq), cM = [(cA[0] + cB[0]) / 2, (cA[1] + cB[1]) / 2];
     m.c1.set(...cM, ...cA); m.c2.set(...cM, ...cB); m.c1.g.style.opacity = m.c2.g.style.opacity = m.lc.style.opacity = ou(o.eq);
-    setT(m.lc, cM[0] + (vert ? 14 : -26), cM[1] + (vert ? 11 : -20)); m.lc.setAttribute("text-anchor", vert ? "start" : "middle");
+    const court = vert && Math.abs(cA[1] - cB[1]) < 60; setT(m.lc, cM[0] + (vert ? 14 : -26), court ? Math.max(cA[1], cB[1]) + 40 : cM[1] + (vert ? 11 : -20)); m.lc.setAttribute("text-anchor", vert ? "start" : "middle");
     // l'axe : à gauche à la verticale, au-dessus de la pente sinon
     const qa = vert ? -(o.h / 2 + 84) : w1 + 14, A = (k) => (vert ? V(k, qa) : V(k, qa)), sg = bas ? -1 : 1;
-    const a0 = A(eq - sg * 5.2 * o.pc), a1 = A(eq + sg * 6.4 * o.pc), oo = A(eq);
+    const a0 = A(eq - sg * (vert ? 5.2 : 3.2) * o.pc), a1 = A(eq + sg * 6.4 * o.pc), oo = A(eq);
     m.ax.set(...a0, ...a1); setC(m.po, ...oo); setFx(m.lx, vert ? "*z*" : "*x*");
     if (vert) { setT(m.lx, a1[0] - 16, a1[1] + 4); m.lx.setAttribute("text-anchor", "end"); setT(m.lo, oo[0] - 16, oo[1] + 10); m.lo.setAttribute("text-anchor", "end"); setL(m.o, oo[0], oo[1], ...e1); }
     else { setT(m.lx, a1[0] - 14, a1[1] + 24); m.lx.setAttribute("text-anchor", "end"); setT(m.lo, oo[0] - 6, oo[1] - 16); m.lo.setAttribute("text-anchor", "middle"); if (o.axe > 0.01) setL(m.o, ...e0, ...oo); }
@@ -124,16 +125,16 @@ export function scenesA(ctx, O) {
     const zz = A(eq + sg * o.z * o.pc); m.e1.set(...oo, ...zz); setFx(m.le, vert ? "*z*" : "*x*");
     setT(m.le, (oo[0] + zz[0]) / 2 + (vert ? 14 : 16), (oo[1] + zz[1]) / 2 + (vert ? 11 : 34)); m.e1.g.style.opacity = m.le.style.opacity = ou(o.ec) * (Math.abs(o.z) * o.pc > 14 ? 1 : 0);
     // les forces, en G
-    const FP = M * G, FT = (K * (o.dl + (bas ? -o.z : o.z))) / 100;                 // T > 0 : le ressort tire vers son attache
+    const FP = o.mg, FT = (o.k * (o.dl + (bas ? -o.z : o.z))) / 100;                 // T > 0 : le ressort tire vers son attache
     const pose = (F, vx, vy, k, dx, dy, min = 24) => { const X = vx * k * o.uN, Y = vy * k * o.uN; F.f.set(g[0], g[1], g[0] + X, g[1] + Y); F.f.g.style.opacity = k > 0.01 ? 1 : 0; setT(F.t, g[0] + X + dx, g[1] + Y + dy); F.t.style.opacity = Math.hypot(X, Y) > min ? ou(k * 2 - 1) : 0; };
     pose(m.P, 0, FP, ou(o.P), 14, 2);
-    pose(m.T, -u[0] * FT, -u[1] * FT, ou(o.T), vert ? 14 : 4, vert ? 20 : (FT < 0 ? 0 : 44));
+    pose(m.T, -u[0] * FT, -u[1] * FT, ou(o.T), vert ? 14 : (FT < 0 ? 4 : 30), vert ? 20 : (FT < 0 ? 0 : 68));
     pose(m.R, n[0] * FP * Math.cos(a), n[1] * FP * Math.cos(a), ou(o.R), -44, 6);
-    pose(m.X, d[0] * FP * Math.sin(a), d[1] * FP * Math.sin(a), ou(o.Px), -20, 40);
+    pose(m.X, d[0] * FP * Math.sin(a), d[1] * FP * Math.sin(a), ou(o.Px), -34, -14);
     // la somme, à côté du solide, à la même échelle : sa longueur suit l'écart
     const so = FP * Math.sin(a) - (bas ? -FT : FT), S0 = vert ? [g[0] + o.h / 2 + 46, g[1]] : at(l + o.b / 2, o.h / 2 + 40), k = so * o.uN * 2 * ou(o.S);
     m.S.f.set(...S0, S0[0] + d[0] * k, S0[1] + d[1] * k); m.S.f.g.style.opacity = ou(o.S); setT(m.S.t, S0[0] + 18, S0[1] + (d[1] * k) / 2 + 10); m.S.t.style.opacity = Math.abs(k) > 10 ? ou(o.S) : 0;
-    setT(m.G, g[0] + (vert ? 10 : 8), g[1] + (vert ? -8 : -10)); m.G.style.opacity = o.P > 0.01 || o.T > 0.01 || o.Px > 0.01 || o.muet ? 0 : 1;
+    m.G.setAttribute("text-anchor", vert ? "start" : "middle"); setT(m.G, g[0] + (vert ? 10 : n[0] * 24), g[1] + (vert ? -8 : n[1] * 24 + 9)); m.G.style.opacity = o.P > 0.01 || o.T > 0.01 || o.Px > 0.01 || o.muet ? 0 : 1;
   }
 
   const UN = { l0: 104, b: 66, h: 84, r: 19, pc: 20, uN: 66 };
@@ -142,7 +143,7 @@ export function scenesA(ctx, O) {
       build(g, s) {
         const r = (s.pe = {});
         r.un = monter(g); r.t = E("g", {}, g); r.tr = [0, 1, 2].map(() => monter(r.t));
-        [["à plat", 170], ["sur une pente", 500], ["à la verticale", 830]].forEach(([n, x]) => lab(r.t, x, 640, n, "nw-l s-ink", "middle"));
+        [["à plat", 170], ["sur une pente", 500], ["à la verticale", 830]].forEach(([n, x]) => lab(r.t, x, 575, n, "nw-l s-ink", "middle"));
         r.ch = lab(g, 940, 122, "", "nw-g s-ink", "end");
       },
       render(s) {
@@ -151,7 +152,7 @@ export function scenesA(ctx, O) {
         r.t.style.display = trois ? "" : "none"; r.un.g.style.display = trois ? "none" : "";
         setFx(r.ch, `*t* = ${fr(t, 2)} s`); r.ch.style.opacity = ou(p.chrono);
         if (trois) {
-          const c = { l0: 78, b: 46, h: 54, r: 12, pc: 13, uN: 40, z, axe: 0, vide: 0, eq: 0, ec: 0, P: 0, T: 0, R: 0, Px: 0, S: 0, cache: 0, ang: 0, tige: 0, bas: 0, muet: 1 };
+          const c = { l0: 112, b: 46, h: 54, r: 12, pc: 13, uN: 40, z, axe: 0, vide: 0, eq: 0, ec: 0, P: 0, T: 0, R: 0, Px: 0, S: 0, cache: 0, ang: 0, tige: 0, bas: 0, muet: 1, mg: M * G, k: K };
           // chaque ressort est attaché à droite (à plat, sur la pente) ou en haut ; les trois sont écartés pareil
           poser(r.tr[0], { ...c, al: 0, x: 300, y: 330, dl: 0, long: 270 });
           poser(r.tr[1], { ...c, al: 30, x: 630, y: 226, dl: DLP, long: 300 });
@@ -159,19 +160,19 @@ export function scenesA(ctx, O) {
           return;
         }
         const v = p.al > 89, bas = p.bas > 0.5;
-        const pos = v ? { x: 500, y: 132, long: 0 } : p.tige > 0.5 ? { x: 820, y: 210, long: 640 } : bas ? { x: 190, y: 560, long: 640 } : { x: 860, y: 214, long: 700 };
-        poser(r.un, { ...UN, ...(v ? {} : { l0: bas ? 330 : 190, pc: bas ? 24 : 26, uN: 84 }), ...pos, al: p.al, bas: p.bas, tige: p.tige, z, dl: p.dl, axe: p.axe, vide: p.vide, eq: p.eq, ec: p.ec, P: p.P, T: p.T, R: p.R, Px: p.Px, S: p.S, cache: p.cache, ang: p.ang });
+        const pos = v ? { x: 500, y: 132, long: 0 } : p.tige > 0.5 ? { x: 820, y: 210, long: 640 } : bas ? { x: 190, y: 560, long: 640 } : { x: 790, y: 214, long: 700 };
+        poser(r.un, { ...UN, ...(v ? {} : { l0: bas ? 330 : 190, pc: bas ? 24 : 26, uN: 84 }), ...pos, al: p.al, bas: p.bas, tige: p.tige, z, dl: p.dl, axe: p.axe, vide: p.vide, eq: p.eq, ec: p.ec, P: p.P, T: p.T, R: p.R, Px: p.Px, S: p.S, cache: p.cache, ang: p.ang, mg: p.mg, k: p.k });
       },
     },
 
     /* SM 2025 N, figure 3 : le pont, la corde, la personne tête en bas, le sol. Les longueurs sont à l'échelle, sauf la personne, agrandie. */
     saut: {
       build(g, s) {
-        const r = (s.sa = {}); r.Y = (m) => 140 + 5.1 * m;
+        const r = (s.sa = {}); r.Y = (m) => 140 + 4.9 * m; r.sol = r.Y(S25.h - S25.L) + 49;   // la personne est dessinée haute de 49 : sa tête touche le sol pour le vrai d
         const X = 430;
         E("path", { d: `M250 140H610M250 104H610` + [0, 1, 2, 3, 4, 5, 6].map((i) => `M${256 + i * 58} 104V140`).join(""), class: "k-ink nofill", "stroke-width": 4 }, g);
-        E("path", { d: `M120 ${r.Y(S25.h)}H880` + Array.from({ length: 18 }, (_, i) => `M${136 + i * 42} ${r.Y(S25.h)}l-14 14`).join(""), class: "k-ink nofill", "stroke-width": 3.5 }, g);
-        lab(g, 872, r.Y(S25.h) - 14, "sol", "nw-l s-ink", "end");
+        E("path", { d: `M120 ${r.sol}H880` + Array.from({ length: 18 }, (_, i) => `M${136 + i * 42} ${r.sol}l-14 14`).join(""), class: "k-ink nofill", "stroke-width": 3.5 }, g);
+        lab(g, 872, r.sol - 14, "sol", "nw-l s-ink", "end");
         r.sp = E("path", { class: "k-ink nofill", "stroke-width": 3, "stroke-linejoin": "round" }, g);
         r.h = E("g", {}, g);                                         // les pieds en haut, attachés à la corde
         E("path", { d: "M0 0V30M-9 0L0 22L9 0M0 24L-20 44M0 24L20 44", class: "k-ink nofill", "stroke-width": 6, "stroke-linecap": "round" }, r.h); E("circle", { cx: 0, cy: 40, r: 9, class: "s-ink" }, r.h);
@@ -184,13 +185,13 @@ export function scenesA(ctx, O) {
         const p = s.p, r = s.sa, l = S25.l0 + p.d, y = r.Y(l);
         r.sp.setAttribute("d", boucles(y - 140, 13, 8, 15)); r.sp.setAttribute("transform", `translate(${r.X} 140) rotate(90)`);
         r.h.setAttribute("transform", `translate(${r.X} ${y.toFixed(1)})`);
-        const o = ou(p.cote); r.v.style.opacity = o; r.c0.set(140, r.Y(S25.l0), o); r.ch.set(140, r.Y(S25.h), o); r.cd.set(r.Y(S25.l0), y, p.d > 6 ? o : 0);
+        const o = ou(p.cote); r.v.style.opacity = o; r.c0.set(140, r.Y(S25.l0), o); r.ch.set(140, r.sol, o); r.cd.set(r.Y(S25.l0), y, p.d > 6 && p.cote < 1.5 ? o : 0);
       },
     },
   };
 
   scene("mobile", {
-    p: { jeu: "pente", tit: "", sub: "", dispo: "un", al: 90, bas: 0, tige: 0, z: 0, osc: 0, Z: ZM, av: 0, tps: "0", dl: DL, axe: 0, vide: 0, eq: 0, ec: 0, P: 0, T: 0, R: 0, Px: 0, S: 0, cache: 0, ang: 0, chrono: 0, d: 0, cote: 0 },
+    p: { jeu: "pente", tit: "", sub: "", dispo: "un", al: 90, bas: 0, tige: 0, z: 0, osc: 0, Z: ZM, av: 0, tps: "0", dl: DL, axe: 0, vide: 0, eq: 0, ec: 0, P: 0, T: 0, R: 0, Px: 0, S: 0, cache: 0, ang: 0, chrono: 0, d: 0, cote: 0, mg: M * G, k: K },
     build(g) {
       this.ti = O.titre(g, "", ""); this.G = {};
       Object.keys(J).forEach((k) => { this.G[k] = E("g", {}, g); J[k].build(this.G[k], this); });

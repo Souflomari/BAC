@@ -64,6 +64,7 @@ return monterLecon(root, (ctx) => {
       .replace(/\u0001(\d+)\u0002/g, (m, k) => vec[Number(k)]);
   };
   const ix = (s) => (typeof s !== "string" ? s : s
+      .replace(/\b(sin|cos) (?=[^\s=])/g, "$1\u00a0").replace(/\b([Qq]uestion) (?=\d)/g, "$1\u00a0")
     .split(/(<[^>]+>|\[\[[^\]]*\]\])/)
     .map((p, i) => (i % 2 ? p : conv(p)))
     .join(""));
@@ -72,10 +73,11 @@ return monterLecon(root, (ctx) => {
   const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
 
   /* l'état complet du jeu : la scène garde ses paramètres d'une étape à l'autre, on les pose donc tous */
-  const R = (o) => ({ jeu: "pente", tit: "", sub: "", dispo: "un", al: 90, bas: 0, tige: 0, z: 0, osc: 0, Z: ZM, av: 0, tps: "0", dl: DL, axe: 0, vide: 0, eq: 0, ec: 0, P: 0, T: 0, R: 0, Px: 0, S: 0, cache: 0, ang: 0, chrono: 0, d: 0, cote: 0, ...o });
+  const R = (o) => ({ jeu: "pente", tit: "", sub: "", dispo: "un", al: 90, bas: 0, tige: 0, z: 0, osc: 0, Z: ZM, av: 0, tps: "0", dl: DL, axe: 0, vide: 0, eq: 0, ec: 0, P: 0, T: 0, R: 0, Px: 0, S: 0, cache: 0, ang: 0, chrono: 0, d: 0, cote: 0, mg: M * G, k: K, ...o });
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", pe: 0, pp: 0, so: 0, ref: 0, rep: 0, rv: 0, rw: 0, ...o });
+  const FIG4 = { al: AL, bas: 1, dl: S24.dl, ang: 1, mg: S24.m * G, k: S24.K, axe: 1 }, CADRE = [131, 3, 788, 632];
   const PENTE = { al: AL, dl: DLP, ang: 1 }, BAS = { al: AL, bas: 1, dl: -DLP, ang: 1 };
-  const sms = "Tombé en SM", loin = "Tombé en SM · plus loin que les sujets PC";
+  const sms = "Tombé en SM", loin = "SM · plus loin que PC";
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
   const calcul = (o) => ({ ctl: "calc", need: () => !!(S.calc[o.cle] && S.calc[o.cle].ok), needLabel: "Calcule d’abord", ...o });
 
@@ -146,7 +148,7 @@ return monterLecon(root, (ctx) => {
       } },
     { cle: "somme-forces", beat: 2, scene: "mobile", set: R({ axe: 1, ec: 1, P: 1, T: 1, S: 1, tit: "Deux forces et leur somme", sub: "la flèche « somme » est dessinée deux fois plus grande" }), ctl: "curseur", etats: [{ p: { z: -REG.zmax } }, { p: { z: REG.zmax } }],
       need: () => !!(S.riHaut && S.riBas), needLabel: "Trouve les deux positions", sujet: "le sens de la somme des forces",
-      text: ["*z* est l’écart du solide, compté vers le bas depuis O, l’équilibre.", `Déplace le solide. Trouve la position où la somme vaut ${fr(REG.cible, 2)} N vers le haut. Puis celle où elle vaut ${fr(REG.cible, 2)} N vers le bas.`] },
+      text: ["*z* est l’écart du solide, compté vers le bas depuis O, l’équilibre.", `Déplace le solide. Trouve la position où la somme vaut ${fr(REG.cible, 2)} N vers le haut, puis celle où elle vaut ${fr(REG.cible, 2)} N vers le bas.`] },
     { cle: "allongement", beat: 2, scene: "mobile", set: R({ z: ZM, axe: 1, ec: 1, vide: 1, tit: "Le solide est plus bas que O", sub: "O : l’équilibre · *z* : l’écart, vers le bas" }), sujet: "l’allongement quand le solide est écarté",
       text: ["Au repos, le ressort est déjà allongé de Δ*ℓ*_{0}. L’axe est orienté vers le bas. Le solide est maintenant en *z*."],
       pari: {
@@ -176,13 +178,13 @@ return monterLecon(root, (ctx) => {
         label: "*g* a disparu parce que le poids est…",
         reveal: [{ p: { osc: 1, chrono: 1 }, d: 1 }, { p: { av: 1 }, d: 5200, w: 200 }],
         ...VF([
-          ["compensé par *K*·Δ*ℓ*_{0} à tout instant", true, "Oui : ces deux termes ne changent jamais, et ils s’annulent partout."],
-          ["compensé par *F⃗* au repos seulement", false, "*F⃗* change pendant le mouvement, mais son morceau *K*·Δ*ℓ*_{0} ne change pas.", "Dans le calcul, *m*·*g* − *K*·Δ*ℓ*_{0} dépend-il de *z* ?"],
+          ["compensé, à tout instant, par un terme constant", true, "Oui : *m*·*g* et *K*·Δ*ℓ*_{0} ne changent jamais, et ils s’annulent partout."],
+          ["compensé par *F⃗*, au repos seulement", false, "*F⃗* change pendant le mouvement, mais son morceau *K*·Δ*ℓ*_{0} ne change pas.", "Dans le calcul, *m*·*g* − *K*·Δ*ℓ*_{0} dépend-il de *z* ?"],
           ["très petit à côté de *K*·*z*, donc négligé", false, `Ici, le poids vaut ${fr(P, 1)} N et *K*·*z* ne dépasse pas ${fr((K * ZM) / 100, 1)} N. On n’a rien négligé.`, "Compare les valeurs : le poids, puis *K*·*z* quand *z* = 3 cm."],
         ]),
         apres: { tex: [[tx`T_0=2\pi\sqrt{\dfrac{m}{K}}`, "T₀ = 2π·√(m/K)"]], html: `<p>L’énigme est résolue : les trois solides battent ensemble, en ${fr(T0, 2)} s. La solution est aussi celle du montage à plat : *z*(*t*) = *Z*_{m}·cos(2π*t*/*T*_{0} + *φ*).</p>` },
       } },
-    calcul({ cle: "mesure-k", beat: 2, scene: "mobile", set: R({ dl: MES.dl, vide: 1, eq: 1, tit: "Un autre ressort, au repos", sub: `*m* = ${gr(MES.m)} · Δ*ℓ*_{0} = ${fr(MES.dl, 1)} cm · *g* = ${G} N·kg^{−1}` }), sujet: "la période, à partir de l’allongement au repos",
+    calcul({ cle: "mesure-k", beat: 2, scene: "mobile", set: R({ dl: MES.dl, k: MES_K, vide: 1, eq: 1, tit: "Un autre ressort, au repos", sub: `*m* = ${gr(MES.m)} · Δ*ℓ*_{0} = ${fr(MES.dl, 1)} cm · *g* = ${G} N·kg^{−1}` }), sujet: "la période, à partir de l’allongement au repos",
       text: [`On accroche un solide de ${gr(MES.m)} à un autre ressort. Au repos, ce ressort est allongé de ${fr(MES.dl, 1)} cm.`, "On écarte le solide et on le lâche. Calcule la période *T*_{0}."] }),
 
     /* ===== 3. Sur une pente ===== */
@@ -308,7 +310,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 5. Au bac ===== */
-    { cle: "sm24-a", beat: 5, scene: "mobile", tag: sms, set: R({ ...BAS, dl: S24.dl, axe: 1, tit: "SM 2024 N, la figure 4", sub: "m = 100 g · α = 30° · g = 10 m.s^{−2}" }), sujet: "démarrer la question de l’équilibre",
+    { cle: "sm24-a", beat: 5, scene: "mobile", cadreToile: CADRE, tag: sms, set: R({ ...FIG4, tit: "SM 2024 N, la figure 4", sub: "m = 100 g · α = 30° · g = 10 m.s^{−2}" }), sujet: "démarrer la question de l’équilibre",
       text: ["Le ressort est fixé en bas de la pente. « A l'équilibre, l'abscisse de G est nulle ».", `Question 1 (${pts(S24.bareme.q1)} pt) : « Montrer que l'expression de l'allongement Δl₀ du ressort à l'équilibre s'écrit : <span class="nw">Δl₀ = − m.g.sin α/K</span> . » Le sujet écrit Δl₀ pour notre Δ*ℓ*_{0}.`],
       pari: {
         label: "Ton premier geste : écrire…",
@@ -318,9 +320,9 @@ return monterLecon(root, (ctx) => {
           ["la deuxième loi, pour *x* quelconque", false, "Elle servira à la question 2-1, quand le solide bouge.", "La question porte sur quel moment : le repos, ou le mouvement ?"],
           ["la conservation de l’énergie mécanique", false, "Elle donne une vitesse. Ici, rien ne bouge.", "La question porte sur quel moment : le repos, ou le mouvement ?"],
         ]),
-        apres: { html: "<p>Sur ta copie, trois lignes :</p><ol class=\"ri-copie\"><li>À l’équilibre : *P⃗* + *R⃗* + *F⃗* = 0⃗.</li><li>Sur l’axe *x*, vers le bas de la pente : m·g·sin α + 0 + K·Δl₀ = 0.</li><li>Donc Δl₀ = −m·g·sin α/K. Il est négatif : le ressort est comprimé.</li></ol>" },
+        apres: { html: "<p>Sur ta copie, trois lignes :</p><ol class=\"ri-copie\"><li>À l’équilibre : *P⃗* + *R⃗* + *F⃗* = 0⃗.</li><li>Sur l’axe *x*, vers le bas de la pente : <span class=\"ri-nc\">m·g·sin α + 0 + K·Δl₀ = 0.</span></li><li>Donc <span class=\"ri-nc\">Δl₀ = −m·g·sin α/K.</span> Il est négatif : le ressort est comprimé.</li></ol>" },
       } },
-    { cle: "sm24-b", beat: 5, scene: "mobile", tag: sms, set: R({ ...BAS, dl: S24.dl, axe: 1, ec: 1, z: 2, tit: "SM 2024 N, la figure 4", sub: "le solide bouge, *x* change" }), sujet: "établir l’équation différentielle sur une pente",
+    { cle: "sm24-b", beat: 5, scene: "mobile", cadreToile: CADRE, tag: sms, set: R({ ...FIG4, ec: 1, z: 2, tit: "SM 2024 N, la figure 4", sub: "le solide bouge, *x* change" }), sujet: "établir l’équation différentielle sur une pente",
       text: [`Question 2-1 (${pts(S24.bareme.q21)} pt) : « Etablir, en appliquant la deuxième loi de Newton, l'équation différentielle du mouvement vérifiée par l'abscisse x de G. »`],
       deriv: [{ tex: tx`m\,g\sin\alpha+K\,(\Delta l_0-x)=m\,\ddot x`, alt: "m·g·sin α + K·(Δl₀ − x) = m·ẍ", r: "la deuxième loi, projetée sur *x*" }],
       pari: {
@@ -346,12 +348,12 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>Pourquoi ce signe ? *v*_{x} diminue, donc *ẍ* est négatif. Or *ẍ* = −(K/m)·*x* : *x*(0) est positif.</p><p>La résultante de la question 2-3 est donc −${fr(S24.F, 2)}·cos(5π*t* − π/6)·*i⃗*, en newtons.</p>` },
       } },
-    calcul({ cle: "sm24-e", beat: 5, scene: "mobile", tag: sms, set: R({ ...BAS, dl: S24.dl, axe: 1, vide: 1, tit: "SM 2024 N, l’énergie", sub: `K = ${fr(S24.K, 0)} N.m^{−1} · X_{m} = ${fr(S24.X, 1)} cm` }), sujet: "calculer une énergie mécanique avec deux énergies potentielles",
+    calcul({ cle: "sm24-e", beat: 5, scene: "mobile", cadreToile: CADRE, tag: sms, set: R({ ...FIG4, tit: "SM 2024 N, l’énergie", sub: `K = ${fr(S24.K, 0)} N.m^{−1} · X_{m} = ${fr(S24.X, 1)} cm` }), sujet: "calculer une énergie mécanique avec deux énergies potentielles",
       text: [`E_{pe} est nulle quand le ressort est « non déformé », E_{pp} est nulle en O. La question 2-4-1 (${pts(S24.bareme.q241)} pt) fait montrer l’expression de E_{m}. Commence par ces deux lignes, puis développe.`, `Question 2-4-2 (${pts(S24.bareme.q242)} pt) : « Calculer la valeur de E_{m} . » Calcule d’abord Δl₀.`],
       tex: [[tx`E_{pe}=\tfrac12 K(\Delta l_0-x)^2\ ;\ E_{pp}=-m g x\sin\alpha`, "E_pe = ½·K·(Δl₀ − x)² ; E_pp = −m·g·x·sin α"], [tx`E_m=\tfrac12 m\left(\tfrac{dx}{dt}\right)^2+\tfrac12 K(x^2+\Delta l_0^{\,2})`, "E_m = ½·m·(dx/dt)² + ½·K·(x² + Δl₀²)"]] }),
     calcul({ cle: "sm17", beat: 5, scene: "courbe", tag: sms, set: C("sm17", { tit: "SM 2017 R, la figure 4", sub: "un ressort vertical, le solide posé dessus" }), sujet: "tirer K d’une cuvette soulevée",
       text: ["Le ressort est vertical, sous le solide. L’axe *z* descend, O est l’équilibre. E_{pe} est nulle quand le ressort n’est pas déformé, E_{pp} est nulle en O.", `Question 2-3-1 (${pts(S17.bareme)} pt) : « Trouver la valeur de Δℓ₀ et celle de K . »`, "Commence par K. L’axe vertical ne part pas de zéro."] }),
-    { cle: "sm25-a", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 20, cote: 1, tit: "SM 2025 N, le saut à l’élastique", sub: "la corde agit comme un ressort" }), sujet: "l’allongement quand l’origine est ailleurs",
+    { cle: "sm25-a", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 20, cote: 2, tit: "SM 2025 N, le saut", sub: "la corde agit comme un ressort" }), sujet: "l’allongement quand l’origine est ailleurs",
       html: () => passer("bac-redige"),
       text: ["Une corde de longueur à vide ℓ₀ freine une personne de taille L. L’axe *z* est orienté vers le bas. Son origine n’est pas l’équilibre.", "« la cote de G est <span class=\"nw\">z = L/2</span> lorsque <span class=\"nw\">ℓ = ℓ₀</span> »"],
       pari: {
@@ -363,12 +365,12 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>E_{pe} et E_{pp} sont nulles toutes les deux quand la corde n’est pas déformée. La question 2-1 (${pts(S25.bareme.q21)} pt) en découle : « Montrer que l'expression de l'énergie potentielle s'écrit : <span class="nw">E_{p} = ½K(z − L/2)²</span> <span class="nw">− m.g(z − L/2)</span> . »</p>` },
       } },
-    { cle: "sm25-b", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 0, cote: 1, tit: "SM 2025 N, le saut à l’élastique", sub: "la corde commence à se tendre" }), sujet: "l’énergie mécanique au point le plus bas",
+    { cle: "sm25-b", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 0, cote: 1, tit: "SM 2025 N, le saut", sub: "la corde commence à se tendre" }), sujet: "l’énergie mécanique au point le plus bas",
       html: () => passer("bac-redige"),
       text: ["Quand la corde commence à se tendre, la vitesse est v₀ et les deux énergies potentielles sont nulles : E_{m} = ½·m·v₀².", "d est l’allongement maximal. Au point le plus bas, la personne s’arrête un instant."],
       pari: {
         label: "Au point le plus bas, E_{m} = ?",
-        reveal: [{ p: { d: 34 }, d: 2000 }],
+        reveal: [{ p: { d: 30 }, d: 2000 }],
         ...VF([
           ["½·K·d² − m·g·d", true, "Oui : la vitesse est nulle, il reste les deux énergies potentielles."],
           ["½·K·d²", false, "Tu as oublié la pesanteur : la personne est descendue de d.", "Quelle énergie change quand la personne descend ?"],
@@ -376,14 +378,14 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>On écrit que les deux valeurs de E_{m} sont égales, puis on multiplie par 2. C’est la question 2-2-1 (${pts(S25.bareme.q221)} pt) : « En exploitant la conservation de l'énergie mécanique, vérifier que : <span class="nw">m.v₀² = K.d² − 2m.g.d</span> . »</p>` },
       } },
-    calcul({ cle: "sm25-c", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 0, cote: 1, tit: "SM 2025 N, le saut à l’élastique", sub: "h = 102 m · m = 70 kg · L = 1,70 m · g = 9,8 m.s^{−2}" }), sujet: "calculer l’allongement maximal de la corde",
-      html: () => passer("bac-redige"),
-      text: [`La question 2-2-2 (${pts(S25.bareme.q222)} pt) donne d. On a v₀ = 20 m.s⁻¹.`, `Question 2-2-3 (${pts(S25.bareme.q223)} pt) : « Montrer que, pour une corde de constante de raideur <span class="nw">K = 50N.m⁻¹</span> , le sportif atteint le sol lors de sa chute. » Calcule d.`],
+    calcul({ cle: "sm25-c", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 0, cote: 1, tit: "SM 2025 N, le saut", sub: "h = 102 m · m = 70 kg · L = 1,70 m · g = 9,8 m.s^{−2}" }), sujet: "calculer l’allongement maximal de la corde",
+      saut: "bac-redige",
+      text: [`La question 2-2-2 (${pts(S25.bareme.q222)} pt) donne d. <span class="nw">On a v₀ = 20 m.s⁻¹.</span>`, `Question 2-2-3 (${pts(S25.bareme.q223)} pt) : « Montrer que, pour une corde de constante de raideur <span class="nw">K = 50N.m⁻¹ ,</span> le sportif atteint le sol lors de sa chute. » Calcule d.`],
       tex: [[tx`d=\dfrac{m.g}{K}+\sqrt{\dfrac{m^2.g^2}{K^2}+\dfrac{m.v_0^{\,2}}{K}}`, "d = m.g/K + √(m².g²/K² + m.v₀²/K)"]] }),
-    calcul({ cle: "sm25-d", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 0, cote: 1, tit: "SM 2025 N, le saut à l’élastique", sub: "h = 102 m · m = 70 kg · L = 1,70 m · g = 9,8 m.s^{−2}" }), sujet: "la raideur minimale pour un saut sûr",
-      html: () => passer("bac-redige"),
+    calcul({ cle: "sm25-d", beat: 5, scene: "mobile", tag: loin, set: R({ jeu: "saut", d: 0, cote: 1, tit: "SM 2025 N, le saut", sub: "h = 102 m · m = 70 kg · L = 1,70 m · g = 9,8 m.s^{−2}" }), sujet: "la raideur minimale pour un saut sûr",
+      saut: "bac-redige",
       text: [`Question 2-3 (${pts(S25.bareme.q23)} pt) : « Déterminer la valeur minimale de la raideur K qui permet un saut sécurisé. »`, "Cas limite : la tête frôle le sol. Trouve d’abord le plus grand d possible, puis reprends <span class=\"nw\">m·v₀² = K·d² − 2m·g·d</span>, avec v₀ = 20 m.s⁻¹."] }),
-    { cle: "bac-redige", beat: 5, scene: "mobile", tag: sms, set: R({ al: 32, tige: 1, dl: 5, axe: 1, ang: 1, tit: "SM 2018 N, un solide sur une tige", sub: "la tige est fixée en P, sans frottement" }), sujet: "rédiger l’équilibre et l’équation (sujet 2018)",
+    { cle: "bac-redige", beat: 5, scene: "mobile", cadreToile: CADRE, tag: sms, set: R({ al: 32, tige: 1, dl: (100 * P * Math.sin((32 * Math.PI) / 180)) / K, axe: 1, ang: 1, tit: "SM 2018 N, un solide sur une tige", sub: "la tige est fixée en P, sans frottement" }), sujet: "rédiger l’équilibre et l’équation (sujet 2018)",
       text: ["SM 2018, session normale. Le solide (S) « peut glisser sans frottement sur une tige (T) inclinée d'un angle α par rapport à la verticale ». À l’équilibre, G est en O.",
         `Question 1 (${pts(S18.bareme[0])} pt) : « Exprimer ℓ_{e} , la longueur du ressort à l'équilibre, en fonction de ℓ₀ , m, K , α et g l'intensité de la pesanteur. »`,
         `Question 2-1 (${pts(S18.bareme[1])} pt) : « Etablir, en appliquant la deuxième loi de Newton, l'équation différentielle vérifiée par l'abscisse x(t) . »`],
@@ -391,8 +393,8 @@ return monterLecon(root, (ctx) => {
       redige: { sur: 0.75, p: { P: 1, T: 1, R: 1, axe: 0 }, consigne: "Prends une feuille. Écris les deux réponses comme au bac. Ensuite, on compare.",
         indices: ["Regarde bien d’où l’angle α est compté sur la figure. Quelle part du poids tire le long de la tige ?", "Pour la question 2-1, écris l’allongement en *x*, puis utilise ta relation de l’équilibre."],
         lignes: [
-          { t: "J’ai projeté l’équilibre sur la tige, avec cos α : ℓ_{e} = ℓ₀ + m·g·cos α/K.", p: 0.25 },
-          { t: "J’ai projeté la deuxième loi, avec l’allongement entier : m·g·cos α − K·(ℓ_{e} − ℓ₀ + *x*) = m·*ẍ*.", p: 0.25 },
+          { t: "J’ai projeté l’équilibre sur la tige, avec cos α : <span class=\"ri-nc\">ℓ_{e} = ℓ₀ + m·g·cos α/K.</span>", p: 0.25 },
+          { t: "J’ai projeté la deuxième loi, avec l’allongement entier : <span class=\"ri-nc\">m·g·cos α − K·(ℓ_{e} − ℓ₀ + *x*)</span> <span class=\"ri-nc\">= m·*ẍ*.</span>", p: 0.25 },
           { t: "J’ai utilisé l’équilibre, et j’ai l’équation : *ẍ* + (K/m)·*x* = 0.", p: 0.25 },
         ],
         note: `Le sujet compte ${pts(S18.bareme[0])} point pour la question 1 et ${pts(S18.bareme[1])} pour la question 2-1. Le partage ligne par ligne est le nôtre. Si tu as écrit sin α, tu as compté l’angle depuis l’horizontale : ici, il part de la verticale.` } },
@@ -528,7 +530,7 @@ return monterLecon(root, (ctx) => {
     },
     // un calcul à faire : l'élève tape sa valeur ; une erreur connue est nommée, une autre renvoie à la méthode
     calc: {
-      html: (st) => { const c = CALC[st.cle]; return `<div class="ctl"><label class="saisie"><span>${ix(c.nom)} =</span><input id="cin" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="par exemple ${c.ex}"><span class="unite">${c.unite}</span></label><div class="ctl-btns"><button type="button" class="ctl-btn" id="cok" disabled>Vérifier</button><button type="button" class="ctl-btn alt" id="cvoir">Voir le calcul</button></div></div><p class="ctl-note" id="cfb" aria-live="polite"></p>`; },
+      html: (st) => { const c = CALC[st.cle]; return `<div class="ctl"><label class="saisie"><span>${ix(c.nom)} =</span><input id="cin" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="par exemple ${c.ex}"><span class="unite">${c.unite}</span></label><div class="ctl-btns"><button type="button" class="ctl-btn" id="cok" disabled>Vérifier</button><button type="button" class="ctl-btn alt" id="cvoir">Voir le calcul</button></div></div><p class="ctl-note" id="cfb" aria-live="polite"></p>${st.saut ? passer(st.saut) : ""}`; },
       init(st) {
         const c = CALC[st.cle], e = S.calc[st.cle] || (S.calc[st.cle] = { ok: false, vu: false, val: "", essais: 0 });
         const inp = $("#cin"), ok = $("#cok"), voir = $("#cvoir"), fb = $("#cfb"), sc = scenes[st.scene];

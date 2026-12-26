@@ -94,6 +94,11 @@
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">On lâche le solide à 4&nbsp;cm de O : c’est <i>X</i><sub>m</sub>. Il s’arrête un instant à chaque bout. En O, il va le plus vite.</p><p class=\"say\" data-a=\"-1\">On s’intéresse au point situé à <span class=\"nw\">mi-chemin</span>, en <i>x</i>&nbsp;= 2&nbsp;cm.</p></div>"
  },
+ "ressort-incline": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le même solide et le même ressort, montés de trois façons : à plat, sur une pente, à la verticale.</p><p class=\"say\" data-a=\"-1\">On écarte chaque solide de 3&nbsp;cm, puis on lâche. À la verticale, le poids tire sur le ressort.</p></div>"
+ },
  "equations-differentielles": {
   "partie": "01 — L’énigme et le champ",
   "tag": "",
