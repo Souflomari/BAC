@@ -74,6 +74,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   "immunite-reponse": () => import("./immunite-reponse.js"),
   pendules: () => import("./pendules.js"),
   piles: () => import("./piles.js"),
+  electrolyse: () => import("./electrolyse.js"),
   "evolution-populations": () => import("./evolution-populations.js"),
   "integrales-sm": () => import("./integrales-sm.js"),
   "energie-pendules": () => import("./energie-pendules.js"),

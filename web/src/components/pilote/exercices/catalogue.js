@@ -72,6 +72,7 @@ import { EXERCICES as immuniteSoi } from "./immunite-soi.js";
 import { EXERCICES as immuniteReponse } from "./immunite-reponse.js";
 import { EXERCICES as pendules } from "./pendules.js";
 import { EXERCICES as piles } from "./piles.js";
+import { EXERCICES as electrolyse } from "./electrolyse.js";
 import { EXERCICES as evolutionPopulations } from "./evolution-populations.js";
 import { EXERCICES as integralesSm } from "./integrales-sm.js";
 import { EXERCICES as energiePendules } from "./energie-pendules.js";
@@ -150,6 +151,7 @@ export const CATALOGUE = {
   "immunite-reponse": immuniteReponse,
   pendules,
   piles,
+  electrolyse,
   "evolution-populations": evolutionPopulations,
   "integrales-sm": integralesSm,
   "energie-pendules": energiePendules,

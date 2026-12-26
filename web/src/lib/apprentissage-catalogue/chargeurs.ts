@@ -80,6 +80,7 @@ export const CHARGEURS_CATALOGUE: Record<string, () => Promise<CatalogueLecon>> 
   "immunite-reponse": () => import("./immunite-reponse").then((m) => m.IMMUNITE_REPONSE),
   pendules: () => import("./pendules").then((m) => m.PENDULES),
   piles: () => import("./piles").then((m) => m.PILES),
+  electrolyse: () => import("./electrolyse").then((m) => m.ELECTROLYSE),
   "evolution-populations": () => import("./evolution-populations").then((m) => m.EVOLUTION_POPULATIONS),
   "integrales-sm": () => import("./integrales-sm").then((m) => m.INTEGRALES_SM),
   "energie-pendules": () => import("./energie-pendules").then((m) => m.ENERGIE_PENDULES),

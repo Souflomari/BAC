@@ -378,5 +378,10 @@
   "partie": "01 — L’énigme",
   "tag": "",
   "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">Le même solide et le même ressort, montés de trois façons : à plat, sur une pente, à la verticale.</p><p class=\"say\" data-a=\"-1\">On écarte chaque solide de 3&nbsp;cm, puis on lâche. À la verticale, le poids tire le solide vers le bas.</p></div>"
+ },
+ "electrolyse": {
+  "partie": "01 — L’énigme",
+  "tag": "",
+  "html": "<div class=\"dit\"><p class=\"say\" data-a=\"-1\">La pile <span class=\"nw\">zinc-cuivre</span> a déjà servi : sa lame de zinc a maigri. On enlève la résistance et on branche à sa place un générateur.</p><p class=\"say fort\" data-a=\"-1\">Il pousse le courant dans l’autre sens.</p></div>"
  }
 }

@@ -69,6 +69,7 @@ export const TITRES_LECONS: Record<string, string> = {
   piles: "Les piles",
   "integrales-sm": "Fonctions définies par une intégrale",
   "energie-pendules": "L’énergie des pendules",
+  electrolyse: "L’électrolyse",
   dechets: "Les ordures ménagères",
   "arithmetique-bezout": "Diviser, Bézout, Gauss",
   "arithmetique-fermat": "Nombres premiers et théorème de Fermat",

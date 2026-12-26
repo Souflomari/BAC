@@ -73,6 +73,7 @@ import { IMMUNITE_SOI } from "./immunite-soi";
 import { IMMUNITE_REPONSE } from "./immunite-reponse";
 import { PENDULES } from "./pendules";
 import { PILES } from "./piles";
+import { ELECTROLYSE } from "./electrolyse";
 import { EVOLUTION_POPULATIONS } from "./evolution-populations";
 import { INTEGRALES_SM } from "./integrales-sm";
 import { ENERGIE_PENDULES } from "./energie-pendules";
@@ -154,6 +155,7 @@ export const LECONS: CatalogueLecon[] = [
   ARITHMETIQUE_FERMAT,
   PENDULES,
   PILES,
+  ELECTROLYSE,
   EVOLUTION_POPULATIONS,
   INTEGRALES_SM,
   ENERGIE_PENDULES,
