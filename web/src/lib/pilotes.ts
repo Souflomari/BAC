@@ -42,6 +42,7 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "arithmetique-bezout", matiere: "maths", chapitre: "arithmetique", titre: "Diviser, Bézout, Gauss", filieres: ["sm-a", "sm-b"] },
   { cle: "arithmetique-fermat", matiere: "maths", chapitre: "arithmetique", titre: "Nombres premiers et théorème de Fermat", filieres: ["sm-a", "sm-b"] },
   { cle: "structures-groupes", matiere: "maths", chapitre: "structures-algebriques", titre: "Lois et groupes", filieres: ["sm-a", "sm-b"] },
+  { cle: "structures-corps", matiere: "maths", chapitre: "structures-algebriques", titre: "Anneaux, corps, espaces vectoriels", filieres: ["sm-a", "sm-b"] },
   { cle: "denombrement", matiere: "maths", chapitre: "denombrement", titre: "Compter un tirage" },
   { cle: "conditionnelles", matiere: "maths", chapitre: "probabilites-conditionnelles", titre: "Sachant que…" },
   { cle: "variable-aleatoire", matiere: "maths", chapitre: "probabilites-conditionnelles", titre: "Un nombre au hasard" },

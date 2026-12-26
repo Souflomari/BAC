@@ -78,6 +78,7 @@ const MOTS_LECON: Record<string, string> = {
   "complexes-3": "nombres complexes Moivre",
   "complexes-4": "nombres complexes",
   "structures-groupes": "structures algébriques loi de composition interne associative commutative élément neutre symétrique groupe commutatif sous-groupe homomorphisme isomorphisme partie stable matrices",
+  "structures-corps": "structures algébriques anneau unitaire commutatif intègre diviseur de zéro corps commutatif distributivité espace vectoriel sous-espace combinaison linéaire famille libre génératrice base composantes matrices modulo",
   noyaux: "nucléaire fission fusion",
   radioactivite: "nucléaire demi-vie carbone 14",
   "dipole-rc": "condensateur",

@@ -15,6 +15,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "complexes-3": "Nombres complexes : Euler, linéarisation, ensembles de points",
   "complexes-4": "Nombres complexes : compléments SM",
   "structures-groupes": "Lois et groupes",
+  "structures-corps": "Anneaux, corps, espaces vectoriels",
   complexes: "Nombres complexes : forme algébrique et équations",
   "acides-bases": "État d’équilibre, acides et bases",
   "expression-genetique": "Du gène à la protéine",

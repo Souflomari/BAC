@@ -26,6 +26,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   "complexes-3": () => import("./complexes-3.js"),
   "complexes-4": () => import("./complexes-4.js"),
   "structures-groupes": () => import("./structures-groupes.js"),
+  "structures-corps": () => import("./structures-corps.js"),
   "acides-bases": () => import("./acides-bases.js"),
   dosage: () => import("./dosage.js"),
   "genetique-humaine": () => import("./genetique-humaine.js"),

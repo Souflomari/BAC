@@ -52,6 +52,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 15 | La réponse immunitaire spécifique | `immunite-reponse` | `antigravity/relecture-immunite-reponse` | à faire | | |
 | 15 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
 | 15 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
+| 16 | Anneaux, corps, espaces vectoriels | `structures-corps` | `antigravity/relecture-structures-corps` | à faire | | |
 
 ## Lot 9 — relire les leçons livrées (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 

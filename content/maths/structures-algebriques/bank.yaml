@@ -6,8 +6,10 @@
 # l'espace vectoriel ont leur chapitre dans lesson.md. La leçon v3
 # « Lois et groupes » (/pilote/structures-groupes) enseigne la loi, le groupe,
 # le sous-groupe et le transport par un homomorphisme : `revoir` y renvoie,
-# question par question. Anneau, corps, intègre et espace vectoriel n'y sont
-# pas : ces questions-là n'ont pas de `revoir`. Dans 2023 normale, les signes
+# question par question. Anneau, corps, intègre et espace vectoriel sont dans
+# la leçon v3 « Anneaux, corps, espaces vectoriels » (/pilote/structures-corps) :
+# ces questions-là y renvoient. Restent sans `revoir` : 2019 q9 (un isomorphisme
+# avec x²) et 2023 rattrapage q3-c (une loi non associative). Dans 2023 normale, les signes
 # ℝ et ℚ de l'énoncé ne se lisent pas sur le scan : la leçon ne le cite pas.
 #
 # Sujets réels d'examen national, cartes attempt-first (BANK-SPEC §2/§3). CE
@@ -764,6 +766,7 @@ entries:
           - math: '= \begin{pmatrix} ac+3bd & 3(ad+bc) \\ ad+bc & ac+3bd \end{pmatrix} = M(ac+3bd,\ ad+bc)'
             note: "Regroupement : le résultat a exactement la forme M(·,·) annoncée."
       - id: q3
+        revoir: pilote/structures-corps
         numero: "1-c"
         stem: |-
           **(0,5 pt)** Montrer que $(E,+,\times)$ est un anneau commutatif et unitaire.
@@ -803,6 +806,7 @@ entries:
           - math: '\varphi\big(M(a,b)\times M(c,d)\big) = |a^2-3b^2|\cdot|c^2-3d^2| = \varphi\big(M(a,b)\big)\times\varphi\big(M(c,d)\big)'
             note: "Valeur absolue d'un produit = produit des valeurs absolues : φ est un homomorphisme."
       - id: q5
+        revoir: pilote/structures-corps
         numero: "3-a"
         stem: |-
           Soit $M(a,b) \in E$.
@@ -818,6 +822,7 @@ entries:
           - math: 'M(a^2-3b^2,\ 0) = \begin{pmatrix} a^2-3b^2 & 0 \\ 0 & a^2-3b^2 \end{pmatrix} = (a^2-3b^2)\cdot I'
             note: "Une matrice M(k,0) est exactement k fois l'unité I."
       - id: q6
+        revoir: pilote/structures-corps
         numero: "3-b"
         stem: |-
           **(0,5 pt)** Montrer que si $M(a,b)$ est inversible dans $(E,\times)$ alors $\varphi(M(a,b)) = 1$
@@ -835,6 +840,7 @@ entries:
           - math: '\varphi(M(a,b))\times\varphi(N) = 1, \quad \varphi(M(a,b)),\varphi(N) \in \mathbb{N} \ \Longrightarrow\ \varphi(M(a,b)) = 1'
             note: "Produit de deux entiers positifs ou nuls égal à 1 : les deux facteurs valent 1."
       - id: q7
+        revoir: pilote/structures-corps
         numero: "3-c"
         stem: |-
           **(0,5 pt)** On suppose que $\varphi(M(a,b)) = 1$. Montrer que $M(a,b)$ est inversible dans $(E,\times)$ et préciser son inverse.
@@ -854,6 +860,7 @@ entries:
           - math: 'M(a,b) \ \text{est inversible dans} \ (E,\times), \quad M(a,b)^{-1} = (a^2-3b^2)\cdot M(a,-b)'
             note: "Grâce à la commutativité de × sur E (q3), l'identité tient aussi dans l'autre ordre : c'est bien l'inverse."
       - id: q8
+        revoir: pilote/structures-corps
         numero: "4-a"
         stem: |-
           **(0,25 pt)** Montrer que : $\forall(a,b) \in \mathbb{Z}^2$ ; $\varphi(M(a,b)) = 0 \Longleftrightarrow a = b = 0$
@@ -871,6 +878,7 @@ entries:
           - math: '\sqrt{3} \notin \mathbb{Q} \ (\text{fait classique}) \ \Longrightarrow\ b = 0 \ \Longrightarrow\ a^2 = 0 \ \Longrightarrow\ a = 0'
             note: "Contradiction : b doit être nul, puis a aussi."
       - id: q9
+        revoir: pilote/structures-corps
         numero: "4-b"
         stem: |-
           **(0,25 pt)** En déduire que l'anneau $(E,+,\times)$ est intègre.
@@ -890,6 +898,7 @@ entries:
           - math: '(E,+,\times) \ \text{est intègre}'
             note: "Aucun produit de deux éléments non nuls ne peut donner O."
       - id: q10
+        revoir: pilote/structures-corps
         numero: "4-c"
         stem: |-
           **(0,25 pt)** Est-ce que $(E,+,\times)$ est un corps ? justifier votre réponse.
@@ -1607,6 +1616,7 @@ entries:
           - math: 'E \ \text{est un sous-groupe de} \ (M_2(\mathbb{R}),+)'
             note: "Les trois conditions du critère du chapitre 5 tiennent. Remarque ce qui n'a pas été écrit : pas une ligne sur l'associativité, héritée de M₂(ℝ). La rédiger sur E serait l'erreur inverse — du temps passé à prouver ce qu'on a déjà."
       - id: q2
+        revoir: pilote/structures-corps
         numero: "2 (partie I)"
         stem: |-
           **(0,25 pt)** Montrer que $E$ est un sous-espace vectoriel de $(M_2(\mathbb{R}), +, \cdot)$.
@@ -1642,6 +1652,7 @@ entries:
           - math: '= \begin{pmatrix} xa+3yb+xb+ya & xb+ya \\ 2(xb+ya) & xa+3yb-xb-ya \end{pmatrix} = M(xa+3yb,\ xb+ya)'
             note: "Après simplification, le résultat a exactement la forme M(·,·) annoncée."
       - id: q4
+        revoir: pilote/structures-corps
         numero: "3-b (partie I)"
         stem: |-
           **(0,5 pt)** En déduire que $(E, +, \times)$ est un anneau commutatif et unitaire.
@@ -1661,6 +1672,7 @@ entries:
           - math: '(E,+,\times) \ \text{est un anneau commutatif et unitaire}'
             note: "Toutes les conditions sont réunies."
       - id: q5
+        revoir: pilote/structures-corps
         numero: "4-a (partie I)"
         stem: |-
           **(0,25 pt)** Vérifier que : $M(\sqrt{3}, 1) \times M(-\sqrt{3}, 1) = O$
@@ -1674,6 +1686,7 @@ entries:
           - math: 'M(\sqrt3,1)\times M(-\sqrt3,1) = M(0,0) = O'
             note: "Une matrice M(0,0) est exactement la matrice nulle."
       - id: q6
+        revoir: pilote/structures-corps
         numero: "4-b (partie I)"
         stem: |-
           **(0,25 pt)** En déduire que $(E, +, \times)$ n'est pas un corps.
@@ -1693,6 +1706,7 @@ entries:
           - math: '(E,+,\times) \ \text{ne constitue pas un corps}'
             note: "Un seul élément non nul sans symétrique suffit à réfuter l'exigence du chapitre 9."
       - id: q7
+        revoir: pilote/structures-corps
         numero: "1 (partie II)"
         stem: |-
           **Partie II :**
@@ -1790,6 +1804,7 @@ entries:
           - math: '(G-\{O\},\times) \ \text{est un groupe commutatif}'
             note: "La structure de F−{0} se transporte à G−{O} par φ, sans re-vérifier les axiomes."
       - id: q12
+        revoir: pilote/structures-corps
         numero: "4 (partie II)"
         stem: |-
           **(0,25 pt)** Montrer que $(G, +, \times)$ est un corps commutatif.
@@ -2143,6 +2158,7 @@ entries:
           - math: '\text{neutre} = \psi(1) = (0,1), \qquad \text{symétrique de} \ \psi(z) \ \text{est} \ \psi\!\left(\tfrac{1}{z}\right)'
             note: "Le neutre coïncide avec celui trouvé en q3-b."
       - id: q5
+        revoir: pilote/structures-corps
         numero: "5"
         stem: |-
           **(0,5 pt)** Montrer que $\left(G, \ast, T\right)$ est un corps commutatif.
@@ -2210,6 +2226,7 @@ entries:
       L'exercice enchaîne un groupe multiplicatif obtenu en retirant un seul élément de $E$ (chapitre 4), puis une seconde loi $T$ sur $E$ tout entier, avec une application depuis $(\mathbb{R},+)$ (chapitre 10), pour terminer sur un corps commutatif (chapitre 9) où $T$ joue le rôle de $+$.
     questions:
       - id: q1
+        revoir: pilote/structures-corps
         numero: "1-a"
         stem: |-
           **(0,25 pt)** Vérifier que : $A^2 = -2A$
@@ -2227,6 +2244,7 @@ entries:
           - math: 'A^2 = -2A'
             note: "Les deux matrices coïncident coefficient par coefficient."
       - id: q2
+        revoir: pilote/structures-corps
         numero: "1-b"
         stem: |-
           **(0,25 pt)** En déduire que : $\forall(x,y) \in \mathbb{R}^2$ ; $M(x) \times M(y) = M(x + y - 2xy)$
@@ -2242,6 +2260,7 @@ entries:
           - math: 'M(x)\times M(y) = M(x+y-2xy)'
             note: "Le résultat a exactement la forme M(·) annoncée."
       - id: q3
+        revoir: pilote/structures-corps
         numero: "2-a"
         stem: |-
           **(0,25 pt)** Calculer $M\!\left(\dfrac{1}{2}\right) \times \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}$
@@ -2255,6 +2274,7 @@ entries:
           - math: '= \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = O'
             note: "Seule la troisième colonne de M(1/2) intervient — or elle est entièrement nulle : le produit vaut O."
       - id: q4
+        revoir: pilote/structures-corps
         numero: "2-b"
         stem: |-
           **(0,25 pt)** En déduire que la matrice $M\!\left(\dfrac{1}{2}\right)$ n'est pas inversible dans $(M_3(\mathbb{R}),\times)$.
@@ -2354,6 +2374,7 @@ entries:
           - math: '(E,T) \ \text{est un groupe commutatif}, \qquad \text{neutre} \ \varphi(0) = M\!\left(\dfrac12\right)'
             note: "La structure se transporte ; le neutre de T est exactement M(1/2)."
       - id: q9
+        revoir: pilote/structures-corps
         numero: "6"
         stem: |-
           **(0,5 pt)** Montrer que $(E,T,\times)$ est un corps commutatif.
@@ -2478,6 +2499,7 @@ entries:
           - math: '(E^*,T)\ \text{est un groupe commutatif}, \qquad J = \varphi(1) = M(1,0)'
             note: "Le neutre J est l'image du neutre 1 de C* par φ."
       - id: q5
+        revoir: pilote/structures-corps
         numero: "4-a"
         stem: |-
           **(0,5 pt)** Montrer que la loi de composition interne « $T$ » est distributive par rapport à la loi de composition interne « $+$ » dans $E$
@@ -2495,6 +2517,7 @@ entries:
           - math: 'M(a,b)\,T\big(M(c,d)+M(e,f)\big) = \big(M(a,b)\,T\,M(c,d)\big) + \big(M(a,b)\,T\,M(e,f)\big)'
             note: "T est distributive par rapport à + dans E (et, T étant commutative, la distributivité de l'autre côté suit automatiquement)."
       - id: q6
+        revoir: pilote/structures-corps
         numero: "4-b"
         stem: |-
           **(0,5 pt)** En déduire que $(E,+,T)$ est un corps commutatif.

@@ -89,6 +89,7 @@ export const MATIERES: Record<string, Matiere> = {
   "complexes-3": "maths",
   "complexes-4": "maths",
   "structures-groupes": "maths",
+  "structures-corps": "maths",
   "evolution-spontanee": "physique",
   "expression-genetique": "svt",
   meiose: "svt",
@@ -141,6 +142,13 @@ const SG_GRP = ["maths-sm 2.4.2", "maths-sm 2.4.3"];
 const SG_SSG = ["maths-sm 2.4.6", "maths-sm 2.4.4"];
 const SG_HOM = ["maths-sm 2.4.5"];
 const SG_TRA = ["maths-sm 2.4.5", "maths-sm 2.4.4"];
+// Anneaux, corps, espaces vectoriels : 2.4.2 à 2.4.8 du cadre SM.
+const SRC_SC = "docs/refonte/specs/structures-corps.md §5";
+const SC_REC = ["maths-sm 2.4.2"];
+const SC_OPS = ["maths-sm 2.4.3"];
+const SC_SEV = ["maths-sm 2.4.6"];
+const SC_FAM = ["maths-sm 2.4.7"];
+const SC_COM = ["maths-sm 2.4.8"];
 const CX4_RAC = ["maths-sm 2.2.7", "maths-sm 2.2.1", "maths-sm 2.2.3"];
 const CX4_TRI = ["maths-sm 2.2.4", "maths-sm 2.2.1", "maths-sm 2.2.3"];
 const CX4_CMP = ["maths-sm 2.2.8", "maths-sm 2.2.9"];
@@ -812,6 +820,23 @@ export const CONCEPTIONS: Conception[] = [
   { id: "sg.image-incluse", lecon: "structures-groupes", libelle: "φ(A) incluse dans B prise pour φ(A) égale à B", capacites: SG_TRA, etapes: ["image", "transport", "bac-transport"], exercices: [["structures-groupes", "transport", "image seulement incluse"]], source: SRC_SG },
   { id: "sg.depart-oublie", lecon: "structures-groupes", libelle: "la structure du groupe de départ oubliée dans la phrase de conclusion", capacites: SG_TRA, etapes: ["conclure"], exercices: [["structures-groupes", "transport", "groupe de départ oublié"]], source: SRC_SG },
   { id: "sg.sans-phi", lecon: "structures-groupes", libelle: "le neutre ou le symétrique repris du groupe de départ sans passer par φ", capacites: SG_TRA, etapes: [], exercices: [["structures-groupes", "homomorphisme", "neutre repris sans passer par φ"], ["structures-groupes", "transport", "neutre repris sans passer par φ"], ["structures-groupes", "transport", "symétrique repris sans passer par φ"], ["structures-groupes", "transport", "élément non ramené au départ"]], source: SRC_SG },
+  // ── anneaux, corps, espaces vectoriels (catalogue : apprentissage-catalogue/structures-corps.ts) ──
+  { id: "sc.produit-nul", lecon: "structures-corps", libelle: "« un produit nul a un facteur nul » utilisé là où il y a des diviseurs de zéro", capacites: SC_OPS, etapes: [], exercices: [["structures-corps", "equation", "nombre de solutions de ℝ repris"]], source: SRC_SC },
+  { id: "sc.module-compose", lecon: "structures-corps", libelle: "un module composé traité comme un nombre premier : les diviseurs de zéro oubliés", capacites: SC_REC, etapes: ["corps-modulo", "rappel"], exercices: [["structures-corps", "modulo", "module composé pris pour un corps"]], source: SRC_SC },
+  { id: "sc.zero-mis-a-part", lecon: "structures-corps", libelle: "l’inverse demandé à tous les éléments, le zéro compris", capacites: SC_REC, etapes: ["corps", "prouver-corps"], source: SRC_SC },
+  { id: "sc.sans-inverse-diviseur", lecon: "structures-corps", libelle: "un élément sans inverse pris pour un diviseur de zéro", capacites: SC_REC, etapes: ["corps"], source: SRC_SC },
+  { id: "sc.inverse-suppose", lecon: "structures-corps", libelle: "un inverse utilisé sans savoir s’il existe", capacites: SC_OPS, etapes: ["integre", "bac-integre"], source: SRC_SC },
+  { id: "sc.inverses-oublies", lecon: "structures-corps", libelle: "un anneau, même intègre, déclaré corps sans chercher les inverses", capacites: SC_REC, etapes: [], exercices: [["structures-corps", "anneau-ou-corps", "corps déclaré sans vérifier les inverses"]], source: SRC_SC },
+  { id: "sc.oppose-inverse", lecon: "structures-corps", libelle: "l’opposé donné à la place de l’inverse", capacites: SC_OPS, etapes: [], exercices: [["structures-corps", "modulo", "opposé pris pour l’inverse"], ["structures-corps", "type-bac", "opposé pris pour l’inverse"]], source: SRC_SC },
+  { id: "sc.nul-oublie", lecon: "structures-corps", libelle: "une partie sans le vecteur nul prise pour un sous-espace", capacites: SC_SEV, etapes: ["sous-espace"], exercices: [["structures-corps", "sous-espace", "vecteur nul oublié"]], source: SRC_SC },
+  { id: "sc.nul-suffit", lecon: "structures-corps", libelle: "contenir le vecteur nul pris pour toute la preuve d’un sous-espace", capacites: SC_SEV, etapes: ["sous-espace"], exercices: [["structures-corps", "sous-espace", "condition qui ne garde pas les combinaisons"]], source: SRC_SC },
+  { id: "sc.externe-oubliee", lecon: "structures-corps", libelle: "la multiplication par un réel oubliée : la somme seule vérifiée", capacites: SC_SEV, etapes: ["critere-espace"], source: SRC_SC },
+  { id: "sc.libre-envers", lecon: "structures-corps", libelle: "la preuve de « libre » écrite à l’envers : on part de coefficients nuls", capacites: SC_FAM, etapes: ["en-trop", "libre", "base-ik"], exercices: [["structures-corps", "famille", "preuve à l’envers"]], source: SRC_SC },
+  { id: "sc.libre-un-par-un", lecon: "structures-corps", libelle: "des vecteurs différents et non nuls pris pour une famille libre", capacites: SC_FAM, etapes: ["libre"], exercices: [["structures-corps", "famille", "vecteurs différents pris pour une famille libre"]], source: SRC_SC },
+  { id: "sc.coordonnees", lecon: "structures-corps", libelle: "les coordonnées habituelles données à la place des composantes dans la base", capacites: SC_COM, etapes: [], exercices: [["structures-corps", "composantes", "coordonnées habituelles recopiées"]], source: SRC_SC },
+  { id: "sc.case-par-case", lecon: "structures-corps", libelle: "deux matrices multipliées case par case", capacites: SC_OPS, etapes: [], exercices: [["structures-corps", "plan-de-matrices", "matrice mise au carré case par case"]], source: SRC_SC },
+  { id: "sc.k-carre", lecon: "structures-corps", libelle: "le carré de la matrice remplacé par une autre valeur, ou oublié", capacites: SC_OPS, etapes: ["produit"], exercices: [["structures-corps", "plan-de-matrices", "terme en K² oublié"], ["structures-corps", "plan-de-matrices", "K² remplacé par I"], ["structures-corps", "type-bac", "coefficient de A² oublié"]], source: SRC_SC },
+  { id: "sc.reels-entiers", lecon: "structures-corps", libelle: "une propriété des entiers attendue des réels, ou l’inverse", capacites: SC_OPS, etapes: ["bac-un"], exercices: [["structures-corps", "plan-de-matrices", "a et b réels ou entiers confondus"]], source: SRC_SC },
   // ── évolution spontanée (catalogue : apprentissage-catalogue/evolution-spontanee.ts) ──
   { id: "es.seuil-un", lecon: "evolution-spontanee", libelle: "le seuil du critère pris égal à 1 : Q_r,i comparé à 1 au lieu de K", capacites: ES_CRIT, etapes: ["critere", "rappel"], exercices: [["evolution-spontanee", "es-sens", "le seuil pris égal à 1"]], source: `${SRC_ES} §6` },
   { id: "es.critere-envers", lecon: "evolution-spontanee", libelle: "le critère lu à l’envers : Q_r,i < K lu comme sens inverse", capacites: ES_CRIT, etapes: ["rappel"], exercices: [["evolution-spontanee", "es-sens", "critère lu à l’envers"]], source: `${SRC_ES} §6` },
