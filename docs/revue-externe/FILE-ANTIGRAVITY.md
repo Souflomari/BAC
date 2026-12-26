@@ -39,7 +39,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 16 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
 | 17 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | à faire | | |
 | 18 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
-| 19 | Satellites et planètes | `satellites` | `antigravity/relecture-satellites` | à faire | | |
+| 19 | Satellites et planètes | `satellites` | `antigravity/relecture-satellites` | fait | 202 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 20 | Estérification et hydrolyse | `esterification` | `antigravity/relecture-esterification` | fait | 195 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 21 | Les piles | `piles` | `antigravity/relecture-piles` | fait | 197 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 22 | Ce qui fait varier une population | `evolution-populations` | `antigravity/relecture-evolution-populations` | à faire | | |

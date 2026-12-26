@@ -192,7 +192,7 @@ export function scenesA(ctx, O) {
         /* les noms R et h d'un côté du rayon, la cote r de l'autre ; à gauche de la Terre (bac 2025), n⃗ occupe un côté */
         const [sx, sy] = pol(cx, cy, p.A, a), q = p.th < 0 ? -1 : 1, anc = q > 0 ? "end" : "start", me = (k) => [cx + (sx - cx) * k + ux * 20 * q, cy + (sy - cy) * k + uy * 20 * q + 10, anc];
         t.cR.set(cx, cy, sx, sy, p.nR, ...me(0.55)); const kh = 1 + (p.r1 / p.A - 1) * (p.fr ? 0.2 : p.nh.includes("km") ? 0.7 : 0.42); t.ch.set(sx, sy, x, y, p.nh, ...me(kh)); show(t.co, p.co);
-        const dx = -ux * 28 * q, dy = -uy * 28 * q, km = (p.r1 / p.A) * 0.7; t.cr.set(cx + dx, cy + dy, x + dx, y + dy, "*r*", cx + (sx - cx) * km + dx * 1.7, cy + (sy - cy) * km + dy * 1.7 + 10, q > 0 ? "start" : "end"); show(t.cr.g, p.cr);
+        /* 56 : la pointe reste hors du panneau solaire */ const dx = -ux * 56 * q, dy = -uy * 56 * q, km = (p.r1 / p.A) * 0.7; t.cr.set(cx + dx, cy + dy, x + dx, y + dy, "*r*", cx + (sx - cx) * km + dx * 1.35, cy + (sy - cy) * km + dy * 1.35 + 10, q > 0 ? "start" : "end"); show(t.cr.g, p.cr);
       },
     },
 

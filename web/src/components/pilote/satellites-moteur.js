@@ -48,10 +48,10 @@ return monterLecon(root, (ctx) => {
   ];
   const FIN = [
     ["*F⃗* = −*G*·*M*·*m*/*r*²·*e⃗*, vers l’astre", "*r* part du centre : *r* = *R* + *h*"],
-    ["Un satellite tombe sans cesse", "tout ce qui est à bord tombe avec lui : tout flotte"],
-    ["*F⃗* est perpendiculaire à *v⃗*", "sur *u⃗* : 0 = *m*·d*v*/d*t*, le mouvement est uniforme"],
+    ["Un satellite tombe sans cesse", "tout ce qui est à bord tombe avec lui"],
+    ["*F⃗* est perpendiculaire à *v⃗*", "sur *u⃗* : 0 = *m*·d*v*/d*t*, mouvement uniforme"],
     ["*v* = √(*G*·*M*/*r*)", "sans la masse du satellite ; plus haut, plus lent"],
-    ["*T*²/*r*³ = 4π²/(*G*·*M*)", "la même valeur autour d’un même astre central"],
+    ["*T*²/*r*³ = 4π²/(*G*·*M*)", "la même valeur autour d’un même astre"],
     ["Ellipse, foyer, aires égales", "plus près du Soleil, la planète va plus vite"],
     ["Avant de calculer : *T* en s, *r* en m", "*T* et *r* donnent la masse de l’astre central"],
   ];
@@ -564,7 +564,7 @@ return monterLecon(root, (ctx) => {
       sinon: "Calcule ½·*g*·*t*², avec *t* = 1 s." },
     "inverse-carre": { nom: "*g*", unite: ua, ex: "3,2", val: ST.g, p: { f: 1 },
       bon: `*g* = ${GMs}/(${rS})² ≈ ${B(`${fr(ST.g, 1)} ${ua}`)}. Au sol, c’est ${fr(G_SOL, 1)} ${ua}. Là-haut, il en reste ${fr(G_PART, 0)} % : presque autant. C’est la réponse à ton premier pari.`,
-      pieges: [[G_FH, "Tu as pris *r* = 400 km, l’altitude. *r* se compte depuis le centre de la Terre."], [G_F1, "Tu as oublié le carré de *r*."], [G_SOL, "C’est la valeur au sol. Prends le *r* de la station."], [GMT / (ST.r / 1e3) ** 2, "Tu as mis *r* en kilomètres. Il faut des mètres."]],
+      pieges: [[G_FH, `Tu as pris *r* = ${HSk} km, l’altitude. *r* se compte depuis le centre de la Terre.`], [G_F1, "Tu as oublié le carré de *r*."], [G_SOL, "C’est la valeur au sol. Prends le *r* de la station."], [GMT / (ST.r / 1e3) ** 2, "Tu as mis *r* en kilomètres. Il faut des mètres."]],
       sinon: "Divise *G*·*M*_{T} par *r*². N’oublie pas les parenthèses autour de *r* sur ta calculatrice." },
     periode: { nom: "*T*", unite: "min", ex: "32", val: T_ST, p: { f: 1 },
       bon: `*T* = 2π·*r*/*v* = 2π × ${rS}/(${vS}) ≈ ${milliers(T_ST * 60)} s, soit ${B(`${fr(T_ST, 0)} min`)}. La durée observée est de ${fr(T_OBS, 1)} min.`,
