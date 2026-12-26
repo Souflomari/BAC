@@ -82,7 +82,7 @@ export function scenesCoupe(ctx, O) {
     },
     epais(g) {
       fx(g, 30, 128, "avant", "ge-n s-ink"); plaques(g, "choc", 90, 104, 0.82); fx(g, 30, 440, "après", "ge-n s-ink"); plaques(g, "chaine", 90, 404, 0.82, true);
-      [[410, 258], [480, 650]].forEach(([x, y]) => E("circle", { cx: x, cy: y, r: 17, class: "s-a k-ink", "stroke-width": 5 }, g)); fx(g, 960, 372, "le point rouge : la même roche", "ge-p s-ink", "end"); return () => {};
+      [[410, 258], [480, 650]].forEach(([x, y]) => E("circle", { cx: x, cy: y, r: 17, class: "s-a k-ink", "stroke-width": 5 }, g)); fx(g, 960, 84, "le point rouge : la même roche", "ge-p s-ink", "end"); return () => {};
     },
     zones(g) {
       const X = [40, 270, 510, 740, 960]; zone(g, cadre(40, 190, 920, 330), "schiste"); [X[1], X[2], X[3]].forEach((x, i) => { trait(g, `M${x} 190 q34 80 0 165 t0 165`, "ge-halo", 16); trait(g, `M${x} 190 q34 80 0 165 t0 165`, "k-a", 7, "18 12"); });
