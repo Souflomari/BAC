@@ -46,7 +46,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 23 | Probabilités : compléments pour les SM | `probabilites-sm` | `antigravity/relecture-probabilites-sm` | à faire | | |
 | 24 | Diviser, Bézout, Gauss | `arithmetique-bezout` | `antigravity/relecture-arithmetique-bezout` | à faire | | |
 | 25 | Chaînes de montagnes et déformations | `geologie-chaines` | `antigravity/relecture-geologie-chaines` | à faire | | |
-| 26 | La chute verticale | `chute-verticale` | `antigravity/relecture-chute-verticale` | à faire | | |
+| 26 | La chute verticale | `chute-verticale` | `antigravity/relecture-chute-verticale` | fait | 201 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 27 | Fonctions définies par une intégrale (SM) | `integrales-sm` | `antigravity/relecture-integrales-sm` | à faire | | |
 | 28 | Sommes de Riemann et suites d’intégrales (SM) | `integrales-sm-2` | `antigravity/relecture-integrales-sm-2` | à faire | | |
 | 29 | La réponse immunitaire spécifique | `immunite-reponse` | `antigravity/relecture-immunite-reponse` | à faire | | |

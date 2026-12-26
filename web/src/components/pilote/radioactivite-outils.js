@@ -177,7 +177,7 @@ export function outilsScene(ctx) {
   // Texte SVG à mini-balisage : *x* italique, ^{…} exposant, _{…} indice (tspan décalé, en px de la
   // taille `fs` de la classe : Firefox ignore baseline-shift).
   function fxFill(t, str) {
-    const fs = t.__fs; t.__s = str; t.textContent = ""; let shift = 0;
+    const fs = t.__fs; t.__s = str; t.textContent = ""; let shift = 0, penche = false;
     String(str).split(/(\^\{[^}]*\}|_\{[^}]*\}|\*[^*\s][^*]*\*)/).forEach((part) => {
       if (!part) return;
       let txt = part, dy = 0, small = false, it = false;
@@ -189,6 +189,9 @@ export function outilsScene(ctx) {
       shift = dy;
       if (small) a["font-size"] = (0.7 * fs).toFixed(1);
       if (it) a["font-style"] = "italic";
+      // une lettre penchée mord sur ce qui la suit : on écarte l'espace ou l'exposant d'un dixième de corps
+      if (penche && /^[\s²³]/.test(txt)) a.dx = (0.1 * fs).toFixed(1);
+      penche = it;
       E("tspan", a, t);
     });
   }

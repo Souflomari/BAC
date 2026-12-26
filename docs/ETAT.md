@@ -45,9 +45,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   qu'une leçon la déclare : ce n'est pas une mesure de ce que l'élève saura faire. Il reste de petites capacités, sans leçon à écrire :
   proposer le schéma d'un montage RL, formuler un problème lié au nucléaire et à ses déchets, et quelques-unes enseignées mais pas encore
   vérifiées par une question.
-- **La relecture par une autre famille de modèles** : 42 leçons vues avant le 24 décembre ; le lot 10 couvre les autres. Quatre rapports arrivés le
-  26 décembre (esterification, controle-evolution, piles, electrolyse) : aucun bloquant ; les défauts confirmés sont corrigés, dont les titres de
-  scène minuscules de controle-evolution. Écartés : les nombres justes recopiés dans le code, les leurres que la figure réfute, sans effet pour l'élève.
+- **La relecture par une autre famille de modèles** : 42 leçons vues avant le 24 décembre ; le lot 10 couvre les autres. Cinq rapports arrivés le
+  26 décembre (esterification, controle-evolution, piles, electrolyse, chute-verticale) : aucun bloquant ; les défauts confirmés sont corrigés, dont les titres de
+  scène minuscules de controle-evolution et l'espace mangée après une lettre penchée (outil de texte partagé). Écartés : les nombres justes recopiés dans le code, les leurres que la figure réfute, sans effet pour l'élève.
 - **À reprendre après l'ouverture, dans le lecteur commun** : `aEffacer` ignore les étapes sans pari (chaîne, tableau), et leur réponse met une
   demi-seconde à s'effacer quand la scène suivante est la même ; `tenir` peut agrandir une étiquette mesurée hors du cadre. Contourné dans
   immunite-aides et conductivite.

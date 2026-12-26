@@ -137,7 +137,7 @@ export function outilsScene(ctx) {
   // taille `fs` de la classe : Firefox ignore baseline-shift).
   // l'italique reste possible dans un exposant ou un indice : e^{2*x*−1}
   function fxFill(t, str) {
-    const fs = t.__fs; t.__s = str; t.textContent = ""; let shift = 0;
+    const fs = t.__fs; t.__s = str; t.textContent = ""; let shift = 0, penche = false;
     const items = [];
     // « ln » et « exp » en romain (classe fn) : dans la police condensée, « ln » se lit « In »
     const ital = (txt, dy, small) => String(txt).split(/(\*[^*\s][^*]*\*)/).forEach((q) => {
@@ -162,6 +162,9 @@ export function outilsScene(ctx) {
       shift = dy;
       if (small) a["font-size"] = (0.7 * fs).toFixed(1);
       if (it) a["font-style"] = "italic";
+      // une lettre penchée mord sur ce qui la suit : on écarte l'espace ou l'exposant d'un dixième de corps
+      if (penche && /^[\s²³]/.test(txt)) a.dx = ((small ? 0.07 : 0.1) * fs).toFixed(1);
+      penche = it;
       E("tspan", a, t);
     });
   }

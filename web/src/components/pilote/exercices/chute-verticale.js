@@ -81,7 +81,7 @@ export const EXERCICES = [
           { tex: haut ? `v_z = -${G}t + ${nb(v0, 1)}` : `v_z = ${G}t - ${nb(v0, 1)}`, r: "La vitesse initiale garde son signe sur l’axe." },
           { tex: `t_s = \\dfrac{v_0}{g} = \\dfrac{${nb(v0, 1)}}{${G}} = ${nb(t, 2)}\\ \\mathrm{s}`, r: "Au sommet, la vitesse est nulle." },
           { tex: haut ? `z(t) = -5t^2 + ${nb(v0, 1)}\\,t` : `z(t) = 5t^2 - ${nb(v0, 1)}\\,t`, r: haut ? "La primitive de la vitesse, avec z(0) = 0." : "La primitive de la vitesse, avec z(0) = 0 ; au sommet, z = −H." },
-          { tex: `H = ${nb(v0, 1)} \\times ${nb(t, 2)} - 5 \\times ${nb(t, 2)}^2 = ${nb(H, 2)}\\ \\mathrm{m}`, r: "La hauteur à la date du sommet." },
+          { tex: `H = ${haut ? "z(t_s)" : "-z(t_s)"} = ${nb(v0, 1)} \\times ${nb(t, 2)} - 5 \\times ${nb(t, 2)}^2 = ${nb(H, 2)}\\ \\mathrm{m}`, r: "La hauteur à la date du sommet." },
           { t: "Au sommet $v_z = 0$, mais $a = g$, vers le bas : le poids agit toujours." },
         ],
       };

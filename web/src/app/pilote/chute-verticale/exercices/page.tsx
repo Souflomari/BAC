@@ -1,5 +1,5 @@
 /**
- * /pilote/radioactivite/exercices — les exercices générés du pilote (V3).
+ * /pilote/chute-verticale/exercices — les exercices générés du pilote (V3).
  * Les nombres sont tirés dans le navigateur ; la page serveur ne fournit que
  * le squelette et le libellé officiel des capacités visées.
  */

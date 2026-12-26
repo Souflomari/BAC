@@ -233,7 +233,7 @@ const STEPS=[
     apres:{html:'<p class="small"><i>v</i><sub>ℓ</sub> = <i>g</i> τ : la tangente à l’origine a pour pente <i>g</i>.</p>'}}},
 {cle:'reglages',beat:4,scene:'courbe',set:{jeu:'reglage',tit:'À toi de régler',sub:'masse *m* et coefficient *k*',m:BILLE.m,k:BILLE.k},ctl:'reglages',needLabel:'Relève le défi',etats:[{p:{k:0.125}}],
   text:[`Défi : obtiens <i>v</i><sub>ℓ</sub> = 4,0 ${u1} sans toucher à la masse de 50 g.`]},
-{cle:'archimede',beat:4,scene:'courbe',set:{jeu:'arch',tit:'Ajoutons Archimède',sub:'une bille dans un liquide',av:0,pal:0,tan:0},sujet:'ce que change la poussée d’Archimède',
+{cle:'archimede',beat:4,scene:'courbe',set:{jeu:'arch',tit:'Ajoutons Archimède',sub:'une bille dans un liquide',av:0,pal:0,tan:0,five:0},sujet:'ce que change la poussée d’Archimède',
   text:['Dans un liquide, la [[archimede|poussée d’Archimède]] <i>F⃗</i><sub>A</sub> pousse vers le haut. Elle ne dépend pas de la vitesse.',{t:'On ne la néglige plus. Elle change…',fort:true}],
   verifie:{reveal:[{p:{av:1},d:1600}],...VF([
     ['le palier et la pente au départ',true,'Oui : elle réduit la force qui tire vers le bas, donc le palier et la pente au départ.'],
