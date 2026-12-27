@@ -4,20 +4,25 @@ Base : commit `1ce0c06`.
 Périmètre : les **26** autres leçons pilotes de Physique-Chimie (hors les 6 déjà relues à l’aveugle : `oscillateur-elastique`, `energie-ressort`, `particule-chargee`, `ressort-incline`, `conductivite`, `atome`).
 Méthode : lecture directe des scans officiels (page 1 de couverture pour confirmer la filière et les pages d’énoncé concernées), comparaison mot à mot des citations, données et unités, barème, calcul indépendant et réponse finale.
 
-## Tableau récapitulatif (leçons 1 à 10 sur 26)
+## Tableau récapitulatif (leçons 1 à 15 sur 26)
 
 | # | Leçon | Sujet cité | Scan officiel | Statut | Synthèse |
 |---:|---|---|---|---|---|
 | 1 | `acides-bases` | PC 2024 R, Ex. 1 P2, Q 1-2-3 | [page](https://www.alloschool.com/element/145769) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-87471/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-87471/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-87471/0003-big.jpg) | Conforme | Citation exacte, `pK_A = 10,8`, barème `0,75 pt`, `pH ≈ 10,2`. |
 | 2 | `chute-verticale` | PC 2022 N, Ex. 4 P1, Q 4 | [page](https://www.alloschool.com/element/136621) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84516/0001-big.jpg) · [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-84516/0007-big.jpg) · [p. 8](https://www.alloschool.com/assets/documents/course-422/upload-84516/0008-big.jpg) | Conforme | Citation exacte, figure 2 vérifiée (`V_ℓ = 0,88`, `τ = 0,10`), `0,75 pt`, `ρ_r = 936 kg·m⁻³`. |
 | 3 | `cinetique` | PC 2021 N, Ex. I P1, Q 2.3 | [page](https://www.alloschool.com/element/127287) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84195/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-84195/0002-big.jpg) | Conforme | Citation exacte (ponctuation `2.3)` et `160.V_0` mineure), `0,5 pt`, démonstration exacte. |
-| 4 | `controle-evolution` | PC 2015 N, Ex. 1 P2, Q 2-3 et 2-4 | [hub](https://www.alloschool.com/section/4585) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70340/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70340/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70340/0003-big.jpg) | Conforme | Coquilles officielles « da » et « g.L⁻¹ » reprises/signalées, `1 + 0,5 pt`, `r = 75 %`, anhydride benzoïque. |
+| 4 | `controle-evolution` | PC 2015 N, Ex. 1 P2, Q 2-3 et 2-4 | [page](https://www.alloschool.com/element/94472) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70340/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70340/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70340/0003-big.jpg) | Conforme | Coquilles officielles « da » et « g.L⁻¹ » reprises/signalées, `1 + 0,5 pt`, `r = 75 %`, anhydride benzoïque. |
 | 5 | `dipole-rc` | PC 2024 R, Ex. 4, Q 1-1 | [page](https://www.alloschool.com/element/145769) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-87471/0001-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-87471/0004-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-87471/0005-big.jpg) | Conforme | Libellé exact, schéma fig. 1 conforme, `0,5 pt`, équation exacte. |
 | 6 | `dipole-rl` | PC 2017 N, Ex. III P1, Q 2.4 | [page](https://www.alloschool.com/element/57711) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45103/0001-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-45103/0004-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-45103/0005-big.jpg) | Conforme | Citation exacte (`ℰ_m` → `E_m` mineur), `0,5 pt`, `E_m ≈ 1,2·10⁻⁴ J` (`0,12 mJ`). |
 | 7 | `dosage` | PC 2023 R, Ex. 1 P2, Q 7 | [page](https://www.alloschool.com/element/142484) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-85310/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-85310/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-85310/0003-big.jpg) | Conforme | Citation exacte, `0,75 pt`, `n_B = 8·10⁻⁴ mol`, `n_A = 4·10⁻⁴ mol`, rapport `1`. |
 | 8 | `electrolyse` | PC 2018 N, Ex. I P1, Q 3 | [page](https://www.alloschool.com/element/57726) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45118/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-45118/0002-big.jpg) | Conforme | Citation exacte, données sur carte `s2018`, `0,5 pt`, `I ≈ 5,4 A`. |
 | 9 | `energie-pendules` | PC 2015 R, Ex. 4 P2, Q 3 et 4 | [page](https://www.alloschool.com/element/94476) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70343/0001-big.jpg) · [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-70343/0007-big.jpg) | Conforme | Citations exactes (élision `[…]`), `0,75 + 0,75 pt`, `|θ̇| = 1,0 rad·s⁻¹`, `W_C = −4·10⁻⁴ J`. |
 | 10 | `esterification` | PC 2015 R, Ex. 1 P2, Q 2-3 b) et c) | [page](https://www.alloschool.com/element/94476) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70343/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70343/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70343/0003-big.jpg) | Conforme | Citation exacte, `1 + 0,5 pt`, `n_A ≈ 0,50 mol`, `x_éq ≈ 0,334 mol`, `r ≈ 67 %`. |
+| 11 | `evolution-spontanee` | PC 2013 R, Chimie P2, Q 2-6 | [page](https://www.alloschool.com/element/94461) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70329/0001-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70329/0003-big.jpg) | Conforme | Citation exacte, `0,75 pt`, `Q_r,éq ≈ 4,0 = K`. |
+| 12 | `lois-de-newton` | PC 2011 N, Mécanique, Q 2-2 | [page](https://www.alloschool.com/element/94446) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70314/0001-big.jpg) · [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-70314/0006-big.jpg) · [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-70314/0007-big.jpg) | Conforme | Citation exacte, `1 pt`, `v_B ≈ 20 m·s⁻¹`, `f ≈ 83 N`. |
+| 13 | `lumiere` | PC 2023 R, Ex. 2, Q 3 | [page](https://www.alloschool.com/element/142484) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-85310/0001-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-85310/0003-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-85310/0004-big.jpg) | Conforme | Citations exactes (élisions `[…]`), `0,75 pt`, `λ_0R ≈ 730 nm`. |
+| 14 | `modulation` | PC 2010 N, Électricité P2, Q 2-2 | [page](https://www.alloschool.com/element/94443) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70311/0001-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-70311/0005-big.jpg) | Conforme | Citation exacte, coquille officielle `1 µF = 10⁻¹² F` ignorée à juste titre, `1 pt`, `C ≈ 16 pF`. |
+| 15 | `mouvement-plan` | PC 2015 N, Ex. 4 P1, Q 4 | [page](https://www.alloschool.com/element/94472) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70340/0001-big.jpg) · [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-70340/0006-big.jpg) · [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-70340/0007-big.jpg) | Conforme | Citation exacte, `0,75 pt`, `x_T ≈ 7,95 m`, `y_T ≈ y(x_T) ≈ 1,63 m`. |
 
 ---
 
@@ -53,7 +58,7 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 ### 4. `controle-evolution` — Conforme
 
 - **Source dans le dépôt** : [`controle-evolution-moteur.js`](../../../web/src/components/pilote/controle-evolution-moteur.js#L350-L361), [`controle-evolution-outils.js`](../../../web/src/components/pilote/controle-evolution-outils.js#L65), [`controle-evolution-scenes-b.js`](../../../web/src/components/pilote/controle-evolution-scenes-b.js#L201).
-- **Scan vérifié** : PC 2015 normale (`NS 28`, en-tête p. 1 : *مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [hub AlloSchool](https://www.alloschool.com/section/4585), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70340/0001-big.jpg), [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70340/0002-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70340/0003-big.jpg).
+- **Scan vérifié** : PC 2015 normale (`NS 28`, en-tête p. 1 : *مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/94472), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70340/0001-big.jpg), [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70340/0002-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70340/0003-big.jpg).
 - **Texte cité** :
   - Q 2-3 : leçon `« On obtient à la fin de la réaction une quantité de masse m_e = 2,25 g de benzoate d’éthyle. Calculer le rendement de cette réaction. » (1 pt)` vs scan p. 3 `2-3- On obtient à la fin de la réaction une quantité de masse m_e = 2,25 g de benzoate d’éthyle. Calculer le rendement de cette réaction.` (barème `1`). Identique.
   - Q 2-4 : leçon `« Pour améliorer le rendement de synthèse de benzoate d’éthyle, on remplace l’acide benzoïque par un autre réactif. Donner le nom de ce réactif et écrire da formule semi-développée. » (0,5 pt)` vs scan p. 3 identique mot à mot, coquille officielle `da` incluse (explicitement signalée dans `consigne`).
@@ -117,16 +122,60 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 - **Barème** : `1` pour `b)` et `0,5` pour `c)` sur le scan (marge p. 3), `1,5` dans `redige.sur` ; découpage par ligne signalé comme propre à la leçon.
 - **Calcul & réponse** : `n_A = 1,05 × 28,6 / 60 = 0,5005 mol ≈ 0,50 mol` (arrondi à 2 décimales dans `B15`), `x_éq = 43,40 / 130 ≈ 0,33385 mol` (`0,334 mol`), restes `0,166 mol` d’acide (avec `n_A = 0,50 mol`) et `0,166 mol` d’alcool, `r = 0,33385 / 0,50 = 66,77 % ≈ 67 %` (avec `n_A = 0,5005` : `66,70 % ≈ 67 %`). La note accepte aussi `0,33 mol` et `66 %`. Exact.
 
+### 11. `evolution-spontanee` — Conforme
+
+- **Source dans le dépôt** : [`evolution-spontanee-moteur.js`](../../../web/src/components/pilote/evolution-spontanee-moteur.js#L571-L588) et [`evolution-spontanee-outils.js`](../../../web/src/components/pilote/evolution-spontanee-outils.js).
+- **Scan vérifié** : PC 2013 rattrapage (`RS 28`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية الترجمة الفرنسية*), [page AlloSchool](https://www.alloschool.com/element/94461), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70329/0001-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70329/0003-big.jpg).
+- **Texte cité** : la leçon affiche `2-6- (0,75 pt) « On mélange dans les mêmes conditions expérimentales précédentes, la quantité de matière n_1 = 150 mmol d’acide méthanoïque avec la quantité de matière n_2 = 100 mmol d’éthanol. S’assurer que la nouvelle valeur de l’avancement de la réaction à l’équilibre est x'_éq = 78,5 mmol. »` ; le scan p. 3 porte le même texte mot à mot (notation `x’_eq`).
+- **Données & unités** : `n_1 = 150 mmol`, `n_2 = 100 mmol`, `x’_eq = 78,5 mmol`. La note indique `K ≈ 4` (et mentionne que `4,1` tient aussi).
+- **Barème** : `0,75` sur le scan (marge p. 3) et dans `BAC13.bareme` ; découpage `3 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `Q_r,éq = 78,5² / ((150 − 78,5)(100 − 78,5)) = 6162,25 / 1537,25 ≈ 4,01 ≈ 4,0 = K`. La racine physique de l’équation du second degré pour `K = 4` vaut `78,47 mmol` (l’autre, `254,9 mmol`, dépasse `100 mmol`). Exact.
+
+### 12. `lois-de-newton` — Conforme
+
+- **Source dans le dépôt** : [`lois-de-newton-moteur.js`](../../../web/src/components/pilote/lois-de-newton-moteur.js#L628-L639) et [`lois-de-newton-outils.js`](../../../web/src/components/pilote/lois-de-newton-outils.js).
+- **Scan vérifié** : PC 2011 normale (`NS 28`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/94446), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70314/0001-big.jpg), [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-70314/0006-big.jpg), [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-70314/0007-big.jpg).
+- **Texte cité** : la leçon cite `« Trouver l’expression de l’intensité f de la force de frottement en fonction de m, L, v_B et v_C vitesse de G au point C, puis calculer f. On donne : v_C = 12 m.s⁻¹. »` ; le scan p. 7 porte le même libellé mot à mot (numéro `2-2-` affiché en sous-titre de scène).
+- **Données & unités** : scan p. 6 : `m = 65 Kg`, `L = 100 m`, `A’B’ = 82,7 m`, `α = 14°`, `g = 10 m.s⁻²` ⇒ `v_B = √(2·10·sin 14°·82,7) = 20,003 m·s⁻¹ ≈ 20 m·s⁻¹`.
+- **Barème** : `1` sur le scan (marge p. 7) et dans `redige.sur` ; découpage `4 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `f = m(v_B² − v_C²)/(2L) = 65 × (400 − 144) / 200 = 83,2 N ≈ 83 N` (`83,25 N` sans arrondir `v_B`). Exact.
+
+### 13. `lumiere` — Conforme
+
+- **Source dans le dépôt** : [`lumiere-moteur.js`](../../../web/src/components/pilote/lumiere-moteur.js#L502-L519) et [`lumiere-outils.js`](../../../web/src/components/pilote/lumiere-outils.js).
+- **Scan vérifié** : PC 2023 rattrapage (`RS 28F`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية (خيار فرنسية)*), [page AlloSchool](https://www.alloschool.com/element/142484), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-85310/0001-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-85310/0003-big.jpg), [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-85310/0004-big.jpg).
+- **Texte cité** : la leçon reprend mot à mot les passages utiles des pages 3 et 4 (avec élisions `[…]` propres), dont la question 3 : `Dans l’expérience de diffraction décrite précédemment, la source de radiation jaune est remplacée par une source de radiation rouge ayant une longueur d’onde λ_0R. Montrer que l’expression de λ_0R s’écrit : λ_0R = L_R.λ_0j / L_j avec L_R la largeur de la tache centrale obtenue dans ce cas. Calculer λ_0R sachant que L_R = 3,4 cm.` (seuls `3.` vs `3-` et la position de `(0,75 pt)` diffèrent).
+- **Données & unités** : scan p. 3 (`λ_0j = 580 nm`, `D = 1,4 m`, `L_j = 2,7 cm`, `tan θ ≈ θ`) et p. 4 (`L_R = 3,4 cm`). Exact.
+- **Barème** : `(0,75pt)` sur le scan (p. 4) et `0,75` dans `S23.bareme` ; découpage par ligne signalé comme propre à la leçon.
+- **Calcul & réponse** : `L_R / L_j = λ_0R / λ_0j` ⇒ `λ_0R = 3,4 × 580 / 2,7 = 730,37 nm ≈ 730 nm`. Exact.
+
+### 14. `modulation` — Conforme
+
+- **Source dans le dépôt** : [`modulation-moteur.js`](../../../web/src/components/pilote/modulation-moteur.js#L459-L470) et [`modulation-outils.js`](../../../web/src/components/pilote/modulation-outils.js).
+- **Scan vérifié** : PC 2010 normale (`NS 28`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/94443), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70311/0001-big.jpg), [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-70311/0005-big.jpg).
+- **Texte cité** : la leçon cite `« S’assurer que l’étage X permet la sélection de l’émission désirée. »` ; le scan p. 5 porte `2-2- S’assurer que l’étage X permet la sélection de l’émission désirée.` Identique mot à mot.
+- **Données & unités** : scan p. 5 : `f = 540 kHz`, `L = 5,3 mH`, `C_1 = 13,1 pF`, `C_2 = 52,4 pF` (coquille officielle non reprise : `1 µF = 10⁻¹² F` au lieu de `1 pF = 10⁻¹² F`). La leçon applique correctement `1 pF = 10⁻¹² F`.
+- **Barème** : `1` sur le scan (marge p. 5) et dans `redige.sur` ; découpage `4 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `C = 1 / (4π²·L·f²) = 1,639·10⁻¹¹ F ≈ 16 pF` (`13,1 pF < C < 52,4 pF`). Vérification par les fréquences limites : `f_2 ≈ 302 kHz` et `f_1 ≈ 604 kHz`, qui encadrent `540 kHz`. Exact.
+
+### 15. `mouvement-plan` — Conforme
+
+- **Source dans le dépôt** : [`mouvement-plan-moteur.js`](../../../web/src/components/pilote/mouvement-plan-moteur.js#L521-L532) et [`mouvement-plan-outils.js`](../../../web/src/components/pilote/mouvement-plan-outils.js).
+- **Scan vérifié** : PC 2015 normale (`NS 28`, en-tête p. 1 : *مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/94472), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70340/0001-big.jpg), [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-70340/0006-big.jpg), [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-70340/0007-big.jpg).
+- **Texte cité** : la leçon cite `« S’assurer que la balle passe au centre T du trou. »` ; le scan p. 7 porte `4- S’assurer que la balle passe au centre T du trou.` Identique mot à mot.
+- **Données & unités** : scan p. 6 : `OA = 2,2 m`, `AB = 4 m`, `α = 24°`, `BT = 2,1 m`, `g = 10 m.s⁻²`, `V_0 = 10 m.s⁻¹`, `θ = 45°` ⇒ équation de trajectoire `y = −g/(2V_0²cos²θ)·x² + tan θ·x = −0,1·x² + x`. Exact.
+- **Barème** : `0,75` sur le scan (marge p. 7) et dans `redige.sur` ; découpage `3 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `x_T = 2,2 + 4·cos 24° + 2,1 = 7,954 m ≈ 7,95 m`, `y_T = 4·sin 24° = 1,627 m ≈ 1,63 m`, `y(x_T) = −0,1·(7,954)² + 7,954 = 1,627 m ≈ 1,63 m = y_T`. La balle passe bien par T. Exact.
+
 ---
 
 ## Ce que je n’ai pas pu vérifier
 
-- Les leçons **11 à 26** de la liste (non encore traitées à ce stade).
-- L’identifiant `element/<ID>` exact de PC 2015 normale sur AlloSchool (le hub `section/4585` et les scans directs `course-422/upload-70340/000{1,2,3}-big.jpg` ont été vérifiés).
+- Les leçons **16 à 26** de la liste (non encore traitées à ce stade).
 
-## Décompte (leçons 1 à 10 sur 26)
+## Décompte (leçons 1 à 15 sur 26)
 
-- Conformes : 10
+- Conformes : 15
 - Écarts : 0
 - Scans introuvables / inaccessibles : 0
-- Restant à vérifier : 16
+- Restant à vérifier : 11
