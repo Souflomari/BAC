@@ -4,7 +4,7 @@ Base : commit `1ce0c06`.
 Périmètre : les **26** autres leçons pilotes de Physique-Chimie (hors les 6 déjà relues à l’aveugle : `oscillateur-elastique`, `energie-ressort`, `particule-chargee`, `ressort-incline`, `conductivite`, `atome`).
 Méthode : lecture directe des scans officiels (page 1 de couverture pour confirmer la filière et les pages d’énoncé concernées), comparaison mot à mot des citations, données et unités, barème, calcul indépendant et réponse finale.
 
-## Tableau récapitulatif (leçons 1 à 25 sur 26)
+## Tableau récapitulatif (26 leçons sur 26)
 
 | # | Leçon | Sujet cité | Scan officiel | Statut | Synthèse |
 |---:|---|---|---|---|---|
@@ -33,6 +33,7 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 | 23 | `rlc-libre` | PC 2012 R, Électricité P1, Q 6 | [page](https://www.alloschool.com/element/94455) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70323/0001-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-70323/0004-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-70323/0005-big.jpg) | Conforme | Citation exacte, `E = 12 V`, `C = 4,7·10⁻³ F`, `0,75 pt`, `E_T ≈ 0,34 J`. |
 | 24 | `rotation` | SM 2022 R, Ex. 5 P1, Q 1-2 | [page](https://www.alloschool.com/element/136617) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84513/0001-big.jpg) · [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-84513/0006-big.jpg) · [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-84513/0007-big.jpg) | Conforme | Citation exacte, figure 2 vérifiée (`θ̈ = 80 rad·s⁻²`), `0,5 pt`, `J_Δ = 1,95·10⁻³ kg·m²`. |
 | 25 | `satellites` | PC 2022 N, Ex. 4 P2, Q 2 | [page](https://www.alloschool.com/element/136621) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84516/0001-big.jpg) · [p. 8](https://www.alloschool.com/assets/documents/course-422/upload-84516/0008-big.jpg) | Conforme | Citation exacte, `T_1 ≈ 1,75 h`, `T_2 = 24 h`, `0,75 pt`, `h_2 ≈ 3,6·10⁴ km`. |
+| 26 | `transformations-non-totales` | PC 2011 R, Chimie P1, Q 1-2 | [page](https://www.alloschool.com/element/94449) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70317/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70317/0002-big.jpg) | Conforme | Citation exacte, `C_a = 10⁻² mol·L⁻¹`, `pH = 2,9`, `1 pt`, `τ ≈ 0,13` (`13 %`) < `1`. |
 
 ---
 
@@ -267,15 +268,25 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 - **Barème** : `0,75` sur le scan (marge p. 8) et dans `redige.sur` ; découpage `3 × 0,25` signalé comme propre à la leçon.
 - **Calcul & réponse** : `r_2 = (R_T + h_1)·∛(T_2²/T_1²) = 7 380 × (24/1,75)^(2/3) = 42 284 km ≈ 4,2 × 10⁴ km`, `h_2 = r_2 − R_T = 35 904 km ≈ 3,6 × 10⁴ km`. En repartant directement de `G·M_T` (`T_1 = 1,7535 h`), `r_2 = 42 227 km` et `h_2 = 35 847 km ≈ 3,6 × 10⁴ km`. Exact.
 
+### 26. `transformations-non-totales` — Conforme
+
+- **Source dans le dépôt** : [`transformations-non-totales-moteur.js`](../../../web/src/components/pilote/transformations-non-totales-moteur.js#L432-L443) et [`transformations-non-totales-outils.js`](../../../web/src/components/pilote/transformations-non-totales-outils.js#L134-L135).
+- **Scan vérifié** : PC 2011 rattrapage (`RS28`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية الترجمة الفرنسية*), [page AlloSchool](https://www.alloschool.com/element/94449), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70317/0001-big.jpg), [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70317/0002-big.jpg).
+- **Texte cité** : la leçon affiche `1-2- (1 pt) « Montrer que le taux d’avancement final de cette transformation s’écrit sous la forme : τ = 10^(−pH) / C_a. Calculer la valeur de τ, et conclure. »` Identique mot à mot au scan p. 2.
+- **Données & unités** : scan p. 2 : acide méthanoïque `HCOOH`, `C_a = 10⁻² mol.L⁻¹`, `pH = 2,9`, `HCOOH_(aq) + H_2O_(aq) ⇄ HCOO⁻_(aq) + H_3O⁺_(aq)`. Toutes reprises dans la leçon.
+- **Barème** : `1` sur le scan (marge p. 2) et dans `S11.bareme` ; découpage `4 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `x_max = C_a·V` (eau en excès), `x_f = [H_3O⁺]_f·V = 10^(−pH)·V`, d’où `τ = x_f / x_max = 10^(−pH) / C_a = 10^(−2,9) / 10⁻² = 0,12589… ≈ 0,13`, soit `13 %` (note : `0,126` ou `12,6 %` acceptés). Comme `τ < 1`, la transformation est limitée (non totale). Exact.
+
 ---
 
 ## Ce que je n’ai pas pu vérifier
 
-- La leçon **26** de la liste (`transformations-non-totales`, non encore traitée à ce stade).
+- Les **6 leçons pilotes de Physique-Chimie déjà relues à l’aveugle** (`oscillateur-elastique`, `energie-ressort`, `particule-chargee`, `ressort-incline`, `conductivite`, `atome`) sont volontairement hors périmètre de ce rapport.
+- Les 26 étapes `bac-redige` couvertes ici ont toutes été confrontées directement aux scans officiels AlloSchool (page 1 de couverture et pages d’énoncé) ; aucun scan n’a été introuvable ni inaccessible. Quelques coquilles d’origine présentes sur les sujets officiels ont été relevées en passant (`controle-evolution` : `da` et `ρ = 0;78 g.L⁻¹` ; `energie-pendules` : « Première partie » imprimé à la p. 7 pour la partie 2 ; `modulation` : `1 µF = 10⁻¹² F` ignorée à juste titre ; `noyaux` : `Mev.c⁻²`).
 
-## Décompte (leçons 1 à 25 sur 26)
+## Décompte (26 leçons sur 26)
 
-- Conformes : 25
+- Conformes : 26
 - Écarts : 0
 - Scans introuvables / inaccessibles : 0
-- Restant à vérifier : 1
+- Restant à vérifier : 0
