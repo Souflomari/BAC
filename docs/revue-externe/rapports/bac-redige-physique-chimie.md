@@ -4,7 +4,7 @@ Base : commit `1ce0c06`.
 Périmètre : les **26** autres leçons pilotes de Physique-Chimie (hors les 6 déjà relues à l’aveugle : `oscillateur-elastique`, `energie-ressort`, `particule-chargee`, `ressort-incline`, `conductivite`, `atome`).
 Méthode : lecture directe des scans officiels (page 1 de couverture pour confirmer la filière et les pages d’énoncé concernées), comparaison mot à mot des citations, données et unités, barème, calcul indépendant et réponse finale.
 
-## Tableau récapitulatif (leçons 1 à 15 sur 26)
+## Tableau récapitulatif (leçons 1 à 20 sur 26)
 
 | # | Leçon | Sujet cité | Scan officiel | Statut | Synthèse |
 |---:|---|---|---|---|---|
@@ -23,6 +23,11 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 | 13 | `lumiere` | PC 2023 R, Ex. 2, Q 3 | [page](https://www.alloschool.com/element/142484) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-85310/0001-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-85310/0003-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-85310/0004-big.jpg) | Conforme | Citations exactes (élisions `[…]`), `0,75 pt`, `λ_0R ≈ 730 nm`. |
 | 14 | `modulation` | PC 2010 N, Électricité P2, Q 2-2 | [page](https://www.alloschool.com/element/94443) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70311/0001-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-70311/0005-big.jpg) | Conforme | Citation exacte, coquille officielle `1 µF = 10⁻¹² F` ignorée à juste titre, `1 pt`, `C ≈ 16 pF`. |
 | 15 | `mouvement-plan` | PC 2015 N, Ex. 4 P1, Q 4 | [page](https://www.alloschool.com/element/94472) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70340/0001-big.jpg) · [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-70340/0006-big.jpg) · [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-70340/0007-big.jpg) | Conforme | Citation exacte, `0,75 pt`, `x_T ≈ 7,95 m`, `y_T ≈ y(x_T) ≈ 1,63 m`. |
+| 16 | `noyaux` | PC 2012 N, Physique nucléaire, Q 1-3 | [page](https://www.alloschool.com/element/94452) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70320/0001-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70320/0003-big.jpg) | Conforme | Citation exacte, données sur carte `u238`, `1 pt`, `Δm = 1,93381 u`, `E_ℓ/A ≈ 7,57 MeV/nucléon` < `7,87`. |
+| 17 | `ondes-periodiques` | PC 2019 N, Ex. II P1, Q 2 et 3 | [page](https://www.alloschool.com/element/68300) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-54757/0001-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-54757/0003-big.jpg) | Conforme | Citation exacte, coupe vérifiée (cote `1,5 cm` entre deux crêtes), `0,25 + 0,5 pt`, `V = 0,30 m·s⁻¹`. |
+| 18 | `ondes-progressives` | PC 2018 N, Ex. II, Q 3 | [page](https://www.alloschool.com/element/57726) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45118/0001-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-45118/0003-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-45118/0004-big.jpg) | Conforme | Citation exacte (élisions `[…]`), `0,75 pt`, démonstration `τ = L(1/V_air − 1/V_p)` exacte. |
+| 19 | `pendules` | SM 2012 N, Ex. 3 P2, Q 1.1 et 1.2 | [page](https://www.alloschool.com/element/57624) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45016/0001-big.jpg) · [p. 8](https://www.alloschool.com/assets/documents/course-422/upload-45016/0008-big.jpg) | Conforme | Citations exactes (élisions `[…]`), `0,25 + 0,5 pt`, équation exacte, `T_0 = 2,0 s` (`π² = 10`). |
+| 20 | `piles` | PC 2012 N, Chimie P2, Q 3 | [page](https://www.alloschool.com/element/94452) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70320/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70320/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70320/0003-big.jpg) | Conforme | Citation exacte, données sur carte `s2012`, `1 pt`, `Δt_max ≈ 5,1·10³ s` (`1 h 26 min`). |
 
 ---
 
@@ -167,15 +172,60 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 - **Barème** : `0,75` sur le scan (marge p. 7) et dans `redige.sur` ; découpage `3 × 0,25` signalé comme propre à la leçon.
 - **Calcul & réponse** : `x_T = 2,2 + 4·cos 24° + 2,1 = 7,954 m ≈ 7,95 m`, `y_T = 4·sin 24° = 1,627 m ≈ 1,63 m`, `y(x_T) = −0,1·(7,954)² + 7,954 = 1,627 m ≈ 1,63 m = y_T`. La balle passe bien par T. Exact.
 
+### 16. `noyaux` — Conforme
+
+- **Source dans le dépôt** : [`noyaux-moteur.js`](../../../web/src/components/pilote/noyaux-moteur.js#L468-L478), [`noyaux-outils.js`](../../../web/src/components/pilote/noyaux-outils.js#L236-L239) et [`noyaux-scenes-b.js`](../../../web/src/components/pilote/noyaux-scenes-b.js#L52-L54).
+- **Scan vérifié** : PC 2012 normale (`NS28`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/94452), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70320/0001-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70320/0003-big.jpg).
+- **Texte cité** : la leçon cite `« Calculer l’énergie de liaison par nucléon de l’Uranium 238, et vérifier que le noyau ²⁰⁶₈₂Pb est plus stable que le noyau ²³⁸₉₂U. »` ; le scan p. 3 porte le même texte mot à mot (numéro `1-3-`).
+- **Données & unités** : scan p. 3 : `238,00031 u`, `m_p = 1,00728 u`, `m_n = 1,00866 u`, `1u = 931,5 Mev.c⁻²` (typographie officielle `Mev` normalisée en `MeV` dans la leçon), `ℰ(Pb) = 7,87MeV/nucléon`. Toutes reprises sur la carte `u238`.
+- **Barème** : `1` sur le scan (marge p. 3) et dans `S12.bareme` ; découpage `4 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `Z = 92`, `N = 146`, `Δm = 92 × 1,00728 + 146 × 1,00866 − 238,00031 = 1,93381 u`, `E_ℓ = 1,93381 × 931,5 = 1 801,34 MeV ≈ 1 801 MeV`, `E_ℓ/A = 1 801,34 / 238 = 7,5687 ≈ 7,57 MeV/nucléon`. `7,87 > 7,57` : le plomb 206 est plus stable que l’uranium 238. Exact.
+
+### 17. `ondes-periodiques` — Conforme
+
+- **Source dans le dépôt** : [`ondes-periodiques-moteur.js`](../../../web/src/components/pilote/ondes-periodiques-moteur.js#L500-L516), [`ondes-periodiques-outils.js`](../../../web/src/components/pilote/ondes-periodiques-outils.js#L201-L204) et [`ondes-periodiques-scenes-c.js`](../../../web/src/components/pilote/ondes-periodiques-scenes-c.js#L68-L76).
+- **Scan vérifié** : PC 2019 normale (`NS28F`, en-tête p. 1 : *شعبة العلوم التجريبية : مسلك العلوم الفيزيائية – خيار فرنسية*), [page AlloSchool](https://www.alloschool.com/element/68300), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-54757/0001-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-54757/0003-big.jpg).
+- **Texte cité** : la leçon reprend mot à mot les phrases utiles (avec élisions `[…]`) et les deux questions : `2. (0,25 pt) Déterminer la longueur d’onde λ de l’onde étudiée.` et `3. (0,5 pt) Déduire la célérité V de l’onde à la surface de l’eau.` Identique au scan p. 3.
+- **Données & figure** : `N = 20 Hz`. Sur la coupe du scan p. 3, l’onde part de `S` vers le haut, compte deux crêtes et deux creux jusqu’au front `M` (`2 λ`), et la cote `1,5 cm` joint les deux crêtes voisines (`1 λ`). La scène `bac19n` reproduit exactement cette géométrie (`sin(2πu)` sur `0..2`, cote `1,5 cm` de `0,25` à `1,25`).
+- **Barème** : `0,25` et `0,5` sur le scan (marge p. 3), `S19.sur = 0,75` dans la leçon ; découpage `3 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `λ = 1,5 cm = 1,5 × 10⁻² m`, `V = λ·N = 0,015 × 20 = 0,30 m·s⁻¹`. Exact.
+
+### 18. `ondes-progressives` — Conforme
+
+- **Source dans le dépôt** : [`ondes-progressives-moteur.js`](../../../web/src/components/pilote/ondes-progressives-moteur.js#L497-L514), [`ondes-progressives-outils.js`](../../../web/src/components/pilote/ondes-progressives-outils.js#L154) et [`ondes-progressives-scenes-b.js`](../../../web/src/components/pilote/ondes-progressives-scenes-b.js#L123-L134).
+- **Scan vérifié** : PC 2018 normale (`NS28F`, en-tête p. 1 : *شعبة العلوم التجريبية : مسلك العلوم الفيزيائية – خيار فرنسية*), [page AlloSchool](https://www.alloschool.com/element/57726), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45118/0001-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-45118/0003-big.jpg), [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-45118/0004-big.jpg).
+- **Texte cité** : la leçon reprend mot à mot l’énoncé utile de la p. 4 (élisions `[…]` propres) et la question 3 : `Montrer que l’expression de τ s’écrit sous la forme : τ = L(1/V_air − 1/V_p).` (différence typographique mineure : le scan imprime `L.(1/V_air − 1/V_p)`). À noter : la phrase de la p. 3 indiquant que la célérité croît avec la densité du milieu est omise de l’extrait cité, bien que la ligne 2 de la grille y renvoie (« D’après l’énoncé, la célérité y est plus petite que dans le pétrole »).
+- **Données & figure** : `L = 1,84 m`, `V_air = 340 m.s⁻¹`. La scène `bac18n` reprend la cuve de la figure 1 (air en haut, pétrole en bas, `E_1/R_1`, `E_2/R_2`, distance `L`), sans GBF ni oscilloscope (sans incidence sur la question 3).
+- **Barème** : `0,75` sur le scan (marge p. 4) et dans `S18.bareme` ; découpage `3 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `t_air = L/V_air`, `t_p = L/V_p`, `V_air < V_p ⇒ t_air > t_p ⇒ τ = t_air − t_p = L(1/V_air − 1/V_p)`. Exact.
+
+### 19. `pendules` — Conforme
+
+- **Source dans le dépôt** : [`pendules-moteur.js`](../../../web/src/components/pilote/pendules-moteur.js#L517-L529) et [`pendules-outils.js`](../../../web/src/components/pilote/pendules-outils.js#L107-L110).
+- **Scan vérifié** : SM 2012 normale (`NS31`, en-tête p. 1 : *شعبة العلوم الرياضية (أ) و (ب) (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/57624), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45016/0001-big.jpg), [p. 8](https://www.alloschool.com/assets/documents/course-422/upload-45016/0008-big.jpg).
+- **Texte cité** : les deux questions 1.1 et 1.2 sont reprises mot à mot avec deux élisions `[…]` propres (`relative à la rotation du pendule pesant` et `pour que la solution de l’équation différentielle soit θ = θ_0 cos((2π/T_0)t)`).
+- **Données & unités** : scan p. 8 : `m_1 + m_2 = 200 g`, `OG = d = 50 cm`, `J_Δ = 9,8.10⁻² kg.m²`, `g_0 = 9,8 m.s⁻²`, `sin θ ≈ θ`, `π² = 10`. Toutes reprises dans la leçon.
+- **Barème** : `0,25` (Q 1.1) et `0,5` (Q 1.2) sur le scan (marge p. 8) et dans `N12.bareme`, total `0,75` dans `redige.sur` ; découpage par ligne signalé comme propre à la leçon.
+- **Calcul & réponse** : `−(m_1 + m_2)·g_0·d·sin θ = J_Δ·θ̈` ⇒ `θ̈ + ((m_1 + m_2)·g_0·d/J_Δ)·θ = 0`. `T_0 = 2π·√(J_Δ/((m_1 + m_2)·g_0·d))`. `(m_1 + m_2)·g_0·d = 0,2 × 9,8 × 0,5 = 0,98` ; `J_Δ / 0,98 = 0,098 / 0,98 = 0,1 s²` ; avec `π² = 10` : `T_0 = 2·√(10 × 0,1) = 2,0 s` (sans approximation sur `π` : `1,99 s`). Exact.
+
+### 20. `piles` — Conforme
+
+- **Source dans le dépôt** : [`piles-moteur.js`](../../../web/src/components/pilote/piles-moteur.js#L540-L554), [`piles-outils.js`](../../../web/src/components/pilote/piles-outils.js#L64-L68) et [`piles-scenes-b.js`](../../../web/src/components/pilote/piles-scenes-b.js#L69-L72).
+- **Scan vérifié** : PC 2012 normale (`NS28`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/94452), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70320/0001-big.jpg), [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70320/0002-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70320/0003-big.jpg).
+- **Texte cité** : la leçon affiche `3- Au cours du fonctionnement de la pile, le circuit est traversé par un courant d’intensité constante I = 75 mA. Trouver l’expression de la durée maximale de fonctionnement de la pile Δt_max, en fonction de : [Cu²⁺(aq)]_i, V, ℱ et I, puis calculer Δt_max.` Identique mot à mot au scan p. 3 (seule la mise en indice de `(aq)` diffère).
+- **Données & unités** : scan p. 2 (`V = 200 mL`, `[Cu²⁺_(aq)]_i = 10⁻² mol.L⁻¹`, `[Zn²⁺_(aq)]_i = 10⁻² mol.L⁻¹`) et p. 3 (`Zn + Cu²⁺ ⇄ Zn²⁺ + Cu`, `K = 5.10³⁶`, `ℱ = 9,65.10⁴ C.mol⁻¹`). Toutes reprises sur la carte `s2012`.
+- **Barème** : `1` sur le scan (marge p. 3) et dans `B12.bar` ; découpage `4 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `n_i(Cu²⁺) = 0,2 × 10⁻² = 2,0·10⁻³ mol`, `n(e⁻) = 2·n_i(Cu²⁺) = 4,0·10⁻³ mol`, `Q = 4,0·10⁻³ × 9,65·10⁴ = 386 C`, `Δt_max = 2·[Cu²⁺]_i·V·ℱ / I = 386 / 0,075 = 5 146,7 s ≈ 5,1 × 10³ s` (`85,8 min ≈ 1 h 26 min`, affiché par `sciH(B12.dt)` et `ent(B12.min - 60)`). Exact.
+
 ---
 
 ## Ce que je n’ai pas pu vérifier
 
-- Les leçons **16 à 26** de la liste (non encore traitées à ce stade).
+- Les leçons **21 à 26** de la liste (non encore traitées à ce stade).
 
-## Décompte (leçons 1 à 15 sur 26)
+## Décompte (leçons 1 à 20 sur 26)
 
-- Conformes : 15
+- Conformes : 20
 - Écarts : 0
 - Scans introuvables / inaccessibles : 0
-- Restant à vérifier : 11
+- Restant à vérifier : 6
