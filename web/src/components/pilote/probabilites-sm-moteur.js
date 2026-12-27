@@ -242,13 +242,13 @@ calc("seul-ordre", { d: 1, beat: 4, scene: "places", tag: SM(2019), sujet: "troi
     ["Les entiers de 0 à 3", false, `C’est le nombre de boules obtenues. ${XN} compte les tirages.`, `Que compte ${XN} : des boules, ou des tirages ?`]]) } },
 { cle: "seul-traduire", beat: 4, scene: "places", tag: SM(2019), sujet: "traduire Xₙ = k", set: { ...RK, kk: 1 },
   text: [`${K} est un entier de 3 à ${N}.`, { t: `Que veut dire ${M("X_n=k", "Xₙ = k")} ?`, fort: true }],
-  pari: { reveal: [{ p: { dans: ["", "3", "", "1", "2", "", ""] }, d: 1 }, { p: { co: 1, l: ["une des trois en *k*, les deux autres avant"], n: 1 }, d: 900 }], ...VF([
+  pari: { reveal: [{ p: { dans: ["", "3", "1", "", "2", "", ""] }, d: 1 }, { p: { co: 1, l: ["une des trois en *k*, les deux autres avant"], n: 1 }, d: 900 }], ...VF([
     [`La dernière des trois sort au tirage ${K}`, true, "Oui : deux sont déjà sorties, et la troisième arrive juste à ce tirage."],
     [`La dernière des trois sort au tirage ${K} ou avant`, false, `On a pu finir plus tôt. C’est ${M("X_n\\leq k", "Xₙ ≤ k")}, donc F(${K}).`, `Au tirage ${K} − 1, pouvait-on avoir déjà fini ?`],
     [`La dernière des trois sort avant le tirage ${K}`, false, `Alors on avait déjà fini, et ${XN} est plus petit que ${K}.`, `Que se passe-t-il au tirage ${K} ?`]]) } },
 { cle: "seul-rang", beat: 4, scene: "places", tag: SM(2019), sujet: "la loi de Xₙ", set: { ...RK, kk: 1 },
   text: [`Les boules 1, 2 et 3 prennent trois places parmi ${N} : ${M(C("n", 3), "C(n,3)")} choix, de même chance.`, { t: `Combien de choix donnent ${M("X_n=k", "Xₙ = k")} ?`, fort: true }],
-  pari: { reveal: [{ p: { dans: ["", "●", "", "●", "●", "", ""] }, d: 1 }, { p: { co: 1, l: ["*k*, et deux places parmi les *k* − 1 d’avant"], n: 1 }, d: 900 }], apres: { tex: [[`p(X_n=k)=\\dfrac{${C("k-1", 2)}}{${C("n", 3)}}=\\dfrac{3(k-1)(k-2)}{n(n-1)(n-2)}`, "p(Xₙ=k) = C(k−1,2)/C(n,3) = 3(k−1)(k−2)/(n(n−1)(n−2))"]], html: `Contrôle avec ${N} = 6 et ${K} = 5 : 6 choix sur 20, comme tout à l’heure.` }, ...VF([
+  pari: { reveal: [{ p: { dans: ["", "●", "●", "", "●", "", ""] }, d: 1 }, { p: { co: 1, l: ["*k*, et deux places parmi les *k* − 1 d’avant"], n: 1 }, d: 900 }], apres: { tex: [[`p(X_n=k)=\\dfrac{${C("k-1", 2)}}{${C("n", 3)}}=\\dfrac{3(k-1)(k-2)}{n(n-1)(n-2)}`, "p(Xₙ=k) = C(k−1,2)/C(n,3) = 3(k−1)(k−2)/(n(n−1)(n−2))"]], html: `Contrôle avec ${N} = 6 et ${K} = 5 : 6 choix sur 20, comme tout à l’heure.` }, ...VF([
     [M(C("k-1", 2), "C(k−1,2)"), true, `Oui : la place ${K} est prise, et les deux autres sont avant.`],
     [M(C("k", 3), "C(k,3)"), false, `Aucune des trois places n’est forcément ${K}. C’est ${M("X_n\\leq k", "Xₙ ≤ k")}.`, `La place ${K} doit-elle être prise ?`],
     [M(C("k-1", 3), "C(k−1,3)"), false, `Les trois places sont avant ${K} : on aurait fini plus tôt.`, `La place ${K} doit-elle être prise ?`]]) } },

@@ -205,7 +205,7 @@ export const EXERCICES = [
       const e = h.pick([{ f: "HCOOC_2H_5", b: "hcoo", al: "C_2H_5OH" }, { f: "CH_3COOCH_3", b: "eth", al: "CH_3OH" }, { f: "CH_3COOC_2H_5", b: "eth", al: "C_2H_5OH" }]);
       const V = h.pick([1e-4, 1.5e-4, 2.5e-4, 4e-4]), CB = h.pick([5, 8, 12, 15]), k = h.pick([0.008, 0.01, 0.012, 0.02]), n = CB * V, d = L[e.b] - L.ho, a = (k / V) * d, b = k * CB * (L.na + L.ho);
       const R = h.pick([
-        { eq: `${m("NH_3")}+${m("H_3O^+")}\\rightarrow ${m("NH_4^+")}+${m("H_2O")}`, s: "diminue", bon: "le meilleur ion est remplacé par un ion moins bon", egal: "un ion part et un ion arrive" },
+        { eq: `${m("NH_3")}+${m("H_3O^+")}\\rightarrow ${m("NH_4^+")}+${m("H_2O")}`, s: "diminue", bon: "le meilleur ion est remplacé par un ion moins bon", egal: "un ion part et un ion arrive", don: ` On donne $\\lambda_{${m("H_3O^+")}} = 35{,}0$ et $\\lambda_{${m("NH_4^+")}} = 7{,}35$, en $10^{-3}\\ \\text{S}\\cdot\\text{m}^2\\cdot\\text{mol}^{-1}$.` },
         { eq: `${m("C_4H_9Cl")}+2\\,${m("H_2O")}\\rightarrow ${m("C_4H_9OH")}+${m("H_3O^+")}+${m("Cl^-")}`, s: "augmente", bon: "il y a deux ions de plus", egal: "l’ion + et l’ion − se compensent" },
         { eq: `${m("H_3O^+")}+${m("HO^-")}\\rightarrow 2\\,${m("H_2O")}`, s: "diminue", bon: "il y a deux ions de moins", egal: "l’ion + et l’ion − se compensent" }]);
       const autre = R.s === "diminue" ? "augmente" : "diminue";
@@ -217,7 +217,7 @@ export const EXERCICES = [
           { type: "nombre", q: "On écrit $G = a\\,x + b$. Calcule $a$, avec son signe." + TROIS, reponse: a, tol: TOL, unite: "S·mol⁻¹", indice: `$[\\mathrm{HO^-}] = (n_B - x)/V$ et $[${m(ION[e.b])}] = x/V$. Regroupe ce qui multiplie $x$.`, pieges: pieges(a, TOL, [
             { v: -a, fb: "La valeur est bonne, le signe non. L’ion qui arrive a un $\\lambda$ plus petit que celui qui part.", erreur: E.signe }, { v: k * d, fb: "Tu as oublié de diviser par $V$.", erreur: E.vol }, { v: d, fb: "Tu as oublié le facteur $k/V$.", erreur: E.vol },
             { v: (k / V) * (L[e.b] + L.ho), fb: "$\\mathrm{HO^-}$ part : sa part s’enlève, elle ne s’ajoute pas.", erreur: E.signe }, { v: a * 1000, fb: "Le $10^{-3}$ des $\\lambda$ a disparu.", erreur: E.dix }]) },
-          { type: "qcm", q: `On suit maintenant une autre réaction : $${R.eq}$. Comment évolue $G$ ?`, options: h.melange([
+          { type: "qcm", q: `On suit maintenant une autre réaction : $${R.eq}$.${R.don || ""} Comment évolue $G$ ?`, options: h.melange([
             { t: `$G$ ${R.s} : ${R.bon}`, ok: true },
             { t: `$G$ ${autre} : la réaction est de plus en plus lente`, fb: "La vitesse ne donne pas le sens de $G$. Regarde quels ions partent, et quels ions arrivent.", erreur: E.vite },
             { t: `$G$ reste constante : ${R.egal}`, fb: "Chaque ion apporte sa part, et ces parts s’ajoutent toujours. Compare la part des ions qui partent et celle des ions qui arrivent.", erreur: E.nb }]) },

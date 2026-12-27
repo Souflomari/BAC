@@ -35,7 +35,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 12 | Le produit vectoriel | `produit-vectoriel` | `antigravity/relecture-produit-vectoriel` | à faire | | |
 | 13 | Un nombre au hasard | `variable-aleatoire` | `antigravity/relecture-variable-aleatoire` | fait | 211 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
 | 14 | La rotation autour d’un axe fixe | `rotation` | `antigravity/relecture-rotation` | fait | 203 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
-| 15 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
+| 15 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | fait | 214 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
 | 16 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |
 | 17 | Les pendules : torsion, pesant et simple | `pendules` | `antigravity/relecture-pendules` | fait | 204 | |
 | 18 | Lois et groupes | `structures-groupes` | `antigravity/relecture-structures-groupes` | à faire | | |
@@ -43,7 +43,7 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 20 | Estérification et hydrolyse | `esterification` | `antigravity/relecture-esterification` | fait | 195 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 21 | Les piles | `piles` | `antigravity/relecture-piles` | fait | 197 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 22 | Ce qui fait varier une population | `evolution-populations` | `antigravity/relecture-evolution-populations` | à faire | | |
-| 23 | Probabilités : compléments pour les SM | `probabilites-sm` | `antigravity/relecture-probabilites-sm` | à faire | | |
+| 23 | Probabilités : compléments pour les SM | `probabilites-sm` | `antigravity/relecture-probabilites-sm` | fait | 215 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
 | 24 | Diviser, Bézout, Gauss | `arithmetique-bezout` | `antigravity/relecture-arithmetique-bezout` | à faire | | |
 | 25 | Chaînes de montagnes et déformations | `geologie-chaines` | `antigravity/relecture-geologie-chaines` | à faire | | |
 | 26 | La chute verticale | `chute-verticale` | `antigravity/relecture-chute-verticale` | fait | 201 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
@@ -52,10 +52,10 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 | 29 | La réponse immunitaire spécifique | `immunite-reponse` | `antigravity/relecture-immunite-reponse` | à faire | | |
 | 30 | Allergie, SIDA, vaccins et sérums | `immunite-aides` | `antigravity/relecture-immunite-aides` | à faire | | |
 | 31 | L'énergie des pendules | `energie-pendules` | `antigravity/relecture-energie-pendules` | fait | 205 | |
-| 32 | La conductivité d’une solution | `conductivite` | `antigravity/relecture-conductivite` | à faire | | |
+| 32 | La conductivité d’une solution | `conductivite` | `antigravity/relecture-conductivite` | fait | 213 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
 | 33 | Anneaux, corps, espaces vectoriels | `structures-corps` | `antigravity/relecture-structures-corps` | à faire | | |
 | 34 | Contrôler l’évolution d’un système | `controle-evolution` | `antigravity/relecture-controle-evolution` | fait | 196 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
-| 35 | Le ressort vertical ou incliné | `ressort-incline` | `antigravity/relecture-ressort-incline` | à faire | | |
+| 35 | Le ressort vertical ou incliné | `ressort-incline` | `antigravity/relecture-ressort-incline` | fait | 212 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
 | 36 | Subduction, métamorphisme et magma | `geologie-subduction` | `antigravity/relecture-geologie-subduction` | à faire | | |
 | 37 | Métamorphisme de collision et granites | `geologie-granites` | `antigravity/relecture-geologie-granites` | à faire | | |
 | 38 | L’électrolyse | `electrolyse` | `antigravity/relecture-electrolyse` | fait | 199 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |

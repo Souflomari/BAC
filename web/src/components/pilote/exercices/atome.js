@@ -174,7 +174,7 @@ const GABARITS = [
         correction: [
           { tex: `\\Delta E=${f2(e, 1)}\\times1{,}602\\times10^{-19}${sci(E)}${J}` },
           { tex: `\\nu=\\dfrac{\\Delta E}{h}${sci(nu)}${HZ}` },
-          { tex: `\\lambda=\\dfrac{c}{\\nu}${sci(lam)}${M}`, r: `soit environ ${Number((lam * 1e9).toPrecision(3))} nm` },
+          { tex: `\\lambda=\\dfrac{c}{\\nu}${sci(lam)}${M}`, r: `soit environ ${String(Number((lam * 1e9).toPrecision(3))).replace(".", ",")} nm` },
         ],
       };
     },
@@ -202,7 +202,7 @@ const GABARITS = [
         correction: [
           { t: monte ? "L’énergie de l’atome augmente : il absorbe un photon." : "L’énergie de l’atome diminue : il émet un photon." },
           { tex: `\\Delta E=${eT(HY[m - 1])}-(${eT(HY[n - 1])})=${f2(dE)}${EVu}`, r: "l’écart entre les deux niveaux" },
-          { tex: `\\lambda=\\dfrac{h\\,c}{\\Delta E}=\\dfrac{6{,}63\\times10^{-34}\\times3{,}00\\times10^{8}}{${f2(dE)}\\times1{,}602\\times10^{-19}}${sci(lam * 1e-9)}${M}`, r: `soit environ ${Number(lam.toPrecision(3))} nm` },
+          { tex: `\\lambda=\\dfrac{h\\,c}{\\Delta E}=\\dfrac{6{,}63\\times10^{-34}\\times3{,}00\\times10^{8}}{${f2(dE)}\\times1{,}602\\times10^{-19}}${sci(lam * 1e-9)}${M}`, r: `soit environ ${String(Number(lam.toPrecision(3))).replace(".", ",")} nm` },
           { t: `${FB[d]} C’est le domaine ${DOM[d]}.` },
         ],
       };
@@ -282,7 +282,7 @@ const GABARITS = [
     capacites: capa(2, 4, 5),
     erreurs: ["graduation mal lue", "eV et J confondus", "nm non convertis", "émission et absorption échangées", "raie attribuée sans comparer les écarts"],
     gen(h) {
-      const sombre = h.pick([true, false]), hyd = RAIES.map((r) => Math.round(r.lam * 1e9)), autre = [463, 512, 526, 541, 557, 572, 588, 603, 617, 628, 689];
+      const sombre = h.pick([true, false]), hyd = RAIES.map((r) => Math.round(r.lam * 1e9)), autre = [463, 512, 526, 541, 557, 572, 588, 603, 617, 689];
       const cas = h.pick(["A", "B", "AB", "O"]), hs = h.melange(hyd), as = h.melange(autre), lA = cas === "B" || cas === "O" ? as[0] : hs[0], lB = cas === "A" ? as[0] : cas === "B" ? hs[0] : cas === "O" ? as[1] : hs[1];
       const eA = eDe(lA * 1e-9), eB = eDe(lB * 1e-9), T = { A: "la raie A seulement", B: "la raie B seulement", AB: "la raie A et la raie B", O: "aucune des deux raies" };
       const visE = [3, 4, 5, 6].map((m) => r2(HY[m - 1] - HY[1])), act = sombre ? "absorbe un photon et monte" : "émet un photon et descend";
