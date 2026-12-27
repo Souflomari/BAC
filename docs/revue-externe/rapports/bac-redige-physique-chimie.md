@@ -4,7 +4,7 @@ Base : commit `1ce0c06`.
 Périmètre : les **26** autres leçons pilotes de Physique-Chimie (hors les 6 déjà relues à l’aveugle : `oscillateur-elastique`, `energie-ressort`, `particule-chargee`, `ressort-incline`, `conductivite`, `atome`).
 Méthode : lecture directe des scans officiels (page 1 de couverture pour confirmer la filière et les pages d’énoncé concernées), comparaison mot à mot des citations, données et unités, barème, calcul indépendant et réponse finale.
 
-## Tableau récapitulatif (leçons 1 à 20 sur 26)
+## Tableau récapitulatif (leçons 1 à 25 sur 26)
 
 | # | Leçon | Sujet cité | Scan officiel | Statut | Synthèse |
 |---:|---|---|---|---|---|
@@ -28,6 +28,11 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 | 18 | `ondes-progressives` | PC 2018 N, Ex. II, Q 3 | [page](https://www.alloschool.com/element/57726) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45118/0001-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-45118/0003-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-45118/0004-big.jpg) | Conforme | Citation exacte (élisions `[…]`), `0,75 pt`, démonstration `τ = L(1/V_air − 1/V_p)` exacte. |
 | 19 | `pendules` | SM 2012 N, Ex. 3 P2, Q 1.1 et 1.2 | [page](https://www.alloschool.com/element/57624) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45016/0001-big.jpg) · [p. 8](https://www.alloschool.com/assets/documents/course-422/upload-45016/0008-big.jpg) | Conforme | Citations exactes (élisions `[…]`), `0,25 + 0,5 pt`, équation exacte, `T_0 = 2,0 s` (`π² = 10`). |
 | 20 | `piles` | PC 2012 N, Chimie P2, Q 3 | [page](https://www.alloschool.com/element/94452) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70320/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70320/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70320/0003-big.jpg) | Conforme | Citation exacte, données sur carte `s2012`, `1 pt`, `Δt_max ≈ 5,1·10³ s` (`1 h 26 min`). |
+| 21 | `radioactivite` | PC 2021 N, Ex. III, Q 3 | [page](https://www.alloschool.com/element/127287) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84195/0001-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-84195/0004-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-84195/0005-big.jpg) | Conforme | Citation exacte, `λ ≈ 7,88·10⁻³ an⁻¹` sur la scène `sujet`, `0,5 pt`, `t_max ≈ 45 ans`. |
+| 22 | `rlc-force` | SM 2016 N, Électricité, Q 3-3 | [page](https://www.alloschool.com/element/57660) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45052/0001-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-45052/0005-big.jpg) · [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-45052/0006-big.jpg) | Conforme | Citations exactes, `U = 3 V`, `I_0 = 1,85·10² mA`, `0,5 pt`, `P ≈ 0,28 W`. |
+| 23 | `rlc-libre` | PC 2012 R, Électricité P1, Q 6 | [page](https://www.alloschool.com/element/94455) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70323/0001-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-70323/0004-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-70323/0005-big.jpg) | Conforme | Citation exacte, `E = 12 V`, `C = 4,7·10⁻³ F`, `0,75 pt`, `E_T ≈ 0,34 J`. |
+| 24 | `rotation` | SM 2022 R, Ex. 5 P1, Q 1-2 | [page](https://www.alloschool.com/element/136617) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84513/0001-big.jpg) · [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-84513/0006-big.jpg) · [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-84513/0007-big.jpg) | Conforme | Citation exacte, figure 2 vérifiée (`θ̈ = 80 rad·s⁻²`), `0,5 pt`, `J_Δ = 1,95·10⁻³ kg·m²`. |
+| 25 | `satellites` | PC 2022 N, Ex. 4 P2, Q 2 | [page](https://www.alloschool.com/element/136621) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84516/0001-big.jpg) · [p. 8](https://www.alloschool.com/assets/documents/course-422/upload-84516/0008-big.jpg) | Conforme | Citation exacte, `T_1 ≈ 1,75 h`, `T_2 = 24 h`, `0,75 pt`, `h_2 ≈ 3,6·10⁴ km`. |
 
 ---
 
@@ -217,15 +222,60 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 - **Barème** : `1` sur le scan (marge p. 3) et dans `B12.bar` ; découpage `4 × 0,25` signalé comme propre à la leçon.
 - **Calcul & réponse** : `n_i(Cu²⁺) = 0,2 × 10⁻² = 2,0·10⁻³ mol`, `n(e⁻) = 2·n_i(Cu²⁺) = 4,0·10⁻³ mol`, `Q = 4,0·10⁻³ × 9,65·10⁴ = 386 C`, `Δt_max = 2·[Cu²⁺]_i·V·ℱ / I = 386 / 0,075 = 5 146,7 s ≈ 5,1 × 10³ s` (`85,8 min ≈ 1 h 26 min`, affiché par `sciH(B12.dt)` et `ent(B12.min - 60)`). Exact.
 
+### 21. `radioactivite` — Conforme
+
+- **Source dans le dépôt** : [`radioactivite-moteur.js`](../../../web/src/components/pilote/radioactivite-moteur.js#L453-L463), [`radioactivite-outils.js`](../../../web/src/components/pilote/radioactivite-outils.js#L119) et [`radioactivite-scenes-c.js`](../../../web/src/components/pilote/radioactivite-scenes-c.js#L192).
+- **Scan vérifié** : PC 2021 normale (`NS 28F`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية (خيار فرنسية)*), [page AlloSchool](https://www.alloschool.com/element/127287), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84195/0001-big.jpg), [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-84195/0004-big.jpg), [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-84195/0005-big.jpg).
+- **Texte cité** : la leçon cite `« On considère que ce stimulateur fonctionne de façon efficace lorsque le nombre de noyaux de plutonium 238 qui se désintègrent ne dépasse pas 30 % du nombre de noyaux présents dans l’échantillon à t = 0. Déterminer, en ans, la durée maximale t_max du fonctionnement efficace du stimulateur cardiaque. »` Identique mot à mot au scan p. 5 (question `3)`).
+- **Données & unités** : la question `2.2)` du scan p. 5 donne `λ ≈ 7,88.10⁻³ ans⁻¹`, valeur affichée sur la scène `sujet` (`λ ≈ 7,88 × 10⁻³ an⁻¹`). Cohérent avec la lecture graphique `t_1/2 ≈ 88 ans` (`ln 2 / 88 ≈ 7,88·10⁻³ an⁻¹`).
+- **Barème** : `0,5` sur le scan (marge p. 5) et dans `redige.sur` ; découpage `4 × 0,125` signalé comme propre à la leçon.
+- **Calcul & réponse** : `N(t_max) = 0,70·N_0 ⇒ e^(−λ·t_max) = 0,70 ⇒ t_max = ln(1/0,70) / (7,88·10⁻³) = 45,26 ans ≈ 45 ans` (`fr(T70, 0)`). Exact.
+
+### 22. `rlc-force` — Conforme
+
+- **Source dans le dépôt** : [`rlc-force-moteur.js`](../../../web/src/components/pilote/rlc-force-moteur.js#L374-L385) et [`rlc-force-outils.js`](../../../web/src/components/pilote/rlc-force-outils.js#L161-L162).
+- **Scan vérifié** : SM 2016 normale (`NS31F`, en-tête p. 1 : *مسلك العلوم الرياضية (أ) و (ب) (خيار فرنسية)*), [page AlloSchool](https://www.alloschool.com/element/57660), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45052/0001-big.jpg), [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-45052/0005-big.jpg), [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-45052/0006-big.jpg).
+- **Texte cité** : la leçon paraphrase `u(t) = 3√2·cos(2π·N·t)` (scan p. 6 : `u_AB(t) = 3√2.cos(2.π.N.t)`) et cite mot à mot `« A la résonance, l’ampèremètre indique la valeur I₀ = 1,85.10² mA. »` ainsi que la question `3-3-` : `« Calculer la puissance électrique moyenne, consommée par effet joule, dans le circuit quand la fréquence prend l’une des valeurs limitant la bande passante. »`
+- **Données & unités** : `U = 3 V`, `I_0 = 1,85·10² mA = 0,185 A`, résistances `R_1` et `r_0`. Toutes cohérentes avec le scan p. 6.
+- **Barème** : `0,5` sur le scan (marge p. 6) et dans `redige.sur` ; découpage `4 × 0,125` signalé comme propre à la leçon.
+- **Calcul & réponse** : à une limite de la bande passante à −3 dB, `I = I_0/√2`, d’où `P = (R_1 + r_0)·I² = (R_1 + r_0)·I_0²/2 = U·I_0/2 = 3 × 0,185 / 2 = 0,2775 W ≈ 0,28 W` (`fr(S16.P, 2)`). Exact.
+
+### 23. `rlc-libre` — Conforme
+
+- **Source dans le dépôt** : [`rlc-libre-moteur.js`](../../../web/src/components/pilote/rlc-libre-moteur.js#L361-L372) et [`rlc-libre-outils.js`](../../../web/src/components/pilote/rlc-libre-outils.js#L123-L124).
+- **Scan vérifié** : PC 2012 rattrapage (`RS28`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/94455), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70323/0001-big.jpg), [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-70323/0004-big.jpg), [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-70323/0005-big.jpg).
+- **Texte cité** : la leçon cite `« On rappelle que l’énergie totale E_T du circuit est, à chaque instant, la somme des énergies : électrique et magnétique, emmagasinées respectivement dans le condensateur et la bobine. Montrer que l’énergie E_T se conserve. Calculer sa valeur. »` Identique mot à mot au scan p. 5 (question `6-`).
+- **Données & unités** : scan p. 4 : `E = 12 V`, `C = 4,7.10⁻³ F`, bobine d’inductance `L` et de résistance négligeable. Toutes reprises dans la leçon.
+- **Barème** : `0,75` sur le scan (marge p. 5) et dans `redige.sur` ; découpage par ligne signalé comme propre à la leçon.
+- **Calcul & réponse** : `E_T = ½·C·u_C² + ½·L·i²`, `dE_T/dt = i·(u_C + L·di/dt) = 0` (circuit LC idéal) ⇒ `E_T` constante. À `t = 0`, `u_C = E` et `i = 0` : `E_T = ½·C·E² = 0,5 × 4,7·10⁻³ × 12² = 0,3384 J ≈ 0,34 J`. Exact.
+
+### 24. `rotation` — Conforme
+
+- **Source dans le dépôt** : [`rotation-moteur.js`](../../../web/src/components/pilote/rotation-moteur.js#L495-L507) et [`rotation-outils.js`](../../../web/src/components/pilote/rotation-outils.js#L76-L78).
+- **Scan vérifié** : SM 2022 rattrapage (`RS 30F`, en-tête p. 1 : *مسلك العلوم الرياضية – أ و ب - خيار فرنسية*), [page AlloSchool](https://www.alloschool.com/element/136617), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84513/0001-big.jpg), [p. 6](https://www.alloschool.com/assets/documents/course-422/upload-84513/0006-big.jpg), [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-84513/0007-big.jpg).
+- **Texte cité** : la leçon cite `« La courbe de la figure 2 représente l’évolution temporelle de la vitesse angulaire θ̇(t) = dθ/dt du mouvement du cylindre. Trouver la valeur de J_Δ . »` Identique mot à mot au scan p. 7 (question `1-2-`).
+- **Données & figure** : scan p. 6 : `m = 0,5 kg`, `R = 6 cm`, `g = 10 m.s⁻²`, fil inextensible sans masse qui ne glisse pas. Figure 2 p. 7 : droite passant par l’origine, `(0,5 s ; 40 rad·s⁻¹)` et `(1 s ; 80 rad·s⁻¹)` ⇒ `θ̈ = 80 rad·s⁻²` (indiquée directement dans le texte car la scène `charge` ne trace pas la courbe).
+- **Barème** : `(0,5pt)` sur le scan (p. 7) et `0,5` dans `redige.sur` ; découpage `4 × 0,125` signalé comme propre à la leçon.
+- **Calcul & réponse** : `m·g − T = m·a`, `T·R = J_Δ·θ̈`, `a = R·θ̈` ⇒ `J_Δ = m·R·(g − R·θ̈)/θ̈ = 0,5 × 0,06 × (10 − 0,06 × 80) / 80 = 0,03 × 5,2 / 80 = 1,95 × 10⁻³ kg·m²`. Exact.
+
+### 25. `satellites` — Conforme
+
+- **Source dans le dépôt** : [`satellites-moteur.js`](../../../web/src/components/pilote/satellites-moteur.js#L465-L476) et [`satellites-outils.js`](../../../web/src/components/pilote/satellites-outils.js#L74-L77).
+- **Scan vérifié** : PC 2022 normale (`NS 28F`, en-tête p. 1 : *شعبة العلوم التجريبية: مسلك العلوم الفيزيائية - خيار فرنسية*), [page AlloSchool](https://www.alloschool.com/element/136621), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84516/0001-big.jpg), [p. 8](https://www.alloschool.com/assets/documents/course-422/upload-84516/0008-big.jpg).
+- **Texte cité** : la leçon cite `« Le satellite S est placé sur une autre orbite circulaire située à une altitude h_2 de la surface de la Terre. Il a alors un mouvement circulaire uniforme de période de révolution T_2 = 24 h. En utilisant la troisième loi de Kepler, déterminer l’altitude h_2. »` Identique mot à mot au scan p. 8 (question `2.`).
+- **Données & unités** : scan p. 8 : `M_T = 5,97.10²⁴ kg`, `R_T = 6380 km`, `G = 6,67.10⁻¹¹ N.m².kg⁻²`, `h_1 = 1000 km`, `T_1 ≈ 1,75 h` (Q `1.3.`), `T_2 = 24 h`. Toutes reprises dans la leçon.
+- **Barème** : `0,75` sur le scan (marge p. 8) et dans `redige.sur` ; découpage `3 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : `r_2 = (R_T + h_1)·∛(T_2²/T_1²) = 7 380 × (24/1,75)^(2/3) = 42 284 km ≈ 4,2 × 10⁴ km`, `h_2 = r_2 − R_T = 35 904 km ≈ 3,6 × 10⁴ km`. En repartant directement de `G·M_T` (`T_1 = 1,7535 h`), `r_2 = 42 227 km` et `h_2 = 35 847 km ≈ 3,6 × 10⁴ km`. Exact.
+
 ---
 
 ## Ce que je n’ai pas pu vérifier
 
-- Les leçons **21 à 26** de la liste (non encore traitées à ce stade).
+- La leçon **26** de la liste (`transformations-non-totales`, non encore traitée à ce stade).
 
-## Décompte (leçons 1 à 20 sur 26)
+## Décompte (leçons 1 à 25 sur 26)
 
-- Conformes : 20
+- Conformes : 25
 - Écarts : 0
 - Scans introuvables / inaccessibles : 0
-- Restant à vérifier : 6
+- Restant à vérifier : 1
