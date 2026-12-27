@@ -4,7 +4,7 @@ Base : commit `1ce0c06`.
 Périmètre : les **26** autres leçons pilotes de Physique-Chimie (hors les 6 déjà relues à l’aveugle : `oscillateur-elastique`, `energie-ressort`, `particule-chargee`, `ressort-incline`, `conductivite`, `atome`).
 Méthode : lecture directe des scans officiels (page 1 de couverture pour confirmer la filière et les pages d’énoncé concernées), comparaison mot à mot des citations, données et unités, barème, calcul indépendant et réponse finale.
 
-## Tableau récapitulatif (leçons 1 à 5 sur 26)
+## Tableau récapitulatif (leçons 1 à 10 sur 26)
 
 | # | Leçon | Sujet cité | Scan officiel | Statut | Synthèse |
 |---:|---|---|---|---|---|
@@ -13,6 +13,11 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 | 3 | `cinetique` | PC 2021 N, Ex. I P1, Q 2.3 | [page](https://www.alloschool.com/element/127287) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-84195/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-84195/0002-big.jpg) | Conforme | Citation exacte (ponctuation `2.3)` et `160.V_0` mineure), `0,5 pt`, démonstration exacte. |
 | 4 | `controle-evolution` | PC 2015 N, Ex. 1 P2, Q 2-3 et 2-4 | [hub](https://www.alloschool.com/section/4585) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70340/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70340/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70340/0003-big.jpg) | Conforme | Coquilles officielles « da » et « g.L⁻¹ » reprises/signalées, `1 + 0,5 pt`, `r = 75 %`, anhydride benzoïque. |
 | 5 | `dipole-rc` | PC 2024 R, Ex. 4, Q 1-1 | [page](https://www.alloschool.com/element/145769) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-87471/0001-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-87471/0004-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-87471/0005-big.jpg) | Conforme | Libellé exact, schéma fig. 1 conforme, `0,5 pt`, équation exacte. |
+| 6 | `dipole-rl` | PC 2017 N, Ex. III P1, Q 2.4 | [page](https://www.alloschool.com/element/57711) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45103/0001-big.jpg) · [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-45103/0004-big.jpg) · [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-45103/0005-big.jpg) | Conforme | Citation exacte (`ℰ_m` → `E_m` mineur), `0,5 pt`, `E_m ≈ 1,2·10⁻⁴ J` (`0,12 mJ`). |
+| 7 | `dosage` | PC 2023 R, Ex. 1 P2, Q 7 | [page](https://www.alloschool.com/element/142484) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-85310/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-85310/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-85310/0003-big.jpg) | Conforme | Citation exacte, `0,75 pt`, `n_B = 8·10⁻⁴ mol`, `n_A = 4·10⁻⁴ mol`, rapport `1`. |
+| 8 | `electrolyse` | PC 2018 N, Ex. I P1, Q 3 | [page](https://www.alloschool.com/element/57726) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45118/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-45118/0002-big.jpg) | Conforme | Citation exacte, données sur carte `s2018`, `0,5 pt`, `I ≈ 5,4 A`. |
+| 9 | `energie-pendules` | PC 2015 R, Ex. 4 P2, Q 3 et 4 | [page](https://www.alloschool.com/element/94476) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70343/0001-big.jpg) · [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-70343/0007-big.jpg) | Conforme | Citations exactes (élision `[…]`), `0,75 + 0,75 pt`, `|θ̇| = 1,0 rad·s⁻¹`, `W_C = −4·10⁻⁴ J`. |
+| 10 | `esterification` | PC 2015 R, Ex. 1 P2, Q 2-3 b) et c) | [page](https://www.alloschool.com/element/94476) · [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70343/0001-big.jpg) · [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70343/0002-big.jpg) · [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70343/0003-big.jpg) | Conforme | Citation exacte, `1 + 0,5 pt`, `n_A ≈ 0,50 mol`, `x_éq ≈ 0,334 mol`, `r ≈ 67 %`. |
 
 ---
 
@@ -65,16 +70,63 @@ Méthode : lecture directe des scans officiels (page 1 de couverture pour confir
 - **Barème** : `(0,5pt)` sur le scan et `0,5` dans `redige.sur` ; découpage `4 × 0,125` signalé comme propre à la leçon.
 - **Calcul & réponse** : dérivation à `E` constante (`du_R/dt + du_C/dt = 0`), `i = C du_C/dt`, `u_R = R i` ⇒ `du_R/dt + (1/RC) u_R(t) = 0`. Exact.
 
+### 6. `dipole-rl` — Conforme
+
+- **Source dans le dépôt** : [`dipole-rl-moteur.js`](../../../web/src/components/pilote/dipole-rl-moteur.js#L485-L496) et [`dipole-rl-outils.js`](../../../web/src/components/pilote/dipole-rl-outils.js).
+- **Scan vérifié** : PC 2017 normale (`NS 28F`, en-tête p. 1 : *مسلك العلوم الفيزيائية – خيار فرنسية*), [page AlloSchool](https://www.alloschool.com/element/57711), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45103/0001-big.jpg), [p. 4](https://www.alloschool.com/assets/documents/course-422/upload-45103/0004-big.jpg), [p. 5](https://www.alloschool.com/assets/documents/course-422/upload-45103/0005-big.jpg).
+- **Texte cité** : la leçon cite `« Trouver la valeur de l’énergie E_m emmagasinée par la bobine à l’instant t_1 = τ. »` ; le scan p. 5 porte `2.4- Trouver la valeur de l’énergie ℰ_m emmagasinée par la bobine à l’instant t_1 = τ .` Conforme (notation typographique `ℰ_m` remplacée par `E_m`).
+- **Données & unités** : scan p. 4 (`E = 6,5 V`, `R = 60 Ω`) et p. 5 (`u_R(t) = R.I_p.e^(−t/τ)`, `r = 5 Ω`, `L = 182 mH`). Toutes les données nécessaires sont reprises dans la leçon (`I_p = 6,5 / (60 + 5) = 0,10 A`).
+- **Barème** : `0,5` sur le scan (marge p. 5) et dans `S17.bareme` ; découpage `4 × 0,125` signalé comme propre à la leçon.
+- **Calcul & réponse** : `i(τ) = 0,10·e⁻¹ ≈ 0,03679 A` (`3,7·10⁻² A`), `E_m = ½·0,182·(0,10·e⁻¹)² ≈ 1,232·10⁻⁴ J ≈ 1,2·10⁻⁴ J` (`0,12 mJ`). Exact.
+
+### 7. `dosage` — Conforme
+
+- **Source dans le dépôt** : [`dosage-moteur.js`](../../../web/src/components/pilote/dosage-moteur.js#L667-L680) et [`dosage-outils.js`](../../../web/src/components/pilote/dosage-outils.js).
+- **Scan vérifié** : PC 2023 rattrapage (`RS 28F`, en-tête p. 1 : *شعبة العلوم التجريبية مسلك العلوم الفيزيائية (خيار فرنسية)*), [page AlloSchool](https://www.alloschool.com/element/142484), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-85310/0001-big.jpg), [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-85310/0002-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-85310/0003-big.jpg).
+- **Texte cité** : la leçon affiche `(0,75 pt) « En se basant sur le tableau d’avancement de la réaction de dosage, trouver la valeur du rapport [(CH₃)₃NH⁺(aq)] / [(CH₃)₃N(aq)] pour V_A = 10 mL. »` ; le scan p. 3 porte `7- En se basant sur le tableau d’avancement de la réaction de dosage, trouver la valeur du rapport [(CH₃)₃NH⁺_(aq)] / [(CH₃)₃N_(aq)] pour V_A = 10 mL . (0,75pt)`. Mot à mot identique.
+- **Données & unités** : scan p. 2 (`V_B = 20 mL`, `C_A = 4.10⁻² mol.L⁻¹`) et p. 3 (`V_AE = 20 mL` ⇒ `C_B = 4.10⁻² mol.L⁻¹`). Exact.
+- **Barème** : `(0,75pt)` sur le scan et `0,75` dans `S23R.bareme` ; découpage `3 × 0,25` signalé comme propre à la leçon.
+- **Calcul & réponse** : à `V_A = 10 mL`, `n_B = 8·10⁻⁴ mol`, `n_A = 4·10⁻⁴ mol`, `x_max = 4·10⁻⁴ mol` ; il reste `4·10⁻⁴ mol` de base et il s’est formé `4·10⁻⁴ mol` d’acide conjugué, dans le même volume ⇒ rapport `1`. Exact.
+
+### 8. `electrolyse` — Conforme
+
+- **Source dans le dépôt** : [`electrolyse-moteur.js`](../../../web/src/components/pilote/electrolyse-moteur.js#L657-L674), [`electrolyse-outils.js`](../../../web/src/components/pilote/electrolyse-outils.js) et [`electrolyse-scenes-b.js`](../../../web/src/components/pilote/electrolyse-scenes-b.js#L114-L118).
+- **Scan vérifié** : PC 2018 normale (`NS 28F`, en-tête p. 1 : *شعبة العلوم التجريبية : مسلك العلوم الفيزيائية – خيار فرنسية*), [page AlloSchool](https://www.alloschool.com/element/57726), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-45118/0001-big.jpg), [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-45118/0002-big.jpg).
+- **Texte cité** : la leçon reprend mot à mot le contexte et la question 3 du scan p. 2 (`On réalise l’électrolyse du bromure de plomb Pb²⁺ + 2 Br⁻ à haute température par un générateur fournissant un courant électrique d’intensité I constante. Au cours de cette électrolyse, le métal plomb se dépose sur l’une des électrodes et au niveau de l’autre, il se forme le gaz dibrome.` et `3. Déterminer la valeur de l’intensité I du courant électrique passant dans le circuit pendant la durée Δt.`).
+- **Données & unités** : la durée `Δt = 3600 s`, la masse déposée `m = 20,72 g`, `F = 9,65.10⁴ C.mol⁻¹` et `M(Pb) = 207,2 g.mol⁻¹` sont présentes sur le scan p. 2 et affichées sur la carte `s2018`.
+- **Barème** : `0,5` sur le scan (marge p. 2) et dans `P18.bar` ; découpage `4 × 0,125` signalé comme propre à la leçon.
+- **Calcul & réponse** : `n(Pb) = 20,72 / 207,2 = 0,10 mol`, `Pb²⁺ + 2 e⁻ ⇄ Pb`, `I = 2 × 0,10 × 96500 / 3600 = 5,3611… A ≈ 5,4 A`. Exact.
+
+### 9. `energie-pendules` — Conforme
+
+- **Source dans le dépôt** : [`energie-pendules-moteur.js`](../../../web/src/components/pilote/energie-pendules-moteur.js#L436-L448), [`energie-pendules-outils.js`](../../../web/src/components/pilote/energie-pendules-outils.js) et [`energie-pendules-scenes-b.js`](../../../web/src/components/pilote/energie-pendules-scenes-b.js#L207-L215).
+- **Scan vérifié** : PC 2015 rattrapage (`RS 28`, en-tête p. 1 : *مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/94476), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70343/0001-big.jpg), [p. 7](https://www.alloschool.com/assets/documents/course-422/upload-70343/0007-big.jpg). (À noter sur le scan officiel p. 7 : l’intitulé imprime par erreur `Première partie (02,5 points)` bien que la p. 1 l’annonce comme `Partie 2` de l’exercice 4.)
+- **Texte cité** :
+  - Q 3 : `« Trouver la valeur absolue de la vitesse angulaire à l’instant de passage de l’oscillateur par une position d’abscisse angulaire θ_1 = 0,2 rad. »` — identique au scan p. 7 (numéro `3-` omis dans les guillemets).
+  - Q 4 : `« Calculer le travail du couple de torsion W_C lorsque l’oscillateur passe de la position d’équilibre […] à la position repérée par l’abscisse angulaire θ_1. »` — élision propre de `repérée par l’abscisse angulaire θ = 0,`.
+- **Données & figure** : scan p. 7 : `J_Δ = 2,4.10⁻³ kg.m²`, `θ_m = 0,4 rad`. Sur la figure 2 (5 subdivisions par `1 mJ`, soit `0,2 mJ/div`), la courbe `(a)` vaut `1,6 mJ` en `θ = 0` (`E_C`) et `(b)` s’annule en `θ = 0` (`E_p`), d’où `C = 2·1,6·10⁻³ / 0,4² = 2,0·10⁻² N.m.rad⁻¹`. La scène `pc15` reproduit exactement les deux courbes (seul le pas vertical de la grille redessinée passe de `0,2` à `0,1 mJ`, sans effet sur la lecture).
+- **Barème** : `0,75 + 0,75 = 1,5` sur le scan (marge p. 7) et dans `redige.sur` / `R15.bareme` ; découpage par ligne signalé comme propre à la leçon.
+- **Calcul & réponse** : `E_C(0,2) = 1,6 − 0,4 = 1,2 mJ`, `|θ̇| = √(2·1,2·10⁻³ / 2,4·10⁻³) = 1,0 rad·s⁻¹`, `W_C = −½·C·0,2² = −4,0·10⁻⁴ J`. Exact.
+
+### 10. `esterification` — Conforme
+
+- **Source dans le dépôt** : [`esterification-moteur.js`](../../../web/src/components/pilote/esterification-moteur.js#L443-L454), [`esterification-outils.js`](../../../web/src/components/pilote/esterification-outils.js#L131-L134) et [`esterification-scenes-b.js`](../../../web/src/components/pilote/esterification-scenes-b.js#L213).
+- **Scan vérifié** : PC 2015 rattrapage (`RS 28`, en-tête p. 1 : *مسلك العلوم الفيزيائية (الترجمة الفرنسية)*), [page AlloSchool](https://www.alloschool.com/element/94476), images [p. 1](https://www.alloschool.com/assets/documents/course-422/upload-70343/0001-big.jpg), [p. 2](https://www.alloschool.com/assets/documents/course-422/upload-70343/0002-big.jpg), [p. 3](https://www.alloschool.com/assets/documents/course-422/upload-70343/0003-big.jpg).
+- **Texte cité** : la leçon cite mot à mot la partie utile de `2-3` (`« On mélange le volume V_A = 28,6 mL d’acide (A) pur, avec la quantité de matière n_B = 0,50 mol de l’alcool (B). […] on obtient une quantité de la phéromone (P), de masse m_P = 43,40 g. »`), puis `2-3 b)` (`Déterminer, à l’aide du tableau descriptif, la composition molaire du mélange réactionnel à l’équilibre.`) et `c)` (`Calculer le rendement r de la synthèse de la phéromone (P).`). Conforme (élision `[…]` propre).
+- **Données & unités** : scan p. 2 : `M(CH₃COOH) = 60 g.mol⁻¹`, `ρ = 1,05 g.mL⁻¹`, `M(P) = 130 g.mol⁻¹` ; alcool (B) `C₅H₁₁–OH` p. 3. Toutes présentes sur la carte `b15`.
+- **Barème** : `1` pour `b)` et `0,5` pour `c)` sur le scan (marge p. 3), `1,5` dans `redige.sur` ; découpage par ligne signalé comme propre à la leçon.
+- **Calcul & réponse** : `n_A = 1,05 × 28,6 / 60 = 0,5005 mol ≈ 0,50 mol` (arrondi à 2 décimales dans `B15`), `x_éq = 43,40 / 130 ≈ 0,33385 mol` (`0,334 mol`), restes `0,166 mol` d’acide (avec `n_A = 0,50 mol`) et `0,166 mol` d’alcool, `r = 0,33385 / 0,50 = 66,77 % ≈ 67 %` (avec `n_A = 0,5005` : `66,70 % ≈ 67 %`). La note accepte aussi `0,33 mol` et `66 %`. Exact.
+
 ---
 
 ## Ce que je n’ai pas pu vérifier
 
-- Les leçons **6 à 26** de la liste (non encore traitées dans cette première livraison).
+- Les leçons **11 à 26** de la liste (non encore traitées à ce stade).
 - L’identifiant `element/<ID>` exact de PC 2015 normale sur AlloSchool (le hub `section/4585` et les scans directs `course-422/upload-70340/000{1,2,3}-big.jpg` ont été vérifiés).
 
-## Décompte (leçons 1 à 5 sur 26)
+## Décompte (leçons 1 à 10 sur 26)
 
-- Conformes : 5
+- Conformes : 10
 - Écarts : 0
 - Scans introuvables / inaccessibles : 0
-- Restant à vérifier : 21
+- Restant à vérifier : 16
