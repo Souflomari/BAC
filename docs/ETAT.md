@@ -45,8 +45,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   qu'une leçon la déclare : ce n'est pas une mesure de ce que l'élève saura faire. Il reste de petites capacités, sans leçon à écrire :
   proposer le schéma d'un montage RL, formuler un problème lié au nucléaire et à ses déchets, et quelques-unes enseignées mais pas encore
   vérifiées par une question.
-- **La relecture par une autre famille de modèles** : 42 leçons vues avant le 24 décembre ; le lot 10 couvre les autres. Neuf rapports arrivés le
-  26 décembre (esterification, controle-evolution, piles, electrolyse, chute-verticale, satellites, rotation, pendules, energie-pendules) : aucun bloquant ; les défauts confirmés sont corrigés, dont les titres de
+- **La relecture par une autre famille de modèles** : 42 leçons vues avant le 24 décembre ; le lot 10 couvre les autres. Quinze rapports arrivés les
+  26 et 27 décembre (esterification, controle-evolution, piles, electrolyse, chute-verticale, satellites, rotation, pendules, energie-pendules, oscillateur-elastique,
+  energie-ressort, particule-chargee, denombrement, conditionnelles, variable-aleatoire) : aucun bloquant ; les défauts confirmés sont corrigés, dont les titres de
   scène minuscules de controle-evolution et l'espace mangée après une lettre penchée (outil de texte partagé). Écartés : les nombres justes recopiés dans le code, les leurres que la figure réfute, sans effet pour l'élève.
 - **Relecture interne de 33 leçons, le 26 décembre** (science et exercices, par le code et le calcul, sans navigateur) : aucune clé fausse. Une donnée
   impossible corrigée (`eaux` : une DBO₅ tirée plus grande que la DCO), des tolérances resserrées ou élargies (ressort incliné, énergie du

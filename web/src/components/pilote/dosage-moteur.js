@@ -779,7 +779,7 @@ return monterLecon(root, (ctx) => {
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "sommet du pic de la dérivée"], ["q2", "indicateur pour une base faible"], ["q3", "pK_A à la demi-équivalence"]];
     const res = Q.map(([k]) => ctx.juste(k));
-    const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
+    const ligne = `${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
     const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
     const bets = [];
     const a = bet("goutte"); if (a != null) bets.push(a ? "tu avais prévu le virage d’un coup" : "tu attendais un virage progressif");

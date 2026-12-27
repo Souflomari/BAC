@@ -3,7 +3,7 @@
 /**
  * Leçon « La particule chargée dans un champ uniforme », V3 (plan : docs/refonte/specs/particule-chargee.md).
  *
- * Dix parties, 39 étapes : l'énigme (deux couloirs, une même force, une seule vitesse qui change), ce qu'il faut savoir,
+ * Dix parties, 40 étapes : l'énigme (deux couloirs, une même force, une seule vitesse qui change), ce qu'il faut savoir,
  * entre les plaques et jusqu'à l'écran (programme SM), la force magnétique, le cercle, la déflexion magnétique, le retour à
  * l'énigme, trois sujets du bac (PC 2016 N ; SM 2016 R et 2021 N), le bilan. Les parties électriques sont hors examen PC :
  * elles le disent et se sautent d'un bouton.
@@ -49,7 +49,7 @@ return monterLecon(root, (ctx) => {
     { titre: "Une copie", tag: "", big: `« *y*(ℓ) = ${fr(COPIE3.y, 1)} cm < *d* = ${fr(COPIE3.d, 1)} cm,`, sub: "donc l’électron sort des plaques »", r1: `entrée au milieu : la plaque est à *d*/2 = ${fr(COPIE3.d / 2, 1)} cm`, r2: `${fr(COPIE3.y, 1)} > ${fr(COPIE3.d / 2, 1)} : il heurte la plaque` },
   ];
   const FIN = [
-    ["*F⃗* = *q*·*v⃗* ∧ *B⃗* : perpendiculaire à *v⃗* et à *B⃗*", "charge au repos : aucune force ; *q* < 0 : sens opposé à *v⃗* ∧ *B⃗*"],
+    ["*F⃗* = *q*·*v⃗* ∧ *B⃗* : perpendiculaire à *v⃗* et à *B⃗*", "au repos : pas de force ; *q* < 0 : sens opposé à *v⃗* ∧ *B⃗*"],
     ["*v⃗*_{0} ⊥ *B⃗* : mouvement circulaire uniforme", "tangente : *v* = *v*_{0} ; normale : *R* = *m*·*v*_{0}/(|*q*|·*B*)"],
     ["Hors du champ : une droite", "plus de force : la direction de sortie est gardée"],
     ["Déflexion magnétique : sin θ = ℓ/*R*", "sur l’écran, θ petit : *D* ≈ *L*·ℓ/*R*"],
@@ -101,7 +101,7 @@ return monterLecon(root, (ctx) => {
   const subP = sv(`*U* = ${UP} V · *d* = ${dP} cm · *v*_{0} = ${v0P} ${uv}`);
   const lireTrace = "<p>1. *F⃗* est du côté où la trace se courbe.</p><p>2. On cherche le sens de *v⃗* ∧ *B⃗*.</p><p>3. Même sens : *q* > 0. Sens opposés : *q* &lt; 0.</p>";
 
-  /* ---------- les 10 parties (39 étapes) ---------- */
+  /* ---------- les 10 parties (40 étapes) ---------- */
   const BEATS = [
     { name: "L’énigme", court: "Énigme" },
     { name: "Ce qu’il faut savoir", court: "Savoir" },
@@ -671,7 +671,7 @@ return monterLecon(root, (ctx) => {
     const rows = Q.map(([k, t]) => { const ok = ctx.juste(k); return `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(t)}</li>`; }).join("");
     const bets = [["couloirs-pari", "tu avais prévu qu’un seul couloir change la vitesse", "les vitesses de sortie t’avaient surpris"], ["tourne-pari", "tu savais que la force tourne avec la vitesse", "tu pensais que la force restait fixe ou s’annulait"], ["champ-double", "tu avais prévu un cercle plus petit", "la taille du cercle t’avait surpris"], ["retour", "tu avais vu quel couloir fait demi-tour", "le demi-tour t’avait surpris"]]
       .map(([k, o, n]) => { const b = bet(k); return b == null ? null : b ? o : n; }).filter(Boolean);
-    return `<p class="res">${pct(`${phrase} Tes paris : ${pv.length} faits.`)}</p><a class="lien-exos" href="/pilote/particule-chargee/exercices">Faire les exercices →</a>
+    return `<p class="res">${pct(`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`)}</p><a class="lien-exos" href="/pilote/particule-chargee/exercices">Faire les exercices →</a>
 <details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(" ; ")}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le sens de *F⃗*, le signe de *q*, l’intensité : exercice 3.</li><li>La nature du mouvement et le rayon : exercice 4.</li><li>Deux ions, un rapport de rayons : exercice 6.</li><li>Lire une trace : exercice 7.</li><li>SM : le champ entre deux plaques : exercice 1.</li><li>SM : équations et trajectoire : exercice 2.</li><li>SM : la sortie des plaques et l’écran : exercice 5.</li></ol></div>')}</details>`;
   }
 

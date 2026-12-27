@@ -733,7 +733,7 @@ return monterLecon(root, (ctx) => {
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "le signe de P_{x} sur un axe montant"], ["q2", "la pente de x = f(t²)"], ["q3", "R_{N} sur un plan incliné"], ["q4", "le ½ de x = ½·a·t²"]];
     const res = Q.map(([k]) => ctx.juste(k));
-    const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
+    const ligne = `${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
     const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
     const bets = [];
     const a = bet("glisse-pari"); if (a != null) bets.push(a ? "tu savais que, sans force horizontale, le palet continue" : "tu pensais que le palet finirait par ralentir");

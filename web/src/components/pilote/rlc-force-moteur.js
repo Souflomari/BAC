@@ -454,7 +454,7 @@ function profileHTML(){
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','la droite de la bande passante'],['q2','l’impédance à la résonance'],['q3','Z = U/I avec deux valeurs efficaces']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
+  const ligne=`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
   const bets=[];
   const T=(k,oui,non)=>{const b=bet(k);if(b!=null)bets.push(b?oui:non);};

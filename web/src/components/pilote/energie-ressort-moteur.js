@@ -38,7 +38,7 @@ return monterLecon(root, (ctx) => {
   const tn = (s) => String(s).replace(",", "{,}");
 
   const FIN = [
-    ["*E*_{pe} = ½·*K*·*x*²", "l’énergie rangée dans le ressort ; la masse n’y entre pas"],
+    ["*E*_{pe} = ½·*K*·*x*²", "rangée dans le ressort ; la masse n’y entre pas"],
     ["*W*(*F⃗*) = −Δ*E*_{pe}", "seuls le départ et l’arrivée comptent"],
     ["*E*_{m} = *E*_{c} + *E*_{pe}", "sans frottement, elle ne change pas"],
     ["*E*_{m} = ½·*K*·*X*_{m}² = ½·*m*·*V*_{max}²", "sans frottement : aux deux bouts, puis en O"],
@@ -79,10 +79,10 @@ return monterLecon(root, (ctx) => {
   const R = (o) => ({ jeu: "ressort", dispo: "un", tit: "", sub: "", av: 0, tps: "0", X, T: T0, phi: 0, tau: 0, Xb: X, Tb: T0, n1: "", n2: "", r1: 0, r2: 0, g1: 1, g2: 1, siege: 0, F: 0, Fa: 0, v: 0, P: 0, R: 0, eau: 0, chrono: 0, axe: 1, gx: 0, plein: 0, q2: "v", c2: 0, tmax: 2, ym: 7, yp: 2, ab: 0, per: 0, cr: 0, ...o });
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", K, X, x: X, mv: 0, av: 0, tps: "0", q: 1, eau: "0", pg: 9, pd: 9, em: 0, em0: 0, sp: 0, sc: 0, barres: 0, bords: 0, num: 0, xmax: 5, emax: 24, pasx: 2, pase: 5, tri: 0, rect: 0, bande: 0, x12: 0, c2: 0, noms: 0, bas: 0, rv: 0, rw: 0, ...o });
   const subM = sv(`*m* = ${g(M)} g · *K* = ${fr(K, 0)} ${uk}`);
-  const svt = "Sujet SVT · session normale 2025", pcs = "Sujet PC · notion à ton programme", sms = "Sujet SM · pour aller plus loin en PC et en SVT", eqs = "Tombé en SM et une fois en PC, avec d’autres oscillateurs";
+  const svt = "Sujet SVT · session normale 2025", pcs = "Sujet PC · à ton programme", sms = "Sujet SM · pour aller plus loin en PC et en SVT", eqs = "Tombé en SM et une fois en PC, avec d’autres oscillateurs";
   const passer = (vers) => `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">Passer à la suite →</button>`;
 
-  /* ---------- les 10 parties (37 étapes) ---------- */
+  /* ---------- les 10 parties (38 étapes) ---------- */
   const BEATS = [
     { name: "L’énigme", court: "Énigme" },
     { name: "Ce qu’il faut savoir", court: "Savoir" },
@@ -423,8 +423,8 @@ return monterLecon(root, (ctx) => {
         label: "Où la lis-tu ?",
         reveal: [{ p: { rv: 1 }, d: 800 }],
         ...VF([
-          ["au bord, en *x*_{G} = 0,04 m", true, "Oui : là, le ressort est le plus déformé."],
-          ["au centre, en *x*_{G} = 0", false, "Au centre, le ressort n’est pas déformé : *E*_{pe} y est nulle.", "Où la courbe est-elle la plus haute ?"],
+          ["au bord, à l’écart maximal", true, "Oui : là, le ressort est le plus déformé."],
+          ["au centre, au point O", false, "Au centre, le ressort n’est pas déformé : *E*_{pe} y est nulle.", "Où la courbe est-elle la plus haute ?"],
           ["en face du nombre 10", false, "Ce nombre donne l’échelle : une division vaut 10 mJ. La courbe monte plus haut.", "Où la courbe s’arrête-t-elle ?"],
         ]),
         apres: { tex: [[tx`E_{pe,max}=4\times 10=${fr(S25.E, 0)}\ \mathrm{mJ}`, `E_pe,max = 4 × 10 = ${mJ(S25.E)}`]], html: "<p>Sur ta copie, dans l’ordre : 1. l’échelle, 10 mJ par division ; 2. la hauteur du bord, 4 divisions ; 3. le produit, avec son unité.</p>" },

@@ -556,7 +556,7 @@ function profileHTML(){
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','r oubliée dans τ'],['q2','la bobine en régime permanent'],['q3','τ = L/(R + r) et les préfixes']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
+  const ligne=`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
   const bets=[];
   const a=bet('deux-lampes');if(a!=null)bets.push(a?'tu savais que la bobine retarde le courant sans le bloquer':'« les deux lampes s’allument ensemble » ou « L₂ ne s’allume jamais » t’a tenté');

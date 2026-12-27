@@ -114,13 +114,13 @@ export function scenesA(ctx, O) {
       this.mo = E("g", {}, g);
       X.forEach((x, k) => {
         const m = mini(this.A, w, w, FILS, k, 32); m.G.setAttribute("transform", `translate(${x} 170)`);
-        fx(this.A, x + 150, 518, nom[k], "s-ink dn-f", "middle", 32);
+        fx(this.A, x + (k === 2 ? 180 : 150), 518, nom[k], "s-ink dn-f", "middle", 32);
         mots[k].forEach((t, j) => fx(this.mo, x + 150, 566 + 38 * j, t, "s-a dn-f", "middle", 32));
       });
       const c = 92;
       this.b = [[20, 2], [520, 1]].map(([x, k]) => { const m = mini(this.B, c, 74, BOULES, k, 33); m.G.setAttribute("transform", `translate(${x} 160)`); return m; });
-      this.bl = [[250, "sans ordre"], [750, "avec ordre"]].map(([x, t]) => fx(this.B, x, 576, t, "s-ink dn-f", "middle", 33));
-      this.br = [[250, "3 cases sur 10"], [750, "6 cases sur 20"]].map(([x, t]) => fx(this.B, x, 620, t, "s-a dn-f", "middle", 33));
+      this.bl = [[296, "sans ordre"], [750, "avec ordre"]].map(([x, t]) => fx(this.B, x, 576, t, "s-ink dn-f", "middle", 33));
+      this.br = [[296, "3 cases sur 10"], [750, "6 cases sur 20"]].map(([x, t]) => fx(this.B, x, 620, t, "s-a dn-f", "middle", 33));
       this.rr = avecRouges(2);
     },
     render() {

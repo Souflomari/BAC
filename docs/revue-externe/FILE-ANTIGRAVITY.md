@@ -21,19 +21,19 @@ Mêmes règles que le lot 9 : à l'aveugle, une branche et une PR brouillon par 
 
 | # | Leçon | Route | Branche | État | PR | Bilan |
 |---|---|---|---|---|---|---|
-| 1 | Dénombrement | `denombrement` | `antigravity/relecture-denombrement` | à faire | | |
-| 2 | Probabilités conditionnelles | `conditionnelles` | `antigravity/relecture-conditionnelles` | à faire | | |
+| 1 | Dénombrement | `denombrement` | `antigravity/relecture-denombrement` | fait | 209 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
+| 2 | Probabilités conditionnelles | `conditionnelles` | `antigravity/relecture-conditionnelles` | fait | 210 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
 | 3 | Plans et sphères | `plans-spheres` | `antigravity/relecture-plans-spheres` | à faire | | |
-| 4 | L'oscillateur élastique | `oscillateur-elastique` | `antigravity/relecture-oscillateur-elastique` | à faire | | |
-| 5 | L'énergie du ressort | `energie-ressort` | `antigravity/relecture-energie-ressort` | à faire | | |
-| 6 | Particule chargée dans un champ | `particule-chargee` | `antigravity/relecture-particule-chargee` | à faire | | |
+| 4 | L'oscillateur élastique | `oscillateur-elastique` | `antigravity/relecture-oscillateur-elastique` | fait | 206 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
+| 5 | L'énergie du ressort | `energie-ressort` | `antigravity/relecture-energie-ressort` | fait | 207 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
+| 6 | Particule chargée dans un champ | `particule-chargee` | `antigravity/relecture-particule-chargee` | fait | 208 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
 | 7 | Hérédité liée au sexe | `heredite-sexe` | `antigravity/relecture-heredite-sexe` | à faire | | |
 | 8 | Cycles de développement | `cycles` | `antigravity/relecture-cycles` | à faire | | |
 | 9 | Ordures ménagères | `dechets` | `antigravity/relecture-dechets` | à faire | | |
 | 10 | Eaux polluées | `eaux` | `antigravity/relecture-eaux` | à faire | | |
 | 11 | Air, climat, nucléaire | `climat` | `antigravity/relecture-climat` | à faire | | |
 | 12 | Le produit vectoriel | `produit-vectoriel` | `antigravity/relecture-produit-vectoriel` | à faire | | |
-| 13 | Un nombre au hasard | `variable-aleatoire` | `antigravity/relecture-variable-aleatoire` | à faire | | |
+| 13 | Un nombre au hasard | `variable-aleatoire` | `antigravity/relecture-variable-aleatoire` | fait | 211 | aucun bloquant ; défauts confirmés corrigés le 27 décembre |
 | 14 | La rotation autour d’un axe fixe | `rotation` | `antigravity/relecture-rotation` | fait | 203 | aucun bloquant ; défauts confirmés corrigés le 26 décembre |
 | 15 | L’atome et la mécanique de Newton | `atome` | `antigravity/relecture-atome` | à faire | | |
 | 16 | Le soi, le non-soi et la première défense | `immunite-soi` | `antigravity/relecture-immunite-soi` | à faire | | |

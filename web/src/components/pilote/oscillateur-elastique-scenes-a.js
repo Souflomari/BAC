@@ -90,7 +90,7 @@ export function jeuRessort(ctx, O, D) {
   }
 
   function poser(m, y, x, w, h, p, o) {
-    const cx = OX + x * PX, sol = y + h / 2, hm = Math.max(62, h / 2 + 26), av = p.siege > 0.5 ? 58 : w / 2;
+    const cx = OX + x * PX, sol = y + h / 2, hm = Math.max(62, h / 2 + 26), av = p.siege > 0.5 ? 50 : w / 2;
     m.mur.setAttribute("d", `M${MUR} ${y - hm}V${sol}` + [0, 1, 2, 3, 4].map((i) => `M${MUR} ${(y - hm + 10 + (i * (hm + h / 2 - 10)) / 4.4).toFixed(1)}l-16 14`).join(""));
     setL(m.rail, MUR, sol, 940, sol);
     const ya = sol + (p.eau > 0.01 ? 118 * p.eau : 0) + 24;

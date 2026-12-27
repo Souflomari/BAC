@@ -168,7 +168,7 @@ export function scenesB(ctx, O) {
     p: { n: 0 },
     build(g) {
       fx(g, 70, 92, "Devant un tirage, quatre questions", "s-ink dn-f", "start", 38);
-      const I = [["Remet-on la boule ?", ["oui : toutes les cases ; non : sans la diagonale"]], ["L’ordre compte-t-il ?", ["non, et sans remise : on divise par le nombre d’ordres"]],
+      const I = [["Remet-on la boule ?", ["oui : toutes les cases ; non : sans la diagonale"]], ["L’ordre compte-t-il ?", ["non, sans remise : on divise par le nombre d’ordres"]],
         ["Quel mot relie les conditions ?", ["« puis » : on multiplie", "« ou » : on ajoute, moins les communs", "« à la fois » : les communs", "« au moins » : on pense au contraire"]], ["Le haut est-il compté comme le bas ?", ["avec ordre des deux côtés, ou sans ordre"]]];
       this.it = I.map(([a, B], i) => {
         const G = E("g", {}, g), y = [160, 258, 356, 580][i];

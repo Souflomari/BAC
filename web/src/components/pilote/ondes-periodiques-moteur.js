@@ -607,7 +607,7 @@ return monterLecon(root, (ctx) => {
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "le nombre d’intervalles d’une cote"], ["q2", "la diffraction ne change pas la longueur d’onde"], ["q3", "la définition d’un milieu dispersif"]];
     const res = Q.map(([k]) => ctx.juste(k));
-    const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
+    const ligne = `${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
     const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
     const bets = [];
     const a = bet("serre-pari"); if (a != null) bets.push(a ? "tu avais vu que les crêtes se resserrent quand la main bat plus vite" : "le resserrement des crêtes t’avait surpris");

@@ -165,7 +165,7 @@ const STEPS = [
     ["Celle de Yassine", true, `Oui : ${V.rrO} est compté avec ordre, ${V.pliee} sans ordre. Les deux grilles sont mélangées.`],
     ["Celle de Salma", false, `Elle compte avec ordre en haut <b>et</b> en bas : ${V.rrO}/${V.sansDiag} = ${V.rr}/${V.pliee}.`, "Pour chaque copie : d’où vient le haut, d’où vient le bas ?"],
     ["Celle d’Amine", false, "Cette copie compte sans ordre, en haut et en bas.", "Pour chaque copie : d’où vient le haut, d’où vient le bas ?"]]) } },
-{ cle: "et", beat: 4, scene: "grille", sujet: "une rouge puis une blanche", set: { ...P0, ev: avecRouges(1) },
+{ cle: "et", beat: 4, scene: "grille", sujet: "une rouge et une blanche", set: { ...P0, ev: avecRouges(1) },
   text: ["Même urne, deux boules tirées simultanément.", "On veut une rouge et une blanche.", { t: "Combien de cases conviennent ?", fort: true }],
   pari: { reveal: [{ p: { evo: 1 }, d: 900 }], apres: { tex: [[`${Ct(3, 1)}\\times ${Ct(2, 1)}=${V.rb}`, `C(3,1) × C(2,1) = ${V.rb}`]], html: `Choisir une rouge, <b>puis</b> une blanche : on multiplie. La probabilité est ${V.rb}/${V.pliee}.` }, ...VF([
     [ent(V.rb), true, "Oui : trois choix pour la rouge, et pour chacun deux choix pour la blanche."],

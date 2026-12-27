@@ -610,7 +610,7 @@ return monterLecon(root, (ctx) => {
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "θ = λ/a avec λ et a en mètres"], ["q2", "la fréquence ne change pas d’un milieu à l’autre"], ["q3", "la demi-largeur de la tache dans tan θ"]];
     const res = Q.map(([k]) => ctx.juste(k));
-    const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
+    const ligne = `${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
     const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
     const bets = [];
     const a = bet("fente-pari"); if (a != null) bets.push(a ? "tu avais vu que la tache s’élargit quand la fente se referme" : "l’élargissement de la tache t’avait surpris");

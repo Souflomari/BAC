@@ -420,7 +420,7 @@ function profileHTML(){
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','R mise à tort dans la période propre'],['q2','l’énergie dissipée entre deux maxima']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
+  const ligne=`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
   const bets=[];
   const a=bet('decharge-pari');if(a!=null)bets.push(a?'tu avais prévu que u_C passe sous zéro':`« u_C s’arrête à 0 », comme en RC, ou « u_C reste à ${U0v} V » t’a tenté`);

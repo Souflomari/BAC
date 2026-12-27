@@ -624,7 +624,7 @@ return monterLecon(root, (ctx) => {
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "le signe de a_{y} sur un axe montant"], ["q2", "la vitesse au sommet"], ["q3", "la portée varie comme v_{0}²"], ["q4", "O au sol : + h"]];
     const res = Q.map(([k]) => ctx.juste(k));
-    const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
+    const ligne = `${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
     const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
     const bets = [];
     const a = bet("ensemble-pari"); if (a != null) bets.push(a ? "tu savais que la vitesse horizontale ne change pas la chute" : "tu pensais que la vitesse horizontale changeait la chute");

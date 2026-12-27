@@ -40,7 +40,7 @@ return monterLecon(root, (ctx) => {
     ["*F⃗* pointe toujours vers O : *F*_{x} = −*K*·*x*", "la force ramène vers le milieu, l’élan emporte au-delà"],
     ["*ẍ* + (*K*/*m*)·*x* = 0", "l’équation : bilan des forces, projection, *a*_{x} = *ẍ*"],
     ["*x* = *X*_{m}·cos(2π*t*/*T*_{0} + φ)", "φ demande la position et le sens du départ"],
-    ["*T*_{0} = 2π·√(*m*/*K*)", "lourd : plus lent ; raide : plus vite ; l’amplitude ne compte pas"],
+    ["*T*_{0} = 2π·√(*m*/*K*)", "lourd : plus lent ; raide : plus vite ; *X*_{m} n’y est pas"],
     ["*v*_{x} est la pente de *x* ; *a*_{x} est opposée à *x*", "*V*_{max} = 2π*X*_{m}/*T*_{0}, au passage en O"],
     ["Le frottement réduit l’amplitude", "solide : enveloppe droite ; fluide : enveloppe courbe"],
     ["Résonance : le moteur a une période voisine de *T*_{0}", "beaucoup de frottement : une bosse basse et large"],
@@ -79,10 +79,10 @@ return monterLecon(root, (ctx) => {
   const C = (jeu, o) => ({ jeu, tit: "", sub: "", tr: 0, tF: 0, nf: 0, rv: 0, rw: 0, ...o });
   const montage = `*m* = ${mg} g · *K* = ${fr(K, 0)} ${uk}`;
   const subM = sv(montage);
-  const svt = "Sujet SVT · rattrapage 2019", pcs = "Sujet PC · notion à ton programme", sms = "Sujet SM · notion à ton programme";
+  const svt = "Sujet SVT · rattrapage 2019", pcs = "Sujet PC · à ton programme", sms = "Sujet SM · à ton programme";
   const solu = tx`x=X_m\cos\!\left(\dfrac{2\pi}{T_0}t+\varphi\right)`, soluA = "x = X_m·cos(2πt/T₀ + φ)";
 
-  /* ---------- les 10 parties (36 étapes) ---------- */
+  /* ---------- les 10 parties (37 étapes) ---------- */
   const BEATS = [
     { name: "L’énigme", court: "Énigme" },
     { name: "Ce qu’il faut savoir", court: "Savoir" },
@@ -418,7 +418,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["la courbe I", true, "Oui : le même frottement enlève la même hauteur à chaque fois."],
           ["la courbe II", false, "En II, les crêtes baissent beaucoup, puis de moins en moins. Ce frottement-là change avec la vitesse.", "Un frottement toujours égal enlève-t-il des hauteurs égales ou inégales ?"],
-          ["l’une ou l’autre", false, "Les deux courbes n’ont pas la même forme. Compare les baisses, crête après crête.", "Calcule la baisse entre deux crêtes, dans chaque courbe."],
+          ["les deux : l’amplitude diminue", false, "Elle diminue dans les deux cas. C’est la façon de diminuer qui les distingue. Compare les baisses, crête après crête.", "Calcule la baisse entre deux crêtes, dans chaque courbe."],
         ]),
         apres: { html: "<p>Relie les crêtes : c’est l’<b>enveloppe</b>. Une droite : frottement solide. Une courbe qui s’aplatit : frottement fluide. Au bac, c’est cette forme qu’on regarde.</p>" },
       } },
@@ -581,7 +581,7 @@ return monterLecon(root, (ctx) => {
 
   // espace insécable entre nombre et unité
   const pct = (s) => (typeof s === "string"
-    ? s.replace(/(\d) %/g, "$1\u202f%").replace(/(\d|<\/sup>) (m·s⁻¹|m·s⁻²|N·m⁻¹|cm|mm|mT|kg|m|s|N|T|V|u|pt|°C)(?=[\s.,;:)<]|$)/g, "$1\u00a0$2")
+    ? s.replace(/(\d) %/g, "$1\u202f%").replace(/(\d|<\/sup>) (m·s⁻¹|m·s⁻²|N·m⁻¹|cm|mm|mT|kg|Hz|g|m|s|N|T|V|u|pt|°C)(?=[\s.,;:)<]|$)/g, "$1\u00a0$2")
     : s);
   const pctP = (p) => (typeof p === "string" ? pct(ix(p)) : p && typeof p === "object" ? { ...p, t: pct(ix(p.t)) } : p);
   const pctOpts = (P) => {
@@ -625,7 +625,7 @@ return monterLecon(root, (ctx) => {
     const rows = Q.map(([k, t]) => { const ok = ctx.juste(k); return `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(t)}</li>`; }).join("");
     const bets = [["amplitude-pari", "tu avais prévu que l’amplitude ne change pas le rythme", "l’amplitude sans effet sur le rythme t’avait surpris"], ["raideur-pari", "tu savais qu’un ressort raide va plus vite", "le ressort raide, plus rapide, t’avait surpris"], ["amorti-pari", "tu avais vu que le frottement baisse les crêtes sans raccourcir la durée", "la durée inchangée t’avait surpris"], ["resonance-pari", "tu avais trouvé le rythme de la résonance", "le rythme de la résonance t’avait surpris"]]
       .map(([k, o, n]) => { const b = bet(k); return b == null ? null : b ? o : n; }).filter(Boolean);
-    return `<p class="res">${pct(`${phrase} Tes paris : ${pv.length} faits.`)}</p><a class="lien-exos" href="/pilote/oscillateur-elastique/exercices">Faire les exercices →</a>
+    return `<p class="res">${pct(`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`)}</p><a class="lien-exos" href="/pilote/oscillateur-elastique/exercices">Faire les exercices →</a>
 <details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(" ; ")}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Calculer *T*_{0} ou *K* : exercice 1.</li><li>Ce qui change la période : exercice 2.</li><li>Lire *X*_{m}, *T*_{0} et φ sur *x*(*t*) : exercice 3.</li><li>Établir l’équation : exercice 4.</li><li>Lire une courbe de vitesse ou d’accélération : exercice 5.</li><li>Exploiter des mesures : exercice 6.</li><li>Amortissement : exercice 7.</li><li>Excitateur et résonance : exercice 8.</li></ol></div>')}</details>`;
   }
 
@@ -651,12 +651,12 @@ return monterLecon(root, (ctx) => {
           Object.assign(sc.p, { T: t, X: x, g1: 0.75 + 0.45 * m, av: 0 }); sc.render();
           if (reussi(m, k)) S.oeCib = true;
           et.textContent = reussi(m, k) ? "C’est réglé. Change maintenant l’amplitude : que fait la période ?" : k !== CIB.K ? `Remets K à ${fr(CIB.K, 0)} ${uk} : on ne joue que sur la masse.` : t < CIB.T ? "Trop rapide." : "Trop lent.";
-          fort.hidden = !S.oeAmp; ctx.majNav();
+          fort.hidden = !S.oeAmp; $("#oe-plus").disabled = Number(im.value) >= REG.m.length - 1; ctx.majNav();
         };
         const geste = () => { ctx.stop(); maj(); };
         for (const i of [im, ik, xi]) i.addEventListener("input", geste);
         xi.addEventListener("input", () => { if (S.oeCib) { S.oeAmp = true; fort.hidden = false; } });
-        $("#oe-plus").addEventListener("click", () => { im.value = String((Number(im.value) + 1) % REG.m.length); geste(); });
+        $("#oe-plus").addEventListener("click", () => { im.value = String(Math.min(Number(im.value) + 1, REG.m.length - 1)); geste(); });
         go.addEventListener("click", () => { ctx.stop(); sc.p.av = 0; sc.render(); ctx.tween(sc, { av: 1 }, 4000); });
         maj();
       },

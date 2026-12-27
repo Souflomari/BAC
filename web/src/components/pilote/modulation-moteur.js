@@ -546,7 +546,7 @@ function profileHTML(){
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','le taux de modulation par les extrema'],['q2','la porteuse et le signal modulant sur un écran'],['q3','la capacité d’accord'],['q4','la qualité du détecteur']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
+  const ligne=`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
   const B=[['cadran-pari','tu avais prévu que le son du haut-parleur est celui d’une voix','« 540 kHz » ou « la distance » t’a tenté pour la fréquence du son'],
     ['hertz-pari','tu avais prévu l’étincelle de l’anneau','« rien » ou « un courant sans étincelle » t’a tenté pour l’anneau'],

@@ -65,7 +65,7 @@ export const OSCILLATEUR_ELASTIQUE: CatalogueLecon = {
     raideur: { capacites: PERIODE, juste: 0, options: [{ t: "32 N·m⁻¹", e: "aucune" }, { t: "2,5 N·m⁻¹", e: "osc.racine" }, { t: "32 000 N·m⁻¹", e: "inattention" }] },
     "amorti-pari": { capacites: [], juste: null, options: [{ t: "l’amplitude diminue, la durée re", e: "aucune" }, { t: "l’amplitude et la durée diminuen", e: "aucune" }, { t: "la durée diminue, l’amplitude re", e: "aucune" }] },
     regimes: { capacites: REGIME, juste: 0, options: [{ t: "revient sans osciller", e: "aucune" }, { t: "oscille en décroissant", e: "osc.regimes-confondus" }, { t: "garde son amplitude", e: "osc.regimes-confondus" }] },
-    types: { capacites: TYPE, juste: 0, options: [{ t: "la courbe I", e: "aucune" }, { t: "la courbe II", e: "osc.enveloppe" }, { t: "l’une ou l’autre", e: "osc.enveloppe" }] },
+    types: { capacites: TYPE, juste: 0, options: [{ t: "la courbe I", e: "aucune" }, { t: "la courbe II", e: "osc.enveloppe" }, { t: "les deux : l’amplitude diminue", e: "osc.enveloppe" }] },
     excitateur: { capacites: FORCE, juste: 0, options: [{ t: "autant qu’un tour de moteur", e: "aucune" }, { t: "autant que s’il était seul", e: "osc.periode-propre-forcee" }, { t: "une durée entre les deux", e: "osc.periode-propre-forcee" }] },
     "resonance-pari": { capacites: [], juste: null, options: [{ t: "0,2 s", e: "aucune" }, { t: "1,0 s", e: "aucune" }, { t: "5,0 s", e: "aucune" }] },
     "resonance-amorti": { capacites: AMORTI, juste: 0, options: [{ t: "plus basse et plus large", e: "aucune" }, { t: "plus haute et plus étroite", e: "osc.resonance-amortissement" }, { t: "aussi haute et plus large", e: "osc.resonance-amortissement" }] },

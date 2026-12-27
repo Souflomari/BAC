@@ -62,7 +62,7 @@ export const ENERGIE_RESSORT: CatalogueLecon = {
     "frottement-pari": { capacites: [], juste: null, options: [{ t: "la même", e: "aucune" }, { t: "plus petite", e: "aucune" }, { t: "plus grande", e: "aucune" }] },
     "bilan-f": { capacites: PERTE, juste: 0, options: [{ t: "ΔEm", e: "aucune" }, { t: "ΔEc", e: "er.mauvaise-energie" }, { t: "ΔEpe", e: "er.mauvaise-energie" }] },
     "delta-em": { capacites: PERTE, juste: 0, options: [{ t: "−15 mJ", e: "aucune" }, { t: "−10 mJ", e: "er.moitie" }, { t: "15 mJ", e: "er.signe-travail" }] },
-    "svt25-a": { capacites: DIAG, juste: 0, options: [{ t: "au bord, en xG = 0,04 m", e: "aucune" }, { t: "au centre, en xG = 0", e: "er.echangees" }, { t: "en face du nombre 10", e: "er.graduation" }] },
+    "svt25-a": { capacites: DIAG, juste: 0, options: [{ t: "au bord, à l’écart maximal", e: "aucune" }, { t: "au centre, au point O", e: "er.echangees" }, { t: "en face du nombre 10", e: "er.graduation" }] },
     "svt25-b": { capacites: DIAGK, juste: 0, options: [{ t: "50 N·m⁻¹", e: "aucune" }, { t: "25 N·m⁻¹", e: "er.demi" }, { t: "12,5 N·m⁻¹", e: "er.largeur" }] },
     "svt25-c": { capacites: DIAGEC, juste: 0, options: [{ t: "30 mJ", e: "aucune" }, { t: "20 mJ", e: "er.egales" }, { t: "10 mJ", e: "er.echangees" }] },
     "pc17-ec": { capacites: CONSERVE, juste: 0, options: [{ t: "36 mJ", e: "aucune" }, { t: "0 mJ", e: "er.echangees" }, { t: "27 mJ", e: "inattention" }] },

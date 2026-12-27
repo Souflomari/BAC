@@ -591,7 +591,7 @@ function profileHTML(){
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','63 % sur une courbe qui descend'],['q2','la capacité équivalente'],['q3','τ = RC et les préfixes']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
+  const ligne=`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]}</li>`).join('');
   const bets=[];
   const a=bet('allumage');if(a!=null)bets.push(a?'tu savais qu’un courant passe, un moment, dans un circuit coupé':'« l’isolant coupe tout » ou « la lampe reste allumée » t’a tenté au départ');

@@ -701,7 +701,7 @@ export function monterPilote(root) {
         ["q3", "le seuil du critère : K, pas 1"],
       ];
       const res = Q.map(([k]) => ctx.juste(k));
-      const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
+      const ligne = `${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
 
       const bets = [];

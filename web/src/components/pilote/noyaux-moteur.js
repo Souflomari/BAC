@@ -542,7 +542,7 @@ function profileHTML(){
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','la masse d’un noyau et celle de ses nucléons'],['q2','E_ℓ pour séparer, E_ℓ/A pour comparer'],['q3','le signe de ΔE']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
+  const ligne=`${phrase} Tes paris : ${pv.length} fait${pv.length > 1 ? "s" : ""}.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]}</li>`).join('');
   const bets=[];
   const c=bet('charbon');if(c!=null)bets.push(c?'tu avais le bon ordre de grandeur pour le feu chimique':'le feu chimique durait bien moins que tu ne le pensais');
