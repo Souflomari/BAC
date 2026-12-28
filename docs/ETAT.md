@@ -48,8 +48,12 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 - **La relecture par une autre famille de modèles** : 42 leçons vues avant le 24 décembre ; le lot 10 couvre les autres. Dix-neuf rapports arrivés les
   26 et 27 décembre (esterification, controle-evolution, piles, electrolyse, chute-verticale, satellites, rotation, pendules, energie-pendules, oscillateur-elastique,
   energie-ressort, particule-chargee, denombrement, conditionnelles, variable-aleatoire,
-  ressort-incline, conductivite, atome, probabilites-sm) : aucun bloquant ; les défauts confirmés sont corrigés, dont les titres de
+  ressort-incline, conductivite, atome, probabilites-sm) : un seul défaut arrêtait l'élève (probabilites-sm, « Avancer pour moi » ; corrigé dans le
+  moteur commun) ; les autres défauts confirmés sont corrigés, dont les titres de
   scène minuscules de controle-evolution et l'espace mangée après une lettre penchée (outil de texte partagé). Écartés : les nombres justes recopiés dans le code, les leurres que la figure réfute, sans effet pour l'élève.
+- **Les sujets à rédiger, comparés aux scans officiels** : physique-chimie, 26 leçons sur 26 conformes (texte, données, barème, résultat ;
+  [rapport](revue-externe/rapports/bac-redige-physique-chimie.md)), dont deux recontrôlées ici sur le scan. Restent les six leçons de
+  physique relues à l'aveugle le 27 décembre, les maths et la SVT.
 - **Relecture interne de 33 leçons, le 26 décembre** (science et exercices, par le code et le calcul, sans navigateur) : aucune clé fausse. Une donnée
   impossible corrigée (`eaux` : une DBO₅ tirée plus grande que la DCO), des tolérances resserrées ou élargies (ressort incliné, énergie du
   ressort, oscillateur), des retours et des hypothèses précisés dans une vingtaine de leçons. Ces relectures ne remplacent pas celles de
