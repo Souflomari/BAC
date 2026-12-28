@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verif-commit — la batterie locale (le job `source` de la CI, puis pilotes-fuites-ecran du job `rendu`) sur un COMMIT,
+# verif-commit — la batterie locale (le job `source` de la CI, puis pilotes-fuites-ecran et pilotes-regles) sur un COMMIT,
 # dans un arbre propre, tel que la CI le verra. Le geste d'avant chaque poussée.
 #
 #   scripts/verif-commit.sh            # HEAD
@@ -54,6 +54,10 @@ else
     [ "$cn" -eq 0 ] || { echo "✗ noms non déclarés dans les fichiers livrés — code $cn" >> "$JOURNAL"; cs=$cn; }
     timeout 2400 node scripts/pilotes-fuites-ecran.mjs --porte --port 3961 ${seules[@]+"${seules[@]}"} >> "$JOURNAL" 2>&1
     ce=$?
+    # Les règles du format (mots par étape…) : six mots de trop dans un énoncé, vert ici et rouge en CI (28 décembre).
+    timeout 1200 node scripts/pilotes-regles.mjs --porte --port 3961 ${seules[@]+"${seules[@]}"} >> "$JOURNAL" 2>&1
+    cr=$?
+    [ "$cr" -eq 0 ] || { echo "✗ pilotes-regles — code $cr" >> "$JOURNAL"; ce=$cr; }
     [ "$cs" -eq 0 ] || ce=$cs
   else
     tail -20 "$JOURNAL.build" >> "$JOURNAL"; ce=1
