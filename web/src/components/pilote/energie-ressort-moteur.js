@@ -551,7 +551,7 @@ return monterLecon(root, (ctx) => {
         ]),
       } },
     { cle: "bac-redige", beat: 8, scene: "mobile", tag: pcs, set: R({ X: P11.Xm, T: P11.T, tps: dates(0, P11.T * 0.75), tit: "PC 2011 R, 2ᵉ situation", sub: sv(`*m*_{2} = ${g(P11.m)} g · *K* = ${fr(P11.K, 0)} ${uk}`) }), sujet: "rédiger la question 2-3 b (sujet 2011)",
-      text: [`Sans aide. On écarte le solide (S₂) de *X*_{m} = ${fr(P11.Xm, 1)} cm et on le lâche sans vitesse initiale. Aucun frottement. L’énergie de pesanteur est nulle dans le plan de G₂, celle du ressort quand il n’est pas déformé.`, `Question 2-3 b (${pts(P11.bareme)} pt) : « Trouver l’expression de l’énergie mécanique *E*_{m} du système {solide (S₂) – ressort} en fonction de *X*_{m} et *K*, et déduire la valeur de la vitesse *V*_{G2} au passage de G₂ à la position d’équilibre dans le sens positif. »`],
+      text: [`Sans aide. On écarte le solide (S₂) de *X*_{m} = ${fr(P11.Xm, 1)} cm et on le lâche sans vitesse initiale. Aucun frottement. *K* vient de la question 2-2. L’énergie de pesanteur est nulle dans le plan de G₂, celle du ressort quand il n’est pas déformé.`, `Question 2-3 b (${pts(P11.bareme)} pt) : « Trouver l’expression de l’énergie mécanique *E*_{m} du système {solide (S₂) – ressort} en fonction de *X*_{m} et *K*, et déduire la valeur de la vitesse *V*_{G2} au passage de G₂ à la position d’équilibre dans le sens positif. »`],
       etats: [{ p: { av: 1, v: 1 } }],   // ce que « comparer » révèle, pour le cadrage
       redige: {
         sur: P11.bareme, p: { av: 1, v: 1 }, consigne: "Prends une feuille. Écris l’expression de *E*_{m}, puis la vitesse, avec son unité. Ensuite, on compare.",

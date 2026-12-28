@@ -245,7 +245,7 @@ return monterLecon(root, (ctx) => {
         "1-4- (0,5) Trover la valeur du pKa du couple (HCOOH_{(aq)}/HCOO⁻_{(aq)})."]),
       etats: [{ p: { x3: 1, x4: 1 } }],
       redige: {
-        sur: 1.75, p: { x3: 1, x4: 1 }, consigne: "Prends une feuille. Écris les trois réponses, avec les calculs. Ensuite, on compare.",
+        sur: 1.75, p: { x3: 1, x4: 1 }, consigne: "Prends une feuille. Écris les trois réponses, avec les calculs. Ensuite, on compare. « Trover » et « ioniques » sont des coquilles du sujet.",
         indices: [ix("Question 1-2 : écris *σ* avec les deux ions. Que vaut chaque concentration, avec *C* et *τ* ?"), ix("Questions 1-3 et 1-4 : dans quelle unité faut-il *C* pour le pH et pour *K*_{A} ?")],
         lignes: [
           { t: ix(`1-2. J’ai écrit les deux ions, [HCOO⁻] = [H₃O⁺] = *C* *τ*, donc <span class="nw">*σ* = (*λ*_{HCOO⁻} + *λ*_{H₃O⁺})*C* *τ*,</span> et ${M(D`\tau=\dfrac{\sigma}{C(\lambda_{HCOO^-}+\lambda_{H_3O^+})}`, "τ = σ/(C(λ_HCOO⁻ + λ_H₃O⁺))")}.`), p: 0.5 },
