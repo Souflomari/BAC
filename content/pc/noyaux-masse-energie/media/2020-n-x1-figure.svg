@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Diagramme d’énergie : un axe vertical E, en MeV, orienté vers le haut, et trois niveaux horizontaux. En haut, 1,971820 fois 10 puissance 5 : 126 neutrons et 84 protons. Au milieu, 1,955372 fois 10 puissance 5 : le noyau de polonium 210. En bas, 1,955318 fois 10 puissance 5 : le noyau de plomb, dont A et Z ne sont pas donnés, et le noyau d’hélium 4.">
+  <!--
+    Sujet 2020 N, Exercice III, diagramme sans numéro (upload-80870, page 4). Les trois niveaux, leurs valeurs et leurs étiquettes sont ceux
+    du sujet. Comme sur le sujet, les écarts ne sont PAS à l'échelle (rapport imprimé d'environ 2,5 ; rapport réel d'environ 300).
+  -->
+  <path d="M140 280L140 39.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M140 34L136.5 42L143.5 42z" fill="var(--figure-ink)"/>
+  <text x="140" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">E</tspan> (MeV)</text>
+  <path d="M140 90L390 90" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <text x="132" y="95" fill="var(--figure-ink)" font-size="13" text-anchor="end">1,971820.10<tspan font-size="9.5" dy="-5">5</tspan></text>
+  <path d="M140 190L390 190" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <text x="132" y="195" fill="var(--figure-ink)" font-size="13" text-anchor="end">1,955372.10<tspan font-size="9.5" dy="-5">5</tspan></text>
+  <path d="M140 238L390 238" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <text x="132" y="243" fill="var(--figure-ink)" font-size="13" text-anchor="end">1,955318.10<tspan font-size="9.5" dy="-5">5</tspan></text>
+  <text x="262" y="80" fill="var(--figure-ink)" font-size="14" text-anchor="middle">126n + 84p</text>
+  <text x="250" y="172" fill="var(--figure-ink)" font-size="10" text-anchor="end">210</text>
+  <text x="250" y="182" fill="var(--figure-ink)" font-size="10" text-anchor="end">84</text>
+  <text x="252" y="178" fill="var(--figure-ink)" font-size="14">Po</text>
+  <text x="220" y="222" fill="var(--figure-ink)" font-size="10" text-anchor="end">A</text>
+  <text x="220" y="232" fill="var(--figure-ink)" font-size="10" text-anchor="end">Z</text>
+  <text x="222" y="228" fill="var(--figure-ink)" font-size="14">Pb</text>
+  <text x="250" y="228" fill="var(--figure-ink)" font-size="14">+</text>
+  <text x="276" y="222" fill="var(--figure-ink)" font-size="10" text-anchor="end">4</text>
+  <text x="276" y="232" fill="var(--figure-ink)" font-size="10" text-anchor="end">2</text>
+  <text x="278" y="228" fill="var(--figure-ink)" font-size="14">He</text>
+</svg>

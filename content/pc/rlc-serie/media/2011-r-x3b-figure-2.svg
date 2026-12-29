@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : circuit à deux mailles. À gauche, le générateur de force électromotrice E, repérée par une flèche vers le haut, relié à la position 1. À droite, la position 2 reliée à la bobine L, barrée d&#x27;une flèche oblique. Au centre, l&#x27;interrupteur K, sur la position 0, puis le condensateur C&#x27; et le conducteur ohmique R.">
+  <!--
+    Sujet 2011 R, Électricité, figure 2, d'après le scan (page 5).
+    La flèche du générateur est étiquetée E, comme dans l'énoncé.
+    Schéma de principe : seules les proportions diffèrent de l'original.
+  -->
+  <path d="M80 46L80 240L320 240" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <circle cx="80" cy="143" r="20" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M80 121L80 165" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M46 166L46 126" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M46 118L50 127L42 127z" fill="var(--figure-ink)"/>
+  <path d="M80 46L166 46" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <circle cx="166" cy="46" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="234" cy="46" r="2.6" fill="var(--figure-ink)"/>
+  <path d="M234 46L320 46" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <circle cx="200" cy="74" r="2.6" fill="var(--figure-ink)"/>
+  <path d="M200 74L200 50" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M200 42L204 51L196 51z" fill="var(--figure-ink)"/>
+  <path d="M200 74L200 109.5" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M200 118.5L200 150" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M182 109.5H218M182 118.5H218" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <path d="M200 150L200 160" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M200 204L200 240" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <rect x="192" y="160" width="16" height="44" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M320 46L320 104" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M320 178L320 240" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M320 104a9.2 9.2 0 0 1 0 18.5a9.2 9.2 0 0 1 0 18.5a9.2 9.2 0 0 1 0 18.5a9.2 9.2 0 0 1 0 18.5" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <path d="M300 162L338.1 127.4" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M344 122L340 131L334.6 125.1z" fill="var(--figure-ink)"/>
+  <text x="38" y="147.5" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">E</tspan></text>
+  <text x="166" y="36" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <text x="200" y="34" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <text x="234" y="36" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <text x="208" y="68" fill="var(--figure-ink)" font-size="13">K</text>
+  <text x="176" y="108" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">C</tspan>′</text>
+  <text x="214" y="186.5" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">R</tspan></text>
+  <text x="296" y="140" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">L</tspan></text>
+  <text x="200" y="270" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

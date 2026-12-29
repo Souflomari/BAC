@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un dispositif d’électrolyse. Un récipient contient une solution d’ions chrome trois plus et chlorure. À gauche, une plaque en acier y est entièrement plongée et reliée par un fil à un générateur G. À droite, une électrode en graphite y plonge ; elle est reliée au même générateur par un interrupteur K, dessiné ouvert. Aucun signe n’est écrit aux bornes du générateur.">
+  <!--
+    Sujet 2022 N, Exercice 1, Partie 1, figure 1 (alloschool element/136621, page 2).
+    Redessiné sur les cotes du scan ; les libellés sont ceux de l'original, qui ne marque pas les bornes du générateur.
+  -->
+  <rect x="139.7" y="238.7" width="312.4" height="100.1" fill="var(--figure-grid)"/>
+  <path d="M 139.7 238.7 H 452.1" fill="none" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M 139.7 192.5 V 338.8 H 452.1 V 192.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <path d="M 249.7 47.3 H 196.9 V 251.9 M 313.5 47.3 H 413.6 V 71.5 M 413.6 113.3 V 198" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="281.6" cy="47.3" r="31.9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="281.6" y="52.8" fill="var(--figure-ink)" font-size="15" text-anchor="middle">G</text>
+  <circle cx="413.6" cy="71.5" r="2.9" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="413.6" cy="113.3" r="2.9" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M 413.6 71.5 L 426.8 111.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="435.6" y="100.1" fill="var(--figure-ink)" font-size="13">K</text>
+  <rect x="171.6" y="251.9" width="50.6" height="74.8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="404.8" y="198" width="18.7" height="121" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="22" y="152.9" fill="var(--figure-ink)" font-size="13">Plaque en acier</text>
+  <path d="M140.8 161.7L183.4 259.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M187 267.3L179.7 260.7L187.1 257.5z" fill="var(--figure-ink)"/>
+  <text x="258.5" y="141.9" fill="var(--figure-ink)" font-size="13">Électrode</text>
+  <text x="258.5" y="160.6" fill="var(--figure-ink)" font-size="13">en graphite</text>
+  <path d="M343.2 168.3L395.2 221.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M401.5 227.7L392.3 224.1L398.1 218.5z" fill="var(--figure-ink)"/>
+  <path d="M301.4 359.7L301.4 303.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M301.4 294.8L305.4 303.8L297.4 303.8z" fill="var(--figure-ink)"/>
+  <text x="301.4" y="381.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Cr<tspan dy="-6" font-size="9.5">3+</tspan><tspan dx="-10.6" dy="9" font-size="9.5">(aq)</tspan><tspan dy="-3">​</tspan> + 3 Cl<tspan dy="-6" font-size="9.5">–</tspan><tspan dx="-5.3" dy="9" font-size="9.5">(aq)</tspan><tspan dy="-3">​</tspan></text>
+  <text x="301.4" y="419.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

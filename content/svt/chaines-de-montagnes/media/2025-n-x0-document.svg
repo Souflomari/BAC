@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 290" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma en bloc d’une structure tectonique. À gauche et dessous, le terrain autochtone. À droite et dessus, le terrain allochtone. Un contact les sépare : vu en surface, il porte des triangles tournés vers le terrain allochtone ; sur la coupe, de part et d’autre, deux demi-flèches de sens opposés. Repère 1 : un îlot de terrain allochtone entouré de terrain autochtone. Repère 2 : une zone de terrain autochtone entourée de terrain allochtone. Repère 3 : la surface de contact entre les deux terrains, sur la coupe.">
+  <!--
+    Sujet de SVT 2025, session normale, filière SVT (NS 32F), partie I, question IV, page 1.
+    Contours relevés sur le scan. Autochtone : points ; allochtone : gris.
+  -->
+  <defs><pattern id="n25x0-points" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="var(--figure-ink)"/><circle cx="6" cy="6" r=".8" fill="var(--figure-ink)"/></pattern></defs>
+  <path d="M19.2 80.8L30 110L48 146L62 166L76 191.2L74.4 246.4L19.2 130Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19.2 80.8L30 110L48 146L62 166L76 191.2L74.4 246.4L19.2 130Z" fill="url(#n25x0-points)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19.2 80.8L76 80L132 77.2L184 71.2L224 67.2L276 65.2L302.4 54.8C320 64 332 72 344 82C348 98 346 114 335.2 121.2C316 132 288 138 264 139.6C248 142 242 150 239.2 160C228 174 208 184 188 186L132 189.2L76 191.2L62 166L48 146L30 110Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19.2 80.8L76 80L132 77.2L184 71.2L224 67.2L276 65.2L302.4 54.8C320 64 332 72 344 82C348 98 346 114 335.2 121.2C316 132 288 138 264 139.6C248 142 242 150 239.2 160C228 174 208 184 188 186L132 189.2L76 191.2L62 166L48 146L30 110Z" fill="url(#n25x0-points)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M302.4 54.8L320 46.8L360 42.8L380 44.4C404 36 420 22 444 18.8L488.8 11.2C500 20 506 36 516 44L530.4 37.2L538 56L546.4 69.2L559.2 57.2L564.8 78L573.6 88C568 106 548 118 516 126C488 132 480 148 456 148.8C432 148 416 130 400 131.2C384 132 380 146 356 146C332 144 316 152 296 152.8C280 146 260 146 239.2 160C242 150 248 142 264 139.6C288 138 316 132 335.2 121.2C346 114 348 98 344 82C332 72 320 64 302.4 54.8Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M302.4 54.8L320 46.8L360 42.8L380 44.4C404 36 420 22 444 18.8L488.8 11.2C500 20 506 36 516 44L530.4 37.2L538 56L546.4 69.2L559.2 57.2L564.8 78L573.6 88C568 106 548 118 516 126C488 132 480 148 456 148.8C432 148 416 130 400 131.2C384 132 380 146 356 146C332 144 316 152 296 152.8C280 146 260 146 239.2 160C242 150 248 142 264 139.6C288 138 316 132 335.2 121.2C346 114 348 98 344 82C332 72 320 64 302.4 54.8Z" fill="var(--figure-ink-soft)" fill-opacity=".28" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M239.2 160C260 146 280 146 296 152.8C316 152 332 144 356 146C380 146 384 132 400 131.2C416 130 432 148 456 148.8C480 148 488 132 516 126C548 118 568 106 573.6 88L573.6 189.2C552 189.2 520 188 500 182C480 174 464 168 444 172C420 178 400 170 376 171.2L320 173.2C288 170 260 166 239.2 160Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M239.2 160C260 146 280 146 296 152.8C316 152 332 144 356 146C380 146 384 132 400 131.2C416 130 432 148 456 148.8C480 148 488 132 516 126C548 118 568 106 573.6 88L573.6 189.2C552 189.2 520 188 500 182C480 174 464 168 444 172C420 178 400 170 376 171.2L320 173.2C288 170 260 166 239.2 160Z" fill="var(--figure-ink-soft)" fill-opacity=".28" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76 191.2L132 189.2L188 186C208 184 228 174 239.2 160C260 166 288 170 320 173.2L376 171.2C400 170 420 178 444 172C464 168 480 174 500 182C520 188 552 189.2 573.6 189.2L573.6 244L74.4 246.4Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76 191.2L132 189.2L188 186C208 184 228 174 239.2 160C260 166 288 170 320 173.2L376 171.2C400 170 420 178 444 172C464 168 480 174 500 182C520 188 552 189.2 573.6 189.2L573.6 244L74.4 246.4Z" fill="url(#n25x0-points)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M239.2 160C260 166 288 170 320 173.2L376 171.2C400 170 420 178 444 172C464 168 480 174 500 182C520 188 552 189.2 573.6 189.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M344 80C372 68 404 64 424 54.8C444 40 456 52 480 52.4C500 53.2 508 48 516 44" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M315.7 62L308.3 57.2L317.8 50.9Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M337.7 76.9L331.1 71.1L341.2 66.2Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M346 91.2L345.2 82.4L355.9 85.8Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M346.4 108.4L347.2 99.6L357.1 105Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M337.4 120.7L342.6 113.7L348.3 123.4Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M306.9 131.9L315.5 129.7L313.7 140.9Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M277.6 138.7L286.4 137.3L283.5 148.3Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="202.4" cy="98.4" rx="37" ry="20" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <ellipse cx="202.4" cy="98.4" rx="37" ry="20" fill="var(--figure-ink-soft)" fill-opacity=".28" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M237.7 101.6L236.3 108.6L228.3 103.4Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M218 114.8L212 118.8L210 109.6Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M192.8 118.8L186.8 114.8L194.8 109.6Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M168.5 108.6L167.1 101.6L176.5 103.4Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M167.1 95.2L168.5 88.2L176.5 93.4Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M186.8 82L192.8 78L194.8 87.2Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M212 78L218 82L210 87.2Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M236.3 88.2L237.7 95.2L228.3 93.4Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M428 104C444 90 460 88.4 472 88.4C488 88.4 504 94 512 100.8C500 110.8 484 114 468 114C452 114 438 110.8 428 104Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M428 104C444 90 460 88.4 472 88.4C488 88.4 504 94 512 100.8C500 110.8 484 114 468 114C452 114 438 110.8 428 104Z" fill="url(#n25x0-points)" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M435.9 97.6L428.1 101.6L427 89.6Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M453.8 91.1L445.4 93.7L446.4 81.7Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M471.6 88.8L462.8 88.8L467.2 77.6Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M489.1 90.5L480.5 88.7L487 78.6Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M508.7 98L500.9 94L509.8 86Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M427.1 104.4L435.3 107.6L427 116.4Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M442.8 111.6L451.6 112.4L446.1 123.1Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M464.4 114L473.2 114L468.8 125.2Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M486 112L494.8 111.2L491.5 122.7Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M503.3 106.4L511.1 102.4L512.2 114.4Z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M328.8 166.4L347.2 166.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M328.8 166.4L340 161.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M328 180.4L346.4 180.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M346.4 180.4L335.2 185.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M522.4 181.6L540.8 181.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M522.4 181.6L533.6 176.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M518.4 192.4L536.8 192.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M536.8 192.4L525.6 197.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="424" y="151.2" width="110" height="16.8" fill="var(--figure-surface)"/>
+  <text x="478" y="164" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Terrain allochtone</text>
+  <rect x="128" y="213.2" width="118" height="19.2" fill="var(--figure-surface)"/>
+  <text x="186" y="228" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Terrain autochtone</text>
+  <path d="M104.8 40.4L193.6 97.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M193.6 97.2L188.8 89.9L184.9 95.9z" fill="var(--figure-ink)"/>
+  <text x="88.8" y="45.2" fill="var(--figure-ink)" font-size="15" font-weight="600">1</text>
+  <path d="M320 20.4L460 103.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M460 103.6L455 96.4L451.3 102.6z" fill="var(--figure-ink)"/>
+  <text x="302" y="25.2" fill="var(--figure-ink)" font-size="15" font-weight="600">2</text>
+  <path d="M412 258L377.2 174.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M377.2 174.8L377 183.6L383.6 180.8z" fill="var(--figure-ink)"/>
+  <text x="410" y="273.2" fill="var(--figure-ink)" font-size="15" font-weight="600">3</text>
+</svg>

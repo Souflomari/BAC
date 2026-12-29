@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# commit-msg — remet d'aplomb les lignes d'attribution de Claude dans un message de commit.
+#
+# POURQUOI. Deux fois, un agent a signé son commit d'un autre nom que celui que la séance impose ; il a
+# fallu réécrire le commit à la main avant de pousser. Ce crochet git le fait à la source, dans toutes les
+# copies de travail de ce clone : il retire toute ligne « Co-Authored-By: Claude … » ou « Claude-Session: … »
+# et pose à la fin le bloc attendu, lu dans .git/attribution (écrit par la séance, jamais commité).
+# Sans ce fichier, il ne fait rien. Activé par scripts/debut-seance.sh (core.hooksPath).
+fichier="$1"
+attendu="$(git rev-parse --git-common-dir 2>/dev/null)/attribution"
+[ -s "$attendu" ] || exit 0
+tmp=$(mktemp) || exit 0
+grep -vE '^(Co-Authored-By: Claude .*|Claude-Session: .*)$' "$fichier" \
+  | grep -v '^#' \
+  | awk '{ l[NR] = $0 } END { n = NR; while (n > 0 && l[n] ~ /^[[:space:]]*$/) n--; for (i = 1; i <= n; i++) print l[i] }' > "$tmp"
+[ -s "$tmp" ] || { rm -f "$tmp"; exit 0; }
+{ cat "$tmp"; printf '\n'; cat "$attendu"; } > "$fichier"
+rm -f "$tmp"
+exit 0

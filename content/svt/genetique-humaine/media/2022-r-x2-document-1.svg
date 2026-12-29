@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : deux mélanocytes. Dans les deux, la tyrosine donne la dopa, puis la dopaquinone, d’où partent deux flèches, vers l’eumélanine et vers la phéomélanine. À gauche, sujet à cheveux bruns : protéine MCR1 normale, à encoche en V ; affinité entre l’hormone MSH et MCR1 ; signe plus, activation ; la flèche vers la phéomélanine est barrée. À droite, sujet à cheveux roux : protéine MCR1 anormale, à encoche carrée ; pas d’affinité entre l’hormone MSH et MCR1, flèche barrée ; signe moins, absence d’activation ; la flèche vers l’eumélanine est barrée.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SVT (RS 32F), exercice 2, document 1, page 3.
+    Schéma redessiné : mêmes éléments, mêmes flèches, mêmes croix, mêmes légendes.
+  -->
+  <rect x="8" y="120" width="364" height="204" rx="24" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="14" y="126" width="352" height="192" rx="19" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <rect x="12" y="18" width="128" height="46" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="76" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Protéine MCR1</text>
+  <text x="76" y="55" fill="var(--figure-ink)" font-size="13" text-anchor="middle">normale</text>
+  <path d="M116 64L161.8 105.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M167 110L157.3 107.3L163.3 100.6z" fill="var(--figure-ink)"/>
+  <path d="M175 103.3L186 118L197 103.3A20 20 0 1 1 175 103.3z" fill="var(--figure-ink)"/>
+  <path d="M175 19H197L186 37z" fill="var(--figure-ink-soft)" fill-opacity="0.55" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M186 40L186 105" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M186 112L181.5 103L190.5 103z" fill="var(--figure-ink)"/>
+  <text x="206" y="30" fill="var(--figure-ink)" font-size="13">Affinité entre</text>
+  <text x="206" y="47" fill="var(--figure-ink)" font-size="13">l’hormone MSH</text>
+  <text x="206" y="64" fill="var(--figure-ink)" font-size="13">et MCR1 normal</text>
+  <circle cx="160" cy="164" r="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M154 164H166M160 158V170" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M186 146V166L202 183" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M207 189L197.6 185.4L204.3 179.3z" fill="var(--figure-ink)"/>
+  <text x="82" y="210" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Dopaquinone</text>
+  <text x="82" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Dopa</text>
+  <text x="82" y="302" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Tyrosine</text>
+  <path d="M82 289L82 269" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M82 262L86.5 271L77.5 271z" fill="var(--figure-ink)"/>
+  <path d="M82 243L82 223" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M82 216L86.5 225L77.5 225z" fill="var(--figure-ink)"/>
+  <path d="M132 202H206C216 184 222 178 234 178H254" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M261 178L252 182.5L252 173.5z" fill="var(--figure-ink)"/>
+  <path d="M132 209H206C216 227 222 233 234 233H254" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M261 233L252 237.5L252 228.5z" fill="var(--figure-ink)"/>
+  <path d="M224 227L236 239M224 239L236 227" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="266" y="182" fill="var(--figure-ink)" font-size="13">Eumélanine</text>
+  <text x="266" y="237" fill="var(--figure-ink)" font-size="13">Phéomélanine</text>
+  <text x="190" y="346" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Mélanocyte d’un sujet à cheveux bruns</text>
+  <rect x="384" y="120" width="364" height="204" rx="24" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="390" y="126" width="352" height="192" rx="19" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <rect x="388" y="18" width="128" height="46" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="452" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Protéine MCR1</text>
+  <text x="452" y="55" fill="var(--figure-ink)" font-size="13" text-anchor="middle">anormale</text>
+  <path d="M492 64L537.8 105.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M543 110L533.3 107.3L539.3 100.6z" fill="var(--figure-ink)"/>
+  <path d="M553 102.1V119H571V102.1A20 20 0 1 1 553 102.1z" fill="var(--figure-ink)"/>
+  <path d="M551 19H573L562 37z" fill="var(--figure-ink-soft)" fill-opacity="0.55" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M562 40L562 105" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M562 112L557.5 103L566.5 103z" fill="var(--figure-ink)"/>
+  <path d="M555 61L569 75M555 75L569 61" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="582" y="30" fill="var(--figure-ink)" font-size="13">Pas d’affinité entre</text>
+  <text x="582" y="47" fill="var(--figure-ink)" font-size="13">l’hormone MSH et</text>
+  <text x="582" y="64" fill="var(--figure-ink)" font-size="13">MCR1 anormal</text>
+  <circle cx="536" cy="164" r="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M530 164H542" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M562 146V166L578 183" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M583 189L573.6 185.4L580.3 179.3z" fill="var(--figure-ink)"/>
+  <text x="458" y="210" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Dopaquinone</text>
+  <text x="458" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Dopa</text>
+  <text x="458" y="302" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Tyrosine</text>
+  <path d="M458 289L458 269" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M458 262L462.5 271L453.5 271z" fill="var(--figure-ink)"/>
+  <path d="M458 243L458 223" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M458 216L462.5 225L453.5 225z" fill="var(--figure-ink)"/>
+  <path d="M508 202H582C592 184 598 178 610 178H630" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M637 178L628 182.5L628 173.5z" fill="var(--figure-ink)"/>
+  <path d="M508 209H582C592 227 598 233 610 233H630" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M637 233L628 237.5L628 228.5z" fill="var(--figure-ink)"/>
+  <path d="M600 172L612 184M600 184L612 172" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="642" y="182" fill="var(--figure-ink)" font-size="13">Eumélanine</text>
+  <text x="642" y="237" fill="var(--figure-ink)" font-size="13">Phéomélanine</text>
+  <text x="566" y="346" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Mélanocyte d’un sujet à cheveux roux</text>
+  <circle cx="40" cy="382" r="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M34 382H46M40 376V388" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="60" y="386.5" fill="var(--figure-ink)" font-size="13">Activation</text>
+  <circle cx="40" cy="418" r="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M34 418H46" fill="none" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="60" y="422.5" fill="var(--figure-ink)" font-size="13">Absence d’activation</text>
+  <path d="M264.3 371.3L272 381.6L279.7 371.3A14 14 0 1 1 264.3 371.3z" fill="var(--figure-ink)"/>
+  <text x="296" y="386.5" fill="var(--figure-ink)" font-size="13">Protéine MCR1 normale</text>
+  <path d="M261 409H283L272 427z" fill="var(--figure-ink-soft)" fill-opacity="0.55" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="296" y="422.5" fill="var(--figure-ink)" font-size="13">Hormone MSH</text>
+  <path d="M497.7 370.5V382.3H510.3V370.5A14 14 0 1 1 497.7 370.5z" fill="var(--figure-ink)"/>
+  <text x="528" y="386.5" fill="var(--figure-ink)" font-size="13">Protéine MCR1 anormale</text>
+  <text x="380" y="458" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

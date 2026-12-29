@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : fragments de brins non transcrits. Neuf triplets numérotés de 1 à 9 au-dessus du premier fragment. Fragment de l’allèle chez une personne saine : GGCCCGGGAAATGCAAAAAAGGTGGTG. Fragment de l’allèle chez une personne atteinte : GGCCCGGGAAATGAAAAAAGGTGGTG. Sens de lecture : de gauche à droite.">
+  <!--
+    Sujet de SVT 2025, session normale, filière SVT (NS 32F), exercice 2, document 3, page 4.
+    Lettre par lettre, contrôlé contre le corrigé. Les accolades ne coiffent que le premier fragment, comme sur le sujet ;
+    les intitulés de lignes, à gauche sur le sujet, sont placés au-dessus pour garder des lettres lisibles.
+  -->
+  <rect x="8" y="8" width="544" height="208" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M8 70L552 70" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8 143L552 143" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="18" y="24" fill="var(--figure-ink)" font-size="13" font-weight="600">Numéros des triplets</text>
+  <text x="51" y="46" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1</text>
+  <path d="M25 65L25 58L77 58L77 65M51 58L51 51" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="108" y="46" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2</text>
+  <path d="M82 65L82 58L134 58L134 65M108 58L108 51" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="165" y="46" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">3</text>
+  <path d="M139 65L139 58L191 58L191 65M165 58L165 51" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="222" y="46" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">4</text>
+  <path d="M196 65L196 58L248 58L248 65M222 58L222 51" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="279" y="46" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">5</text>
+  <path d="M253 65L253 58L305 58L305 65M279 58L279 51" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="336" y="46" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">6</text>
+  <path d="M310 65L310 58L362 58L362 65M336 58L336 51" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="393" y="46" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">7</text>
+  <path d="M367 65L367 58L419 58L419 65M393 58L393 51" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="450" y="46" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">8</text>
+  <path d="M424 65L424 58L476 58L476 65M450 58L450 51" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="507" y="46" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">9</text>
+  <path d="M481 65L481 58L533 58L533 65M507 58L507 51" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="18" y="87" fill="var(--figure-ink)" font-size="13" font-weight="600">Fragment de l’allèle chez une personne saine.</text>
+  <text x="32" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="51" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="70" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="89" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="108" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="127" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="146" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="165" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="184" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="203" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="222" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="241" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="260" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="279" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="298" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="317" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="336" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="355" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="374" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="393" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="412" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="431" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="450" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="469" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="488" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="507" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="526" y="111" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="280" y="133" fill="var(--figure-ink)" font-size="13" text-anchor="middle">sens de lecture →</text>
+  <text x="18" y="160" fill="var(--figure-ink)" font-size="13" font-weight="600">Fragment de l’allèle chez une personne atteinte.</text>
+  <text x="32" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="51" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="70" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="89" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="108" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">C</text>
+  <text x="127" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="146" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="165" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="184" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="203" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="222" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="241" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="260" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="279" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="298" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="317" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="336" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="355" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="374" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">A</text>
+  <text x="393" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="412" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="431" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="450" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="469" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="488" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">T</text>
+  <text x="507" y="184" fill="var(--figure-ink)" font-size="16" text-anchor="middle" font-weight="600">G</text>
+  <text x="280" y="206" fill="var(--figure-ink)" font-size="13" text-anchor="middle">sens de lecture →</text>
+  <text x="280" y="240" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

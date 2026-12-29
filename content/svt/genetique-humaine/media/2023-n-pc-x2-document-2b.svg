@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 376" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, figure (b), personne malade : une membrane cytoplasmique porte trois récepteurs LDL en forme de Y, anormaux, qui ne dépassent pas du côté du cytoplasme. Une particule LDL est posée sur deux d’entre eux ; une autre est libre au-dessus. Sous la membrane, le cytoplasme. Une flèche mène à : « Pas d’entrée des particules LDL dans la cellule ».">
+  <!--
+    Sujet de SVT 2023, session normale, filière Sciences Physiques (NS 34F), exercice 2, document 2, figure (b), page 4.
+    Schéma redessiné ; mêmes éléments et mêmes légendes.
+  -->
+  <path d="M40 184H400M40 208H400" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M46 188v16M54 188v16M62 188v16M70 188v16M78 188v16M86 188v16M94 188v16M102 188v16M110 188v16M118 188v16M126 188v16M134 188v16M142 188v16M150 188v16M158 188v16M166 188v16M174 188v16M182 188v16M190 188v16M198 188v16M206 188v16M214 188v16M222 188v16M230 188v16M238 188v16M246 188v16M254 188v16M262 188v16M270 188v16M278 188v16M286 188v16M294 188v16M302 188v16M310 188v16M318 188v16M326 188v16M334 188v16M342 188v16M350 188v16M358 188v16M366 188v16M374 188v16M382 188v16M390 188v16M398 188v16" fill="none" stroke="var(--figure-ink-soft)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M46 144L66 168L86 144M66 168V208" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 144L140 168L160 144M140 168V208" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M208 144L228 168L248 144M228 168V208" fill="none" stroke="var(--figure-ink)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="184" cy="96" rx="52" ry="52" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <ellipse cx="184" cy="96" rx="44.2" ry="44.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M173.3 57.9L179.5 76.6H167z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(60 173.3 68.3)"/>
+  <path d="M194.7 65.5L201 84.2H188.5z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M174.2 75.8L180.4 94.5H167.9z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M156.3 81.1L162.5 99.8H150z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M193.8 83.4L200.1 102.1H187.6z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(60 193.8 93.8)"/>
+  <path d="M209.9 82L216.2 100.7H203.7z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M172.4 95.4L178.6 114.2H166.1z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(60 172.4 105.8)"/>
+  <path d="M203.7 98.1L209.9 116.8H197.4z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(-80 203.7 108.5)"/>
+  <path d="M168.8 108.9L175 127.6H162.6z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(-80 168.8 119.3)"/>
+  <path d="M192.9 111.5L199.2 130.3H186.7z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(-80 192.9 121.9)"/>
+  <ellipse cx="320" cy="54" rx="40" ry="40" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <ellipse cx="320" cy="54" rx="34" ry="34" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M311.7 24.7L316.5 39.1H306.9z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(60 311.7 32.7)"/>
+  <path d="M328.3 30.5L333.1 44.9H323.5z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M312.4 38.4L317.2 52.8H307.6z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M298.7 42.6L303.5 57H293.9z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M327.6 44.3L332.4 58.7H322.8z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(60 327.6 52.3)"/>
+  <path d="M340 43.2L344.8 57.6H335.2z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M311.1 53.6L315.9 68H306.3z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(60 311.1 61.6)"/>
+  <path d="M335.1 55.6L339.9 70H330.3z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(-80 335.1 63.6)"/>
+  <path d="M308.3 63.9L313.1 78.3H303.5z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(-80 308.3 71.9)"/>
+  <path d="M326.9 66L331.7 80.4H322.1z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(-80 326.9 74)"/>
+  <text x="16" y="28" fill="var(--figure-ink)" font-size="15" text-anchor="start">Particule LDL</text>
+  <path d="M100 36L132.5 57.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M140 62L129.2 60.3L134.1 52.8z" fill="var(--figure-ink)"/>
+  <text x="300" y="124" fill="var(--figure-ink)" font-size="15" text-anchor="start">Membrane</text>
+  <text x="300" y="143" fill="var(--figure-ink)" font-size="15" text-anchor="start">cytoplasmique</text>
+  <path d="M330 150L341.3 185.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M344 194L336.7 185.8L345.3 183.1z" fill="var(--figure-ink)"/>
+  <text x="330" y="230" fill="var(--figure-ink)" font-size="15" text-anchor="start">Cytoplasme</text>
+  <path d="M184 256L155.8 222.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M150 216L159.9 220.7L153 226.5z" fill="var(--figure-ink)"/>
+  <path d="M184 256L214 222.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M220 216L216.7 226.4L210 220.4z" fill="var(--figure-ink)"/>
+  <text x="184" y="276" fill="var(--figure-ink)" font-size="15" text-anchor="middle">Récepteurs LDL anormaux</text>
+  <path d="M178 284h12v12h8l-14 14l-14 -14h8z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="54" y="314" width="260" height="46" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="184" y="333" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">Pas d’entrée des particules LDL</text>
+  <text x="184" y="352" fill="var(--figure-ink)" font-size="14.5" text-anchor="middle">dans la cellule</text>
+  <text x="330" y="342" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="700">Figure (b)</text>
+</svg>

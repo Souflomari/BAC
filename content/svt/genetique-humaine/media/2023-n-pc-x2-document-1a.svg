@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1, figure (a) : schéma simplifié d’une particule LDL. Une enveloppe ronde à double contour contient une dizaine de petits triangles : le cholestérol.">
+  <!--
+    Sujet de SVT 2023, session normale, filière Sciences Physiques (NS 34F), exercice 2, document 1, figure (a), page 3.
+  -->
+  <ellipse cx="130" cy="132" rx="72" ry="72" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <ellipse cx="130" cy="132" rx="61.2" ry="61.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M115.1 79.2L123.8 105.1H106.5z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(60 115.1 93.6)"/>
+  <path d="M144.9 89.7L153.5 115.7H136.2z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M116.4 104L125 129.9H107.7z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M91.6 111.4L100.2 137.3H83z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M143.6 114.5L152.3 140.4H135z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(60 143.6 128.9)"/>
+  <path d="M165.9 112.6L174.6 138.6H157.3z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M113.9 131.2L122.5 157.1H105.3z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(60 113.9 145.6)"/>
+  <path d="M157.2 134.9L165.9 160.9H148.6z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(-80 157.2 149.3)"/>
+  <path d="M108.9 149.8L117.6 175.7H100.3z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(-80 108.9 164.2)"/>
+  <path d="M142.4 153.5L151 179.4H133.7z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2" transform="rotate(-80 142.4 167.9)"/>
+  <text x="212" y="30" fill="var(--figure-ink)" font-size="15" text-anchor="middle">Cholestérol</text>
+  <path d="M204 38L156 92.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M150 99L153.3 88.5L160 94.5z" fill="var(--figure-ink)"/>
+  <text x="130" y="230" fill="var(--figure-ink)" font-size="15" text-anchor="middle">Particule LDL</text>
+<text x="150" y="266" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Figure (a)</text>
+</svg>

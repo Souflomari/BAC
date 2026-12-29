@@ -1,0 +1,52 @@
+/* Leçon « Respiration cellulaire et fermentation » : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="respiration-fermentation"] ; couleurs : jetons seulement. */
+
+/* un exposant dans le panneau ne décale pas la ligne */
+.pilote[data-pilote="respiration-fermentation"] sup { line-height: 0; font-size: 0.72em; }
+
+/* un bouton d'action dans le panneau (« Choisis l'échelle », « Place le point », les noms à poser) */
+.pilote[data-pilote="respiration-fermentation"] .ctl-rang { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.pilote[data-pilote="respiration-fermentation"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; min-width: 48px; margin: 12px 8px 0 0; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="respiration-fermentation"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="respiration-fermentation"] .ctl-btn.choisi { outline: 3px solid var(--color-signal); outline-offset: 1px; }
+.pilote[data-pilote="respiration-fermentation"] .ctl-btn:disabled { opacity: .35; cursor: default; }
+.pilote[data-pilote="respiration-fermentation"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="respiration-fermentation"] .ctl-btn.fait { text-decoration: line-through; }
+.pilote[data-pilote="respiration-fermentation"] .ctl-q { margin: 0 0 4px; font-weight: 700; }
+.pilote[data-pilote="respiration-fermentation"] .ctl-lab { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; font-size: 1rem; }
+.pilote[data-pilote="respiration-fermentation"] .ctl-curseur { width: 100%; min-height: 44px; accent-color: var(--color-signal); }
+.pilote[data-pilote="respiration-fermentation"] .ctl-form { display: grid; gap: 4px; }
+.pilote[data-pilote="respiration-fermentation"] .ctl-nombre { width: 5rem; min-height: 44px; font: 700 1rem var(--font-ui); padding: 4px 8px; background: var(--color-surface-base); color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+
+/* l'attribut hidden doit gagner contre display: flex / grid */
+.pilote[data-pilote="respiration-fermentation"] [hidden] { display: none !important; }
+
+/* ce qui suit la réponse d'un pari : un paragraphe à part */
+.pilote[data-pilote="respiration-fermentation"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="respiration-fermentation"] .mot-zone { scroll-margin-bottom: 96px; }
+.pilote[data-pilote="respiration-fermentation"] .rf-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+
+/* un tableau dans le panneau : la comparaison, les lieux, les milieux d'une expérience */
+.pilote[data-pilote="respiration-fermentation"] .rf-tab { border-collapse: collapse; margin: 8px 0; font-size: 0.9375rem; max-width: 100%; }
+.pilote[data-pilote="respiration-fermentation"] .rf-tab th, .pilote[data-pilote="respiration-fermentation"] .rf-tab td { border: 1px solid var(--color-border-subtle); padding: 6px 10px; text-align: left; line-height: 1.35; vertical-align: top; }
+.pilote[data-pilote="respiration-fermentation"] .rf-tab thead th { font-weight: 700; background: var(--color-surface-container-low); }
+.pilote[data-pilote="respiration-fermentation"] .rf-tab tbody th { font-weight: 600; }
+
+/* le bilan de fin : les sous-lignes en poids normal */
+.pilote[data-pilote="respiration-fermentation"] [data-pilote-scene] .rf-fin2 { font-weight: 400; }
+
+/* le mouvement de la figure-clé : des tirets qui avancent (les électrons, l'O₂), une turbine qui tourne ; rien si l'élève préfère moins de mouvement */
+.pilote[data-pilote="respiration-fermentation"] [data-pilote-scene] .rf-flow { animation: rf-marche 1s linear infinite; }
+.pilote[data-pilote="respiration-fermentation"] [data-pilote-scene] .rf-spin { animation: rf-tourne 1.5s linear infinite; }
+@keyframes rf-marche { to { stroke-dashoffset: -36; } }
+@keyframes rf-tourne { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pilote[data-pilote="respiration-fermentation"] [data-pilote-scene] .rf-flow, .pilote[data-pilote="respiration-fermentation"] [data-pilote-scene] .rf-spin { animation: none; }
+}
+
+/* quinze parties : leurs noms ne tiennent pas à côté du titre et des outils jusqu'à 1500 px (le plafond des onze noms
+   du style commun) : la barre passe sur sa propre ligne, comme sous 1100 px */
+@media (min-width: 900px) and (max-width: 1500px) {
+  .pilote[data-pilote="respiration-fermentation"] .pilote-barre { flex-wrap: wrap; row-gap: 8px; }
+  .pilote[data-pilote="respiration-fermentation"] .beats { order: 3; flex-basis: 100%; }
+}

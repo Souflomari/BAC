@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 336" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Vue de dessus de la surface de l’eau. Un encadré « Caillou » est relié par une flèche au point O. À droite de O, deux demi-cercles centrés sur O : le plus petit est désigné par l’encadré « L’aspect à l’instant t1 », le plus grand par l’encadré « L’aspect à l’instant t2 ». Un axe horizontal marqué r (cm) part de O ; r1 et r2 y repèrent les deux demi-cercles.">
+  <!--
+    Sujet 2024 N, Exercice 2, figure sans numéro, tracée depuis le scan (upload-87465, page 3).
+    Les deux rayons gardent les proportions du scan (environ 1 pour 4,7), qui ne sont pas celles du tableau : schéma non à l'échelle.
+  -->
+  <path d="M212 38V302" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <path d="M212 38A132 132 0 0 1 212 302" stroke="var(--figure-accent)" stroke-width="2.8" fill="none"/>
+  <path d="M212 142A28 28 0 0 1 212 198" stroke="var(--figure-accent)" stroke-width="2.8" fill="none"/>
+  <path d="M212 170L426.4 170" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M432 170L424 166.5L424 173.5z" fill="var(--figure-ink)"/>
+  <circle cx="212" cy="170" r="4.5" fill="var(--figure-ink)"/>
+  <text x="198" y="188" fill="var(--figure-ink)" font-size="13" text-anchor="middle">O</text>
+  <text x="246" y="162" fill="var(--figure-ink)" font-size="13">r<tspan font-size="9.5" dy="3">1</tspan></text>
+  <text x="352" y="162" fill="var(--figure-ink)" font-size="13">r<tspan font-size="9.5" dy="3">2</tspan></text>
+  <text x="398" y="158" fill="var(--figure-ink)" font-size="13">r (cm)</text>
+  <rect x="40" y="70" width="92" height="40" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="86" y="94.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Caillou</text>
+  <path d="M132 110L201.5 162.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M206 166L201.7 158.4L197.5 164z" fill="var(--figure-ink)"/>
+  <rect x="364" y="12" width="122" height="46" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="376" y="31" fill="var(--figure-ink)" font-size="13">L’aspect à</text>
+  <text x="376" y="49" fill="var(--figure-ink)" font-size="13">l’instant t<tspan font-size="9.5" dy="3">1</tspan></text>
+  <path d="M364 42L233.6 140.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M229.1 143.4L237.6 141.4L233.4 135.8z" fill="var(--figure-ink)"/>
+  <rect x="364" y="278" width="122" height="46" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="376" y="297" fill="var(--figure-ink)" font-size="13">L’aspect à</text>
+  <text x="376" y="315" fill="var(--figure-ink)" font-size="13">l’instant t<tspan font-size="9.5" dy="3">2</tspan></text>
+  <path d="M364 290L326.5 253.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M322.4 249.7L325.7 257.8L330.6 252.8z" fill="var(--figure-ink)"/>
+</svg>

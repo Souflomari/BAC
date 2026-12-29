@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 372" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma de deux cercles de même centre O. Le cercle intérieur, en trait plein, porte la légende « La Terre ». Le cercle extérieur, en pointillés, passe par le point G_S, qui porte la légende « Le satellite (S) ». De G_S partent deux vecteurs : n, dirigé vers O, et u, tangent au cercle, vers le bas et la gauche. Une double flèche verticale en pointillés, notée h, va de la surface de la Terre au cercle extérieur.">
+  <!--
+    Sujet 2025 N, exercice 4, partie 1, figure 1 — redessinée aux proportions du scan (p. 6) ;
+    l'énoncé précise lui-même que l'échelle n'est pas respectée.
+  -->
+  <circle cx="226" cy="206" r="130" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-dasharray="2.5 4"/>
+  <circle cx="226" cy="206" r="57" fill="none" stroke="var(--figure-ink)" stroke-width="2.6"/>
+  <path d="M122.2 127.8L101.7 154.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.9"/>
+  <path d="M96.9 161.3L99.4 152L105.2 156.3Z" fill="var(--figure-ink)"/>
+  <path d="M122.2 127.8L149.3 148.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.9"/>
+  <path d="M155.7 153L146.4 150.5L150.7 144.7Z" fill="var(--figure-ink)"/>
+  <circle cx="122.2" cy="127.8" r="5.5" fill="var(--figure-accent)"/>
+  <circle cx="226" cy="206" r="2.4" fill="var(--figure-ink)"/>
+  <text x="223" y="228" fill="var(--figure-ink)" font-size="13" text-anchor="middle">O</text>
+  <path d="M222 140L222 85" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M222 77L225.6 86L218.4 86Z" fill="var(--figure-ink)"/>
+  <path d="M222 148L218.4 139L225.6 139Z" fill="var(--figure-ink)"/>
+  <text x="234" y="118" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">h</tspan></text>
+  <text x="108.2" y="125.8" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">G</tspan><tspan dy="3" font-size="9.5">S</tspan></text>
+  <text x="156.5" y="135.8" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">n</tspan></text>
+  <path d="M156.9 123.9H166.4M163.4 121.7L166.4 123.9L163.4 126.1" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="82.5" y="161.8" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">u</tspan></text>
+  <path d="M82.9 149.9H92.4M89.4 147.7L92.4 149.9L89.4 152.1" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <rect x="60" y="8" width="138" height="30" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="129" y="27" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Le satellite (S)</text>
+  <path d="M140 38L127.5 113.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M126.2 121.8L124.1 112.3L131.2 113.5Z" fill="var(--figure-ink)"/>
+  <rect x="318" y="36" width="86" height="30" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="361" y="55" fill="var(--figure-ink)" font-size="13" text-anchor="middle">La Terre</text>
+  <path d="M350 66L278.9 169.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M274.3 175.8L276.5 166.3L282.4 170.4Z" fill="var(--figure-ink)"/>
+  <text x="234" y="364" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

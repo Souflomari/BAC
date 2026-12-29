@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 384" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1, figure (c), personne malade. En abscisse, le temps, de 0 à 30 minutes. En ordonnée, la quantité de LDL en U.A, de 0 à 12. LDL à la surface des cellules, en tirets : environ 11 au départ, environ 10 à 30 minutes. LDL à l’intérieur des cellules, trait plein : environ 2 pendant toute l’expérience.">
+  <!--
+    Sujet de SVT 2023, session normale, filière Sciences Physiques (NS 34F), exercice 2, document 1, figure (c), page 3.
+    Courbes : coordonnées des tracés vectoriels du PDF, à une échelle près. La légende, commune aux figures (b) et (c), est répétée sous chacune.
+  -->
+  <text x="66" y="20" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="700">Quantité de LDL (en U.A)</text>
+  <text x="46" y="307" fill="var(--figure-ink)" font-size="14" text-anchor="end">0</text>
+  <path d="M49 302h7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M56 258.1H333.7" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="46" y="263.1" fill="var(--figure-ink)" font-size="14" text-anchor="end">2</text>
+  <path d="M49 258.1h7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M56 214.1H333.7" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="46" y="219.1" fill="var(--figure-ink)" font-size="14" text-anchor="end">4</text>
+  <path d="M49 214.1h7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M56 170.2H333.7" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="46" y="175.2" fill="var(--figure-ink)" font-size="14" text-anchor="end">6</text>
+  <path d="M49 170.2h7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M56 126.2H333.7" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="46" y="131.2" fill="var(--figure-ink)" font-size="14" text-anchor="end">8</text>
+  <path d="M49 126.2h7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M56 82.3H333.7" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="46" y="87.3" fill="var(--figure-ink)" font-size="14" text-anchor="end">10</text>
+  <path d="M49 82.3h7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M56 38.4H333.7" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="46" y="43.4" fill="var(--figure-ink)" font-size="14" text-anchor="end">12</text>
+  <path d="M49 38.4h7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M147.7 302V36" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <path d="M147.7 302v7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="147.7" y="324" fill="var(--figure-ink)" font-size="14" text-anchor="middle">10</text>
+  <path d="M240 302V36" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <path d="M240 302v7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="240" y="324" fill="var(--figure-ink)" font-size="14" text-anchor="middle">20</text>
+  <path d="M329.7 302V36" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <path d="M329.7 302v7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="329.7" y="324" fill="var(--figure-ink)" font-size="14" text-anchor="middle">30</text>
+  <text x="56" y="324" fill="var(--figure-ink)" font-size="14" text-anchor="middle">0</text>
+  <path d="M56 302L56 35" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M56 24L61.5 36L50.5 36z" fill="var(--figure-ink)"/>
+  <path d="M56 302L431 302" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M442 302L430 307.5L430 296.5z" fill="var(--figure-ink)"/>
+  <text x="442" y="344" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="700">Temps (en minutes)</text>
+  <path d="M57.5 256.6L88.6 256.6L116.2 250.8L171.2 262.4L329.3 256.6" fill="none" stroke="var(--figure-ink)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M56 58.7L323.3 81.6" fill="none" stroke="var(--figure-ink)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  <path d="M14 368h34" fill="none" stroke="var(--figure-ink)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  <text x="54" y="373" fill="var(--figure-ink)" font-size="13.5" text-anchor="start">LDL à la surface des cellules</text>
+  <path d="M250 368h34" fill="none" stroke="var(--figure-ink)" stroke-width="3" stroke-linejoin="round"/>
+  <text x="290" y="373" fill="var(--figure-ink)" font-size="13.5" text-anchor="start">LDL à l’intérieur des cellules</text>
+  <text x="14" y="348" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="700">Figure (c)</text>
+</svg>

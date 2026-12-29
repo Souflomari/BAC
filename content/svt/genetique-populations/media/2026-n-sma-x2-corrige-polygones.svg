@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -28 560 466" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Corrigé : les deux polygones de fréquences dans le même repère. Axe horizontal : nombre de gousses par plant, de 12 à 29. Axe vertical : nombre de plantes, de 0 à 70. Population P₂, trait plein : 4, 18, 27, 43, 70, 41, 20 et 17 plantes pour 12 à 19 gousses, un sommet à 16. Population P′₂, tirets : 7, 11, 26, 30, 42, 52, 39, 24 et 9 plantes pour 21 à 29 gousses, un sommet à 26.">
+  <!--
+    Corrigé officiel de SVT 2026, session normale, filière SM-A (RA 36F), exercice 2, question 4, page 3.
+    Points calculés depuis les tableaux des documents 2 et 3 (sur le corrigé, petit et penché, quelques points sont placés
+    à une ou deux plantes près). Échelle demandée respectée : 1 cm (48 unités) pour 10 plantes, 0,5 cm (24 unités) par classe.
+  -->
+  <path d="M54 340L510 340" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M54 292L510 292" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M54 244L510 244" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M54 196L510 196" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M54 148L510 148" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M54 100L510 100" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M54 52L510 52" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M78 52L78 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M102 52L102 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M126 52L126 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M150 52L150 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M174 52L174 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M198 52L198 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M222 52L222 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M246 52L246 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M270 52L270 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M294 52L294 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M318 52L318 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M342 52L342 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M366 52L366 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M390 52L390 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M414 52L414 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M438 52L438 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M462 52L462 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M486 52L486 388" fill="none" stroke="var(--figure-ink)" stroke-width="0.7" stroke-linejoin="round" stroke-opacity="0.25"/>
+  <path d="M54 388L522 388" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M532 388L522 392.6L522 383.4z" fill="var(--figure-ink)"/>
+  <path d="M54 388L54 36" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M54 26L58.6 36L49.4 36z" fill="var(--figure-ink)"/>
+  <text x="45" y="392.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="45" y="344.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <path d="M49 340L54 340" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="45" y="296.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M49 292L54 292" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="45" y="248.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">30</text>
+  <path d="M49 244L54 244" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="45" y="200.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <path d="M49 196L54 196" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="45" y="152.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <path d="M49 148L54 148" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="45" y="104.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">60</text>
+  <path d="M49 100L54 100" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="45" y="56.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">70</text>
+  <path d="M49 52L54 52" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M78 388L78 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="78" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">12</text>
+  <path d="M102 388L102 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="102" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">13</text>
+  <path d="M126 388L126 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="126" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">14</text>
+  <path d="M150 388L150 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="150" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">15</text>
+  <path d="M174 388L174 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="174" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">16</text>
+  <path d="M198 388L198 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="198" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">17</text>
+  <path d="M222 388L222 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="222" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">18</text>
+  <path d="M246 388L246 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="246" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">19</text>
+  <path d="M270 388L270 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="270" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">20</text>
+  <path d="M294 388L294 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="294" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">21</text>
+  <path d="M318 388L318 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="318" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">22</text>
+  <path d="M342 388L342 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="342" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">23</text>
+  <path d="M366 388L366 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="366" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">24</text>
+  <path d="M390 388L390 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="390" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">25</text>
+  <path d="M414 388L414 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="414" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">26</text>
+  <path d="M438 388L438 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="438" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">27</text>
+  <path d="M462 388L462 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="462" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">28</text>
+  <path d="M486 388L486 393" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="486" y="407" fill="var(--figure-ink)" font-size="12" text-anchor="middle">29</text>
+  <text x="64" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="start">Nombre de plantes</text>
+  <text x="532" y="428" fill="var(--figure-ink)" font-size="13" text-anchor="end">NGP (nombre de gousses par plante)</text>
+  <path d="M78 368.8L102 301.6L126 258.4L150 181.6L174 52L198 191.2L222 292L246 306.4" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="78" cy="368.8" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="102" cy="301.6" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="126" cy="258.4" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="150" cy="181.6" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="174" cy="52" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="198" cy="191.2" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="222" cy="292" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="246" cy="306.4" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <path d="M294 354.4L318 335.2L342 263.2L366 244L390 186.4L414 138.4L438 200.8L462 272.8L486 344.8" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <ellipse cx="294" cy="354.4" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="318" cy="335.2" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="342" cy="263.2" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="366" cy="244" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="390" cy="186.4" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="414" cy="138.4" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="438" cy="200.8" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="462" cy="272.8" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <ellipse cx="486" cy="344.8" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <path d="M330 24L366 24" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="374" y="28.6" fill="var(--figure-ink)" font-size="13" text-anchor="start">Population P<tspan font-size="9" dy="4">2</tspan><tspan dy="-4"></tspan></text>
+  <path d="M330 44L366 44" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="374" y="48.6" fill="var(--figure-ink)" font-size="13" text-anchor="start">Population P’<tspan font-size="9" dy="4">2</tspan><tspan dy="-4"></tspan></text>
+  <text x="280" y="-8" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Polygones des fréquences des populations P<tspan font-size="9" dy="4">2</tspan><tspan dy="-4"> et P’</tspan><tspan font-size="9" dy="4">2</tspan><tspan dy="-4"></tspan></text>
+</svg>

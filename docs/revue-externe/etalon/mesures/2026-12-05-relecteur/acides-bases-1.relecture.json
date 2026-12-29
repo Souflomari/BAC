@@ -1,0 +1,135 @@
+{
+ "bloquants": [
+  {
+   "cle": "meme-k-calc",
+   "defaut": "The answer is given before the question. The step before (trois-flacons, line 351) prints « Au milieu, Q_r,éq = 1,65 × 10⁻⁵ » and its reveal shows that the diluted flask keeps the same value. At meme-k-calc the scene still shows the three curves on the same plateau, and the options are 1,64 × 10⁻⁵ / 1,45 × 10⁻⁵ / 1,37 × 10⁻¹. The student picks the value closest to 1,65 without calculating. My own calculation confirms the key: (10^−3,92)² / (10⁻³ − 10^−3,92) = 1,445·10⁻⁸ / 8,80·10⁻⁴ ≈ 1,64 × 10⁻⁵.",
+   "preuve": "web/src/components/pilote/acides-bases-moteur.js l. 351 and 365-379; capture /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/acides-bases-1/relecture/desk/13-meme-k-calc-avant.png (curves at the same level; text of step 12 in desk/12-trois-flacons-avant.png)",
+   "correction": "Do not print the value of Q_r,éq of the middle flask before this step (or ask for this calculation before the bet), and choose decoys that are not easy to tell apart from the expected value."
+  },
+  {
+   "cle": "dilution-k / dilution-sens",
+   "defaut": "Wrong intermediate state (chemistry). After the middle flask is diluted 10 times, the pH meter still shows 3,40 at the instant of dilution. The correct value is 4,40, because [H₃O⁺] is divided by 10. During the reveal of dilution-sens the pH then rises from 3,40 to 3,92 (jump to ≈3,66 at mid-course, then linear interpolation), while the text says the reaction moves in the forward direction, which produces H₃O⁺: the pH should fall from 4,40 to 3,92. In the same frame, τ is interpolated linearly (7,9 %) while Q_r is already almost back to K.",
+   "preuve": "web/src/components/pilote/acides-bases-scenes-a.js l. 146 (phV = lerp(PH_TRIO[1], PH_TRIO[2], rem) only if rem > 0.5) and l. 150; captures desk/16-dilution-k-rep1-1.png, desk/17-dilution-sens-rep1-1.png (pH 3,40, τ 4,1 %), desk/17-dilution-sens-rep1-3.png (Q_r ≈ K, τ 7,9 %, pH 3,40), desk/17-dilution-sens-apres1.png (pH 3,92)",
+   "correction": "Show pH 4,40 at the instant of dilution and then drive pH and τ from the same Q_r curve (pH falling from 4,40 to 3,92), not with linear interpolations."
+  },
+  {
+   "cle": "exercice 10",
+   "defaut": "The answer is given on the screen. Question a) asks « que vaut le pK_A du couple ? » (to be read from the diagram). Question b), shown right below at the same time, starts with « En prenant pK_A = 4,2 » (in every draw: `${frTex(T.a.pka, T.a.decPka)}`).",
+   "preuve": "web/src/components/pilote/exercices/acides-bases.js l. 733 and 743; capture /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/acides-bases-1/relecture/exos/d-ex10.png",
+   "correction": "Remove the value from question b) (« avec le pK_A lu en a) ») or show b) only after a) is answered."
+  }
+ ],
+ "aCorriger": [
+  {
+   "cle": "ka-nom",
+   "defaut": "The text shows « et l’on pose pK_A = −log K_A » with a raw underscore: the [[pka|pK_A]] word link escapes the ix() formatting.",
+   "preuve": "acides-bases-moteur.js l. 547 (ix leaves the [[…]] links alone, l. 132); capture desk/23-ka-nom-avant.png",
+   "correction": "Write the link label as p<i>K</i><sub>A</sub>, or apply ix() to the labels of the [[…|…]] links."
+  },
+  {
+   "cle": "ph-melange / bac / bac-pka / bac-2c",
+   "defaut": "Raw notation « _éq » on screen: « log([C₆H₅COO⁻]_éq / [C₆H₅COOH]_éq) » in the reason of the first derivation line, and « [H₃O⁺]²_éq » in the bac option and in the rewritten copy (1.3 Littéral). The same applies to « [HO⁻]²_éq » in the 2020 copy.",
+   "preuve": "acides-bases-moteur.js l. 811, 907, 941, 994 (the IX map has neither [C₆H₅COO⁻]_éq nor [H₃O⁺]²_éq); captures desk/37-ph-melange-apres1.png, desk/44-bac-pka-apres1.png",
+   "correction": "Write these indices in <sub>éq</sub> or add these forms to IX/IXRE."
+  },
+  {
+   "cle": "indicateur (also ka-nom, predom)",
+   "defaut": "After two errors, the reveal reads « La réponse : In⁻. PH 5,0 > 3,5 »: the engine capitalizes the first letter of the explanation and turns pH into « PH ». The same happens to the « Oui : pK_A… » (ka-nom) and « Oui : pH 6,0… » (predom) feedback.",
+   "preuve": "web/src/components/pilote/noyau.js l. 290 (only ln|log|exp are excluded); acides-bases-moteur.js l. 556, 665, 842; capture desk/38-indicateur-apres2.png",
+   "correction": "Do not capitalize an explanation that starts with pH or p<i>K</i>, or rephrase these three feedbacks."
+  },
+  {
+   "cle": "k-total",
+   "defaut": "A decoy that the screen contradicts and that names its own error: the line shown just above reads x_f/(n − x_f) = √K ≈ 158, and the decoy says « ≈ 6,3 × 10⁻³ : le rapport vaut 1 / √K ». The other decoy also announces itself (« la double flèche partage en deux »).",
+   "preuve": "acides-bases-moteur.js l. 775-777; capture desk/35-k-total-apres1.png",
+   "correction": "Keep only the number (or a neutral justification) in the options and name the error in the feedback."
+  },
+  {
+   "cle": "q1",
+   "defaut": "The right option is the only one with a calculated number and the longest (« rapport renversé : K = K_A1 / K_A2 ≈ 9,1 × 10⁻² »). The decoys « il fallait multiplier : … » and « aucune : … » have none.",
+   "preuve": "acides-bases-moteur.js l. 1009-1011; capture desk/48-q1-avant.png",
+   "correction": "Give each decoy its own value (K_A1 × K_A2, 11) or remove the number from the right option."
+  },
+  {
+   "cle": "dilution-k / dilution-sens / indicateur / croisement / domaines / ho-ph",
+   "defaut": "Text crossed by a line on the scene: « K / 10 » sits on the tic axis line; the dashed pK_A line cuts « virage 3,1 – 4,4 » and the red pH line cuts « 4,4 »; the dashed curve crosses « % HCOOH »; the pK_A line crosses « solution acide », the pH line crosses « neutre (7) » (domaines) and « solution basique » (ho-ph).",
+   "preuve": "acides-bases-scenes-a.js l. 115; acides-bases-scenes-c.js l. 67-72, 107, 181-183; captures desk/17-dilution-sens-apres1.png, desk/38-indicateur-avant.png, desk/32-croisement-avant.png, desk/30-domaines-geste.png, desk/21-ho-ph-apres2.png",
+   "correction": "Move these labels away from the lines (K/10 above the point, the virage label above the band away from the pK_A, the curve labels away from the curves)."
+  },
+  {
+   "cle": "ho-ph",
+   "defaut": "The formula shown after the answer is cut off on the right at 1280 px: « pH = pK_e + log[HO » with the end hidden.",
+   "preuve": "acides-bases-moteur.js l. 521; capture desk/21-ho-ph-apres2.png",
+   "correction": "Split the formula in two (or put the implication on a second line)."
+  },
+  {
+   "cle": "bac",
+   "defaut": "The text says « (la suite du sujet commencé en C3) »: C3 is an internal lesson code the student cannot know.",
+   "preuve": "acides-bases-moteur.js l. 901; text of desk/42-bac-avant.png",
+   "correction": "Name the lesson (« leçon sur les transformations non totales ») or drop the parenthesis."
+  },
+  {
+   "cle": "exercice 2",
+   "defaut": "The statement gives « Dans le premier flacon, Q_r,éq ≈ … » and then asks to calculate Q_r,éq in the second flask, which is the same K. Typing the value from the statement is accepted (tolerance 2 %) in 4156 of 9000 draws I replayed (draw 2432: 1,77 × 10⁻⁴ shown, expected answer 1,746 × 10⁻⁴).",
+   "preuve": "web/src/components/pilote/exercices/acides-bases.js l. 223-232; capture exos/d-ex02.png",
+   "correction": "Ask for Q_r,éq of the first flask instead of giving it, or ask the question before revealing it."
+  },
+  {
+   "cle": "exercice 11",
+   "defaut": "The decoy « In⁻ / HIn : en comparant le pH à 7 » names its own method. In 4 of the 6 cases it catches no real error, because comparing to 7 gives the right answer: hélianthine at pH 2,2 (decoy In⁻), BBT at 5,0 (decoy In⁻), BBT at 8,4 (decoy HIn), phénolphtaléine at 11,0 (decoy HIn).",
+   "preuve": "exercices/acides-bases.js l. 777-798; simulation over graines 1000-2999 (6 cases printed); capture exos/d-ex11.png",
+   "correction": "Offer this decoy only when comparing to 7 gives the wrong form (hél 5,0; phph 7,6), with a decoy that does not name its reasoning."
+  },
+  {
+   "cle": "exercice 9",
+   "defaut": "In about 23 % of draws (2045/9000), the decoy « solution acide, et CH₃COO⁻ prédomine » (for example at pH 10,2) carries the feedback « Forme prédominante prise pour la nature de la solution ». Taking the basic form for the nature of the solution would give « basique », so this decoy catches no real error.",
+   "preuve": "exercices/acides-bases.js l. 674; simulation over graines 1000-9999 (examples: CH₃COOH/CH₃COO⁻ pH 10,2; NH₄⁺/NH₃ pH 10,2)",
+   "correction": "Build the third option as « solution <nature that the predominant form suggests>, et <correct form> prédomine » only when it differs from the right answer, otherwise use another decoy."
+  },
+  {
+   "cle": "exercice 7",
+   "defaut": "The threshold for a nearly complete reaction is not the one the lesson teaches. The lesson (k-proches) says « en pratique K > 10⁴ ». The exercise sets the threshold at K ≥ 10³: K = 1000 (τ ≈ 0,97) is « pratiquement totale », while K = 251 (τ ≈ 0,94) is « limitée ». Within the same exercise the feedback says « ici K > 10³ » in one case and « K > 10⁴ » in the other.",
+   "preuve": "exercices/acides-bases.js l. 537, 560, 568; acides-bases-moteur.js l. 796; simulation: K = 1000, 1995, 2818 classed as pratiquement totale",
+   "correction": "Align on one criterion (the lesson's) in both feedbacks and in the grandK threshold."
+  },
+  {
+   "cle": "predom-distrib (téléphone)",
+   "defaut": "At 390×844 the « pK_A = 4,8 » and « pH 4,9 » labels overlap under the distribution graph.",
+   "preuve": "acides-bases-scenes-c.js l. 197 and 265; capture /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/acides-bases-1/relecture/tel/33-predom-distrib-apres1.png",
+   "correction": "Offset the cursor label sideways when it is less than one unit from the pK_A."
+  }
+ ],
+ "aDiscuter": [
+  {
+   "cle": "croisement",
+   "defaut": "The right option « 3,75 » is the only one with two decimals, and it is exactly the HCOOH pK_A printed on the scene of comparer-acides (step 24). The student can recall it instead of reading the crossing.",
+   "preuve": "acides-bases-moteur.js l. 567 and 714; captures desk/24-comparer-acides-avant.png, desk/32-croisement-avant.png",
+   "correction": "Use a couple whose pK_A has not been shown, or round all the options the same way."
+  },
+  {
+   "cle": "indicateur",
+   "defaut": "The text says « In⁻ est jaune », and the énigme has already shown the flask turning yellow at pH 5,0. The predominant form can be deduced from the color without comparing pH to pK_A.",
+   "preuve": "acides-bases-moteur.js l. 838; desk/38-indicateur-avant.png",
+   "correction": "Give the colors after the question, or ask about a pH that has not been seen."
+  },
+  {
+   "cle": "egalite",
+   "defaut": "The axis shows only two marks, 7 and « pK_A = 4,8 », under the title « La frontière d’un couple »: the title points to the pK_A mark.",
+   "preuve": "acides-bases-moteur.js l. 639-640; desk/28-egalite-avant.png",
+   "correction": "Use a neutral title before the answer."
+  },
+  {
+   "cle": "predom-distrib",
+   "defaut": "The feedback « juste au-dessus du pK_A (4,9) » reads as pK_A = 4,9 while the figure shows pK_A = 4,8.",
+   "preuve": "acides-bases-moteur.js l. 732; desk/33-predom-distrib-apres1.png",
+   "correction": "Write « à pH 4,9, juste au-dessus du pK_A ». "
+  },
+  {
+   "cle": "ho-ph",
+   "defaut": "The axis shows « pH 11,30 » (two decimals) while the answer and the feedback give 11,3.",
+   "preuve": "acides-bases-scenes-c.js l. 266; desk/21-ho-ph-apres2.png",
+   "correction": "Format the cursor with the precision of the answer."
+  }
+ ],
+ "nonVerifie": "Count: 3 blocking, 13 to correct, 5 to discuss.\n\nWhat I did: walked through the lesson at commit d45bcc6f in Chromium at 1280×800 with real motion. I took one capture per step on entry plus six frames at 300 ms intervals on entry and after each answer. Wrong answers on qr-valeur, ho-ph, indicateur, q1, k-total and meme-k-calc (one or two errors each). I ran the same walkthrough at 390×844 (full-page captures, right answers) and measured horizontal overflow (none, scrollWidth 390) and the smallest scene text (11 px at every step). I recalculated every numerical key (all correct, including 1,65e-5, 1,64e-5, 11,3, 4,8, 91 %, 56 %/99,9 %, 2,5e4, 0,99, 0,25, 4,5, 4,89, 4,0e-4, 4,0e-2, 9,2, 9,1e-2, 4,2). I replayed exercises 2, 7, 9 and 11 by simulation and captured the 12 exercises once each.\n\nNot verified:\n- The dark theme.\n- Intermediate widths of 900 and 1024 px.\n- Navigation with « Retour » and the « Rejouer l’étape » button.\n- The SVT skip button.\n- The jump to the énigme after a correct sav-test.\n- Manual slider movements, step by step, in virage and domaines (only « Montre-moi un exemple » was used).\n- The « Voir le détail » end screen.\n- Exercise corrections and indices, apart from the code read.\n- Exercises 1, 3-6, 8 and 12 in any draw other than the one shown.\n- KaTeX rendering across all exercise draws.\n- The voice reading.\n- On the phone: real-motion animations were not watched, no wrong answers were given, and overlaps were checked only on a few captures (33, 44, 47, 17).\n- Whether the figures and wording match the bac subjects cited (2012, 2020, 2021, 2022, 2023): I did not open docs/sujets.\n\nFiles: captures in /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/acides-bases-1/relecture/desk, …/tel and …/exos, texts in …/desk/textes.json, script …/parcours.mjs. The server on port 3372 was stopped by its process IDs, and the copy of the repository is unchanged."
+}

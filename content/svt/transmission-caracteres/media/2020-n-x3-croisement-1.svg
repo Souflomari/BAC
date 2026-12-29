@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 388" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Croisement 1 : moutons à oreilles non dressées croisés avec des brebis à oreilles dressées ; on obtient des agneaux à oreilles dressées. Têtes schématisées.">
+  <!--
+    Sujet de SVT 2020, session normale, filière SVT (NS 32F), exercice 3, croisement 1, page 5.
+    Schéma : têtes dessinées à notre main, pas celles du sujet. On garde la forme des oreilles et la couleur du museau.
+  -->
+  <rect x="4" y="4" width="432" height="356" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="220" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600" text-decoration="underline">Croisement 1</text>
+  <g transform="translate(50 58)" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 86Q12 60 10 38Q12 16 34 12Q56 9 74 24L98 43Q105 50 101 58Q96 64 84 62L66 61Q54 63 51 74Q49 82 46 88" fill="var(--figure-surface)"/>
+    <path d="M30 20Q14 20 5 40Q3 52 10 56Q25 48 33 30Q35 22 30 20z" fill="var(--figure-surface)"/><path d="M25 28Q15 34 12 46" fill="none" stroke-width="1.4"/>
+    <circle cx="56" cy="31" r="2.8" fill="var(--figure-ink)" stroke="none"/>
+    <circle cx="96" cy="48" r="1.8" fill="var(--figure-ink)" stroke="none"/><path d="M99 57L86 55" fill="none" stroke-width="1.6"/>
+  </g>
+  <text x="220" y="112" fill="var(--figure-ink)" font-size="14" text-anchor="middle">X</text>
+  <g transform="translate(288 58)" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M39 13Q36 -4 43 -17Q53 -6 51 14z" fill="var(--figure-surface)"/>
+    <path d="M8 86Q12 60 10 38Q12 16 34 12Q56 9 74 24L98 43Q105 50 101 58Q96 64 84 62L66 61Q54 63 51 74Q49 82 46 88" fill="var(--figure-surface)"/>
+    <path d="M20 23Q9 8 10 -8Q28 -1 33 17Q28 26 20 23z" fill="var(--figure-surface)"/><path d="M21 15Q16 7 16 1" fill="none" stroke-width="1.4"/>
+    <circle cx="56" cy="31" r="2.8" fill="var(--figure-ink)" stroke="none"/>
+    <circle cx="96" cy="48" r="1.8" fill="var(--figure-ink)" stroke="none"/><path d="M99 57L86 55" fill="none" stroke-width="1.6"/>
+  </g>
+  <text x="104" y="168" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Moutons à</text>
+  <text x="104" y="185" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">oreilles non dressées</text>
+  <text x="340" y="168" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Brebis à</text>
+  <text x="340" y="185" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">oreilles dressées</text>
+  <path d="M220 176L220 207" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M220 214L216.2 206L223.8 206z" fill="var(--figure-ink)"/>
+  <g transform="translate(168 236)" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M39 13Q36 -4 43 -17Q53 -6 51 14z" fill="var(--figure-surface)"/>
+    <path d="M8 86Q12 60 10 38Q12 16 34 12Q56 9 74 24L98 43Q105 50 101 58Q96 64 84 62L66 61Q54 63 51 74Q49 82 46 88" fill="var(--figure-surface)"/>
+    <path d="M20 23Q9 8 10 -8Q28 -1 33 17Q28 26 20 23z" fill="var(--figure-surface)"/><path d="M21 15Q16 7 16 1" fill="none" stroke-width="1.4"/>
+    <circle cx="56" cy="31" r="2.8" fill="var(--figure-ink)" stroke="none"/>
+    <circle cx="96" cy="48" r="1.8" fill="var(--figure-ink)" stroke="none"/><path d="M99 57L86 55" fill="none" stroke-width="1.6"/>
+  </g>
+  <text x="220" y="346" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Agneaux à oreilles dressées</text>
+  <text x="220" y="378" fill="var(--figure-ink-soft)" font-size="11" text-anchor="middle">Têtes schématisées : seul le caractère étudié compte.</text>
+</svg>

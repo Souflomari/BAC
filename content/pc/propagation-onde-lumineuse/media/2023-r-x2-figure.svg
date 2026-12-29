@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 206" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Vue en perspective. Une source lumineuse, à gauche, éclaire une fente horizontale percée dans une plaque. À droite, sur un écran, cinq taches alignées verticalement ; la plus longue est au centre. Deux droites joignent la fente aux deux extrémités de cette tache centrale. L’angle θ est marqué entre l’axe en pointillés et la droite du haut. Une double flèche marquée L indice j mesure la tache centrale, une double flèche D la distance de la fente à l’écran.">
+  <!--
+    Sujet 2023 R, Exercice 2, figure sans numéro (upload-85310, page 3). Relevé au pixel sur le scan, échelle 0,42.
+  -->
+  <path d="M90.7 59.7L150 76.9L155 133.6L95.8 116.4z" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M353.2 11.8L466.2 40.8L468.3 189.9L355.3 161.3z" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M93.3 89.9L151.6 104.6M93.7 93.3L152.1 108" stroke="var(--figure-ink)" stroke-width="1.1" fill="none"/>
+  <path d="M126 99.1L400.7 99.1" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>
+  <path d="M126 98.3L404.9 78.1" stroke="var(--figure-accent)" stroke-width="1.7" fill="none"/>
+  <path d="M126 100L404.9 120.1" stroke="var(--figure-accent)" stroke-width="1.7" fill="none"/>
+  <path d="M9.3 99.6L115.1 99.6" stroke="var(--figure-accent)" stroke-width="3.6" fill="none"/>
+  <path d="M125.2 99.6L113.2 94.6L113.2 104.6z" fill="var(--figure-accent)"/>
+  <ellipse cx="405.3" cy="47.1" rx="4.2" ry="10.5" fill="var(--figure-ink)"/>
+  <ellipse cx="405.3" cy="68.1" rx="4.2" ry="10.5" fill="var(--figure-ink)"/>
+  <ellipse cx="405.3" cy="99.1" rx="4.6" ry="21" fill="var(--figure-ink)"/>
+  <ellipse cx="405.3" cy="131.5" rx="4.2" ry="10.5" fill="var(--figure-ink)"/>
+  <ellipse cx="405.3" cy="153.7" rx="4.2" ry="10.5" fill="var(--figure-ink)"/>
+  <path d="M126 101.2V173.9" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="5 4" fill="none"/>
+  <path d="M131.6 163.8L398.5 163.8" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M404.1 163.8L396.1 160.3L396.1 167.3z" fill="var(--figure-ink)"/>
+  <path d="M126 163.8L134 167.3L134 160.3z" fill="var(--figure-ink)"/>
+  <text x="269.7" y="181" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">D</tspan></text>
+  <path d="M415 83L415 114.8" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M415 119.7L418 112.7L412 112.7z" fill="var(--figure-ink)"/>
+  <path d="M415 78.1L412 85.1L418 85.1z" fill="var(--figure-ink)"/>
+  <text x="421.7" y="103.8" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">L</tspan><tspan font-size="9.5" dy="3">j</tspan></text>
+  <path d="M364.2 99.1A238.1 238.1 0 0 0 363.3 81.1" stroke="var(--figure-ink)" stroke-width="1.1" fill="none"/>
+  <text x="375.9" y="94.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+  <text x="10.1" y="93.3" fill="var(--figure-ink)" font-size="13">Source</text>
+  <text x="10.1" y="114.3" fill="var(--figure-ink)" font-size="13">lumineuse</text>
+  <text x="94.1" y="55" fill="var(--figure-ink)" font-size="13">Fente</text>
+  <text x="402.8" y="17.2" fill="var(--figure-ink)" font-size="13">Écran</text>
+</svg>

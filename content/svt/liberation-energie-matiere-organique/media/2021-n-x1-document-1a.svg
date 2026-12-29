@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 250" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1, figure a : concentration en O₂ (en %) en fonction du temps. Avant t₁ : constante, environ 90. De t₁ à t₂ : elle baisse, vite puis lentement, et se stabilise vers 70. Après t₂ : elle baisse vite, jusqu’à environ 30, où la courbe s’arrête.">
+  <!--
+    Sujet de SVT 2021, session normale, filière SVT (NS 32F), exercice 1, document 1, figure a, page 2.
+    Courbe et graduations aux coordonnées relevées sur le scan, à une échelle près.
+  -->
+  <text x="14" y="18" fill="var(--figure-ink)" font-size="13" font-weight="600">Concentration</text>
+  <text x="14" y="35" fill="var(--figure-ink)" font-size="13" font-weight="600">en O₂ (%)</text>
+  <path d="M56 201.5L56 50" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M56 44L59.8 52L52.2 52z" fill="var(--figure-ink)"/>
+  <path d="M51 201.5L293 201.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M296 201.5L288 205.3L288 197.7z" fill="var(--figure-ink)"/>
+  <path d="M51 66L61 66" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="47" y="70.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">100</text>
+  <path d="M64 66L287 66" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M51 134.7L61 134.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="47" y="139.2" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <path d="M64 134.7L287 134.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <text x="47" y="206" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M92.6 52L92.6 201.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M92.6 201.5L92.6 207.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="92.6" y="221.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">t₁</text>
+  <path d="M156.8 52L156.8 201.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M156.8 201.5L156.8 207.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="156.8" y="221.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">t₂</text>
+  <text x="296" y="221.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">Temps</text>
+  <path d="M56 79.2L92.6 79.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M92.6 79.2C94.5 81.2 99.2 87.4 104 91.2C108.8 95 115.5 99.3 121.4 101.9C127.3 104.5 133.5 106 139.4 107C145.3 107.9 153.9 107.5 156.8 107.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M156.8 107.6C158 110 161.4 117.1 164 122.1C166.6 127 169.3 132.4 172.4 137.2C175.5 142 179.2 147.2 182.6 151.1C186 154.9 191.1 158.9 192.8 160.5" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="163" y="242" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1, figure a</text>
+</svg>

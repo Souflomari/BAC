@@ -1,0 +1,21 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "sav-solide": "Une poterie crue entre dans le four. Elle en ressort dure et d’une autre couleur, mais sa forme n’a pas bougé. A-t-elle coulé dans le four ? Compare avec le gabbro et l’éclogite du dessin.",
+  "sav-epais": "Tu es au milieu d’une pile de couvertures, et quelqu’un en ajoute dix par-dessus. Que sens-tu sur ton dos ? Et au bout d’une heure, as-tu plus chaud, ou plus froid ? Réponds aux deux questions, l’une après l’autre.",
+  "sav-grenue": "Pour faire de gros cristaux de sucre, on laisse le sirop tranquille pendant des jours. Si on le verse sur une plaque glacée, on obtient une pâte sans cristaux. Lequel des deux ressemble au dessin ?",
+  "foliation": "Pose-toi deux questions, et réponds sur une feuille. Un : cette roche a-t-elle été liquide ? Deux : ressemble-t-elle à un cahier aux pages toutes pareilles, ou à un gâteau à deux couleurs ? Chaque réponse barre deux options.",
+  "lire-zones": "C’est la liste de deux classes. Cache la colonne de la zone 1 avec ta main. Sur chaque ligne, regarde seulement deux signes. S’ils sont pareils, passe. S’ils sont différents, note la ligne et le sens.",
+  "alumine": "Pose ton doigt sur le point rouge. À température égale, tu ne peux le déplacer que tout droit, vers le haut ou vers le bas. Cherche le domaine du disthène, puis lis ce que fait l’axe de gauche dans ce sens.",
+  "expliquer": "Ton ami arrive en retard. S’il dit « je suis en retard car je ne suis pas à l’heure », il n’explique rien. S’il parle du bus tombé en panne, tu as la cause. Cherche la copie qui parle du bus.",
+  "collision-type": "Prends la roche rouge et remplis deux cases. Case pression : y a-t-il peu, ou beaucoup de roche au-dessus d’elle ? Case température : a-t-elle eu le temps de prendre la chaleur de la profondeur ? Lis ensuite les phrases.",
+  "rappel": "Avance en deux temps. D’abord le numéro : dans quelle zone est posé le point rouge ? Ensuite le lieu : dans la leçon, où as-tu rencontré des roches à la fois serrées et chaudes ?",
+  "trajet": "Pense à une frontière sur une carte, et à une route. Pour savoir où tu changes de pays, tu ne cherches pas le point le plus au sud. Tu suis la route avec ton doigt, jusqu’à ce qu’elle coupe la frontière.",
+  "migmatite": "Regarde le dessin comme deux dessins. Cache les poches claires : à quelle roche de la série ressemble le reste ? Cache maintenant le reste : à quelle roche à gros cristaux ressemblent les poches ?",
+  "anatexie": "Une plaque de chocolat aux noisettes commence à fondre. Le liquide vient de la plaque elle-même. Ici, quelle roche est la plaque, et comment s’appelle le liquide qu’elle donne ?",
+  "maintenant": "Tu trouves un pain cuit sur une table froide. La table ne l’a pas cuit. Où était-il, et quand ? Pour la migmatite, sers-toi de deux indices : la fusion, et la taille des cristaux clairs.",
+  "contact": "Des amis sont assis autour d’un feu de camp, tous sur le même sol plat. Le plus proche du feu et le plus éloigné portent le même manteau. Qu’est-ce qui change de l’un à l’autre ?",
+  "zaer": "Fais l’enquête en deux questions. Peux-tu suivre le bord du granite avec ton doigt, d’un seul trait ? Les roches voisines ont-elles changé partout, ou seulement tout près ?",
+  "bac23-tableau": "Mets ta main sur les colonnes R₁, R₂ et R₅. Il reste deux colonnes et six lignes. Pour chaque ligne, écris « part », « arrive » ou « ne change pas ». Ensuite, cherche l’option qui a tes deux listes.",
+  "bac23-geotherme": "Commence par la roche la plus chaude. Descends de 700 °C jusqu’à 0,5 GPa, et regarde quelle bande est là. Fais pareil pour les deux autres. Une preuve se lit sur le document : garde la phrase qui raconte ce que ton doigt a fait.",
+  "bac25-type": "Sur ce diagramme, la limite entre les zones 2 et 3 est presque plate, vers 0,2, puis vers 0,3 GPa. Pour chaque roche, une seule question : est-elle au-dessus, ou au-dessous de cette ligne ?",
+};

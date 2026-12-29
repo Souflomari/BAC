@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 322" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : deux graphes côte à côte, sur quadrillage. À gauche, l’intensité i en milliampères en fonction du temps en secondes, graduée de 20 en 20 jusqu’à 100 et de 0,01 en 0,01 jusqu’à 0,05 : la courbe (C1) part de l’origine, monte puis s’aplatit ; une droite en pointillé (T) part de l’origine. À droite, la tension u_L en volts en fonction du temps en secondes, graduée 2, 4, 6, 8 et de 0,01 à 0,04 : la courbe (C2) part de l’axe vertical, descend puis s’aplatit.">
+  <!--
+    Sujet 2020 N, Exercice IV, figure 2. Courbes calculées :
+    (C1) i = 100(1 - exp(-t/0,01)) mA ; (T) passe par l'origine et (0,01 s ; 100 mA), tracée jusqu'à 118 mA.
+    (C2) u_L = r.i + L.di/dt = 1 + 9 exp(-t/0,01) V, avec r = 10 ohms, L = 1 H, E = 10 V.
+    Même quadrillage que le scan (traits forts, un trait fin à mi-division). Aucune étiquette ajoutée.
+    L'aria-label décrit le dessin, jamais la lecture demandée.
+  -->
+  <rect x="46" y="55.6" width="259" height="206.4" fill="var(--figure-surface)"/>
+  <path d="M64.5 55.6V262M101.5 55.6V262M138.5 55.6V262M175.5 55.6V262M212.5 55.6V262M249.5 55.6V262M286.5 55.6V262M46 244.8H305M46 210.4H305M46 176H305M46 141.6H305M46 107.2H305M46 72.8H305" stroke="var(--figure-grid)" stroke-width="0.7" fill="none" opacity="0.8"/>
+  <path d="M46 55.6V262M83 55.6V262M120 55.6V262M157 55.6V262M194 55.6V262M231 55.6V262M268 55.6V262M305 55.6V262M46 262H305M46 227.6H305M46 193.2H305M46 158.8H305M46 124.4H305M46 90H305M46 55.6H305" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M46 55.6H305V262H46z" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M46 262H313M46 262V43.6" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M319 262L310 266L310 258z" fill="var(--figure-ink)"/>
+  <path d="M46 37.6L50 46.6L42 46.6z" fill="var(--figure-ink)"/>
+  <path d="M83 262v5M120 262v5M157 262v5M194 262v5M231 262v5M46 227.6h-5M46 193.2h-5M46 158.8h-5M46 124.4h-5M46 90h-5" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <text x="83" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,01</text>
+  <text x="120" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,02</text>
+  <text x="157" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,03</text>
+  <text x="194" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,04</text>
+  <text x="231" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,05</text>
+  <text x="37" y="232.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <text x="37" y="197.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <text x="37" y="163.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">60</text>
+  <text x="37" y="128.9" fill="var(--figure-ink)" font-size="13" text-anchor="end">80</text>
+  <text x="37" y="94.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">100</text>
+  <text x="41" y="278" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="55" y="43.6" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">i</tspan> (mA)</text>
+  <text x="321" y="296" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (s)</text>
+  <path d="M46 262L47.6 254.6L49.2 247.6L50.9 240.8L52.5 234.4L54.1 228.2L55.7 222.3L57.3 216.6L59 211.2L60.6 206L62.2 201.1L63.8 196.3L65.4 191.7L67 187.4L68.7 183.2L70.3 179.2L71.9 175.4L73.5 171.8L75.1 168.3L76.8 164.9L78.4 161.7L80 158.6L81.6 155.7L83.2 152.9L84.8 150.2L86.5 147.6L88.1 145.1L89.7 142.8L91.3 140.5L92.9 138.4L94.6 136.3L96.2 134.3L97.8 132.4L99.4 130.6L101 128.9L102.7 127.2L104.3 125.6L105.9 124.1L107.5 122.6L109.1 121.2L110.8 119.9L112.4 118.6L114 117.4L115.6 116.2L117.2 115.1L118.8 114L120.5 113L122.1 112L123.7 111.1L125.3 110.2L126.9 109.3L128.6 108.5L130.2 107.7L131.8 106.9L133.4 106.2L135 105.5L136.7 104.8L138.3 104.2L139.9 103.6L141.5 103L143.1 102.5L144.7 101.9L146.4 101.4L148 100.9L149.6 100.5L151.2 100L152.8 99.6L154.5 99.2L156.1 98.8L157.7 98.4L159.3 98L160.9 97.7L162.6 97.4L164.2 97.1L165.8 96.8L167.4 96.5L169 96.2L170.6 95.9L172.3 95.7L173.9 95.4L175.5 95.2L177.1 95L178.7 94.8L180.4 94.6L182 94.4L183.6 94.2L185.2 94L186.8 93.8L188.4 93.7L190.1 93.5L191.7 93.4L193.3 93.2L194.9 93.1L196.5 92.9L198.2 92.8L199.8 92.7L201.4 92.6L203 92.5L204.6 92.4L206.3 92.3L207.9 92.2L209.5 92.1L211.1 92L212.7 91.9L214.4 91.8L216 91.7L217.6 91.7L219.2 91.6L220.8 91.5L222.4 91.5L224.1 91.4L225.7 91.3L227.3 91.3L228.9 91.2L230.5 91.2L232.2 91.1L233.8 91.1L235.4 91L237 91L238.6 90.9L240.3 90.9L241.9 90.9L243.5 90.8L245.1 90.8L246.7 90.8L248.3 90.7L250 90.7L251.6 90.7L253.2 90.6L254.8 90.6L256.4 90.6L258.1 90.6L259.7 90.5L261.3 90.5L262.9 90.5L264.5 90.5L266.2 90.4L267.8 90.4L269.4 90.4L271 90.4L272.6 90.4L274.2 90.4L275.9 90.3L277.5 90.3L279.1 90.3L280.7 90.3L282.3 90.3L284 90.3L285.6 90.3L287.2 90.3L288.8 90.2L290.4 90.2L292.1 90.2L293.7 90.2L295.3 90.2L296.9 90.2L298.5 90.2L300.1 90.2L301.8 90.2L303.4 90.2L305 90.2" stroke="var(--figure-accent)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <path d="M46 262L89.7 59" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="6 4" fill="none"/>
+  <rect x="96.7" y="57.4" width="27.8" height="17" fill="var(--figure-surface)"/>
+  <text x="99.7" y="69.4" fill="var(--figure-ink)" font-size="13">(T)</text>
+  <rect x="239.1" y="67.7" width="33.2" height="17" fill="var(--figure-surface)"/>
+  <text x="242.1" y="79.7" fill="var(--figure-ink)" font-size="13">(<tspan font-style="italic">C</tspan><tspan dy="3" font-size="9.5">1</tspan><tspan dy="-3">)</tspan></text>
+  <rect x="388" y="90" width="222" height="172" fill="var(--figure-surface)"/>
+  <path d="M406.5 90V262M443.5 90V262M480.5 90V262M517.5 90V262M554.5 90V262M591.5 90V262M388 244.8H610M388 210.4H610M388 176H610M388 141.6H610M388 107.2H610" stroke="var(--figure-grid)" stroke-width="0.7" fill="none" opacity="0.8"/>
+  <path d="M388 90V262M425 90V262M462 90V262M499 90V262M536 90V262M573 90V262M610 90V262M388 262H610M388 227.6H610M388 193.2H610M388 158.8H610M388 124.4H610M388 90H610" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M388 90H610V262H388z" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M388 262H620M388 262V78" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M626 262L617 266L617 258z" fill="var(--figure-ink)"/>
+  <path d="M388 72L392 81L384 81z" fill="var(--figure-ink)"/>
+  <path d="M425 262v5M462 262v5M499 262v5M536 262v5M388 227.6h-5M388 193.2h-5M388 158.8h-5M388 124.4h-5" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <text x="425" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,01</text>
+  <text x="462" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,02</text>
+  <text x="499" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,03</text>
+  <text x="536" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,04</text>
+  <text x="379" y="232.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <text x="379" y="197.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <text x="379" y="163.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">6</text>
+  <text x="379" y="128.9" fill="var(--figure-ink)" font-size="13" text-anchor="end">8</text>
+  <text x="383" y="278" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="397" y="78" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">u</tspan><tspan dy="3" font-size="9.5">L</tspan><tspan dy="-3"> (V)</tspan></text>
+  <text x="628" y="296" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (s)</text>
+  <path d="M388 90L389.4 95.7L390.8 101.2L392.2 106.5L393.6 111.6L394.9 116.5L396.3 121.2L397.7 125.7L399.1 130.1L400.5 134.3L401.9 138.4L403.3 142.3L404.6 146.1L406 149.7L407.4 153.2L408.8 156.6L410.2 159.8L411.6 163L413 166L414.4 168.9L415.8 171.7L417.1 174.4L418.5 177L419.9 179.5L421.3 181.9L422.7 184.2L424.1 186.4L425.5 188.6L426.9 190.6L428.2 192.6L429.6 194.5L431 196.4L432.4 198.2L433.8 199.9L435.2 201.5L436.6 203.1L437.9 204.7L439.3 206.1L440.7 207.6L442.1 208.9L443.5 210.3L444.9 211.5L446.3 212.8L447.7 213.9L449.1 215.1L450.4 216.2L451.8 217.2L453.2 218.2L454.6 219.2L456 220.2L457.4 221.1L458.8 221.9L460.1 222.8L461.5 223.6L462.9 224.4L464.3 225.1L465.7 225.8L467.1 226.5L468.5 227.2L469.9 227.9L471.2 228.5L472.6 229.1L474 229.7L475.4 230.2L476.8 230.8L478.2 231.3L479.6 231.8L481 232.3L482.4 232.7L483.7 233.2L485.1 233.6L486.5 234L487.9 234.4L489.3 234.8L490.7 235.1L492.1 235.5L493.4 235.8L494.8 236.2L496.2 236.5L497.6 236.8L499 237.1L500.4 237.4L501.8 237.6L503.2 237.9L504.6 238.2L505.9 238.4L507.3 238.6L508.7 238.9L510.1 239.1L511.5 239.3L512.9 239.5L514.3 239.7L515.6 239.9L517 240.1L518.4 240.2L519.8 240.4L521.2 240.6L522.6 240.7L524 240.9L525.4 241L526.8 241.2L528.1 241.3L529.5 241.4L530.9 241.5L532.3 241.7L533.7 241.8L535.1 241.9L536.5 242L537.8 242.1L539.2 242.2L540.6 242.3L542 242.4L543.4 242.5L544.8 242.6L546.2 242.6L547.6 242.7L549 242.8L550.3 242.9L551.7 242.9L553.1 243L554.5 243.1L555.9 243.1L557.3 243.2L558.7 243.3L560 243.3L561.4 243.4L562.8 243.4L564.2 243.5L565.6 243.5L567 243.6L568.4 243.6L569.8 243.7L571.1 243.7L572.5 243.7L573.9 243.8L575.3 243.8L576.7 243.9L578.1 243.9L579.5 243.9L580.9 244L582.2 244L583.6 244L585 244L586.4 244.1L587.8 244.1L589.2 244.1L590.6 244.2L592 244.2L593.3 244.2L594.7 244.2L596.1 244.2L597.5 244.3L598.9 244.3L600.3 244.3L601.7 244.3L603.1 244.3L604.5 244.4L605.8 244.4L607.2 244.4L608.6 244.4L610 244.4" stroke="var(--figure-accent)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <rect x="566.3" y="211.6" width="33.2" height="17" fill="var(--figure-surface)"/>
+  <text x="569.3" y="223.6" fill="var(--figure-ink)" font-size="13">(<tspan font-style="italic">C</tspan><tspan dy="3" font-size="9.5">2</tspan><tspan dy="-3">)</tspan></text>
+  <text x="330" y="313" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

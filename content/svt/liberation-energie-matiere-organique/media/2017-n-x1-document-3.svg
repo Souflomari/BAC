@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 330" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : chaîne respiratoire de la membrane interne dans le syndrome de MELAS. Le complexe CI, qui reçoit NADH,H⁺, est barré : complexe enzymatique non fonctionnel. CII reçoit FADH₂ et rend FAD⁺. Les électrons passent de CII à CIII puis à CIV, qui reçoit O₂ et rend H₂O. CIII et CIV font sortir des H⁺. Les H⁺ reviennent à travers la sphère pédonculée, où ADP+Pi donne ATP.">
+  <!--
+    Bac SVT, filière SVT, 2017 session normale (NS 32F), page 3/6, document 3 de l’exercice 1. Redessiné d'après le scan.
+    Le H⁺ dessiné sous CI va jusqu’à CI et ne le traverse pas, comme sur l’original.
+  -->
+  <rect x="2" y="2" width="322" height="308" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M36 8C45.3 7.2 60.8 9.2 73.2 9.2C85.6 9.2 102.2 6.3 110.4 8C118.7 9.7 120.5 14.2 122.8 19.2C125.2 24.1 125.5 31.6 124.7 37.8C123.9 44 121.3 51.7 117.9 56.4C114.5 61 111.7 63.9 104.2 65.7C96.8 67.4 83.6 66.5 73.2 66.9C62.9 67.3 51 68.9 42.2 68.1C33.5 67.4 25.6 66.1 20.5 62.6C15.5 59 13.4 52.7 11.9 47.1C10.3 41.4 10.3 33.9 11.2 28.5C12.2 23 13.3 17.6 17.4 14.2C21.6 10.8 26.7 8.8 36 8Z" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M31.1 18.5L34.2 28.5L36 40.9L39.1 41.5L37.3 28.5L38.5 17.9L44.1 14.8L49.7 18.5L50.3 40.2L53.4 40.9L54 17.9L57.7 14.8L65.8 15.4L68.3 35.3L71.4 36.5L72 16.1L80.7 15.4L80.1 34.7L83.2 35.3L86.9 14.2L98 12.3L107.3 17.9L108.6 44L111.1 44L111.7 21.6L115.4 25.4L117.9 37.8L114.2 53.3L104.2 59.5L99.9 58.8L96.2 44L94.3 36.5L91.8 44L90 59.5L82.5 59.5L78.2 53.3L76.3 39L73.9 39.6L72.6 59.5L63.9 61.3L60.8 53.3L60.2 41.5L57.7 42.7L55.9 61.3L50.3 59.5L47.2 45.2L45.3 45.2L44.7 61.3L38.5 61.3L32.3 45.2L30.5 46.4L29.8 60.1L23.6 56.4L18.7 45.2L17.4 34.7L22.4 22.9Z" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <rect x="105" y="46" width="32" height="24" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M137 58H156V84" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M156 92L152.4 84L159.6 84Z" fill="var(--figure-ink)"/>
+  <circle cx="176" cy="28" r="16" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="176" y="32" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">CI</text>
+  <path d="M160 12L192 46" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M155 35L198 20" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="203" y="32" fill="var(--figure-ink)" font-size="13" font-weight="600">:</text>
+  <text x="264" y="26" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Complexe</text>
+  <text x="264" y="40" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">enzymatique</text>
+  <text x="264" y="54" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">non fonctionnel</text>
+  <path d="M8 86C60 86 90 80 160 81S270 74 318 77" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M8 112C60 112 90 106 160 107S270 100 318 103" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="36" y="91" width="104" height="14" fill="var(--figure-surface)"/>
+  <text x="88" y="102" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">membrane externe</text>
+  <text x="6" y="136" fill="var(--figure-ink)" font-size="12" font-weight="600">membrane</text>
+  <text x="6" y="150" fill="var(--figure-ink)" font-size="12" font-weight="600">interne</text>
+  <path d="M26 154L20 180" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M4 166C40 163 60 168 90 166S190 162 318 163" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M4 198C40 195 60 200 90 198S190 194 318 195" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="66" cy="182" r="18" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="66" y="186" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">CI</text>
+  <path d="M49 162L82 203" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M43 190L89 174" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="116" cy="186" r="14.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="116" y="190" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">CII</text>
+  <circle cx="168" cy="180" r="18" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="168" y="184" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">CIII</text>
+  <circle cx="226" cy="180" r="18" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="226" y="184" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">CIV</text>
+  <path d="M128 178C134 175 140 175 143 175.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M150 177L141.6 179.5L142.6 172.3Z" fill="var(--figure-ink)"/>
+  <rect x="132.5" y="180" width="13" height="14" fill="var(--figure-surface)"/>
+  <text x="139" y="191" fill="var(--figure-ink)" font-size="12" text-anchor="middle">e⁻</text>
+  <path d="M186 182C194 182 200 180 202 179" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M208 177L200.9 182.2L199.4 175.1Z" fill="var(--figure-ink)"/>
+  <rect x="191.5" y="163" width="13" height="14" fill="var(--figure-surface)"/>
+  <text x="198" y="174" fill="var(--figure-ink)" font-size="12" text-anchor="middle">e⁻</text>
+  <path d="M168 162L168 131.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M168 126L171.6 134L164.4 134Z" fill="var(--figure-ink)"/>
+  <text x="174" y="136" fill="var(--figure-ink)" font-size="12.5">H⁺</text>
+  <path d="M226 162L226 131.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M226 126L229.6 134L222.4 134Z" fill="var(--figure-ink)"/>
+  <text x="232" y="136" fill="var(--figure-ink)" font-size="12.5">H⁺</text>
+  <path d="M254 131H296V158" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M287 163H305V194C314 202 317 212 313 224C309 236 303 240 296 240C289 240 283 236 279 224C275 212 278 202 287 194Z" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M296 163L296 238" fill="none" stroke="var(--figure-surface)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M296 240L296 256.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M296 262L292.4 254L299.6 254Z" fill="var(--figure-ink)"/>
+  <path d="M32 226L48.9 204.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M52 201L50.4 208.7L44.8 204.2Z" fill="var(--figure-ink)"/>
+  <text x="5" y="240" fill="var(--figure-ink)" font-size="12.5">NADH,H⁺</text>
+  <path d="M66 266L66 207.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M66 202L69.6 210L62.4 210Z" fill="var(--figure-ink)"/>
+  <text x="60" y="282" fill="var(--figure-ink)" font-size="12.5">H⁺</text>
+  <path d="M100 224C104 208 110 202 116 201C124 202 130 206 134 212" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M138 219L131.2 215L137.3 211.2Z" fill="var(--figure-ink)"/>
+  <text x="73" y="240" fill="var(--figure-ink)" font-size="12.5">FADH₂</text>
+  <text x="130" y="240" fill="var(--figure-ink)" font-size="12.5">FAD⁺</text>
+  <path d="M168 198L168 266" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="162" y="282" fill="var(--figure-ink)" font-size="12.5">H⁺</text>
+  <path d="M198 222C204 206 212 199 220 198.5C228 199 236 204 242 212" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M246 219L239.2 215L245.3 211.2Z" fill="var(--figure-ink)"/>
+  <text x="186" y="240" fill="var(--figure-ink)" font-size="12.5">O₂</text>
+  <text x="238" y="240" fill="var(--figure-ink)" font-size="12.5">H₂O</text>
+  <path d="M226 198L226 266" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="220" y="282" fill="var(--figure-ink)" font-size="12.5">H⁺</text>
+  <path d="M262 268C268 242 290 226 304 236" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M304 236C309 242 312 250 313 256" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M315 266L309.5 259.2L316.4 257.3Z" fill="var(--figure-ink)"/>
+  <text x="240" y="282" fill="var(--figure-ink)" font-size="12.5" font-weight="600">ADP+Pi</text>
+  <text x="294" y="282" fill="var(--figure-ink)" font-size="12.5" font-weight="600">ATP</text>
+  <text x="163" y="325" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

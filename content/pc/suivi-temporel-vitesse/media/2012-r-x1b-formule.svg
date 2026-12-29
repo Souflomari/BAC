@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Formule semi-développée du composé E. Un groupe C H 3 est lié à un atome de carbone. Ce carbone est lié à un atome d’oxygène par une double liaison, et à un second atome d’oxygène par une liaison simple. Ce second oxygène est suivi de C H 2, C H 2, puis C H, qui porte deux groupes C H 3.">
+  <!--
+    Sujet 2012 R, Chimie, deuxième partie, première donnée : la formule de E, dessinée (page 2 du sujet, alloschool course-421).
+    Redessinée sur les cotes du scan.
+  -->
+  <text x="34" y="72" fill="var(--figure-ink)" font-size="17" text-anchor="middle">CH<tspan dy="3" font-size="12.4">3</tspan><tspan dy="-3">​</tspan></text>
+  <text x="101" y="72" fill="var(--figure-ink)" font-size="17" text-anchor="middle">C</text>
+  <text x="143" y="32" fill="var(--figure-ink)" font-size="17" text-anchor="middle">O</text>
+  <text x="149" y="115" fill="var(--figure-ink)" font-size="17" text-anchor="middle">O</text>
+  <text x="213" y="115" fill="var(--figure-ink)" font-size="17" text-anchor="middle">CH<tspan dy="3" font-size="12.4">2</tspan><tspan dy="-3">​</tspan></text>
+  <text x="302" y="115" fill="var(--figure-ink)" font-size="17" text-anchor="middle">CH<tspan dy="3" font-size="12.4">2</tspan><tspan dy="-3">​</tspan></text>
+  <text x="379" y="115" fill="var(--figure-ink)" font-size="17" text-anchor="middle">CH</text>
+  <text x="456" y="115" fill="var(--figure-ink)" font-size="17" text-anchor="middle">CH<tspan dy="3" font-size="12.4">3</tspan><tspan dy="-3">​</tspan></text>
+  <text x="384" y="172" fill="var(--figure-ink)" font-size="17" text-anchor="middle">CH<tspan dy="3" font-size="12.4">3</tspan><tspan dy="-3">​</tspan></text>
+  <path d="M 56 66 H 89 M 110 53 L 129 34 M 115 58 L 134 39 M 112 77 L 137 100 M 161 109 H 191 M 236 109 H 280 M 325 109 H 363 M 395 109 H 433 M 372 123 V 154" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+</svg>

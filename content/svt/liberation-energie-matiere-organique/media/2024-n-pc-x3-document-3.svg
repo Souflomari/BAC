@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 672" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3. Figure (a), ligne brisée : variation de la température de l’eau océanique en °C, axe gradué de 0 à 0,8 de 0,1 en 0,1, de 1995 à 2015 ; axe des années coupé avant 1995 ; la ligne monte dans l’ensemble, avec quelques baisses, et plus vite à la fin. Figure (b), courbe : quantité de CO2 dissoute en mol/L, axe gradué 0, 0,2, 0,4, 0,6, 0,8, 1,0, 1,2, en fonction de la température de l’eau, de 0 à 40 °C ; la courbe descend, de la graduation 1,2 à presque 0.">
+  <!--
+    Sujet de SVT 2024, session normale, filière Sciences Physiques (NS 34F), exercice 3, document 3, page 6.
+    Les deux figures, côte à côte sur la page, sont l’une sous l’autre. Lignes posées d’après les tracés du PDF ; graduations à leur
+    place sur la page, un peu inégales. Points décimaux gardés.
+  -->
+  <rect x="6" y="6" width="528" height="310" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="94" y="28" fill="var(--figure-ink)" font-size="13" font-weight="600">Variation de la température de</text>
+  <text x="94" y="45" fill="var(--figure-ink)" font-size="13" font-weight="600">l’eau océanique (en °C)</text>
+  <text x="524" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Figure (a)</text>
+  <path d="M80 276L80 56" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M80 50L83.6 58L76.4 58z" fill="var(--figure-ink)"/>
+  <path d="M80 276L86 276" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M96 276L470 276" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M476 276L468 279.6L468 272.4z" fill="var(--figure-ink)"/>
+  <path d="M82 286L90 265" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M90 286L98 265" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="440" y="262" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Années</text>
+  <path d="M72 275.6L80 275.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="280.1" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0</text>
+  <path d="M72 255.3L80 255.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="259.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.1</text>
+  <path d="M72 233.5L80 233.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="238" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.2</text>
+  <path d="M72 210.1L80 210.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="214.6" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.3</text>
+  <path d="M72 186.7L80 186.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="191.2" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.4</text>
+  <path d="M72 164.9L80 164.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="169.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.5</text>
+  <path d="M72 143L80 143" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="147.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.6</text>
+  <path d="M72 121.2L80 121.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="125.7" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.7</text>
+  <path d="M72 97.8L80 97.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="102.3" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.8</text>
+  <path d="M103.4 276L103.4 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="103.4" y="300" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1995</text>
+  <path d="M179.8 276L179.8 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="179.8" y="300" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2000</text>
+  <path d="M256.3 276L256.3 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="256.3" y="300" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2005</text>
+  <path d="M337.6 276L337.6 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="337.6" y="300" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2010</text>
+  <path d="M417 276L417 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="417" y="300" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2015</text>
+  <path d="M101.8 232.1L121.9 211.1L145.7 202.7L160.1 190.2L182.6 199.9L204.2 184L233.3 167.6L278.5 171.3L297.4 194.5L319.3 179.9L347.9 187.5L382.4 162.1L422.6 96.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="6" y="326" width="528" height="310" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="94" y="350" fill="var(--figure-ink)" font-size="13" font-weight="600">Quantité de CO<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="94" y="367" fill="var(--figure-ink)" font-size="13" font-weight="600">dissoute (mol/L)</text>
+  <text x="524" y="348" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Figure (b)</text>
+  <path d="M80 590L80 376" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M80 370L83.6 378L76.4 378z" fill="var(--figure-ink)"/>
+  <path d="M80 590L494 590" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M500 590L492 593.6L492 586.4z" fill="var(--figure-ink)"/>
+  <text x="452" y="548" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Température de</text>
+  <text x="452" y="565" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">l’eau (en °C)</text>
+  <path d="M72 590L80 590" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="594.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0</text>
+  <path d="M72 564.3L80 564.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="568.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.2</text>
+  <path d="M72 539.3L80 539.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="543.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.4</text>
+  <path d="M72 515.1L80 515.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="519.6" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.6</text>
+  <path d="M72 490L80 490" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="494.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0.8</text>
+  <path d="M72 462.9L80 462.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="467.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">1.0</text>
+  <path d="M72 433.6L80 433.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="67" y="438.1" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">1.2</text>
+  <path d="M80.6 590L80.6 598" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="80.6" y="614" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">0</text>
+  <path d="M157 590L157 598" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="157" y="614" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">10</text>
+  <path d="M242.4 590L242.4 598" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="242.4" y="614" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">20</text>
+  <path d="M321.4 590L321.4 598" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="321.4" y="614" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">30</text>
+  <path d="M403.3 590L403.3 598" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="403.3" y="614" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">40</text>
+  <path d="M80.1 431.5C103.7 466.4 161 491.6 214.5 516.9C268.1 542.1 362.9 580.6 405.2 587.3" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="270" y="662" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 590" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Corrigé : histogramme et polygone de fréquence de la hauteur au garrot, en centimètres. Sept barres de même largeur, centres 142, 146, 150, 154, 158, 162 et 166. Hauteurs : 2, 20, 72, 143, 78, 22 et 4 chevaux. Le polygone relie les milieux du haut des barres ; il a un seul sommet, à 154.">
+  <!--
+    Corrigé officiel de SVT 2020, session normale, filière SM-A (NR 36F), exercice 3, question 1, page 3.
+    Le graphique du corrigé est inversé de gauche à droite (4, 22, 78, 143, 72, 20, 2). Celui-ci est tracé depuis le tableau du
+    sujet (2, 20, 72, 143, 78, 22, 4). Échelle demandée : 1 cm (32 unités) par classe et pour 10 chevaux. Ronds ajoutés.
+  -->
+  <path d="M71 536L78 536" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M74 504L78 504" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M71 472L78 472" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="66" y="477" fill="var(--figure-ink)" font-size="14" text-anchor="end">20</text>
+  <path d="M74 440L78 440" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M71 408L78 408" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="66" y="413" fill="var(--figure-ink)" font-size="14" text-anchor="end">40</text>
+  <path d="M74 376L78 376" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M71 344L78 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="66" y="349" fill="var(--figure-ink)" font-size="14" text-anchor="end">60</text>
+  <path d="M74 312L78 312" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M71 280L78 280" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="66" y="285" fill="var(--figure-ink)" font-size="14" text-anchor="end">80</text>
+  <path d="M74 248L78 248" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M71 216L78 216" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="66" y="221" fill="var(--figure-ink)" font-size="14" text-anchor="end">100</text>
+  <path d="M74 184L78 184" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M71 152L78 152" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="66" y="157" fill="var(--figure-ink)" font-size="14" text-anchor="end">120</text>
+  <path d="M74 120L78 120" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M71 88L78 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="66" y="93" fill="var(--figure-ink)" font-size="14" text-anchor="end">140</text>
+  <path d="M74 56L78 56" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M71 24L78 24" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="66" y="29" fill="var(--figure-ink)" font-size="14" text-anchor="end">160</text>
+  <rect x="78" y="529.6" width="32" height="6.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M78 536V529.6h32V536z" fill="var(--figure-ink)" fill-opacity="0.12"/>
+  <text x="94" y="556" fill="var(--figure-ink)" font-size="14" text-anchor="middle">142</text>
+  <rect x="110" y="472" width="32" height="64" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M110 536V472h32V536z" fill="var(--figure-ink)" fill-opacity="0.12"/>
+  <text x="126" y="556" fill="var(--figure-ink)" font-size="14" text-anchor="middle">146</text>
+  <rect x="142" y="305.6" width="32" height="230.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M142 536V305.6h32V536z" fill="var(--figure-ink)" fill-opacity="0.12"/>
+  <text x="158" y="556" fill="var(--figure-ink)" font-size="14" text-anchor="middle">150</text>
+  <rect x="174" y="78.4" width="32" height="457.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M174 536V78.4h32V536z" fill="var(--figure-ink)" fill-opacity="0.12"/>
+  <text x="190" y="556" fill="var(--figure-ink)" font-size="14" text-anchor="middle">154</text>
+  <rect x="206" y="286.4" width="32" height="249.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M206 536V286.4h32V536z" fill="var(--figure-ink)" fill-opacity="0.12"/>
+  <text x="222" y="556" fill="var(--figure-ink)" font-size="14" text-anchor="middle">158</text>
+  <rect x="238" y="465.6" width="32" height="70.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M238 536V465.6h32V536z" fill="var(--figure-ink)" fill-opacity="0.12"/>
+  <text x="254" y="556" fill="var(--figure-ink)" font-size="14" text-anchor="middle">162</text>
+  <rect x="270" y="523.2" width="32" height="12.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M270 536V523.2h32V536z" fill="var(--figure-ink)" fill-opacity="0.12"/>
+  <text x="286" y="556" fill="var(--figure-ink)" font-size="14" text-anchor="middle">166</text>
+  <path d="M78 536L400 536" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M410 536L400 540.5L400 531.5z" fill="var(--figure-ink)"/>
+  <path d="M78 536L78 18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M78 8L82.5 18L73.5 18z" fill="var(--figure-ink)"/>
+  <path d="M94 529.6L126 472L158 305.6L190 78.4L222 286.4L254 465.6L286 523.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <ellipse cx="94" cy="529.6" rx="3" ry="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="126" cy="472" rx="3" ry="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="158" cy="305.6" rx="3" ry="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="190" cy="78.4" rx="3" ry="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="222" cy="286.4" rx="3" ry="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="254" cy="465.6" rx="3" ry="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <ellipse cx="286" cy="523.2" rx="3" ry="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <text x="92" y="22" fill="var(--figure-ink)" font-size="14" text-anchor="start">Fréquences</text>
+  <text x="420" y="580" fill="var(--figure-ink)" font-size="14" text-anchor="end">Hauteur au garrot en cm</text>
+</svg>

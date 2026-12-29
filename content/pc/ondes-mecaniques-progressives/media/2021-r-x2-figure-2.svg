@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 442" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : delta t, en millisecondes, en fonction de d, en centimètres, sur un quadrillage fin. L’axe vertical est chiffré 0,02 ; 0,04 ; 0,06 et 0,08, l’axe horizontal 0, 10, 20, 30 et 40. Le tracé est une droite qui part de l’origine et monte jusqu’au bord droit du cadre.">
+  <!--
+    Sujet 2021 R, Exercice 2, figure 2. Droite dt = 0,002 d (ms, cm), de l'origine à (60 ; 0,12), relevée au pixel (upload-84198, page 4).
+    Les deux pointillés parasites du scan, sans valeur de lecture, ne sont pas repris.
+  -->
+  <rect x="62" y="41" width="324" height="351" fill="var(--figure-surface)"/>
+  <path d="M72.8 41V392M83.6 41V392M94.4 41V392M105.2 41V392M126.8 41V392M137.6 41V392M148.4 41V392M159.2 41V392M180.8 41V392M191.6 41V392M202.4 41V392M213.2 41V392M234.8 41V392M245.6 41V392M256.4 41V392M267.2 41V392M288.8 41V392M299.6 41V392M310.4 41V392M321.2 41V392M342.8 41V392M353.6 41V392M364.4 41V392M375.2 41V392M62 381.2H386M62 370.4H386M62 359.6H386M62 348.8H386M62 327.2H386M62 316.4H386M62 305.6H386M62 294.8H386M62 273.2H386M62 262.4H386M62 251.6H386M62 240.8H386M62 219.2H386M62 208.4H386M62 197.6H386M62 186.8H386M62 165.2H386M62 154.4H386M62 143.6H386M62 132.8H386M62 111.2H386M62 100.4H386M62 89.6H386M62 78.8H386M62 57.2H386M62 46.4H386" stroke="var(--figure-grid)" stroke-width="0.7" fill="none"/>
+  <path d="M116 41V392M170 41V392M224 41V392M278 41V392M332 41V392M386 41V392M62 338H386M62 284H386M62 230H386M62 176H386M62 122H386M62 68H386M62 41H386" stroke="var(--figure-ink-soft)" stroke-width="1" fill="none" opacity="0.45"/>
+  <path d="M62 392L402.4 392" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M408 392L400 388.5L400 395.5z" fill="var(--figure-ink)"/>
+  <path d="M62 392L62 26.6" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M62 21L58.5 29L65.5 29z" fill="var(--figure-ink)"/>
+  <path d="M62 392L386 68" stroke="var(--figure-accent)" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <text x="55" y="342.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,02</text>
+  <text x="55" y="288.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,04</text>
+  <text x="55" y="234.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,06</text>
+  <text x="55" y="180.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,08</text>
+  <text x="62" y="409" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <text x="116" y="409" fill="var(--figure-ink)" font-size="13" text-anchor="middle">10</text>
+  <text x="170" y="409" fill="var(--figure-ink)" font-size="13" text-anchor="middle">20</text>
+  <text x="224" y="409" fill="var(--figure-ink)" font-size="13" text-anchor="middle">30</text>
+  <text x="278" y="409" fill="var(--figure-ink)" font-size="13" text-anchor="middle">40</text>
+  <text x="71" y="31" fill="var(--figure-ink)" font-size="13">Δ<tspan font-style="italic">t</tspan> (ms)</text>
+  <text x="386" y="409" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">d</tspan> (cm)</text>
+  <text x="224" y="432" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

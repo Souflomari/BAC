@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 372" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1, figure a : histogramme de la quantité des sous-unités des ribosomes, en UA. Axe gradué de 0 à 50 de 10 en 10, avec une ligne tous les 5. Deux barres pour l’individu sain, deux barres pour l’individu malade : barre pleine pour les grandes sous-unités, barre hachurée pour les petites. Les deux barres de l’individu sain et la barre pleine de l’individu malade s’arrêtent entre 45 et 50 ; la barre hachurée de l’individu malade s’arrête entre 20 et 25.">
+  <!--
+    Sujet de SVT 2022, session normale, filière SVT (NS 32F), exercice 1, document 1, figure a, page 2.
+    Barres et graduations posées aux coordonnées vectorielles du PDF, à une échelle près.
+  -->
+  <text x="46" y="276.9" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M51.9 250.2L404.4 250.2" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <path d="M51.9 227.9L404.4 227.9" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="46" y="232.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <path d="M51.9 205.7L404.4 205.7" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <path d="M51.9 183.5L404.4 183.5" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="46" y="188" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M51.9 161.2L404.4 161.2" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <path d="M51.9 139L404.4 139" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="46" y="143.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">30</text>
+  <path d="M51.9 116.7L404.4 116.7" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <path d="M51.9 94.5L404.4 94.5" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="46" y="99" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <path d="M51.9 72.2L404.4 72.2" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <path d="M51.9 50L404.4 50" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  <text x="46" y="54.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <rect x="110.3" y="65.4" width="42" height="207" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="160.5" y="66.2" width="42" height="206.2" fill="var(--figure-surface)"/>
+  <path d="M194.5 66.2L202.5 74.2M186.5 66.2L202.5 82.2M178.5 66.2L202.5 90.2M170.5 66.2L202.5 98.2M162.5 66.2L202.5 106.2M160.5 72.2L202.5 114.2M160.5 80.2L202.5 122.2M160.5 88.2L202.5 130.2M160.5 96.2L202.5 138.2M160.5 104.2L202.5 146.2M160.5 112.2L202.5 154.2M160.5 120.2L202.5 162.2M160.5 128.2L202.5 170.2M160.5 136.2L202.5 178.2M160.5 144.2L202.5 186.2M160.5 152.2L202.5 194.2M160.5 160.2L202.5 202.2M160.5 168.2L202.5 210.2M160.5 176.2L202.5 218.2M160.5 184.2L202.5 226.2M160.5 192.2L202.5 234.2M160.5 200.2L202.5 242.2M160.5 208.2L202.5 250.2M160.5 216.2L202.5 258.2M160.5 224.2L202.5 266.2M160.5 232.2L200.8 272.4M160.5 240.2L192.8 272.4M160.5 248.2L184.8 272.4M160.5 256.2L176.8 272.4M160.5 264.2L168.8 272.4" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <rect x="160.5" y="66.2" width="42" height="206.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <rect x="263" y="63.7" width="42" height="208.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="313.2" y="170.9" width="42" height="101.5" fill="var(--figure-surface)"/>
+  <path d="M347.2 170.9L355.2 178.9M339.2 170.9L355.2 186.9M331.2 170.9L355.2 194.9M323.2 170.9L355.2 202.9M315.2 170.9L355.2 210.9M313.2 176.9L355.2 218.9M313.2 184.9L355.2 226.9M313.2 192.9L355.2 234.9M313.2 200.9L355.2 242.9M313.2 208.9L355.2 250.9M313.2 216.9L355.2 258.9M313.2 224.9L355.2 266.9M313.2 232.9L352.7 272.4M313.2 240.9L344.7 272.4M313.2 248.9L336.7 272.4M313.2 256.9L328.7 272.4M313.2 264.9L320.7 272.4" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <rect x="313.2" y="170.9" width="42" height="101.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M58 272.4L58 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M58 36L61.8 44L54.2 44z" fill="var(--figure-ink)"/>
+  <path d="M58 272.4L406.4 272.4" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M414.4 272.4L406.4 276.2L406.4 268.6z" fill="var(--figure-ink)"/>
+  <text x="68" y="20" fill="var(--figure-ink)" font-size="13">Quantité des sous-unités des</text>
+  <text x="68" y="36" fill="var(--figure-ink)" font-size="13">ribosomes (UA)</text>
+  <text x="156.4" y="290.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Individu sain</text>
+  <text x="309.1" y="290.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Individu malade</text>
+  <rect x="60" y="304.4" width="26" height="13" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="96" y="315.4" fill="var(--figure-ink)" font-size="13">Grandes sous-unité du ribosome</text>
+  <rect x="60" y="325.4" width="26" height="13" fill="var(--figure-surface)"/>
+  <path d="M78 325.4L86 333.4M70 325.4L83 338.4M62 325.4L75 338.4M60 331.4L67 338.4" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <rect x="60" y="325.4" width="26" height="13" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="96" y="336.4" fill="var(--figure-ink)" font-size="13">Petites sous-unité du ribosome</text>
+  <text x="235" y="364" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1 – Figure (a)</text>
+</svg>

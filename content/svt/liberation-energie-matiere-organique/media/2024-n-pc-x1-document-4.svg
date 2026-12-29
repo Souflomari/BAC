@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 398" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : schéma de la membrane interne de la mitochondrie, entre l’espace inter-membranaire en haut et la matrice en bas. De gauche à droite dans la membrane : complexe I, complexe II, Q, complexe III, cytochrome c, complexe IV, protéine UCP, ATP synthase. NADH,H+ devient NAD+ au complexe I ; FADH2 devient FAD au complexe II ; les électrons passent de l’un à l’autre jusqu’au complexe IV, où un demi O2 devient H2O. Des flèches montent de la matrice vers l’espace inter-membranaire à travers les complexes I, III et IV : protons H+. Deux trajets redescendent vers la matrice. Pointillé : trajet des protons accompagné de la synthèse d’ATP, par l’ATP synthase, où ADP + Pi devient ATP. Tirets : trajet des protons accompagné de la libération de chaleur, par la protéine UCP, marquée d’une étoile. Étoile : libération de chaleur entraînant l’augmentation des dépenses énergétiques.">
+  <!--
+    Sujet de SVT 2024, session normale, filière Sciences Physiques (NS 34F), exercice 1, document 4, page 3.
+    Membrane, complexes, trajets et étoile posés d’après les tracés du PDF.
+  -->
+  <rect x="4" y="4" width="596" height="364" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="44.6" y="24.6" fill="var(--figure-ink)" font-size="13" font-weight="600">C<tspan dy="3" font-size="9.6">I</tspan><tspan dy="-3">, C</tspan><tspan dy="3" font-size="9.6">II</tspan><tspan dy="-3">, C</tspan><tspan dy="3" font-size="9.6">III</tspan><tspan dy="-3">, C</tspan><tspan dy="3" font-size="9.6">IV</tspan><tspan dy="-3"> : Complexes de la chaîne respiratoire</tspan></text>
+  <path d="M60.6 90.1V150.9M66.9 90.1V150.9M73.2 90.1V150.9M79.5 90.1V150.9M85.8 90.1V150.9M92.1 90.1V150.9M98.4 90.1V150.9M104.7 90.1V150.9M111 90.1V150.9M117.3 90.1V150.9M123.6 90.1V150.9M129.8 90.1V150.9M136.1 90.1V150.9M142.4 90.1V150.9M148.7 90.1V150.9M155 90.1V150.9M161.3 90.1V150.9M167.6 90.1V150.9M173.9 90.1V150.9M180.2 90.1V150.9M186.5 90.1V150.9M192.8 90.1V150.9M199.1 90.1V150.9M205.3 90.1V150.9M211.6 90.1V150.9M217.9 90.1V150.9M224.2 90.1V150.9M230.5 90.1V150.9M236.8 90.1V150.9M243.1 90.1V150.9M249.4 90.1V150.9M255.7 90.1V150.9M262 90.1V150.9M268.3 90.1V150.9M274.6 90.1V150.9M280.9 90.1V150.9M287.1 90.1V150.9M293.4 90.1V150.9M299.7 90.1V150.9M306 90.1V150.9M312.3 90.1V150.9M318.6 90.1V150.9M324.9 90.1V150.9M331.2 90.1V150.9M337.5 90.1V150.9M343.8 90.1V150.9M350.1 90.1V150.9M356.4 90.1V150.9M362.6 90.1V150.9M368.9 90.1V150.9M375.2 90.1V150.9M381.5 90.1V150.9M387.8 90.1V150.9M394.1 90.1V150.9M400.4 90.1V150.9M406.7 90.1V150.9M413 90.1V150.9M419.3 90.1V150.9M425.6 90.1V150.9M431.9 90.1V150.9M438.2 90.1V150.9M444.4 90.1V150.9M450.7 90.1V150.9M457 90.1V150.9M463.3 90.1V102.3M463.3 136.2V150.9M469.6 90.1V102.3M469.6 136.2V150.9M475.9 90.1V102.3M475.9 136.2V150.9M482.2 90.1V102.3M482.2 136.2V150.9M488.5 90.1V102.3M488.5 136.2V150.9M494.8 90.1V102.3M494.8 136.2V150.9M501.1 90.1V102.3M501.1 136.2V150.9M507.4 90.1V102.3M507.4 136.2V150.9M513.7 90.1V102.3M513.7 136.2V150.9M519.9 90.1V102.3M519.9 136.2V150.9M526.2 90.1V102.3M526.2 136.2V150.9M532.5 90.1V102.3M532.5 136.2V150.9M538.8 90.1V102.3M538.8 136.2V150.9M545.1 90.1V102.3M545.1 136.2V150.9M551.4 90.1V102.3M551.4 136.2V150.9M557.7 90.1V102.3M557.7 136.2V150.9M564 90.1V102.3M564 136.2V150.9M570.3 90.1V102.3M570.3 136.2V150.9" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M56.3 90.1L576.3 90.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M56.3 150.9L576.3 150.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="517.7" y="123.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Membrane interne</text>
+  <path d="M109.5 152L109.5 215" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M109.5 90.8L109.5 73" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M109.5 67L113.1 75L105.9 75z" fill="var(--figure-ink)"/>
+  <path d="M109.5 44L109.5 51.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M109.5 235.5L109.5 245.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="110.7" y="65.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <text x="110.7" y="230.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <path d="M227.7 152L227.7 215" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M227.7 90.8L227.7 73" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M227.7 67L231.3 75L224.1 75z" fill="var(--figure-ink)"/>
+  <path d="M227.7 44L227.7 51.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M227.7 235.5L227.7 245.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="228.8" y="65.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <text x="228.8" y="230.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <path d="M316.3 152L316.3 215" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M316.3 90.8L316.3 73" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M316.3 67L319.9 75L312.7 75z" fill="var(--figure-ink)"/>
+  <path d="M316.3 44L316.3 51.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M316.3 235.5L316.3 245.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="317.5" y="65.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <text x="317.5" y="230.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <path d="M109 44L348.3 44" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M109 245.6L365.5 245.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M391.8 245.6L435.9 245.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="378.7" y="251" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <text x="449.6" y="247" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <path d="M354.6 44L445.3 44L445.3 85.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <path d="M445.3 200.2L445.3 223.3" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <path d="M445.3 234.8L441.7 226.8L448.9 226.8z" fill="var(--figure-ink)"/>
+  <path d="M348.3 44C362.6 48.3 368.9 67.4 372.9 87.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5"/>
+  <path d="M377.8 160.6C376.4 184.4 376.4 206 377.5 225.4" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5"/>
+  <path d="M377.8 233.4L374 225.5L381.2 225.3z" fill="var(--figure-ink)"/>
+  <path d="M122.6 -269.2C116.7 -269.2 111.9 -263.2 111.9 -255.8L111.9 -202.3C111.9 -194.9 116.7 -188.9 122.6 -188.9L568.1 -188.9C574 -188.9 578.8 -194.9 578.8 -202.3L578.8 -255.8C578.8 -263.2 574 -269.2 568.1 -269.2z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M402.2 124C402.2 134.6 396.1 150.5 390 155.8C383.9 161.1 371.7 161.1 365.6 155.8C359.5 150.5 353.4 134.6 353.4 124L365.6 92.1L390 92.1L402.2 124z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M304.5 90C301.2 90 298.5 93.4 298.5 97.6L298.5 144.4C298.5 148.6 301.2 151.9 304.5 151.9L328.4 151.9C331.7 151.9 334.3 148.6 334.3 144.4L334.3 97.6C334.3 93.4 331.7 90 328.4 90z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M210.8 90C207.5 90 204.8 93.4 204.8 97.6L204.8 144.4C204.8 148.6 207.5 151.9 210.8 151.9L234.7 151.9C238 151.9 240.6 148.6 240.6 144.4L240.6 97.6C240.6 93.4 238 90 234.7 90z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M87.1 90C83.8 90 81.1 93.4 81.1 97.6L81.1 144.4C81.1 148.6 83.8 151.9 87.1 151.9L111 151.9C114.3 151.9 116.9 148.6 116.9 144.4L116.9 97.6C116.9 93.4 114.3 90 111 90z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <ellipse cx="270" cy="101.6" rx="20" ry="19.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M436.4 88.8C434.1 88.8 432.2 91.2 432.2 94.1L432.2 145.3C432.2 148.3 434.1 150.6 436.4 150.6L453.3 150.6C455.6 150.6 457.5 148.3 457.5 145.3L457.5 94.1C457.5 91.2 455.6 88.8 453.3 88.8z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M436.4 88.8C434.1 88.8 432.2 91.2 432.2 94.1L432.2 145.3C432.2 148.3 434.1 150.6 436.4 150.6L453.3 150.6C455.6 150.6 457.5 148.3 457.5 145.3L457.5 94.1C457.5 91.2 455.6 88.8 453.3 88.8z" fill="var(--figure-ink)" fill-opacity="0.28" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M142.2 122.7C139.8 122.7 138 125 138 128L138 149.2C138 152.1 139.8 154.5 142.2 154.5L163.5 154.5C165.9 154.5 167.8 152.1 167.8 149.2L167.8 128C167.8 125 165.9 122.7 163.5 122.7z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M184.3 97.6C176.9 97.6 170.9 105.2 170.9 114.6C170.9 124 176.9 131.6 184.3 131.6C191.8 131.6 197.8 124 197.8 114.6C197.8 105.2 191.8 97.6 184.3 97.6z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M444.7 142.8C431.7 142.8 421.2 155.6 421.2 171.4C421.2 187.2 431.7 200 444.7 200C457.7 200 468.2 187.2 468.2 171.4C468.2 155.6 457.7 142.8 444.7 142.8z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M444.7 142.8C431.7 142.8 421.2 155.6 421.2 171.4C421.2 187.2 431.7 200 444.7 200C457.7 200 468.2 187.2 468.2 171.4C468.2 155.6 457.7 142.8 444.7 142.8z" fill="var(--figure-ink)" fill-opacity="0.28" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M376.7 98.2L373.6 91.3L372.3 99.3L363.6 91.3L368.9 101.8L363.1 103.8L367.8 110L363.3 115.5L370.2 114.3L369.1 121.5L372.8 117.6L373.8 129.3L376.3 116.2L379.7 125.7L380.7 115.3L385.9 122.4L384.2 112.3L390.2 113L385.2 107.4L389.5 102.8L384 101.2L386.1 95.6L380.9 97.3L381.3 86.8z" fill="var(--figure-surface)"/>
+  <text x="96.1" y="120.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">C<tspan dy="3" font-size="9.6">I</tspan></text>
+  <text x="158.7" y="141.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">C<tspan dy="3" font-size="9.6">II</tspan></text>
+  <text x="181" y="119.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Q</text>
+  <text x="223.9" y="128.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">C<tspan dy="3" font-size="9.6">III</tspan></text>
+  <text x="311.7" y="113.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">C<tspan dy="3" font-size="9.6">IV</tspan></text>
+  <text x="270" y="104.5" fill="var(--figure-ink)" font-size="11.5" text-anchor="middle" font-weight="600">Cyt.c</text>
+  <text x="378.4" y="141.9" fill="var(--figure-surface)" font-size="13" text-anchor="middle" font-weight="600">UCP</text>
+  <path d="M85.2 153.4C101 141.2 105.2 126.8 116.7 126.1C133.8 128.6 146.7 104.5 160 107.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M165.9 108.8L157.3 110.6L158.9 103.5z" fill="var(--figure-ink)"/>
+  <path d="M145.3 155.6C153.9 144.8 146.7 116 159.9 115.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M165.9 115.3L158 119.2L157.8 112z" fill="var(--figure-ink)"/>
+  <path d="M183.6 123.9C192.5 135.8 201.1 137.6 207.8 134.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M213.4 132.6L207.3 138.9L204.6 132.3z" fill="var(--figure-ink)"/>
+  <path d="M234.5 123.6C246.8 129.3 252.5 129.7 255 124" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M257.4 118.5L257.5 127.3L250.9 124.4z" fill="var(--figure-ink)"/>
+  <path d="M278 111.7C288.3 128.6 305.4 123.2 311 135.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M313.5 141.2L306.9 135.4L313.5 132.4z" fill="var(--figure-ink)"/>
+  <rect x="119.3" y="132.6" width="16" height="12.5" fill="var(--figure-surface)"/>
+  <text x="127.3" y="142.6" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">e<tspan dy="-4.5" font-size="8.9">-</tspan></text>
+  <rect x="133.3" y="92.3" width="16" height="12.5" fill="var(--figure-surface)"/>
+  <text x="141.3" y="102.3" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">e<tspan dy="-4.5" font-size="8.9">-</tspan></text>
+  <rect x="185.9" y="139.1" width="16" height="12.5" fill="var(--figure-surface)"/>
+  <text x="193.9" y="149.1" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">e<tspan dy="-4.5" font-size="8.9">-</tspan></text>
+  <rect x="241.1" y="131.9" width="16" height="12.5" fill="var(--figure-surface)"/>
+  <text x="249.1" y="141.9" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">e<tspan dy="-4.5" font-size="8.9">-</tspan></text>
+  <rect x="283.1" y="136.2" width="16" height="12.5" fill="var(--figure-surface)"/>
+  <text x="291.1" y="146.2" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">e<tspan dy="-4.5" font-size="8.9">-</tspan></text>
+  <path d="M69.2 165C88.1 148.4 94.4 148.4 95.8 162.8C96.7 177.2 94.4 184.4 93.3 190" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M92.1 195.9L90.1 187.4L97.2 188.8z" fill="var(--figure-ink)"/>
+  <path d="M136.1 167.1C153.9 150.2 161 152 162.4 166.4C163 180.8 161.3 188 160.3 192.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M159 198.8L157.2 190.2L164.2 191.7z" fill="var(--figure-ink)"/>
+  <path d="M290.3 171.4C304 137.6 318.3 134 336 171.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M338.6 176.5L331.9 170.8L338.4 167.7z" fill="var(--figure-ink)"/>
+  <path d="M415.8 195.9C431.3 164.6 459.9 164.6 474.3 192" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M477 197.4L470.1 191.9L476.5 188.6z" fill="var(--figure-ink)"/>
+  <text x="89.5" y="177.9" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">NADH,H<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <text x="86.4" y="207.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">NAD<tspan dy="-4.5" font-size="9.6">+</tspan></text>
+  <text x="135.6" y="182.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">FADH<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="160.4" y="212.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">FAD</text>
+  <text x="294.6" y="185.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">½ O<tspan dy="3" font-size="9.6">2</tspan></text>
+  <text x="341.5" y="190.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">H<tspan dy="3" font-size="9.6">2</tspan><tspan dy="-3">O</tspan></text>
+  <text x="438.7" y="219.7" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">ADP + Pi</text>
+  <text x="477.6" y="212.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">ATP</text>
+  <text x="475.3" y="170.7" fill="var(--figure-ink)" font-size="13" font-weight="600">ATP synthase</text>
+  <text x="519.4" y="49" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Espace</text>
+  <text x="519.4" y="69.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">inter-membranaire</text>
+  <text x="514.2" y="249.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Matrice</text>
+  <path d="M15.4 275.5L58.1 275.5" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <path d="M66.4 275.5L58.4 279.1L58.4 271.9z" fill="var(--figure-ink)"/>
+  <text x="76.9" y="280.9" fill="var(--figure-ink)" font-size="13" font-weight="600">Trajet des protons H<tspan dy="-4.5" font-size="9.6">+</tspan><tspan dy="4.5"> accompagné de la synthèse d’ATP.</tspan></text>
+  <path d="M17.2 302.5L58.1 302.5" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5"/>
+  <path d="M66.4 302.5L58.4 306.1L58.4 298.9z" fill="var(--figure-ink)"/>
+  <text x="76.9" y="308.2" fill="var(--figure-ink)" font-size="13" font-weight="600">Trajet des protons H<tspan dy="-4.5" font-size="9.6">+</tspan><tspan dy="4.5"> accompagné de la libération de chaleur.</tspan></text>
+  <path d="M35.9 325.6L32.9 319.1L31.7 326.6L23.4 319.1L28.5 329L22.9 330.9L27.4 336.8L23.1 342L29.7 340.8L28.6 347.7L32.2 344L33.1 355.1L35.5 342.7L38.8 351.6L39.7 341.8L44.7 348.6L43.1 339L48.8 339.6L44 334.4L48.2 330L42.9 328.5L45 323.1L39.9 324.8L40.3 314.8z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <text x="61.2" y="332.7" fill="var(--figure-ink)" font-size="13" font-weight="600">Libération de chaleur entraînant l’augmentation</text>
+  <text x="61.2" y="350" fill="var(--figure-ink)" font-size="13" font-weight="600">des dépenses énergétiques.</text>
+  <text x="302" y="389" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 4</text>
+</svg>

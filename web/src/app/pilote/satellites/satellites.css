@@ -1,0 +1,42 @@
+/* Leçon « Satellites et planètes » (V3) : styles scopés sous [data-pilote="satellites"], jetons seulement. */
+
+.pilote[data-pilote="satellites"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
+.pilote[data-pilote="satellites"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="satellites"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="satellites"] .ctl-btn[hidden] { display: none; }
+.pilote[data-pilote="satellites"] .ctl-btn:disabled { opacity: .45; cursor: default; }
+.pilote[data-pilote="satellites"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="satellites"] .saut { margin-top: 4px; }
+.pilote[data-pilote="satellites"] .apres:empty { display: none; }
+.pilote[data-pilote="satellites"] .apres { margin-top: 14px; }
+.pilote[data-pilote="satellites"] .apres .small { margin: 0 0 6px; }
+.pilote[data-pilote="satellites"] sup, .pilote[data-pilote="satellites"] sub { line-height: 0; }
+
+/* neuf parties dans la barre du haut : noms courts */
+.pilote[data-pilote="satellites"] .beats { gap: 5px; }
+@media (max-width: 1500px) and (min-width: 900px) {
+  .pilote[data-pilote="satellites"] .pilote-barre { gap: 14px; }
+}
+
+/* scène SVG : tailles lisibles à 390 px */
+.pilote[data-pilote="satellites"] [data-pilote-scene] .nw-t { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="satellites"] [data-pilote-scene] .nw-s { font-size: 28px; }
+.pilote[data-pilote="satellites"] [data-pilote-scene] .nw-l { font-size: 29px; }
+.pilote[data-pilote="satellites"] [data-pilote-scene] .nw-g { font-size: 32px; font-weight: 700; }
+.pilote[data-pilote="satellites"] [data-pilote-scene] .t-sous { font-size: 22px; }
+.pilote[data-pilote="satellites"] [data-pilote-scene] .t-tick { font-size: 22px; }
+
+/* Au changement de scène : coupe franche. Le fondu de .45 s laissait le graphe de l etape précédente sous la nouvelle figure (deux titres superposés). */
+.pilote[data-pilote="satellites"] .scene { transition: none; }
+
+/* une citation de sujet, dans le panneau */
+.pilote[data-pilote="satellites"] .cite { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--color-text-secondary); }
+.pilote[data-pilote="satellites"] .cite p { margin: 0; }
+
+/* le nombre que l'élève tape */
+.pilote[data-pilote="satellites"] .saisie { display: flex; align-items: baseline; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="satellites"] .saisie input { font: 1.0625rem var(--font-ui); padding: 10px 12px; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); width: min(16rem, 100%); }
+.pilote[data-pilote="satellites"] .saisie span { white-space: nowrap; }
+.pilote[data-pilote="satellites"] .saisie input { flex: 0 1 auto; min-width: 0; }
+.pilote[data-pilote="satellites"] .saisie input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
+.pilote[data-pilote="satellites"] .saisie input:disabled { color: var(--color-text-secondary); }

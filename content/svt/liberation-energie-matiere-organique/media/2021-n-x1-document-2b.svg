@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 286" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, figure b : concentration [H⁺] de la solution, en 10⁻⁹ mol/L, en fonction du temps en secondes. Avant 0 : au niveau de la graduation 0. À 0 : injection d’O₂. La courbe monte d’un coup jusqu’à environ 45, vers 10 secondes, puis redescend de moins en moins vite : environ 26 à 60 s, 12 à 120 s, 4 à 180 s, 0 à 240 s.">
+  <!--
+    Sujet de SVT 2021, session normale, filière SVT (NS 32F), exercice 1, document 2, figure b, page 3.
+    Courbe et graduations aux coordonnées relevées sur le scan ; l'axe du temps coupe l'autre sous la graduation 0, comme imprimé.
+  -->
+  <text x="8" y="18" fill="var(--figure-ink)" font-size="13">[H⁺] en 10⁻⁹ mol/L</text>
+  <path d="M44 180.1L44 37.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M44 32L47.8 40L40.2 40z" fill="var(--figure-ink)"/>
+  <path d="M44 180.1L245.5 180.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M251.7 180.1L243.7 183.9L243.7 176.3z" fill="var(--figure-ink)"/>
+  <path d="M38 91.9L44 91.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="35" y="96.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <path d="M38 121.5L44 121.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="35" y="126" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M38 149.3L44 149.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="35" y="153.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M69.6 180.1L69.6 186.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="69.6" y="201.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <path d="M94.8 180.1L94.8 186.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M120.3 180.1L120.3 186.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="120.3" y="201.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">120</text>
+  <path d="M145.9 180.1L145.9 186.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M171.3 180.1L171.3 186.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="171.3" y="201.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">240</text>
+  <path d="M198.4 180.1L198.4 186.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M44 149.3L69.6 149.3L73.7 83.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 4"/>
+  <path d="M73.7 83.2C75.1 85.6 78.6 92.7 81.9 97.4C85.3 102.2 89.4 107.4 93.8 111.9C98.2 116.4 103.8 121 108.2 124.5C112.6 128 116.2 130.3 120.3 132.8C124.4 135.3 128.5 137.7 132.8 139.7C137 141.7 141.6 143.4 145.9 144.7C150.2 146 154.3 146.6 158.4 147.5C162.5 148.4 168.6 149.6 170.7 150" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 4"/>
+  <text x="253.7" y="172.1" fill="var(--figure-ink)" font-size="12.5">Temps en</text>
+  <text x="253.7" y="202.1" fill="var(--figure-ink)" font-size="12.5">secondes</text>
+  <path d="M69.6 208.1L69.6 219.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="65.6" y="219.1" width="8" height="12" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M69.6 231.1L69.6 239.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M64.6 239.1L74.6 239.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="83.6" y="232.1" fill="var(--figure-ink)" font-size="13">Injection d’O₂</text>
+  <text x="163" y="278" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2, figure b</text>
+</svg>

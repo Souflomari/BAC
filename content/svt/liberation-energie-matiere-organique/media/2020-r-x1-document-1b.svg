@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 216" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1, figure 2 : du glucose au glycogène, en deux étapes. Glucose, flèche « Phosphorylase », glucose 1-phosphate, flèche « Glycogène synthétase », glycogène.">
+  <!--
+    Sujet de SVT 2020, session de rattrapage, filière SVT (RS 32F), exercice 1, document 1, figure 2, page 2.
+  -->
+  <text x="110" y="24" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Glucose</text>
+  <path d="M110 34L110 75" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M110 82L106.2 74L113.8 74z" fill="var(--figure-ink)"/>
+  <text x="122" y="63" fill="var(--figure-ink)" font-size="13" font-weight="600">Phosphorylase</text>
+  <text x="110" y="102" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Glucose 1-phosphate</text>
+  <path d="M110 112L110 151" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M110 158L106.2 150L113.8 150z" fill="var(--figure-ink)"/>
+  <text x="122" y="140" fill="var(--figure-ink)" font-size="13" font-weight="600">Glycogène synthétase</text>
+  <text x="110" y="178" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Glycogène</text>
+  <text x="165" y="206" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1, figure 2</text>
+</svg>

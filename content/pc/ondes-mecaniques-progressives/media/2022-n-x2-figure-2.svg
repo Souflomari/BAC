@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 338" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : écran d’acquisition quadrillé, 10 divisions en largeur sur 8 en hauteur, axes centraux finement gradués. Un premier signal, bref, marqué (a), et un second de même forme, marqué (b), placé plus bas et plus à droite. En bas à droite, une double flèche horizontale entre deux traits voisins du quadrillage porte l’indication 0,5 ms.">
+  <!--
+    Sujet 2022 N, Exercice 2, Partie 1, figure 2. Relevé au pixel (upload-84516, page 4) : grille 10 x 8 ;
+    (a) commence sur le 2e trait vertical, (b) sur le 7e ; la double flèche 0,5 ms couvre une division.
+    L'aria-label ne donne pas l'écart (a)-(b) : c'est la lecture demandée.
+  -->
+  <rect x="30" y="16" width="440" height="288" fill="var(--figure-surface)"/>
+  <path d="M30 16V304M74 16V304M118 16V304M162 16V304M206 16V304M250 16V304M294 16V304M338 16V304M382 16V304M426 16V304M470 16V304M30 304H470M30 268H470M30 232H470M30 196H470M30 160H470M30 124H470M30 88H470M30 52H470M30 16H470" stroke="var(--figure-ink-soft)" stroke-width="1.1" fill="none"/>
+  <path d="M30 160H470M250 16V304" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M38.8 157v6M47.6 157v6M56.4 157v6M65.2 157v6M74 157v6M82.8 157v6M91.6 157v6M100.4 157v6M109.2 157v6M118 157v6M126.8 157v6M135.6 157v6M144.4 157v6M153.2 157v6M162 157v6M170.8 157v6M179.6 157v6M188.4 157v6M197.2 157v6M206 157v6M214.8 157v6M223.6 157v6M232.4 157v6M241.2 157v6M250 157v6M258.8 157v6M267.6 157v6M276.4 157v6M285.2 157v6M294 157v6M302.8 157v6M311.6 157v6M320.4 157v6M329.2 157v6M338 157v6M346.8 157v6M355.6 157v6M364.4 157v6M373.2 157v6M382 157v6M390.8 157v6M399.6 157v6M408.4 157v6M417.2 157v6M426 157v6M434.8 157v6M443.6 157v6M452.4 157v6M461.2 157v6M247 23.2h6M247 30.4h6M247 37.6h6M247 44.8h6M247 52h6M247 59.2h6M247 66.4h6M247 73.6h6M247 80.8h6M247 88h6M247 95.2h6M247 102.4h6M247 109.6h6M247 116.8h6M247 124h6M247 131.2h6M247 138.4h6M247 145.6h6M247 152.8h6M247 160h6M247 167.2h6M247 174.4h6M247 181.6h6M247 188.8h6M247 196h6M247 203.2h6M247 210.4h6M247 217.6h6M247 224.8h6M247 232h6M247 239.2h6M247 246.4h6M247 253.6h6M247 260.8h6M247 268h6M247 275.2h6M247 282.4h6M247 289.6h6M247 296.8h6" stroke="var(--figure-ink)" stroke-width="0.8" fill="none"/>
+  <rect x="74" y="52" width="40.9" height="36" fill="var(--figure-accent)"/>
+  <rect x="85" y="96" width="22" height="17" fill="var(--figure-surface)"/>
+  <text x="96" y="108" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(a)</text>
+  <rect x="294" y="88" width="40.9" height="36" fill="var(--figure-accent)"/>
+  <rect x="305" y="132" width="22" height="17" fill="var(--figure-surface)"/>
+  <text x="316" y="144" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(b)</text>
+  <path d="M387.6 242.8L420.4 242.8" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M426 242.8L418 239.3L418 246.3z" fill="var(--figure-ink)"/>
+  <path d="M382 242.8L390 246.3L390 239.3z" fill="var(--figure-ink)"/>
+  <rect x="381" y="260" width="46" height="17" fill="var(--figure-surface)"/>
+  <text x="404" y="272" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,5 ms</text>
+  <text x="250" y="332" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

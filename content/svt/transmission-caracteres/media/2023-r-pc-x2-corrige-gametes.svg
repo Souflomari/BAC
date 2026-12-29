@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Corrigé : formation des gamètes chez la femelle F1. À gauche, une cellule germinale avec deux chromosomes homologues à deux chromatides : l’un porte G et T, l’autre g et t ; deux chromatides se croisent entre les deux gènes. Première division : une cellule dont le chromosome porte G T et g T, une autre dont le chromosome porte G t et g t. Deuxième division : quatre gamètes, G T, g T, G t et g t. Les deux du milieu, g T et G t, sont les gamètes recombinés, qui donnent les phénotypes recombinés. En dessous, une double flèche : Méiose.">
+  <!--
+    Corrigé officiel de SVT 2023, session de rattrapage, filière Sciences Physiques (RR 34F), exercice 2, question 3, page 2.
+    Même disposition que le corrigé.
+  -->
+  <ellipse cx="82" cy="120" rx="72" ry="48" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M26 104H86Q95 113 104 104H138" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M26 136H86Q95 127 104 136H138" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M26 113H54C66 113 70 127 84 127H86Q95 136 104 127H138" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M26 127H54C66 127 70 113 84 113H86Q95 104 104 113H138" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M48 100L48 108" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M48 109L48 117" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M48 123L48 131" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M48 132L48 140" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M116 100L116 108" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M116 109L116 117" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M116 123L116 131" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M116 132L116 140" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="48" y="97" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">G</text>
+  <text x="116" y="97" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">T</text>
+  <text x="48" y="154" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">g</text>
+  <text x="116" y="154" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">t</text>
+  <ellipse cx="262" cy="62" rx="58" ry="38" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M218 57H261.0Q270.0 67 279.0 57H306M218 67H261.0Q270.0 57 279.0 67H306" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M234 53L234 61" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M234 63L234 71" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="234" y="49" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">G</text>
+  <text x="234" y="86" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">g</text>
+  <path d="M292 53L292 61" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M292 63L292 71" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="292" y="49" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">T</text>
+  <text x="292" y="86" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">T</text>
+  <ellipse cx="262" cy="178" rx="58" ry="38" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M218 173H261.0Q270.0 183 279.0 173H306M218 183H261.0Q270.0 173 279.0 183H306" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M234 169L234 177" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M234 179L234 187" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="234" y="165" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">G</text>
+  <text x="234" y="202" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">g</text>
+  <path d="M292 169L292 177" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M292 179L292 187" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="292" y="165" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">t</text>
+  <text x="292" y="202" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">t</text>
+  <path d="M156 104L191.3 80.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M198 76L192.8 84.5L188.2 77.5z" fill="var(--figure-ink)"/>
+  <path d="M156 136L191.3 159.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M198 164L188.2 162.5L192.8 155.5z" fill="var(--figure-ink)"/>
+  <ellipse cx="420" cy="28" rx="50" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M382 34L458 34" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="424" cy="34" r="1.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M396 30L396 38" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="396" y="25" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">G</text>
+  <path d="M444 30L444 38" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="444" y="25" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">T</text>
+  <path d="M324 50L358.8 33.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M366 30L359.7 37.7L356.1 30.1z" fill="var(--figure-ink)"/>
+  <ellipse cx="420" cy="86" rx="50" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M382 92L458 92" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="424" cy="92" r="1.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M396 88L396 96" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="396" y="83" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">g</text>
+  <path d="M444 88L444 96" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="444" y="83" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">T</text>
+  <path d="M324 74L358.3 83.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M366 86L356.2 87.6L358.5 79.5z" fill="var(--figure-ink)"/>
+  <ellipse cx="420" cy="152" rx="50" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M382 158L458 158" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="424" cy="158" r="1.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M396 154L396 162" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="396" y="149" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">G</text>
+  <path d="M444 154L444 162" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="444" y="149" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">t</text>
+  <path d="M324 166L358.4 154.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M366 152L358.8 158.8L356.1 150.9z" fill="var(--figure-ink)"/>
+  <ellipse cx="420" cy="210" rx="50" ry="22" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M382 216L458 216" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="424" cy="216" r="1.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M396 212L396 220" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="396" y="207" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">g</text>
+  <path d="M444 212L444 220" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="444" y="207" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">t</text>
+  <path d="M324 190L358.8 206.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M366 210L356.1 209.9L359.7 202.3z" fill="var(--figure-ink)"/>
+  <path d="M476 66h6v48l6 5l-6 5v48h-6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="500" y="102" fill="var(--figure-ink)" font-size="13" font-weight="600">Gamètes</text>
+  <text x="500" y="119" fill="var(--figure-ink)" font-size="13" font-weight="600">recombinés</text>
+  <path d="M534 130h8v10h6l-10 11l-10 -11h6z" fill="var(--figure-ink)"/>
+  <text x="500" y="172" fill="var(--figure-ink)" font-size="13" font-weight="600">Phénotypes</text>
+  <text x="500" y="189" fill="var(--figure-ink)" font-size="13" font-weight="600">recombinés</text>
+  <text x="82" y="192" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Cellule germinale</text>
+  <text x="82" y="209" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">de la femelle F1</text>
+  <path d="M250 262L32 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M24 262L33 257.8L33 266.2z" fill="var(--figure-ink)"/>
+  <path d="M250 262L462 262" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M470 262L461 266.2L461 257.8z" fill="var(--figure-ink)"/>
+  <text x="247" y="284" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Méiose</text>
+</svg>

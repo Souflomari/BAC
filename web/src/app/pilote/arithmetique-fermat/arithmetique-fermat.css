@@ -1,0 +1,27 @@
+/* Leçon « Nombres premiers et théorème de Fermat » (arithmétique 2) : ce qui lui est propre, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="arithmetique-fermat"] ; couleurs : jetons seulement. */
+
+/* texte de scène : la taille vient de la scène (grande, elle se lit au téléphone) */
+.pilote[data-pilote="arithmetique-fermat"] [data-pilote-scene] .af-f { font-weight: 600; }
+.pilote[data-pilote="arithmetique-fermat"] [data-pilote-scene] .af-p { font-weight: 400; }
+
+/* une réponse à taper (repris de radioactivite.css) */
+.pilote[data-pilote="arithmetique-fermat"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.pilote[data-pilote="arithmetique-fermat"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="arithmetique-fermat"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="arithmetique-fermat"] .ctl-btn[hidden], .pilote[data-pilote="arithmetique-fermat"] .ctl-note[hidden] { display: none; }
+.pilote[data-pilote="arithmetique-fermat"] .ctl-btn:disabled { opacity: .45; cursor: default; }
+.pilote[data-pilote="arithmetique-fermat"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="arithmetique-fermat"] .saisie { display: flex; align-items: baseline; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="arithmetique-fermat"] .saisie span { white-space: nowrap; }
+.pilote[data-pilote="arithmetique-fermat"] .saisie input { flex: 0 1 auto; min-width: 0; width: min(9rem, 100%); font: 1.0625rem var(--font-ui); padding: 10px 12px; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); }
+.pilote[data-pilote="arithmetique-fermat"] .saisie input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
+.pilote[data-pilote="arithmetique-fermat"] .saisie input:disabled { color: var(--color-text-secondary); }
+
+
+/* les lignes d'un sujet */
+.pilote[data-pilote="arithmetique-fermat"] .af-src { margin: 12px 0 0; font-size: 0.9375rem; color: var(--color-text-secondary); }
+.pilote[data-pilote="arithmetique-fermat"] .af-cite { margin: 6px 0 10px; padding: 2px 0 2px 14px; border-left: 2px solid var(--color-border-strong); font-size: 1rem; line-height: 1.5; }
+.pilote[data-pilote="arithmetique-fermat"] .af-cite p { margin: 4px 0; }
+.pilote[data-pilote="arithmetique-fermat"] .af-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+.pilote[data-pilote="arithmetique-fermat"] .af-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; font-size: 1rem; line-height: 1.45; }

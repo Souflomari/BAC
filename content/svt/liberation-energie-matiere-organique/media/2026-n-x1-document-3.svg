@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 286" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : deux histogrammes. Figure (a), durée de l’effort en minutes, axe gradué 0, 10, 20, 30, 40 : groupe témoin 30, groupe test un peu moins de 40. Figure (b), distance parcourue en mètres, axe gradué 0, 200, 400, 600 : groupe témoin un peu moins de 400, groupe test un peu moins de 600.">
+  <!--
+    Sujet de SVT 2026, session normale, filière SVT (NS 32F), exercice 1, document 3, page 14/5.
+    Hauteurs relevées en pixels, entre les graduations du scan : (a) 30 et 39 ; (b) 390 et 590.
+    Sur le scan, l’intervalle 0-10 est plus court que les autres : l’axe est redessiné régulier.
+  -->
+  <path d="M36 206L36 49.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M36 44L39.6 52L32.4 52Z" fill="var(--figure-ink)"/>
+  <text x="46" y="34" fill="var(--figure-ink)" font-size="12">Durée de</text>
+  <text x="46" y="48" fill="var(--figure-ink)" font-size="12">l’effort (min)</text>
+  <path d="M31 206L36 206" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="28" y="210" fill="var(--figure-ink)" font-size="12" text-anchor="end">0</text>
+  <path d="M31 171L36 171" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="28" y="175" fill="var(--figure-ink)" font-size="12" text-anchor="end">10</text>
+  <path d="M31 136L36 136" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="28" y="140" fill="var(--figure-ink)" font-size="12" text-anchor="end">20</text>
+  <path d="M31 101L36 101" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="28" y="105" fill="var(--figure-ink)" font-size="12" text-anchor="end">30</text>
+  <path d="M31 66L36 66" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="28" y="70" fill="var(--figure-ink)" font-size="12" text-anchor="end">40</text>
+  <path d="M36 206L148 206" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="70" y="101" width="24" height="105" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="94" y="69.5" width="24" height="136.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="92" y="224" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Figure (a)</text>
+  <path d="M204 206L204 49.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M204 44L207.6 52L200.4 52Z" fill="var(--figure-ink)"/>
+  <text x="214" y="34" fill="var(--figure-ink)" font-size="12">Distance</text>
+  <text x="214" y="48" fill="var(--figure-ink)" font-size="12">parcourue (m)</text>
+  <path d="M199 206L204 206" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="196" y="210" fill="var(--figure-ink)" font-size="12" text-anchor="end">0</text>
+  <path d="M199 159.3L204 159.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="196" y="163.3" fill="var(--figure-ink)" font-size="12" text-anchor="end">200</text>
+  <path d="M199 112.7L204 112.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="196" y="116.7" fill="var(--figure-ink)" font-size="12" text-anchor="end">400</text>
+  <path d="M199 66L204 66" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="196" y="70" fill="var(--figure-ink)" font-size="12" text-anchor="end">600</text>
+  <path d="M204 206L316 206" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="238" y="115" width="24" height="91" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="262" y="68.3" width="24" height="137.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="260" y="224" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Figure (b)</text>
+  <rect x="20" y="232" width="18" height="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="44" y="242" fill="var(--figure-ink)" font-size="12">Groupe témoin non injecté par AICAR</text>
+  <rect x="20" y="250" width="18" height="11" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="44" y="260" fill="var(--figure-ink)" font-size="12">Groupe test injecté par AICAR</text>
+  <text x="163" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

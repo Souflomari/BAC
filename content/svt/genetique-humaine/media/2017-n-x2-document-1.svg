@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 250" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : deux cellules épithéliales. Sujet sain : protéine CFTR normale dans la cellule et dans la membrane, Cl⁻ des deux côtés de la membrane, une flèche entre les deux ; mucus fluide qui s’écoule. Sujet malade : protéine CFTR anormale dans la cellule, Cl⁻ dans la cellule ; mucus visqueux difficile à évacuer.">
+  <!--
+    Bac SVT, filière SVT, 2017 session normale (NS 32F), page 3/6, document 1 de l’exercice 2. Redessiné d'après le scan.
+    Contours simplifiés.
+  -->
+  <rect x="1.5" y="1.5" width="323" height="228" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <text x="6" y="16" fill="var(--figure-ink)" font-size="12" font-weight="600">Mucus fluide qui s’écoule</text>
+  <path d="M6 42.5L41.3 33.8L41.3 38.2L144.2 38.2L144.2 47.5L41.3 47.5L41.3 51.8Z" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M6 74.1C6 71.9 5.5 63.4 6 60.5C6.5 57.6 6 57.3 8.9 56.8C11.9 56.3 19.5 57.6 23.6 57.4C27.8 57.2 30.2 55.6 33.6 55.5C37.1 55.4 40.6 57 44.2 56.8C47.8 56.6 51.3 54.9 55.4 54.3C59.5 53.7 64.7 53 68.9 53.1C73.1 53.2 76.3 54.9 80.7 54.9C85.1 54.9 90.5 53.7 95.4 53.1C100.3 52.4 105.2 51.2 110.1 51.2C115 51.2 120.4 53.2 124.8 53.1C129.2 53 132.8 50.8 136.5 50.6C140.3 50.4 144.3 50 147.1 51.8C150 53.7 152.1 56.2 153.6 61.7C155.1 67.3 155.5 81.4 155.9 85.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M6 72.9V177.9Q6 191.9 20 191.9H141.9Q155.9 191.9 155.9 177.9V85.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M6 73.5C6.9 73.8 9.4 72.8 11.3 75.4C13.2 78 15.4 86.7 17.2 89C18.9 91.3 20 91.6 21.9 89C23.7 86.4 26.5 76 28.3 73.5C30.2 71 31.3 71.6 33 74.1C34.8 76.7 37 86.4 38.9 89C40.9 91.6 42.8 92.4 44.8 89.6C46.9 86.8 49.2 75 51.3 72.3C53.3 69.6 55.4 71.3 57.2 73.5C58.9 75.7 59.9 83.1 61.9 85.3C63.8 87.5 66.7 88.6 68.9 86.5C71.2 84.5 73.3 75.2 75.4 72.9C77.4 70.6 79.2 70.2 81.3 72.9C83.3 75.6 85.6 86.3 87.7 89C89.9 91.7 92.1 91.9 94.2 89C96.3 86.1 98.2 74.4 100.1 71.7C101.9 68.9 103.5 69.4 105.4 72.3C107.2 75.2 109.5 86.2 111.3 89C113 91.8 114.2 92 116 89C117.7 86 120.1 73.9 121.8 71C123.6 68.1 124.7 68.8 126.5 71.7C128.4 74.6 131 85.6 133 88.4C135 91.2 136.5 91.3 138.3 88.4C140.1 85.5 141.8 73.7 143.6 71C145.4 68.4 146.8 68.7 148.9 72.3C150.9 75.9 154.8 89.3 155.9 92.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M169.5 74.1C169.5 67.7 169 43.2 169.5 35.7C170 28.2 170.5 29.9 172.4 28.9C174.3 27.8 177.8 29.7 180.6 29.5C183.5 29.3 186.7 27.5 189.5 27.6C192.2 27.7 194.2 30.4 197.1 30.1C200 29.8 203.5 26 207.1 25.8C210.7 25.6 215.1 29 218.9 28.9C222.6 28.8 226 25.4 229.4 25.2C232.9 25 235.8 27.7 239.4 27.6C243.1 27.5 248 24.6 251.2 24.5C254.4 24.4 255.4 27.4 258.8 27C262.3 26.6 267.7 22.4 271.8 22.1C275.9 21.8 279.6 25.2 283.5 25.2C287.5 25.2 291.4 22.8 295.3 22.1C299.2 21.3 303.9 20 307.1 20.8C310.2 21.6 312.2 22.5 314.1 27C316.1 31.6 317.9 38.4 318.8 48.1C319.7 57.8 319.3 79.1 319.4 85.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M169.5 72.9V177.9Q169.5 191.9 183.5 191.9H305.4Q319.4 191.9 319.4 177.9V85.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M169.5 71.7C170.3 72 172.8 70.8 174.8 73.5C176.7 76.2 179.2 85.4 181.2 87.8C183.3 90.2 185 90.6 187.1 87.8C189.2 85 191.6 73.6 193.6 71C195.5 68.5 196.9 69.3 198.9 72.3C200.8 75.3 203.4 86.3 205.3 89C207.3 91.7 208.7 91.5 210.6 88.4C212.6 85.3 215.1 73.2 217.1 70.4C219.1 67.6 220.5 68.7 222.4 71.7C224.2 74.7 226.2 85.7 228.3 88.4C230.3 91.1 232.7 90.8 234.7 87.8C236.8 84.8 238.8 73.2 240.6 70.4C242.4 67.6 243.4 68.2 245.3 71C247.3 73.8 250.2 84.5 252.4 87.2C254.5 89.8 256.4 90.2 258.3 87.2C260.1 84.2 261.8 72 263.5 69.2C265.3 66.4 266.9 67.5 268.8 70.4C270.8 73.3 273.4 83.9 275.3 86.5C277.2 89.2 278.3 89.4 280 86.5C281.7 83.6 283.5 71.9 285.3 69.2C287.1 66.5 288.6 67.5 290.6 70.4C292.6 73.3 295.2 84 297.1 86.5C298.9 89.1 300.1 89 301.8 85.9C303.4 82.8 305.5 70.6 307.1 67.9C308.6 65.3 309.1 65.7 311.2 69.8C313.2 73.9 318 88.9 319.4 92.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="244.1" y="43.8" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Mucus visqueux</text>
+  <text x="244.1" y="58.8" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">difficile à évacuer</text>
+  <rect x="58.6" y="76.1" width="6.5" height="16" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1" rx="3.2"/>
+  <rect x="68.1" y="76.1" width="6.5" height="16" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1" rx="3.2"/>
+  <path d="M65.1 84.1L68.1 84.1" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="46.2" y="121.9" width="6.5" height="16" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1" rx="3.2"/>
+  <rect x="55.7" y="121.9" width="6.5" height="16" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1" rx="3.2"/>
+  <path d="M52.7 129.9L55.7 129.9" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M66.6 94.6L66.6 68.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M66.6 63.6L70.2 70.6L63 70.6Z" fill="var(--figure-ink)"/>
+  <text x="71.9" y="69.2" fill="var(--figure-ink)" font-size="12" font-weight="600">Cl⁻</text>
+  <text x="58" y="111.3" fill="var(--figure-ink)" font-size="12" font-weight="600">Cl⁻</text>
+  <path d="M45.4 121.3C44.7 119.4 41.6 113.5 41.3 110.1C41 106.7 41.9 103.2 43.6 100.8C45.4 98.4 50.5 96.7 51.9 95.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M58.3 94L52.5 99.3L50.6 92.3Z" fill="var(--figure-ink)"/>
+  <text x="173" y="103.9" fill="var(--figure-ink)" font-size="12" font-weight="600">Cl⁻</text>
+  <ellipse cx="35.4" cy="169" rx="19" ry="10" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="198.9" cy="169" rx="19" ry="10" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M31.3 162.8C30.7 161 27.7 155.7 27.8 152.3C27.9 148.8 29.9 144.8 31.9 142.3C33.8 139.9 38.2 138.2 39.5 137.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M46 134.9L40.2 140.2L38.3 133.2Z" fill="var(--figure-ink)"/>
+  <path d="M195.3 161.6C194.8 159.8 192.4 154.4 192.4 151C192.4 147.6 193.7 143.7 195.3 141.1C197 138.5 201.2 136.4 202.4 135.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M209.4 132.4L204.1 138.2L201.6 131.4Z" fill="var(--figure-ink)"/>
+  <path d="M211.8 124.5C215.8 118.5 218.8 125.5 223.8 124.5C228.8 118.5 232.8 122.5 231.8 129.5C230.8 136.5 226.8 130.5 221.8 130.5C215.8 135.5 209.8 131.5 211.8 124.5Z" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M82 129.9L71.9 129.9" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M67 129.9L74 126.3L74 133.5Z" fill="var(--figure-ink)"/>
+  <text x="86" y="133.9" fill="var(--figure-ink)" font-size="12">Protéine</text>
+  <text x="151" y="147.9" fill="var(--figure-ink)" font-size="12" text-anchor="end">CFTR normale</text>
+  <path d="M76 176.1L64.8 173.3" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 172.1L67.7 170.3L65.9 177.3Z" fill="var(--figure-ink)"/>
+  <text x="80" y="182.1" fill="var(--figure-ink)" font-size="12">noyau</text>
+  <path d="M258 127.5L247.9 127.5" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M243 127.5L250 123.9L250 131.1Z" fill="var(--figure-ink)"/>
+  <text x="262" y="131.5" fill="var(--figure-ink)" font-size="12">Protéine</text>
+  <text x="316" y="145.5" fill="var(--figure-ink)" font-size="12" text-anchor="end">CFTR anormale</text>
+  <path d="M243 169.6L231.9 169.6" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M227 169.6L234 166L234 173.2Z" fill="var(--figure-ink)"/>
+  <text x="248" y="173.6" fill="var(--figure-ink)" font-size="12">noyau</text>
+  <text x="83" y="209.9" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Cellule épithéliale</text>
+  <text x="83" y="224.9" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">d’un sujet sain</text>
+  <text x="249" y="209.9" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">Cellule épithéliale</text>
+  <text x="249" y="224.9" fill="var(--figure-ink)" font-size="12" text-anchor="middle" font-weight="600">d’un sujet malade</text>
+  <text x="163" y="245" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

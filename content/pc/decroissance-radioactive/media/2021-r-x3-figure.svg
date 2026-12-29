@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 286" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Droite décroissante de ln(N) en fonction du temps t en jours. Elle part de 33 sur l’axe vertical. Deux pointillés partent d’un de ses points et rejoignent les axes, à 23,3 sur l’axe vertical et à 200 sur l’axe des temps.">
+  <!--
+    Sujet 2021 R, Exercice 3, figure sans numéro (page 5). Relevé au pixel : axes à l'échelle depuis zéro, repères non chiffrés tous les
+    50 jours et toutes les 10 unités ; droite par (0 ; 33) et (200 ; 23,3), prolongée jusqu'à 298 jours comme sur le sujet.
+  -->
+  <path d="M66 250L482.4 250" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M488 250L480 246.5L480 253.5z" fill="var(--figure-ink)"/>
+  <path d="M66 250L66 19.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M66 14L62.5 22L69.5 22z" fill="var(--figure-ink)"/>
+  <path d="M134 250v5M202 250v5M270 250v5M338 250v5M406 250v5M66 188h-5M66 126h-5M66 64h-5" stroke="var(--figure-ink)" stroke-width="1.1" fill="none"/>
+  <path d="M66 105.5H338V250" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>
+  <path d="M66 45.4L471.3 135" stroke="var(--figure-accent)" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <text x="57" y="48.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">33</text>
+  <text x="57" y="110.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">23,3</text>
+  <text x="57" y="255" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="338" y="270" fill="var(--figure-ink)" font-size="13" text-anchor="middle">200</text>
+  <text x="76" y="24" fill="var(--figure-ink)" font-size="13">ln(<tspan font-style="italic">N</tspan>)</text>
+  <text x="486" y="270" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (jours)</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 342" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3, figure a : diagramme en barres. Axe vertical : radioactivité en U.A, gradué de 0 à 50 de 10 en 10. Axe horizontal : complexes de la chaîne respiratoire, CI, CII, CIII, CIV. Les barres de CI, CII et CIII sont très basses, environ 2. La barre de CIV monte à environ 47.">
+  <!--
+    Sujet de SVT 2021, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 1, document 3, figure a, page 3.
+    Hauteurs mesurées sur l’image agrandie : 2 ; 2 ; 2 ; 47 environ.
+  -->
+  <path d="M60 270L60 38" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M60 30L64.2 39L55.8 39z" fill="var(--figure-ink)"/>
+  <path d="M60 270L400 270" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="20" y="20" fill="var(--figure-ink)" font-size="13" font-weight="600">Radioactivité en U.A</text>
+  <path d="M54 270L60 270" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="50" y="274.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M54 226L60 226" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="50" y="230.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <path d="M54 182L60 182" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="50" y="186.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M54 138L60 138" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="50" y="142.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">30</text>
+  <path d="M54 94L60 94" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="50" y="98.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <path d="M54 50L60 50" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="50" y="54.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <rect x="74" y="261.2" width="54" height="8.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="101" y="288" fill="var(--figure-ink)" font-size="14" text-anchor="middle">C<tspan font-size="10" dy="3">I</tspan></text>
+  <rect x="152" y="261.2" width="54" height="8.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="179" y="288" fill="var(--figure-ink)" font-size="14" text-anchor="middle">C<tspan font-size="10" dy="3">II</tspan></text>
+  <rect x="230" y="261.2" width="54" height="8.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="257" y="288" fill="var(--figure-ink)" font-size="14" text-anchor="middle">C<tspan font-size="10" dy="3">III</tspan></text>
+  <rect x="308" y="63.2" width="54" height="206.8" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="335" y="288" fill="var(--figure-ink)" font-size="14" text-anchor="middle">C<tspan font-size="10" dy="3">IV</tspan></text>
+  <text x="228" y="310" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Complexes de la chaîne respiratoire</text>
+  <text x="390" y="332" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Figure a</text>
+</svg>

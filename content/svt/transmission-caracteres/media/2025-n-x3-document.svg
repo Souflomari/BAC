@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma de deux têtes de coq, de profil. À gauche, poulets à crête rosacée : la crête est basse et large, posée sur le haut de la tête, couverte de nombreuses petites pointes. À droite, poulets à crête simple : la crête est dressée, d’une seule rangée, découpée en grandes dents.">
+  <!--
+    Sujet de SVT 2025, session normale, filière SVT (NS 32F), exercice 3, document, page 5.
+    Schéma : têtes dessinées à notre main, pas les illustrations du sujet. On garde la forme de la crête, seule information utile.
+  -->
+  <rect x="6" y="6" width="508" height="234" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M260 6L260 240" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M6 206L514 206" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M82 84L86.3 53.6L90.6 64.6L94.9 50.8L99.2 61.8L103.5 48.5L107.8 59.5L112.1 46.6L116.4 57.6L120.7 45.4L125 56.4L129.3 45L133.6 56L137.9 45.4L142.2 56.4L146.5 46.6L150.8 57.6L155.1 48.5L159.4 59.5L163.7 50.8L168 61.8L172.3 53.6L176.6 64.6C184 78 178 92 166 94C140 82 110 82 82 84Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M82 84L86.3 53.6L90.6 64.6L94.9 50.8L99.2 61.8L103.5 48.5L107.8 59.5L112.1 46.6L116.4 57.6L120.7 45.4L125 56.4L129.3 45L133.6 56L137.9 45.4L142.2 56.4L146.5 46.6L150.8 57.6L155.1 48.5L159.4 59.5L163.7 50.8L168 61.8L172.3 53.6L176.6 64.6C184 78 178 92 166 94C140 82 110 82 82 84Z" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M94 75L98 67L102 75" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M106 68L110 60L114 68" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M118 73L122 65L126 73" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M130 65L134 57L138 65" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M142 72L146 64L150 72" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M154 69L158 61L162 69" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M164 79L168 71L172 79" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100 82L104 74L108 82" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M124 81L128 73L132 81" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M148 82L152 74L156 82" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M44 206C50 160 58 104 88 86C116 76 156 80 174 100C180 112 176 124 166 132C150 146 138 160 132 206" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M174 100C190 102 204 112 212 126C200 124 186 126 171 126Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M173 114C186 114 200 118 212 126" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M166 130C182 140 184 172 168 182C150 184 144 156 152 142Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M166 130C182 140 184 172 168 182C150 184 144 156 152 142Z" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="108" cy="134" rx="7" ry="12" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="138" cy="106" rx="7" ry="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <ellipse cx="138" cy="106" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <path d="M66 150L71 158L76 150" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M80 164L85 172L90 164" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 176L67 184L72 176" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M92 184L97 192L102 184" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M74 192L79 200L84 192" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M108 176L113 184L118 176" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 194L121 202L126 194" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M336 92C328 78 326 62 332 50L346 66L346 30L361 60L367 20L379 58L389 22L397 60L411 34L414 68L430 52C432 72 436 88 426 98C404 84 364 80 336 92Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M336 92C328 78 326 62 332 50L346 66L346 30L361 60L367 20L379 58L389 22L397 60L411 34L414 68L430 52C432 72 436 88 426 98C404 84 364 80 336 92Z" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M298 206C304 160 312 104 342 86C370 76 410 80 428 100C434 112 430 124 420 132C404 146 392 160 386 206" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M428 100C444 102 458 112 466 126C454 124 440 126 425 126Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M427 114C440 114 454 118 466 126" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M420 130C436 140 438 172 422 182C404 184 398 156 406 142Z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M420 130C436 140 438 172 422 182C404 184 398 156 406 142Z" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="362" cy="134" rx="7" ry="12" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="392" cy="106" rx="7" ry="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <ellipse cx="392" cy="106" rx="3" ry="3" fill="var(--figure-ink)"/>
+  <path d="M320 150L325 158L330 150" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M334 164L339 172L344 164" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M316 176L321 184L326 176" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M346 184L351 192L356 184" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M328 192L333 200L338 192" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M362 176L367 184L372 176" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M370 194L375 202L380 194" fill="none" stroke="var(--figure-ink)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="133" y="227.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Poulets à crête rosacée</text>
+  <text x="387" y="227.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Poulets à crête simple</text>
+  <text x="18" y="24" fill="var(--figure-ink)" font-size="12" font-style="italic">Schéma</text>
+  <text x="272" y="24" fill="var(--figure-ink)" font-size="12" font-style="italic">Schéma</text>
+</svg>

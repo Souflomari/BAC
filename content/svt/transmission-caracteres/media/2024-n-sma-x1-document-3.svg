@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : carte factorielle simplifiée de la drosophile. Au centre, le caryotype : deux grandes paires de chromosomes coudés, une paire de très petits, une paire de chromosomes X. Une flèche part d’une grande paire vers la carte de gauche : 0 cM en haut, le gène bw à 104 cM. Une autre flèche part de l’autre grande paire vers la carte de droite : 0 cM en haut, le gène ss à 58 cM et le gène eb à 70 cM. Une drosophile simplifiée illustre chaque gène. cM : unité centimorgan.">
+  <!--
+    Sujet de SVT 2024, session normale, filière SM-A (NS 36F), exercice 1, document 3, page 3.
+    Traits, points et chromosomes posés aux coordonnées du sujet, à une échelle près. Comme sur le sujet, les cartes
+    ne sont pas à l'échelle (pointillés). Les trois drosophiles du sujet sont remplacées par des schémas simplifiés.
+  -->
+  <path d="M100.8 19.1L126 19.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M113.4 19.1L113.4 34.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M113.4 37.6L113.4 77.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="3.6 3.6"/>
+  <path d="M113.4 79.6L113.4 198" fill="none" stroke="var(--figure-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="113.4" cy="176.6" r="3.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M400.3 19.1L425.5 19.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M412.9 19.1L412.9 34.2" fill="none" stroke="var(--figure-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M412.9 37.6L412.9 77.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="3.6 3.6"/>
+  <path d="M412.9 79.6L412.9 198" fill="none" stroke="var(--figure-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="412.9" cy="100.6" r="3.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="412.9" cy="159" r="3.6" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="130.2" y="24.1" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="600">0 cM</text>
+  <text x="396.5" y="24.1" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">0 cM</text>
+  <text x="126.4" y="181.6" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="600">104 cM</text>
+  <text x="403.2" y="105.6" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">58 cM</text>
+  <text x="403.2" y="164" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">70 cM</text>
+  <text x="259.6" y="38.4" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Caryotype</text>
+  <path d="M222.6 55.2L228.5 79.6L198.2 101.0" fill="none" stroke="var(--figure-ink)" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M237.7 58.6L239.0 93.0L210.8 113.2" fill="none" stroke="var(--figure-ink)" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M304.5 54.4L289.0 92.2L307.4 114.9" fill="none" stroke="var(--figure-ink)" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M319.2 54.4L305.3 88.0L324.7 107.3" fill="none" stroke="var(--figure-ink)" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M258.3 90.9L254.1 96.8" fill="none" stroke="var(--figure-ink)" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M268.0 100.6L263.8 106.1" fill="none" stroke="var(--figure-ink)" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M245.7 123.7L239.0 151.0" fill="none" stroke="var(--figure-ink)" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M273.4 122.4L283.5 150.2" fill="none" stroke="var(--figure-ink)" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="239.4" y="177" fill="var(--figure-ink)" font-size="15" text-anchor="middle">X</text>
+  <text x="284.8" y="177" fill="var(--figure-ink)" font-size="15" text-anchor="middle">X</text>
+  <path d="M219.2 67.8L141.7 104.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M132.7 109.0L139.8 100.6L143.7 108.8z" fill="var(--figure-ink)"/>
+  <path d="M311.6 77.9L372.1 123.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M380.1 130.0L369.4 127.5L374.9 120.4z" fill="var(--figure-ink)"/>
+  <text x="299.5" y="240" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">cM : Unité Centimorgan</text>
+  <path d="M445.2 83.0Q478.8 68.7 497.3 86.3Q503.2 107.3 487.2 116.6L445.2 122.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <ellipse cx="509.9" cy="98.9" rx="12.2" ry="19.3" transform="rotate(0 509.9 98.9)" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <ellipse cx="509.0" cy="99.8" rx="7.1" ry="10.9" transform="rotate(0 509.0 99.8)" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M451.9 120.8L457.0 133.4L448.6 142.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M466.2 119.1L475.4 133.4L470.4 142.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M480.5 117.4L493.9 133.4L492.2 142.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M521.6 93.0L526.7 88.0" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M521.6 95.6L527.5 95.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51.2 149.3Q70.6 151.0 73.1 171.2Q71.4 188.8 51.2 198.0" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <ellipse cx="86.9" cy="177.9" rx="12.6" ry="19.3" transform="rotate(0 86.9 177.9)" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <ellipse cx="85.7" cy="178.7" rx="7.6" ry="11.3" transform="rotate(0 85.7 178.7)" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M68.0 187.1L76.4 203.9L79.8 214.0L100.8 227.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M59.6 195.5L64.7 214.0L75.6 228.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M99.1 171.2L105.0 167.0" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="504.8" cy="157.7" rx="17.6" ry="12.6" transform="rotate(-6 504.8 157.7)" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <ellipse cx="524.2" cy="161.1" rx="8.0" ry="11.3" transform="rotate(0 524.2 161.1)" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <ellipse cx="523.7" cy="161.9" rx="4.6" ry="7.1" transform="rotate(0 523.7 161.9)" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <ellipse cx="468.3" cy="173.7" rx="24.4" ry="10.1" transform="rotate(-22 468.3 173.7)" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M453.2 170.3L458.2 188.0" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M462.4 166.6L467.5 184.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M471.7 162.9L476.7 180.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="457.0" cy="153.5" rx="31.9" ry="4.6" transform="rotate(4 457.0 153.5)" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <ellipse cx="457.0" cy="161.1" rx="31.9" ry="4.6" transform="rotate(-4 457.0 161.1)" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M496.4 168.6L499.8 180.4L494.8 191.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M487.2 168.6L481.3 180.4L449.4 193.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M511.6 167.8L516.6 177.9L530.9 185.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M530.9 156.9L535.9 153.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="535.9" y="101.9" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="600">ss</text>
+  <text x="541.8" y="163" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="600">eb</text>
+  <text x="41.2" y="174.8" fill="var(--figure-ink)" font-size="14" text-anchor="end" font-weight="600">bw</text>
+  <text x="283" y="268" fill="var(--figure-ink-soft)" font-size="12" text-anchor="middle">Mouches : schémas simplifiés.</text>
+  <text x="283" y="292" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

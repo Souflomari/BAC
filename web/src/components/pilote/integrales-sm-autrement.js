@@ -1,0 +1,21 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "muette": "Pense à une somme de prix, du premier article au dernier. Le numéro de l’article change à chaque ligne du ticket. Ce qu’on choisit au départ, c’est où s’arrêter. Dans *F*(*x*), quelle lettre joue le numéro ? Laquelle dit où s’arrêter ?",
+  "pourquoi": "Un marcheur part de la borne 3 km d’une route. Son compteur affiche : position moins 3. S’il était parti de la borne 10, le compteur afficherait d’autres nombres. Sa vitesse serait-elle différente ? Qu’est-ce que cela dit du nombre qu’on retranche ?",
+  "domaine": "Imagine un pont coupé en 1. Tu es en 2, à pied. Tu peux marcher vers la droite, et aussi vers la gauche, tant que tu n’arrives pas au trou. Quels endroits peux-tu atteindre ?",
+  "retour": "Remplace la courbe par une droite horizontale de hauteur 1. L’intégrale de 0 à *x* de cette fonction vaut *x*. Calcule-la pour *x* = 1, puis pour *x* = −1. Que remarques-tu ?",
+  "etude": "Pense à un compte en banque. *f* dit ce qu’on verse, ou ce qu’on retire quand elle est négative. *F* est le total. On retire jusqu’à 1, puis on verse. Dessine le total : quelle forme a-t-il autour de 1 ?",
+  "rappel": "Fais-le en deux temps. Échange d’abord les bornes, pour mettre 3*x* en haut : que devient le signe ? Dérive ensuite comme une fonction composée. La dérivée de 3*x* apparaît à quel endroit ?",
+  "infini-compare": "Cherche une fonction plus simple, placée sous e^{*t*²}, dont l’aire se calcule de tête. Essaie une constante. Si cette aire plus petite dépasse tous les nombres, que fait la plus grande ? Une phrase qui parle seulement du sens de variation suffit-elle ?",
+  "change-bornes": "Fais un tableau à deux lignes : *x*, puis *t* = e^{*x*}. Remplis une colonne pour *x* = 0, une autre pour *x* = ln 3. Souviens-toi que ln et exp se défont l’une l’autre. Lis la ligne de *t*.",
+  "change-dt": "Contrôle sans changer de lettre. Dans e^{*x*}/(e^{*x*} + 1), le haut est la dérivée du bas : une primitive est ln(e^{*x*} + 1). Calcule *I* ainsi : environ 0,69. Entre 1 et 3, quelle réponse a une hauteur moyenne proche de 0,35 ?",
+  "change-moins": "Si *t* = 1 − *x*, écris d’abord *x* avec *t*. Fais le tableau : *x* = 0 donne quel *t* ? *x* = 1 donne quel *t* ? Écris l’intégrale avec ces bornes, dans cet ordre, et avec d*x* = −d*t*. Remets ensuite les bornes dans l’ordre croissant : que devient le signe ?",
+  "bac-geste": "Une recette commence par vérifier les ingrédients. Le théorème fabrique *F* à partir d’un ingrédient. Relis-le, à l’étape de la preuve : « Si… est continue sur un intervalle ». De quelle fonction parle-t-il ?",
+  "bac-limite": "Imagine une fonction qui vaut *x* pour *x* > 0, et 7 en 0. Elle a une valeur en 0, et une limite en 0. Sont-elles égales ? Quelle propriété lui manque ? C’est celle qu’il faut écrire ici.",
+  "bac-deux": "Prends une primitive *G* de la fonction. *F*(*x*) = *G*(*x*) − *G*(1/*x*). Dérive chaque morceau à part. Pour le second, remplace *t* par 1/*x*, multiplie par la dérivée de 1/*x*, puis utilise ln(1/*x*) = −ln *x*.",
+  "seul-erreur": "Relis chaque « donc » tout seul. La ligne dit-elle vrai, si la précédente est vraie ? Pour les dérivées, demande-toi à chaque fois : a-t-on dérivé l’aire, ou la courbe ?",
+  "seul-change": "Suis toujours le même ordre, sur trois lignes. Un : les bornes, avec *t* = e^{*x*}. Deux : le bloc e^{*x*} d*x*. Trois : ce qui reste en bas, avec e^{2*x*} = (e^{*x*})². Assemble seulement à la fin.",
+  "seul-arctan": "Essaie avec 4 à la place de e. En posant *t* = 2*s*, on a *t*² + 4 = 4(*s*² + 1) et d*t* = 2 d*s*. Quel facteur reste devant ? Compare-le à √4, puis refais-le avec e.",
+  "q1": "Prends *f*(*t*) = 1. Alors *K*(*x*) = 3 − *x*². Dérive-la directement. Compare avec ce que donne la formule de la copie, −*f*(*x*²).",
+  "q2": "Prends *x* = 0,01 et calcule (e^{0,02} − 1)/0,01 : tu trouves environ 2,02. Recommence avec *x* = 0,001. Vers quel nombre vas-tu ? Que devient alors toute la formule ?",
+};

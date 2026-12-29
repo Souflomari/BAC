@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 150" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Carte factorielle : un segment de chromosome porte le gène de la forme du pouce, P et p, et le gène de la forme du pelage, R et r. La distance entre les deux est 36,17 cM. Échelle : un petit segment représente 5 cM.">
+  <!--
+    Schéma de la maison : le corrigé officiel de SVT 2021, session de rattrapage, filière Sciences Physiques (RR 34F), exercice 3, question 4,
+    demande une carte et n’en imprime pas. Tracée à l’échelle : 8 unités pour 1 cM.
+  -->
+  <path d="M40 70L410 70" fill="none" stroke="var(--figure-ink)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M80 58L80 82" fill="none" stroke="var(--figure-ink)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M369.4 58L369.4 82" fill="none" stroke="var(--figure-ink)" stroke-width="3" stroke-linejoin="round"/>
+  <text x="80" y="100" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Forme du pouce</text>
+  <text x="80" y="117" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(P, p)</text>
+  <text x="369.4" y="100" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Forme du pelage</text>
+  <text x="369.4" y="117" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(R, r)</text>
+  <path d="M224.7 40L88 40" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M80 40L89 35.8L89 44.2z" fill="var(--figure-ink)"/>
+  <path d="M224.7 40L361.4 40" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M369.4 40L360.4 44.2L360.4 35.8z" fill="var(--figure-ink)"/>
+  <text x="224.7" y="30" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">36,17 cM</text>
+  <path d="M204.7 122L244.7 122" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M204.7 118L204.7 126" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M244.7 118L244.7 126" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="224.7" y="140" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Échelle : 1 cm pour 5 cM</text>
+</svg>

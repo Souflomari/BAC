@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572 278" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : résultats de l’analyse de l’ADN, une colonne par individu : III1, III2, III4 et III5. Deux lignes : allèles normaux et allèles mutants. III1 : une bande sur chaque ligne. III2 : une bande sur la ligne des allèles normaux. III4 : une bande sur chaque ligne. III5 : une bande sur la ligne des allèles mutants.">
+  <!--
+    Sujet de SVT 2024, session normale, filière SM-A (NS 36F), exercice 2, document 2, page 3.
+    Bandes et colonnes aux coordonnées du sujet ; les bandes d'une même ligne sont mises à la même hauteur.
+  -->
+  <rect x="3.8" y="3.8" width="563.1" height="248.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M221.3 4.8L221.3 251" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M308.6 4.8L308.6 251" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M394.1 4.8L394.1 251" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M477.6 4.8L477.6 251" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <text x="111.4" y="29.8" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Individus</text>
+  <text x="272.2" y="31.7" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">III<tspan dy="4" font-size="10">1</tspan></text>
+  <text x="349" y="31.7" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">III<tspan dy="4" font-size="10">2</tspan></text>
+  <text x="435.8" y="31.7" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">III<tspan dy="4" font-size="10">4</tspan></text>
+  <text x="520.3" y="31.7" fill="var(--figure-ink)" font-size="15" text-anchor="middle" font-weight="600">III<tspan dy="4" font-size="10">5</tspan></text>
+  <text x="120.5" y="108.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Allèles normaux</text>
+  <text x="120.5" y="197.3" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Allèles mutants</text>
+  <rect x="229.0" y="98.4" width="63.4" height="6.8" fill="var(--figure-ink)"/>
+  <rect x="319.7" y="98.4" width="63.4" height="6.8" fill="var(--figure-ink)"/>
+  <rect x="403.7" y="98.4" width="63.4" height="6.8" fill="var(--figure-ink)"/>
+  <rect x="229.0" y="187.6" width="63.4" height="6.8" fill="var(--figure-ink)"/>
+  <rect x="403.7" y="187.6" width="63.4" height="6.8" fill="var(--figure-ink)"/>
+  <rect x="488.6" y="187.6" width="63.4" height="6.8" fill="var(--figure-ink)"/>
+  <text x="286" y="270" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

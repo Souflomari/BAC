@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 354" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, schémas des mitochondries. Personne non traitée avec INTI : replis de la membrane interne et 22 points. Personne traitée avec INTI : replis de la membrane interne et 5 points. Les points représentent des types de protéines de la chaîne respiratoire de la membrane interne mitochondriale.">
+  <!--
+    Bac SVT, filière SVT, 2017 session normale (NS 32F), page 2/6, document 2, quatrième colonne. Redessiné d'après le scan.
+    Contours et points relevés sur le scan : 22 points en haut, 5 en bas.
+  -->
+  <text x="163" y="13" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Schémas représentant</text>
+  <text x="163" y="27" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">les mitochondries</text>
+  <text x="163" y="46" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Personne non traitée avec INTI</text>
+  <path d="M59.4 57.4C69.2 56 77.6 56.2 97.5 56C117.5 55.8 154.2 56 179.1 56C204.1 56 231.3 55.5 247.1 56C263 56.5 266.2 55.5 274.3 58.7C282.5 61.9 290.6 68.5 296.1 75C301.5 81.6 305.4 89.8 307 98.2C308.5 106.5 307.9 117.4 305.6 125.4C303.3 133.3 299.5 140.3 293.4 145.8C287.2 151.2 278.9 156 268.9 158C258.9 160 253 158 233.5 158C214 158 176.9 158.2 151.9 158C127 157.8 99.8 156.9 83.9 156.6C68.1 156.4 64.4 158.7 56.7 156.6C49 154.6 43.1 149.6 37.7 144.4C32.2 139.2 27 131.9 24.1 125.4C21.1 118.8 19.8 112.2 20 105C20.2 97.7 22.3 88.6 25.4 81.8C28.6 75 33.4 68.2 39 64.2C44.7 60.1 49.7 58.7 59.4 57.4Z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M56.7 69.6L63.5 73.7L66.2 91.4L73 96.8L79.8 94.1L81.2 73.7L89.4 65.5L119.3 65.5L127.4 71L128.8 95.4L132.9 105L138.3 103.6L139.7 77.8L145.1 69.6L171 65.5L180.5 69.6L183.2 84.6L184.6 96.8L190 100.9L195.4 95.4L195.4 79.1L199.5 68.2L240.3 68.2L247.1 73.7L248.5 98.2L251.2 109L258 109L258 84.6L260.7 71L268.9 69.6L281.1 80.5L290.6 95.4L289.3 103.6L277 105L277 114.5L282.5 117.2L289.3 117.2L290.6 129.4L282.5 141.7L266.2 147.1L232.2 148.5L228.1 144.4L228.1 128.1L219.9 114.5L214.5 114.5L213.1 130.8L215.8 147.1L210.4 148.5L176.4 148.5L172.3 141.7L169.6 128.1L164.2 115.8L158.7 115.8L157.4 129.4L158.7 143L119.3 144.4L108.4 133.5L104.3 117.2L97.5 111.8L92.1 117.2L90.7 145.8L73 147.1L51.3 143L41.8 134.9L37.7 117.2L35 103.6L39 88.6L45.8 76.4Z" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="40.4" cy="90" r="3" fill="var(--figure-ink)"/>
+  <circle cx="39" cy="115.8" r="3" fill="var(--figure-ink)"/>
+  <circle cx="55.4" cy="143" r="3" fill="var(--figure-ink)"/>
+  <circle cx="73" cy="145.8" r="3" fill="var(--figure-ink)"/>
+  <circle cx="93.4" cy="130.8" r="3" fill="var(--figure-ink)"/>
+  <circle cx="82.6" cy="90" r="3" fill="var(--figure-ink)"/>
+  <circle cx="107" cy="68.2" r="3" fill="var(--figure-ink)"/>
+  <circle cx="130.2" cy="103.6" r="3" fill="var(--figure-ink)"/>
+  <circle cx="142.4" cy="83.2" r="3" fill="var(--figure-ink)"/>
+  <circle cx="142.4" cy="99.5" r="3" fill="var(--figure-ink)"/>
+  <circle cx="158.7" cy="122.6" r="3" fill="var(--figure-ink)"/>
+  <circle cx="172.3" cy="137.6" r="3" fill="var(--figure-ink)"/>
+  <circle cx="184.6" cy="80.5" r="3" fill="var(--figure-ink)"/>
+  <circle cx="215.8" cy="130.8" r="3" fill="var(--figure-ink)"/>
+  <circle cx="228.1" cy="128.1" r="3" fill="var(--figure-ink)"/>
+  <circle cx="225.4" cy="71" r="3" fill="var(--figure-ink)"/>
+  <circle cx="259.4" cy="84.6" r="3" fill="var(--figure-ink)"/>
+  <circle cx="259.4" cy="107.7" r="3" fill="var(--figure-ink)"/>
+  <circle cx="290.6" cy="102.2" r="3" fill="var(--figure-ink)"/>
+  <circle cx="290.6" cy="128.1" r="3" fill="var(--figure-ink)"/>
+  <circle cx="281.1" cy="141.7" r="3" fill="var(--figure-ink)"/>
+  <circle cx="259.4" cy="148.5" r="3" fill="var(--figure-ink)"/>
+  <text x="163" y="181" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle" font-weight="600">Personne traitée avec INTI</text>
+  <path d="M56.7 194.7C63.7 193.4 74.9 190.6 83.9 190.6C93 190.6 100.9 193.1 111.1 194.7C121.3 196.3 133.8 198.6 145.1 200.2C156.5 201.7 168.9 203.3 179.1 204.2C189.3 205.1 198.4 206.5 206.3 205.6C214.3 204.7 219.9 200.4 226.7 198.8C233.5 197.2 240.3 195.4 247.1 196.1C253.9 196.8 260.7 199 267.5 202.9C274.3 206.7 283.2 212.9 287.9 219.2C292.7 225.5 294.9 233.7 296.1 241C297.2 248.2 297.2 255.7 294.7 262.7C292.2 269.7 285.9 277.5 281.1 283.1C276.4 288.8 278.6 294.5 266.2 296.7C253.7 299 227.6 297.2 206.3 296.7C185 296.3 157.6 294.9 138.3 294C119.1 293.1 102.5 294.2 90.7 291.3C78.9 288.3 74.9 282.4 67.6 276.3C60.3 270.2 52.9 262.7 47.2 254.6C41.5 246.4 35.9 234.6 33.6 227.4C31.3 220.1 32.2 215.8 33.6 211C35 206.3 37.9 201.5 41.8 198.8C45.6 196.1 49.7 196.1 56.7 194.7Z" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M45.8 211L52.6 205.6L56.7 211L59.4 220.6L67.6 220.6L63.5 213.8L63.5 207L104.3 207L117.9 209.7L120.6 219.2L116.6 235.5L115.2 251.8L130.2 251.8L130.2 238.2L127.4 219.2L130.2 208.3L151.9 205.6L172.3 209.7L184.6 215.1L185.9 223.3L190 223.3L190 213.8L209 213.8L222.6 208.3L236.2 208.3L236.2 221.9L240.3 235.5L243 220.6L248.5 209.7L256.6 207L270.2 216.5L285.2 230.1L289.3 241L286.6 251.8L275.7 251.8L275.7 255.9L285.2 261.4L283.8 270.9L271.6 284.5L262.1 288.6L255.3 281.8L251.2 276.3L245.8 269.5L245.8 277.7L251.2 281.8L249.8 289.9L207.7 289.9L202.2 279L200.9 258.6L196.8 251.8L190 251.8L181.8 260L194.1 268.2L196.8 279L191.4 287.2L151.9 287.2L149.2 275L141 268.2L127.4 262.7L120.6 264.1L123.4 269.5L135.6 272.2L141 281.8L139.7 287.2L104.3 287.2L83.9 276.3L63.5 260L64.9 245L66.2 236.9L59.4 235.5L54 241L47.2 239.6L44.5 224.6Z" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="66.2" cy="245" r="3" fill="var(--figure-ink)"/>
+  <circle cx="128.8" cy="234.2" r="3" fill="var(--figure-ink)"/>
+  <circle cx="192.7" cy="251.8" r="3" fill="var(--figure-ink)"/>
+  <circle cx="150.6" cy="284.5" r="3" fill="var(--figure-ink)"/>
+  <circle cx="252.6" cy="277.7" r="3" fill="var(--figure-ink)"/>
+  <circle cx="16" cy="317" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="22" cy="322" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="24" cy="315" r="2.6" fill="var(--figure-ink)"/>
+  <text x="32" y="317" fill="var(--figure-ink)" font-size="12">Des types de protéines de la chaîne</text>
+  <text x="32" y="331" fill="var(--figure-ink)" font-size="12">respiratoire de la membrane interne</text>
+  <text x="32" y="345" fill="var(--figure-ink)" font-size="12">mitochondriale.</text>
+</svg>

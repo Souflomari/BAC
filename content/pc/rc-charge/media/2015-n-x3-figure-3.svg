@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 370" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : résistance R en kilo-ohms en fonction de la température θ en degrés Celsius, sur quadrillage. Graduations de 0,2 en 0,2 jusqu’à 1 sur l’axe vertical et de 10 en 10, de 170 à 220, sur l’axe horizontal, dont le début est en tirets. Le tracé est une courbe descendante.">
+  <!--
+    Sujet 2015 N, Exercice 3, figure 3. Courbe tracée par interpolation monotone de points relevés sur le scan
+    (kΩ) : 170 : 1,29 ; 175 : 1,075 ; 180 : 0,90 ; 185 : 0,74 ; 190 : 0,605 ; 195 : 0,495 ; 200 : 0,405 ;
+    205 : 0,341 ; 210 : 0,298 ; 215 : 0,262 ; 220 : 0,230.
+    Quadrillage de l'original : 5 °C et 0,1 kΩ. Le début de l'axe des températures est en tirets, comme sur le scan.
+    Aucune étiquette ajoutée.
+  -->
+  <rect x="56" y="49" width="384" height="259" fill="var(--figure-surface)"/>
+  <path d="M80 49V308M128 49V308M176 49V308M224 49V308M272 49V308M320 49V308M368 49V308M416 49V308M56 289.5H440M56 252.5H440M56 215.5H440M56 178.5H440M56 141.5H440M56 104.5H440M56 67.5H440" stroke="var(--figure-grid)" stroke-width="0.7" fill="none" opacity="0.8"/>
+  <path d="M56 49V308M104 49V308M152 49V308M200 49V308M248 49V308M296 49V308M344 49V308M392 49V308M440 49V308M56 308H440M56 271H440M56 234H440M56 197H440M56 160H440M56 123H440M56 86H440M56 49H440" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M56 49H440V308H56z" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M56 308H113.6" stroke="var(--figure-ink)" stroke-width="1.6" stroke-dasharray="6 4" fill="none"/>
+  <path d="M113.6 308H454M56 308V37" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M460 308L451 312L451 304z" fill="var(--figure-ink)"/>
+  <path d="M56 31L60 40L52 40z" fill="var(--figure-ink)"/>
+  <path d="M152 308v5M200 308v5M248 308v5M296 308v5M344 308v5M392 308v5M56 271h-5M56 234h-5M56 197h-5M56 160h-5M56 123h-5" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <text x="152" y="326" fill="var(--figure-ink)" font-size="13" text-anchor="middle">170</text>
+  <text x="200" y="326" fill="var(--figure-ink)" font-size="13" text-anchor="middle">180</text>
+  <text x="248" y="326" fill="var(--figure-ink)" font-size="13" text-anchor="middle">190</text>
+  <text x="296" y="326" fill="var(--figure-ink)" font-size="13" text-anchor="middle">200</text>
+  <text x="344" y="326" fill="var(--figure-ink)" font-size="13" text-anchor="middle">210</text>
+  <text x="392" y="326" fill="var(--figure-ink)" font-size="13" text-anchor="middle">220</text>
+  <text x="47" y="275.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,2</text>
+  <text x="47" y="238.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,4</text>
+  <text x="47" y="201.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,6</text>
+  <text x="47" y="164.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,8</text>
+  <text x="47" y="127.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">1</text>
+  <text x="51" y="324" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="65" y="37" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">R</tspan> (kΩ)</text>
+  <text x="462" y="344" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">θ</tspan> (°C)</text>
+  <path d="M152 69.3L154.4 73.7L156.8 77.9L159.2 82.1L161.6 86.2L164 90.2L166.4 94.2L168.8 98L171.2 101.8L173.6 105.5L176 109.1L178.4 112.6L180.8 116.1L183.2 119.4L185.6 122.7L188 125.9L190.4 129.1L192.8 132.2L195.2 135.3L197.6 138.4L200 141.5L202.4 144.6L204.8 147.7L207.2 150.7L209.6 153.8L212 156.8L214.4 159.7L216.8 162.7L219.2 165.5L221.6 168.4L224 171.1L226.4 173.8L228.8 176.4L231.2 179.1L233.6 181.6L236 184.2L238.4 186.7L240.8 189.1L243.2 191.5L245.6 193.8L248 196.1L250.4 198.3L252.8 200.5L255.2 202.6L257.6 204.7L260 206.8L262.4 208.8L264.8 210.7L267.2 212.7L269.6 214.6L272 216.4L274.4 218.3L276.8 220.1L279.2 221.8L281.6 223.6L284 225.3L286.4 227L288.8 228.6L291.2 230.2L293.6 231.7L296 233.1L298.4 234.4L300.8 235.8L303.2 237.1L305.6 238.3L308 239.5L310.4 240.7L312.8 241.8L315.2 242.9L317.6 243.9L320 244.9L322.4 245.8L324.8 246.7L327.2 247.6L329.6 248.4L332 249.2L334.4 249.9L336.8 250.7L339.2 251.4L341.6 252.1L344 252.9L346.4 253.6L348.8 254.3L351.2 255L353.6 255.7L356 256.3L358.4 257L360.8 257.6L363.2 258.3L365.6 258.9L368 259.5L370.4 260.2L372.8 260.8L375.2 261.4L377.6 262L380 262.6L382.4 263.2L384.8 263.8L387.2 264.3L389.6 264.9L392 265.4" stroke="var(--figure-accent)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <text x="240" y="361" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 3</text>
+</svg>

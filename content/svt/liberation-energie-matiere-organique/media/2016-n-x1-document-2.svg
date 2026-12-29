@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : deux états d’un filament d’actine et d’une tête de myosine. En haut, sans ion calcium : la tropomyosine longe le bord bas du filament d’actine, la troponine est posée dessus, le site de fixation est masqué et la tête de myosine reste à distance. En bas, un ion Ca²⁺ est posé contre la troponine : la tropomyosine est remontée sur le filament, le site de fixation est libéré et la tête de myosine touche l’actine.">
+  <!--
+    Sujet de SVT 2016, session normale, filière SVT (NS 32F), exercice 1, document 2, page 2.
+  -->
+  <rect x="4" y="3" width="552" height="397" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <ellipse cx="96" cy="89" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="96" cy="89" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="136" cy="86" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="136" cy="86" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="180" cy="88" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="180" cy="88" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="224.5" cy="92" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="224.5" cy="92" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="268" cy="94" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="268" cy="94" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="310" cy="93" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="310" cy="93" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="355.5" cy="91" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="355.5" cy="91" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="140" cy="75" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="140" cy="75" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="182.5" cy="68" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="182.5" cy="68" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="227.5" cy="66" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="227.5" cy="66" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="271" cy="68" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="271" cy="68" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="313.5" cy="76" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="313.5" cy="76" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="353" cy="80" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="353" cy="80" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="94.5" cy="74" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="94.5" cy="74" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M79 65.5C140 70 150 90 200 101C250 111 300 112 320 110L381 103" fill="none" stroke="var(--figure-ink-soft)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="146.5" cy="74" rx="8" ry="5.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <ellipse cx="161" cy="79" rx="8" ry="5.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <ellipse cx="162.5" cy="69.5" rx="8" ry="5.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <ellipse cx="102" cy="299.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="102" cy="299.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="142" cy="296.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="142" cy="296.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="186" cy="298.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="186" cy="298.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="230.5" cy="302.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="230.5" cy="302.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="274" cy="304.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="274" cy="304.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="316" cy="303.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="316" cy="303.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="361.5" cy="301.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="361.5" cy="301.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="146" cy="285.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="146" cy="285.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="188.5" cy="278.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="188.5" cy="278.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="233.5" cy="276.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="233.5" cy="276.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="277" cy="278.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="277" cy="278.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="319.5" cy="286.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="319.5" cy="286.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="359" cy="290.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="359" cy="290.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <ellipse cx="100.5" cy="284.5" rx="22" ry="13.6" fill="var(--figure-surface)"/>
+  <ellipse cx="100.5" cy="284.5" rx="22" ry="13.6" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M85 276C130 278 160 292.5 210 297.5C260 301 310 303 340 301L386 297" fill="none" stroke="var(--figure-ink-soft)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="152.5" cy="284.5" rx="8" ry="5.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <ellipse cx="167" cy="289.5" rx="8" ry="5.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <ellipse cx="168.5" cy="280" rx="8" ry="5.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M93 188L309.5 187.5C314.5 187 314.5 183 314 168" fill="none" stroke="var(--figure-ink-soft)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="312.5" cy="146" rx="13" ry="24.5" fill="var(--figure-ink-soft)" fill-opacity=".45" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M93 385.5L313 385C318 384.5 318 380.5 317.5 365.5" fill="none" stroke="var(--figure-ink-soft)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="316" cy="343.5" rx="13" ry="24.5" fill="var(--figure-ink-soft)" fill-opacity=".45" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <ellipse cx="170.5" cy="267.5" rx="6" ry="6" fill="var(--figure-ink)"/>
+  <text x="112" y="29" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Troponine</text>
+  <path d="M156 37L156 65" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M156 65L159.6 57L152.4 57z" fill="var(--figure-ink)"/>
+  <text x="306" y="29" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Actine</text>
+  <path d="M314 37L314 66" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M314 66L317.6 58L310.4 58z" fill="var(--figure-ink)"/>
+  <text x="35" y="142" fill="var(--figure-ink)" font-size="13" font-weight="600">Tropomyosine</text>
+  <path d="M113 121L172.5 96" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M172.5 96L163.7 95.8L166.5 102.4z" fill="var(--figure-ink)"/>
+  <text x="345" y="161" fill="var(--figure-ink)" font-size="13" font-weight="600">Site de fixation</text>
+  <text x="345" y="178" fill="var(--figure-ink)" font-size="13" font-weight="600">masqué</text>
+  <path d="M390 149L326 117.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M326 117.5L331.6 124.3L334.8 117.8z" fill="var(--figure-ink)"/>
+  <text x="28" y="223" fill="var(--figure-ink)" font-size="13" font-weight="600">Myosine</text>
+  <path d="M95 205L155 191.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M155 191.5L146.4 189.7L148 196.8z" fill="var(--figure-ink)"/>
+  <text x="16" y="270.5" fill="var(--figure-ink)" font-size="13" font-weight="600">Ion Ca<tspan dy="-4.5" font-size="9.6">2+</tspan></text>
+  <path d="M106 266.5L162 266.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M162 266.5L154 262.9L154 270.1z" fill="var(--figure-ink)"/>
+  <text x="350" y="340" fill="var(--figure-ink)" font-size="13" font-weight="600">Libération du site</text>
+  <text x="350" y="357" fill="var(--figure-ink)" font-size="13" font-weight="600">de fixation de la</text>
+  <text x="350" y="374" fill="var(--figure-ink)" font-size="13" font-weight="600">tête de myosine</text>
+  <path d="M345 345L328 320" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M328 320L329.5 328.6L335.5 324.6z" fill="var(--figure-ink)"/>
+  <text x="280" y="421" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

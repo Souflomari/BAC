@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 448.2" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, figure a : coupe verticale schématique d’une lithosphère océanique de référence. De haut en bas : 1, sédiments océaniques et basalte en coussins ; 2, filons de dolérite ; 3, gabbro ; 4, péridotite.">
+  <!--
+    Sujet de SVT 2017, session de rattrapage, filière SVT (RS 32F), exercice 4, document 2, figure a, page 7.
+    Limites des couches mesurées sur l'image du sujet. Le titre de la colonne est coupé à l'impression ; il est complet dans le texte du PDF.
+  -->
+  <text x="326" y="20" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Coupe verticale</text>
+  <text x="326" y="36" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">schématique d’une</text>
+  <text x="326" y="52" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">lithosphère océanique</text>
+  <text x="326" y="68" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">de référence</text>
+  <rect x="30" y="50" width="112" height="26" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="86" y="68" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lithologie</text>
+  <path d="M276 106.2a10 7 0 0 1 20 0M296 106.2a10 7 0 0 1 20 0M316 106.2a10 7 0 0 1 20 0M336 106.2a10 7 0 0 1 20 0M356 106.2a10 7 0 0 1 20 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M276 91.8A10 7 0 0 1 286 98.8M366 98.8A10 7 0 0 1 376 91.8M286 98.8a10 7 0 0 1 20 0M306 98.8a10 7 0 0 1 20 0M326 98.8a10 7 0 0 1 20 0M346 98.8a10 7 0 0 1 20 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M276 91.4a10 7 0 0 1 20 0M296 91.4a10 7 0 0 1 20 0M316 91.4a10 7 0 0 1 20 0M336 91.4a10 7 0 0 1 20 0M356 91.4a10 7 0 0 1 20 0" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M276 106.2L376 106.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M283.6 106.2L283.6 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M291.2 106.2L291.2 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M298.8 106.2L298.8 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M306.4 106.2L306.4 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M314 106.2L314 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M321.6 106.2L321.6 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M329.2 106.2L329.2 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M336.8 106.2L336.8 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M344.4 106.2L344.4 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M352 106.2L352 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M359.6 106.2L359.6 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M367.2 106.2L367.2 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M276 146L376 146" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="276" y="183.2" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <rect x="276" y="192.7" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <rect x="276" y="202.3" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <rect x="276" y="211.8" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <rect x="276" y="221.3" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <rect x="276" y="230.8" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <rect x="276" y="240.3" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <rect x="276" y="249.9" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <rect x="276" y="259.4" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <rect x="276" y="268.9" width="100" height="4.7" fill="var(--figure-ink)" fill-opacity="0.7"/>
+  <path d="M276 276.7L376 276.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="276" y="276.7" width="100" height="129.5" fill="var(--figure-ink)" fill-opacity="0.85"/>
+  <rect x="276" y="84" width="100" height="322.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M268 86h-8v18.2h8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="10" y="85" width="190" height="46" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="105" y="103" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Sédiments océaniques</text>
+  <text x="105" y="120" fill="var(--figure-ink)" font-size="13" text-anchor="middle">et basalte en coussins</text>
+  <ellipse cx="220" cy="108" rx="11" ry="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="220" y="112.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">1</text>
+  <path d="M231 108L260 95.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M268 108.2h-8v35.7h8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="10" y="143.7" width="190" height="29" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="105" y="161.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Filons de dolérite</text>
+  <ellipse cx="220" cy="158.2" rx="11" ry="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="220" y="162.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">2</text>
+  <path d="M231 158.2L260 126.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M268 148h-8v126.7h8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="10" y="197.4" width="190" height="29" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="105" y="215.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Gabrro</text>
+  <ellipse cx="220" cy="211.9" rx="11" ry="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="220" y="216.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">3</text>
+  <path d="M231 211.9L260 211.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M268 278.7h-8v125.5h8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="10" y="319.9" width="190" height="29" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="105" y="337.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Péridotite</text>
+  <ellipse cx="220" cy="334.4" rx="11" ry="11" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="220" y="338.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">4</text>
+  <path d="M231 334.4L260 341.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="130" y="436.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+  <text x="326" y="428.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Figure a</text>
+</svg>

@@ -1,0 +1,690 @@
+{
+  "id": "dosage-1",
+  "lecon": "dosage",
+  "commit": "7756c06bad22893d99fd8579284bc1e6d5615578",
+  "rapport": "docs/revue-externe/rapports/20-relecture-dosage.md, « Bloquant » et « À corriger »",
+  "usage": "mesure",
+  "preuve_commit": "Hash donné par l’en-tête du rapport ; premier commit de la leçon sur origin/antigravity/dosage, avant la reprise accb273f ; 48 clés, dont toutes les clés d’étape citées (« chaine » et « deriv » y sont un jeu de scène et un champ) ; « repérer la demi-équivalence » (l.80), « le bécher contient l’acide NH₄⁺ » (l.361), « Calculons », « Vérifions », « Traduisons » y figurent.",
+  "defauts": [
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "avant-E",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La séquence d’entrée verse déjà le volume et affiche les compteurs qui donnent la réponse."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "equivalence",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La relation à l’équivalence est affichée en formule, dans un encadré et dans une fiche avant la question."
+    },
+    {
+      "n": 3,
+      "gravite": "bloquant",
+      "cle": "apres-E",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La séquence d’entrée dépasse l’équivalence et montre les ions libres demandés."
+    },
+    {
+      "n": 4,
+      "gravite": "bloquant",
+      "cle": "pHE",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La courbe entière et le point E sur un axe gradué donnent le pH demandé."
+    },
+    {
+      "n": 5,
+      "gravite": "bloquant",
+      "cle": "rappel",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Un curseur actif et la courbe graduée permettent de lire la réponse avant de choisir."
+    },
+    {
+      "n": 6,
+      "gravite": "bloquant",
+      "cle": "bande",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La bande de virage est déjà posée sur le début de la courbe, ce qui réfute un leurre."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "choix",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Seul le bon indicateur est dessiné sur la courbe, et la fiche donne la règle de choix."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "bac-ind",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Seul le bon indicateur est dessiné sur la courbe, et la fiche donne la règle de choix."
+    },
+    {
+      "n": 8,
+      "gravite": "bloquant",
+      "cle": "q3",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le sous-titre du quiz traduit directement la question en sa réponse."
+    },
+    {
+      "n": 9,
+      "gravite": "bloquant",
+      "cle": "totale",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Des formules longues sont tronquées à droite à 1280 px, dont une valeur nécessaire."
+    },
+    {
+      "n": 9,
+      "gravite": "bloquant",
+      "cle": "tangentes",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Des formules longues sont tronquées à droite à 1280 px, dont une valeur nécessaire."
+    },
+    {
+      "n": 9,
+      "gravite": "bloquant",
+      "cle": "demi",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Des formules longues sont tronquées à droite à 1280 px, dont une valeur nécessaire."
+    },
+    {
+      "n": 10,
+      "gravite": "bloquant",
+      "cle": "tangentes",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Les droites dites tangentes ne touchent pas la courbe ou la coupent."
+    },
+    {
+      "n": 10,
+      "gravite": "bloquant",
+      "cle": "bac-lecture",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Les droites dites tangentes ne touchent pas la courbe ou la coupent."
+    },
+    {
+      "n": 10,
+      "gravite": "bloquant",
+      "cle": "bac-rapport",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Les droites dites tangentes ne touchent pas la courbe ou la coupent."
+    },
+    {
+      "n": 10,
+      "gravite": "bloquant",
+      "cle": "exercice 6",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Les droites dites tangentes ne touchent pas la courbe ou la coupent."
+    },
+    {
+      "n": 11,
+      "gravite": "bloquant",
+      "cle": "exercice 5",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Le volume tiré rend toujours égales quantité restante et quantité formée : l’erreur de confusion tombe juste."
+    },
+    {
+      "n": 12,
+      "gravite": "bloquant",
+      "cle": "exercice 7",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Des accolades LaTeX brutes apparaissent dans les énoncés, retours et corrections."
+    },
+    {
+      "n": 12,
+      "gravite": "bloquant",
+      "cle": "exercice 9",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Des accolades LaTeX brutes apparaissent dans les énoncés, retours et corrections."
+    },
+    {
+      "n": 13,
+      "gravite": "bloquant",
+      "cle": "exercice 7",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Un seul point lu et les options de Q2 permettent de répondre par simple correspondance."
+    },
+    {
+      "n": 14,
+      "gravite": "bloquant",
+      "cle": "saut",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Deux faits marqués « à vérifier » dans le plan sont présentés comme établis."
+    },
+    {
+      "n": 14,
+      "gravite": "bloquant",
+      "cle": "etiquette",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Deux faits marqués « à vérifier » dans le plan sont présentés comme établis."
+    },
+    {
+      "n": 14,
+      "gravite": "bloquant",
+      "cle": "exercice 10",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Deux faits marqués « à vérifier » dans le plan sont présentés comme établis."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "fleche-K",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Le libellé du champ de saisie est éclaté sur toute la largeur du panneau."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "totale",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Le libellé du champ de saisie est éclaté sur toute la largeur du panneau."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "tableau-avant",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Le libellé du champ de saisie est éclaté sur toute la largeur du panneau."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "demi",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Le libellé du champ de saisie est éclaté sur toute la largeur du panneau."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "ceq",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Le libellé du champ de saisie est éclaté sur toute la largeur du panneau."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "fleche-K",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des sous-titres affichent des tirets bas bruts au lieu d’indices."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "ca",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des sous-titres affichent des tirets bas bruts au lieu d’indices."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "rapport",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des sous-titres affichent des tirets bas bruts au lieu d’indices."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "retour-volume",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des sous-titres affichent des tirets bas bruts au lieu d’indices."
+    },
+    {
+      "n": 17,
+      "gravite": "a-corriger",
+      "cle": "lent",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le mini-bécher montre les jetons avant la question et réfute les leurres."
+    },
+    {
+      "n": 17,
+      "gravite": "a-corriger",
+      "cle": "saut",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Après le saut, aucun ion hydroxyde libre n’est dessiné, par arrondi."
+    },
+    {
+      "n": 18,
+      "gravite": "a-corriger",
+      "cle": "base-faible",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le texte qualifie l’ion d’acide, mot que la question demande ensuite de trouver."
+    },
+    {
+      "n": 19,
+      "gravite": "a-corriger",
+      "cle": "bbt",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Question oui/non à bonne réponse seule, bande déjà tracée, justification donnée juste avant."
+    },
+    {
+      "n": 20,
+      "gravite": "a-corriger",
+      "cle": "etiquette",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne option est la seule positive, la seule avec la formule et le calcul déjà fait."
+    },
+    {
+      "n": 21,
+      "gravite": "a-corriger",
+      "cle": "bac",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Une question à bonne réponse unique est codée en pari, sans indice ni second essai."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "equation",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Un leurre est le seul sans états physiques ; une bonne réponse est la seule chiffrée."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "q1",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Un leurre est le seul sans états physiques ; une bonne réponse est la seule chiffrée."
+    },
+    {
+      "n": 23,
+      "gravite": "a-corriger",
+      "cle": "bac-2a",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Une valeur de pH à l’équivalence non vérifiée est affichée comme issue du sujet."
+    },
+    {
+      "n": 23,
+      "gravite": "a-corriger",
+      "cle": "bac-2b",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Une valeur de pH à l’équivalence non vérifiée est affichée comme issue du sujet."
+    },
+    {
+      "n": 23,
+      "gravite": "a-corriger",
+      "cle": "q1",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le sous-titre laisse croire que l’axe du pH n’a pas d’échelle."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "bac-2a",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "bac-2c",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "dilution",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "masse",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "etiquette",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "avant-E",
+      "type": "mise-en-page",
+      "visible": "mouvement",
+      "resume": "Pendant l’animation, deux légendes se chevauchent au téléphone et le compte de jetons devance le volume."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "pari-E",
+      "type": "mise-en-page",
+      "visible": "mouvement",
+      "resume": "Pendant l’animation, deux légendes se chevauchent au téléphone et le compte de jetons devance le volume."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "apres-E",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "bbt",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "combien",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "dilution",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "etiquette",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "demi",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "pourcent",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "indicateur",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone."
+    },
+    {
+      "n": 25,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone."
+    },
+    {
+      "n": 26,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Nombreux nombres écrits à la main au lieu d’être importés des outils."
+    },
+    {
+      "n": 26,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Nombreux nombres écrits à la main au lieu d’être importés des outils."
+    },
+    {
+      "n": 26,
+      "gravite": "a-corriger",
+      "cle": "exercice 12",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Nombreux nombres écrits à la main au lieu d’être importés des outils."
+    },
+    {
+      "n": 27,
+      "gravite": "a-corriger",
+      "cle": "bilan",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Le bilan oublie les questions à saisie dans le score et la liste à revoir."
+    },
+    {
+      "n": 28,
+      "gravite": "a-corriger",
+      "cle": "fleche-K",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé."
+    },
+    {
+      "n": 28,
+      "gravite": "a-corriger",
+      "cle": "totale",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé."
+    },
+    {
+      "n": 28,
+      "gravite": "a-corriger",
+      "cle": "tableau-avant",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé."
+    },
+    {
+      "n": 28,
+      "gravite": "a-corriger",
+      "cle": "rappel",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé."
+    },
+    {
+      "n": 28,
+      "gravite": "a-corriger",
+      "cle": "demi",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé."
+    },
+    {
+      "n": 28,
+      "gravite": "a-corriger",
+      "cle": "rapport",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé."
+    },
+    {
+      "n": 28,
+      "gravite": "a-corriger",
+      "cle": "bande",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé."
+    },
+    {
+      "n": 28,
+      "gravite": "a-corriger",
+      "cle": "bbt",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé."
+    },
+    {
+      "n": 29,
+      "gravite": "a-corriger",
+      "cle": "exercice 6",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des indices s’affichent avec un tiret bas brut dans les exercices."
+    },
+    {
+      "n": 29,
+      "gravite": "a-corriger",
+      "cle": "exercice 7",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des indices s’affichent avec un tiret bas brut dans les exercices."
+    },
+    {
+      "n": 29,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des indices s’affichent avec un tiret bas brut dans les exercices."
+    },
+    {
+      "n": 30,
+      "gravite": "a-corriger",
+      "cle": "exercice 7",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Articles manquants devant des noms d’espèces générés."
+    },
+    {
+      "n": 30,
+      "gravite": "a-corriger",
+      "cle": "exercice 9",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Articles manquants devant des noms d’espèces générés."
+    },
+    {
+      "n": 31,
+      "gravite": "a-corriger",
+      "cle": "exercice 3",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées aux leurres."
+    },
+    {
+      "n": 31,
+      "gravite": "a-corriger",
+      "cle": "exercice 5",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées aux leurres."
+    },
+    {
+      "n": 31,
+      "gravite": "a-corriger",
+      "cle": "exercice 7",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées aux leurres."
+    },
+    {
+      "n": 31,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées aux leurres."
+    },
+    {
+      "n": 31,
+      "gravite": "a-corriger",
+      "cle": "exercice 11",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées aux leurres."
+    },
+    {
+      "n": 31,
+      "gravite": "a-corriger",
+      "cle": "exercice 12",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées aux leurres."
+    },
+    {
+      "n": 32,
+      "gravite": "a-corriger",
+      "cle": "exercice 2",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Une seule option négative, la seule à citer K, contre deux positives."
+    },
+    {
+      "n": 33,
+      "gravite": "a-corriger",
+      "cle": "exercice 6",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Capacités déclarées non testées ; graphique sans quadrillage secondaire."
+    },
+    {
+      "n": 33,
+      "gravite": "a-corriger",
+      "cle": "exercice 12",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Capacités déclarées non testées ; graphique sans quadrillage secondaire."
+    }
+  ]
+}

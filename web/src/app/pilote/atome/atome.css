@@ -1,0 +1,50 @@
+/* Leçon « L’atome et la mécanique de Newton » (V3) : styles scopés sous [data-pilote="atome"], jetons seulement. */
+
+.pilote[data-pilote="atome"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
+.pilote[data-pilote="atome"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="atome"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="atome"] .ctl-btn[hidden] { display: none; }
+.pilote[data-pilote="atome"] .ctl-btn:disabled { opacity: .45; cursor: default; }
+.pilote[data-pilote="atome"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="atome"] .saut { margin-top: 4px; }
+.pilote[data-pilote="atome"] .apres:empty { display: none; }
+.pilote[data-pilote="atome"] .apres { margin-top: 14px; }
+.pilote[data-pilote="atome"] .apres .small { margin: 0 0 6px; }
+.pilote[data-pilote="atome"] sup, .pilote[data-pilote="atome"] sub { line-height: 0; }
+
+/* la barre du haut : noms courts */
+.pilote[data-pilote="atome"] .beats { gap: 5px; }
+@media (max-width: 1500px) and (min-width: 900px) {
+  .pilote[data-pilote="atome"] .pilote-barre { gap: 14px; }
+}
+
+/* scène SVG : tailles lisibles à 390 px */
+.pilote[data-pilote="atome"] [data-pilote-scene] .nw-t { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="atome"] [data-pilote-scene] .nw-s { font-size: 28px; }
+.pilote[data-pilote="atome"] [data-pilote-scene] .nw-l { font-size: 29px; }
+.pilote[data-pilote="atome"] [data-pilote-scene] .nw-g { font-size: 32px; font-weight: 700; }
+.pilote[data-pilote="atome"] [data-pilote-scene] .t-sous { font-size: 22px; }
+.pilote[data-pilote="atome"] [data-pilote-scene] .t-tick { font-size: 22px; }
+
+/* Au changement de scène : coupe franche. Le fondu de .45 s laissait le graphe de l etape précédente sous la nouvelle figure (deux titres superposés). */
+.pilote[data-pilote="atome"] .scene { transition: none; }
+
+/* une citation de sujet, dans le panneau */
+.pilote[data-pilote="atome"] .cite { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--color-text-secondary); }
+.pilote[data-pilote="atome"] .cite p { margin: 0; }
+
+/* une formule courte ne se coupe pas en fin de ligne */
+.pilote[data-pilote="atome"] .at-nc { white-space: nowrap; }
+
+/* corps et noyau : un contour qui se voit (la règle commune .cell passait devant l'encre demandée) */
+.pilote[data-pilote="atome"] [data-pilote-scene] .cell.k-ink { stroke: var(--st-ink); stroke-width: 3; }
+
+/* un calcul à taper */
+.pilote[data-pilote="atome"] .saisie { display: flex; align-items: baseline; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="atome"] .saisie span { white-space: nowrap; }
+.pilote[data-pilote="atome"] .saisie input { flex: 0 1 auto; min-width: 0; width: min(16rem, 100%); font: 1.0625rem var(--font-ui); padding: 10px 12px; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); }
+.pilote[data-pilote="atome"] .saisie input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
+.pilote[data-pilote="atome"] .saisie input:disabled { color: var(--color-text-secondary); }
+
+/* ν (nu) se confond avec v en italique dans la police du panneau : il prend la police des formules */
+.pilote[data-pilote="atome"] .nu { font-family: KaTeX_Math, "Times New Roman", serif; font-style: italic; }

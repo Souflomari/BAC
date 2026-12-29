@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 444" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : courbe du pH du mélange en fonction du volume V_a versé, en millilitres, sur un quadrillage. L’axe des volumes porte les graduations 3, 6, 9, 12, 15, 18 et 21 ; l’axe du pH porte les graduations de 0 à 12, de 2 en 2. La courbe est décroissante, avec une chute presque verticale. Deux segments en pointillés, obliques et parallèles, touchent la courbe de part et d’autre de cette chute.">
+  <!--
+    Sujet 2020 N, Exercice I, Partie 1, figure 1 (alloschool element/109742, page 2).
+    Courbe calculée : base faible 10^-2 mol/L (15 mL, pKA 9,25) par acide fort 10^-2 mol/L ; superposée au scan, écart inférieur à l'épaisseur du trait.
+    Pointillés : tangentes de pente -0,606 pH/mL (pente relevée), extrémités relevées sur le scan.
+  -->
+  <rect x="52" y="46" width="384" height="336" fill="var(--figure-surface)"/>
+  <path d="M61.6 46v336M71.2 46v336M80.8 46v336M90.4 46v336M109.6 46v336M119.2 46v336M128.8 46v336M138.4 46v336M157.6 46v336M167.2 46v336M176.8 46v336M186.4 46v336M205.6 46v336M215.2 46v336M224.8 46v336M234.4 46v336M253.6 46v336M263.2 46v336M272.8 46v336M282.4 46v336M301.6 46v336M311.2 46v336M320.8 46v336M330.4 46v336M349.6 46v336M359.2 46v336M368.8 46v336M378.4 46v336M397.6 46v336M407.2 46v336M416.8 46v336M426.4 46v336M52 372.4h384M52 362.8h384M52 353.2h384M52 343.6h384M52 324.4h384M52 314.8h384M52 305.2h384M52 295.6h384M52 276.4h384M52 266.8h384M52 257.2h384M52 247.6h384M52 228.4h384M52 218.8h384M52 209.2h384M52 199.6h384M52 180.4h384M52 170.8h384M52 161.2h384M52 151.6h384M52 132.4h384M52 122.8h384M52 113.2h384M52 103.6h384M52 84.4h384M52 74.8h384M52 65.2h384M52 55.6h384" fill="none" stroke="var(--figure-grid)" stroke-width="0.5" opacity="0.55"/>
+  <path d="M100 46v336M148 46v336M196 46v336M244 46v336M292 46v336M340 46v336M388 46v336M436 46v336M52 334h384M52 286h384M52 238h384M52 190h384M52 142h384M52 94h384M52 46h384" fill="none" stroke="var(--figure-grid)" stroke-width="1.3"/>
+  <path d="M52 127.2L63.3 133.2L73.3 137.7L84.8 141.8L98.1 145.6L112.7 149.1L130.4 152.7L149.2 156.2L200.8 165.2L215.4 168L227.9 170.6L241 173.7L252 176.8L261.2 180L268.9 183.4L272.8 185.5L276.2 187.7L279.2 190L281.8 192.5L284 195.1L285.8 197.9L287.4 201L288.7 204.4L289.5 207.7L290.3 211.4L291.3 220.2L291.7 230.6L292.4 261.6L293 269.4L293.8 275.7L295.3 282.1L296.3 284.8L297.5 287.3L298.9 289.7L300.6 291.9L302.4 293.8L304.5 295.7L307.7 298L311.3 300.1L315.4 302L320.2 303.9L325.5 305.6L331.5 307.1L345.4 310L362.6 312.6L383.2 314.9L407.6 316.9L435.6 318.7" fill="none" stroke="var(--figure-accent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M228 143.5L362.4 265.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <path d="M231.2 229.1L352.8 339.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <path d="M52 382H456M52 382V22" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M462 382l-9 -4v8zM52 16l-4 9h8z" fill="var(--figure-ink)"/>
+  <path d="M100 382v5M148 382v5M196 382v5M244 382v5M292 382v5M340 382v5M388 382v5M52 334h-5M52 286h-5M52 238h-5M52 190h-5M52 142h-5M52 94h-5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="100" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">3</text>
+  <text x="148" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6</text>
+  <text x="196" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">9</text>
+  <text x="244" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">12</text>
+  <text x="292" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">15</text>
+  <text x="340" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">18</text>
+  <text x="388" y="400" fill="var(--figure-ink)" font-size="13" text-anchor="middle">21</text>
+  <text x="44" y="386.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="44" y="338.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <text x="44" y="290.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <text x="44" y="242.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">6</text>
+  <text x="44" y="194.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">8</text>
+  <text x="44" y="146.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <text x="44" y="98.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">12</text>
+  <text x="61" y="29" fill="var(--figure-ink)" font-size="13">pH</text>
+  <text x="476" y="417" fill="var(--figure-ink)" font-size="13" text-anchor="end">V<tspan dy="3" font-size="9.5">a</tspan><tspan dy="-3">​</tspan> (mL)</text>
+  <text x="244" y="436" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

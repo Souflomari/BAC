@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 476" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : deux courbes. En ordonnée, poids du corps en grammes, de 0 à 45 ; en abscisse, temps en semaines, de 6 à 16, avec une coupure de l’axe avant 6 ; une double flèche de 6 à 16 est notée régime HFD. Losanges et trait plein : souris WT ; la courbe monte nettement. Ronds et pointillé : souris Cox6A ; la courbe monte peu et reste au-dessous. Au bout de la courbe WT, le schéma d’une grosse souris, notée obèse ; au bout de la courbe Cox6A, le schéma d’une souris plus mince, notée non obèse.">
+  <!--
+    Sujet de SVT 2024, session normale, filière Sciences Physiques (NS 34F), exercice 1, document 1, page 2.
+    Points posés aux coordonnées vectorielles du PDF, à l’échelle de l’axe imprimé. Mesures (6, 8, 10, 12, 14, 16 semaines) :
+    WT 25,4 ; 28,2 ; 32,5 ; 35,9 ; 40,6 ; 44,9. Cox6A 20,5 ; 21,7 ; 22,6 ; 23,5 ; 24,4 ; 24,9.
+    Les deux souris du sujet sont des dessins ombrés : ici, des schémas à notre main, l’une plus grosse que l’autre.
+  -->
+  <rect x="4" y="4" width="552" height="440" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M62 336L62 50" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M62 44L65.6 52L58.4 52z" fill="var(--figure-ink)"/>
+  <path d="M62 336L92 336" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M98 336L376 336" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M382 336L374 339.6L374 332.4z" fill="var(--figure-ink)"/>
+  <path d="M88 345L95 327" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M95 345L102 327" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="14" y="28" fill="var(--figure-ink)" font-size="13" font-weight="600">Poids du corps (g)</text>
+  <path d="M54 336L62 336" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="343" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">0</text>
+  <path d="M54 311L62 311" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="312" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">5</text>
+  <path d="M54 283L62 283" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="287.5" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">10</text>
+  <path d="M54 255.9L62 255.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="260.4" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">15</text>
+  <path d="M54 227.8L62 227.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="232.3" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">20</text>
+  <path d="M54 199.8L62 199.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="204.3" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">25</text>
+  <path d="M54 172.7L62 172.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="177.2" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">30</text>
+  <path d="M54 145.7L62 145.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="150.2" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">35</text>
+  <path d="M54 117.6L62 117.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="122.1" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">40</text>
+  <path d="M54 90.6L62 90.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="49" y="95.1" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">45</text>
+  <path d="M121.2 336L121.2 343" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="121.2" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">6</text>
+  <path d="M165.4 336L165.4 343" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="165.4" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">8</text>
+  <path d="M209.6 336L209.6 343" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="209.6" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">10</text>
+  <path d="M251.2 336L251.2 343" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="251.2" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">12</text>
+  <path d="M295.6 336L295.6 343" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="295.6" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">14</text>
+  <path d="M340 336L340 343" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="340" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">16</text>
+  <text x="394" y="332" fill="var(--figure-ink)" font-size="13" font-weight="600">Temps</text>
+  <text x="394" y="349" fill="var(--figure-ink)" font-size="13" font-weight="600">(Semaines)</text>
+  <path d="M120.2 197.6L166.4 182.5L205.1 158.9L254.4 140.5L295.6 114.9L336.4 91.5" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M123.8 224.4L167.9 218.2L209.6 213.4L253.1 208.5L295.1 203.4L334.8 200.8" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2.5 3"/>
+  <path d="M114.2 197.6L120.2 191.6L126.2 197.6L120.2 203.6z" fill="var(--figure-ink)"/>
+  <path d="M160.4 182.5L166.4 176.5L172.4 182.5L166.4 188.5z" fill="var(--figure-ink)"/>
+  <path d="M199.1 158.9L205.1 152.9L211.1 158.9L205.1 164.9z" fill="var(--figure-ink)"/>
+  <path d="M248.4 140.5L254.4 134.5L260.4 140.5L254.4 146.5z" fill="var(--figure-ink)"/>
+  <path d="M289.6 114.9L295.6 108.9L301.6 114.9L295.6 120.9z" fill="var(--figure-ink)"/>
+  <path d="M330.4 91.5L336.4 85.5L342.4 91.5L336.4 97.5z" fill="var(--figure-ink)"/>
+  <circle cx="123.8" cy="224.4" r="5.5" fill="var(--figure-ink)"/>
+  <circle cx="167.9" cy="218.2" r="5.5" fill="var(--figure-ink)"/>
+  <circle cx="209.6" cy="213.4" r="5.5" fill="var(--figure-ink)"/>
+  <circle cx="253.1" cy="208.5" r="5.5" fill="var(--figure-ink)"/>
+  <circle cx="295.1" cy="203.4" r="5.5" fill="var(--figure-ink)"/>
+  <circle cx="334.8" cy="200.8" r="5.5" fill="var(--figure-ink)"/>
+  <path d="M226 24L262 24" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M238 24L244 18L250 24L244 30z" fill="var(--figure-ink)"/>
+  <text x="270" y="28.5" fill="var(--figure-ink)" font-size="13" font-weight="600">Souris WT</text>
+  <path d="M226 44H262" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2.5 3"/>
+  <circle cx="244" cy="44" r="5.5" fill="var(--figure-ink)"/>
+  <text x="270" y="48.5" fill="var(--figure-ink)" font-size="13" font-weight="600">Souris Cox6A</text>
+  <path d="M129.8 378L334.4 378" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M340.4 378L332.4 381.6L332.4 374.4z" fill="var(--figure-ink)"/>
+  <path d="M123.8 378L131.8 374.4L131.8 381.6z" fill="var(--figure-ink)"/>
+  <text x="232.1" y="396" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Régime HFD</text>
+  <path d="M344 91.4L362 91.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M368 91.4L360 95L360 87.8z" fill="var(--figure-ink)"/>
+  <path d="M344 200.8L362 200.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M368 200.8L360 204.4L360 197.2z" fill="var(--figure-ink)"/>
+  <path d="M384 106C380 72 404 46.5 428 60.1C438 65.2 442 86 450 91L464 100Q462 105 452 105Q444 108 438 109L396 110Q387 111 384 106z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M386 104Q370 124 410 121T460 130" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="442" cy="84" rx="7" ry="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="453" cy="97" r="1.7" fill="var(--figure-ink)"/>
+  <path d="M398 109L404 114" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M430 109L436 114" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M438 109L444 114" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M462 102L470 98" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M462 103L471 104" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M384 212C380 195 404 182.2 428 189.1C438 191.6 442 192 450 197L464 206Q462 211 452 211Q444 214 438 215L396 216Q387 217 384 212z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M386 210Q370 230 410 227T460 236" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="442" cy="190" rx="7" ry="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <circle cx="453" cy="203" r="1.7" fill="var(--figure-ink)"/>
+  <path d="M398 215L404 220" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M430 215L436 220" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M438 215L444 220" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M462 208L470 204" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M462 209L471 210" fill="none" stroke="var(--figure-ink)" stroke-width="0.9" stroke-linejoin="round"/>
+  <text x="478" y="86" fill="var(--figure-ink)" font-size="13" font-weight="600">Obèse</text>
+  <text x="480" y="188" fill="var(--figure-ink)" font-size="13" font-weight="600">Non</text>
+  <text x="480" y="204" fill="var(--figure-ink)" font-size="13" font-weight="600">obèse</text>
+  <rect x="12" y="404" width="536" height="34" fill="none" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="22" y="418" fill="var(--figure-ink)" font-size="12.5" font-weight="600">Remarque : Les dessins représentent les phénotypes des deux</text>
+  <text x="22" y="433" fill="var(--figure-ink)" font-size="12.5" font-weight="600">souches de souris après 10 semaines de régime HFD.</text>
+  <text x="280" y="466" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1</text>
+</svg>

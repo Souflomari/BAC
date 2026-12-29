@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 136" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : extrait du code génétique. CGA et CGG : Arg ; UGU et UGC : Cys ; AGC et UCG : Sér ; CCA et CCG : Pro ; UAU et UAC : Tyr ; AUU et AUC : Ile ; ACU et ACA : Thr.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SVT (RS 32F), exercice 2, document 3, page 4. « Acides aminées » : imprimé ainsi.
+  -->
+  <rect x="6" y="6" width="518" height="98" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M6 58H524" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="54" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Codons</text>
+  <text x="54" y="77" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Acides</text>
+  <text x="54" y="93" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">aminées</text>
+  <path d="M102 6V104" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="132.1" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CGA</text>
+  <text x="132.1" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CGG</text>
+  <text x="132.1" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Arg</text>
+  <path d="M162.3 6V104" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="192.4" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">UGU</text>
+  <text x="192.4" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">UGC</text>
+  <text x="192.4" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Cys</text>
+  <path d="M222.6 6V104" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="252.7" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AGC</text>
+  <text x="252.7" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">UCG</text>
+  <text x="252.7" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Sér</text>
+  <path d="M282.9 6V104" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="313" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CCA</text>
+  <text x="313" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CCG</text>
+  <text x="313" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Pro</text>
+  <path d="M343.1 6V104" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="373.3" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">UAU</text>
+  <text x="373.3" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">UAC</text>
+  <text x="373.3" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Tyr</text>
+  <path d="M403.4 6V104" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="433.6" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AUU</text>
+  <text x="433.6" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AUC</text>
+  <text x="433.6" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Ile</text>
+  <path d="M463.7 6V104" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="493.9" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ACU</text>
+  <text x="493.9" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">ACA</text>
+  <text x="493.9" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Thr</text>
+  <text x="265" y="128" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 276" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Droite décroissante de ln(N) en fonction du temps t en heures. Elle part de 37,94 sur l’axe vertical. Deux pointillés partent d’un de ses points et rejoignent les axes, à 37,65 sur l’axe vertical et à 3 sur l’axe des temps. Le bas de l’axe vertical est en tirets.">
+  <!--
+    Sujet 2015 N, Exercice 2, Physique nucléaire, figure sans numéro (page 4). Relevé au pixel : droite par (0 ; 37,94) et (3 ; 37,65),
+    prolongée jusqu'à 5,4 h comme sur le sujet ; le bas de l'axe des ordonnées est en tirets, l'échelle y est rompue.
+  -->
+  <path d="M66 146L66 15.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M66 10L62.5 18L69.5 18z" fill="var(--figure-ink)"/>
+  <path d="M66 238V150" stroke="var(--figure-ink)" stroke-width="1.6" stroke-dasharray="12 8" fill="none"/>
+  <path d="M66 238L403.6 238" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M409.2 238L401.2 234.5L401.2 241.5z" fill="var(--figure-ink)"/>
+  <path d="M61 44h10M61 106h10M222 234v9" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <path d="M66 106H222V238" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+  <path d="M66 44L346.8 155.6" stroke="var(--figure-accent)" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <text x="56" y="48" fill="var(--figure-ink)" font-size="13" text-anchor="end">37,94</text>
+  <text x="56" y="110" fill="var(--figure-ink)" font-size="13" text-anchor="end">37,65</text>
+  <text x="62" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <text x="222" y="258" fill="var(--figure-ink)" font-size="13" text-anchor="middle">3</text>
+  <text x="76" y="20" fill="var(--figure-ink)" font-size="13">ln(<tspan font-style="italic">N</tspan>)</text>
+  <text x="409.2" y="228" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (h)</text>
+</svg>

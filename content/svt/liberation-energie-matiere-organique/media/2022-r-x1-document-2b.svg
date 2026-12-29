@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 372" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, figure 2 : lactate sanguin, en mmol par litre (axe gradué 0, 0,5 et 1), en fonction du temps en minutes (axe gradué de 0 à 4). Deux courbes de cinq points. Sain, pointillés et ronds blancs : départ juste sous 0,5, montée jusqu’à la minute 2, un peu sous 1, même niveau à la minute 3, légère baisse à la minute 4. Malade, trait plein et ronds noirs : presque horizontale, juste sous 0,5.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SVT (RS 32F), exercice 1, document 2, figure 2, page 2.
+    Le sujet imprime une image : hauteurs des points mesurées sur elle (500 ppp). Les points, imprimés un peu à droite
+    de leur graduation, sont posés dessus. Lecture : sain 0,48 ; 0,74 ; 0,96 ; 0,96 ; 0,90. Malade 0,48 ; 0,47 ; 0,44 ; 0,46 ; 0,46.
+  -->
+  <text x="80" y="24" fill="var(--figure-ink)" font-size="13" font-weight="600">Lactate sanguin</text>
+  <text x="80" y="41" fill="var(--figure-ink)" font-size="13" font-weight="600">(mmol/l)</text>
+  <path d="M64 292V28" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M64 20L68.5 29L59.5 29z" fill="var(--figure-ink)"/>
+  <path d="M64 292H392" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M400 292L391 296.5L391 287.5z" fill="var(--figure-ink)"/>
+  <path d="M57 292H64" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="52" y="296.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M57 194H64" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="52" y="198.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0.5</text>
+  <path d="M57 96H64" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="52" y="100.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">1</text>
+  <path d="M64 292V299" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="64" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <path d="M138 292V299" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="138" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <path d="M212 292V299" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="212" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <path d="M286 292V299" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="286" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">3</text>
+  <path d="M360 292V299" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="360" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle">4</text>
+  <text x="236" y="282" fill="var(--figure-ink)" font-size="13" font-weight="600">Le temps (min)</text>
+  <path d="M64 197.9L138 147L212 103.8L286 103.8L360 115.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-dasharray="0.5 5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M64 197.9L138 199.9L212 205.8L286 201.8L360 201.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="138" cy="147" r="4.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <circle cx="212" cy="103.8" r="4.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <circle cx="286" cy="103.8" r="4.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <circle cx="360" cy="115.6" r="4.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <circle cx="64" cy="197.9" r="4.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="138" cy="199.9" r="4.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="212" cy="205.8" r="4.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="286" cy="201.8" r="4.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="360" cy="201.8" r="4.5" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="300" y="89.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Sain</text>
+  <text x="300" y="187.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Malade</text>
+  <text x="220" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2, Figure 2</text>
+</svg>

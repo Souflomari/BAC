@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 322.8" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2, figure b : concentration d’ATP en UA, en fonction du temps ; axe vertical gradué 0, 50, 100, un temps T marqué sur l’axe horizontal. Milieu 1, en tirets : environ 40 UA au départ, 100 au temps T, plus de 130 à la fin du tracé. Milieu 2, trait plein : environ 40 UA au départ, 100 au temps T, 100 à la fin du tracé.">
+  <!--
+    Sujet de SVT 2021, session de rattrapage, filière Sciences Physiques (RS 34F), exercice 1, document 2, figure b, page 2.
+    Droites relevées sur l’image agrandie.
+  -->
+  <path d="M56 258.8L56 54" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M56 46L60.2 55L51.8 55z" fill="var(--figure-ink)"/>
+  <path d="M56 258.8L438.3 258.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M446.3 258.8L437.3 263L437.3 254.6z" fill="var(--figure-ink)"/>
+  <text x="20" y="20" fill="var(--figure-ink)" font-size="13" font-weight="600">Concentration d’ATP (UA)</text>
+  <path d="M50 105.7L56 105.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="46" y="110.2" fill="var(--figure-ink)" font-size="13" text-anchor="end">100</text>
+  <path d="M50 183L56 183" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="46" y="187.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <path d="M50 258.8L56 258.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="46" y="263.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M183.6 253.8L183.6 263.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="183.6" y="280.8" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">T</text>
+  <text x="397" y="248.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Temps</text>
+  <path d="M57.7 196.4L191.1 105.2H399.9" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M57.7 190.6L262.5 52.4" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+  <path d="M56 302.8L90 302.8" fill="none" stroke="var(--figure-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+  <text x="98" y="307.3" fill="var(--figure-ink)" font-size="13">Milieu 1</text>
+  <path d="M174 302.8L208 302.8" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="216" y="307.3" fill="var(--figure-ink)" font-size="13">Milieu 2</text>
+  <text x="340" y="307.3" fill="var(--figure-ink)" font-size="13" font-weight="600">Figure b</text>
+</svg>

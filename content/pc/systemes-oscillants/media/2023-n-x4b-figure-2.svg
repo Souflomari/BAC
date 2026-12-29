@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 236" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : dessin d’un enfant assis sur une balançoire suspendue par deux cordes.">
+  <!--
+    Sujet 2023 N, exercice 4, partie II, figure 2 — l'original est une photographie en couleur (enfant sur une
+    balançoire, dans un jardin) sans aucune donnée ; remplacée ici par un dessin au trait.
+  -->
+  <path d="M56 14L204 14" fill="none" stroke="var(--figure-ink)" stroke-width="3"/>
+  <path d="M98 14L92 172" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M162 14L168 172" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <rect x="82" y="172" width="96" height="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <circle cx="130" cy="74" r="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <path d="M118 70Q124 58 137 61Q143 64 142 72" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M112 100Q130 88 148 100L146 150H114Z" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <path d="M113 104L99 128L96 104M147 104L161 128L164 104" fill="none" stroke="var(--figure-ink)" stroke-width="3"/>
+  <path d="M116 150V172M144 150V172" fill="none" stroke="var(--figure-ink)" stroke-width="4"/>
+  <path d="M116 172L112 206M144 172L148 206" fill="none" stroke="var(--figure-ink)" stroke-width="4"/>
+  <path d="M112 206H102M148 206H158" fill="none" stroke="var(--figure-ink)" stroke-width="4"/>
+  <text x="130" y="228" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

@@ -1,0 +1,306 @@
+{
+  "id": "dipole-rl-1",
+  "lecon": "dipole-rl",
+  "commit": "799cc909bac14ad2c4c989800bf8ec010b723989",
+  "rapport": "docs/revue-externe/rapports/16-relectures-pedagogiques.md, « Critique pédagogique du dipôle RL (2026-11-25) »",
+  "usage": "exemple",
+  "preuve_commit": "Commit de livraison de la leçon ; aucun autre commit ne touche ses fichiers avant la reprise fb5a50f8 ; les 50 clés du moteur contiennent toutes celles du rapport, et « r oubliée », « mH non converti », « c’est le condensateur que tu décris », « La même bobine, de résistance » y figurent puis disparaissent à fb5a50f8.",
+  "defauts": [
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "triangle-L",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le sous-titre de la scène affiche en permanence les valeurs de E, R, r et L, dont la grandeur demandée."
+    },
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "r-palier",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le sous-titre de la scène affiche en permanence les valeurs de E, R, r et L, dont la grandeur demandée."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "uL-rupture",
+      "type": "reponse-avant-question",
+      "visible": "revelation",
+      "resume": "La révélation de l’étape précédente trace déjà u_L à la rupture, et une rétroaction dit que u_L change de signe."
+    },
+    {
+      "n": 3,
+      "gravite": "bloquant",
+      "cle": "energie-pari",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le sous-titre annonce la forme parabolique avant le pari sur cette forme."
+    },
+    {
+      "n": 4,
+      "gravite": "bloquant",
+      "cle": "influence-E",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "L’étape précédente affiche en gras ce que règle chaque paramètre, dont E."
+    },
+    {
+      "n": 5,
+      "gravite": "bloquant",
+      "cle": "q3",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Les leurres portent une étiquette qui nomme leur propre erreur."
+    },
+    {
+      "n": 6,
+      "gravite": "bloquant",
+      "cle": "rappel",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Un leurre se disqualifie lui-même en disant qu’il décrit le condensateur."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "oscillo",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le sous-titre décrit le branchement des voies avant la question qui le demande."
+    },
+    {
+      "n": 8,
+      "gravite": "a-corriger",
+      "cle": "u0",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "La continuité du courant dans la bobine est affirmée sans être jamais justifiée."
+    },
+    {
+      "n": 9,
+      "gravite": "a-corriger",
+      "cle": "verif",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "L’étape précédente a déjà établi le résultat que la vérification demande."
+    },
+    {
+      "n": 10,
+      "gravite": "a-corriger",
+      "cle": "permanent",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La courbe complète de i(t) est déjà tracée en pointillé avant la question sur le régime permanent."
+    },
+    {
+      "n": 11,
+      "gravite": "a-corriger",
+      "cle": "energie-pari",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "On fait parier sur l’énergie sans avoir posé la notion de puissance dissipée."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "bac-ed",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Les justifications de la dérivation sont des étiquettes, pas des raisons ; aucune ligne à choisir."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "q1",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne option est la seule chiffrée et la plus longue."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "triangle",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne option est nettement plus longue que les leurres."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "exercice 3",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne option est nettement plus longue que les leurres."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "bac-2c",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Un leurre fondé sur une lecture à 3 mA n’attrape rien, la valeur 6 mA étant donnée."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "energie-etablir",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "La rétroaction mélange puissance perdue en chaleur et énergie stockée."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "exercice 15",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "La rétroaction mélange puissance perdue en chaleur et énergie stockée."
+    },
+    {
+      "n": 17,
+      "gravite": "a-corriger",
+      "cle": "allure",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Un leurre parle de valeur finale au lieu de valeur maximale."
+    },
+    {
+      "n": 18,
+      "gravite": "a-corriger",
+      "cle": "bac-AB",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "L’indice dit que la bobine est continue au lieu du courant qui la traverse."
+    },
+    {
+      "n": 19,
+      "gravite": "a-corriger",
+      "cle": "bobine-reelle",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le texte parle de « la même bobine » avec une résistance qui contredit l’étape pente-tension."
+    },
+    {
+      "n": 20,
+      "gravite": "a-corriger",
+      "cle": "exercice 2",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Deux options équivalentes ; la bonne est la seule chiffrée."
+    },
+    {
+      "n": 21,
+      "gravite": "a-corriger",
+      "cle": "exercice 14",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Seule la bonne option est justifiée ; un leurre est absurde."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 8",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur des leurres ne correspondent pas à l’erreur commise."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 14",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur des leurres ne correspondent pas à l’erreur commise."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur des leurres ne correspondent pas à l’erreur commise."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 6",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur des leurres ne correspondent pas à l’erreur commise."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 13",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur des leurres ne correspondent pas à l’erreur commise."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 3",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur des leurres ne correspondent pas à l’erreur commise."
+    },
+    {
+      "n": 23,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "L’exercice revendique une capacité de lecture de courbes sans tracer de courbe."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "sav-test",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Les pourcentages 63 %, 37 % et 1 % sont écrits à la main au lieu de venir des outils."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "tau-63",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Les pourcentages 63 %, 37 % et 1 % sont écrits à la main au lieu de venir des outils."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "rupture-tau",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Les pourcentages 63 %, 37 % et 1 % sont écrits à la main au lieu de venir des outils."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "exercice 7",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Les pourcentages 63 %, 37 % et 1 % sont écrits à la main au lieu de venir des outils."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "exercice 8",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Les pourcentages 63 %, 37 % et 1 % sont écrits à la main au lieu de venir des outils."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "exercice 14",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Les pourcentages 63 %, 37 % et 1 % sont écrits à la main au lieu de venir des outils."
+    }
+  ]
+}

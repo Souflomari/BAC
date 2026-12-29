@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 322" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Écran d’oscilloscope quadrillé de dix divisions sur huit. En haut, une trace horizontale qui porte un créneau dans la partie gauche. En bas, une trace horizontale qui porte un créneau de même forme dans la partie droite.">
+  <!--
+    Sujet 2015 N, Exercice 2, Ondes, figure 2 (page 3). Relevé au pixel (1 div = 34,2 px) : fronts montants à 1,0 et 6,0 divisions,
+    descendants à 3,0 et 8,0. L'aria-label ne donne pas le décalage : c'est la lecture demandée.
+  -->
+  <rect x="14" y="14" width="340" height="272" fill="var(--figure-surface)"/>
+  <path d="M14 14V286M48 14V286M82 14V286M116 14V286M150 14V286M184 14V286M218 14V286M252 14V286M286 14V286M320 14V286M354 14V286M14 286H354M14 252H354M14 218H354M14 184H354M14 150H354M14 116H354M14 82H354M14 48H354M14 14H354" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none"/>
+  <path d="M181 20.8h6M181 27.6h6M181 34.4h6M181 41.2h6M181 48h6M181 54.8h6M181 61.6h6M181 68.4h6M181 75.2h6M181 82h6M181 88.8h6M181 95.6h6M181 102.4h6M181 109.2h6M181 116h6M181 122.8h6M181 129.6h6M181 136.4h6M181 143.2h6M181 150h6M181 156.8h6M181 163.6h6M181 170.4h6M181 177.2h6M181 184h6M181 190.8h6M181 197.6h6M181 204.4h6M181 211.2h6M181 218h6M181 224.8h6M181 231.6h6M181 238.4h6M181 245.2h6M181 252h6M181 258.8h6M181 265.6h6M181 272.4h6M181 279.2h6M20.8 147v6M27.6 147v6M34.4 147v6M41.2 147v6M48 147v6M54.8 147v6M61.6 147v6M68.4 147v6M75.2 147v6M82 147v6M88.8 147v6M95.6 147v6M102.4 147v6M109.2 147v6M116 147v6M122.8 147v6M129.6 147v6M136.4 147v6M143.2 147v6M150 147v6M156.8 147v6M163.6 147v6M170.4 147v6M177.2 147v6M184 147v6M190.8 147v6M197.6 147v6M204.4 147v6M211.2 147v6M218 147v6M224.8 147v6M231.6 147v6M238.4 147v6M245.2 147v6M252 147v6M258.8 147v6M265.6 147v6M272.4 147v6M279.2 147v6M286 147v6M292.8 147v6M299.6 147v6M306.4 147v6M313.2 147v6M320 147v6M326.8 147v6M333.6 147v6M340.4 147v6M347.2 147v6" stroke="var(--figure-ink-soft)" stroke-width="0.8" fill="none"/>
+  <rect x="14" y="14" width="340" height="272" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M14 150L48 150L48 82L116 82L116 150L354 150" stroke="var(--figure-accent)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M14 252L218 252L218 184L286 184L286 252L354 252" stroke="var(--figure-accent)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <text x="184" y="312" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Figure 2</text>
+</svg>

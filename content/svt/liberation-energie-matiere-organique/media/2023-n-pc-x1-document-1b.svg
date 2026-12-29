@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1, figure (b) : diagramme en barres. En ordonnée, concentration de lactate en mmol/L, graduée de 0 à 2,5 par 0,5. Individu malade : un peu au-dessus de 2,0, vers 2,2. Individu sain : 1,0.">
+  <!--
+    Sujet de SVT 2023, session normale, filière Sciences Physiques (NS 34F), exercice 1, document 1, figure (b), page 2.
+    Barres mesurées sur les lignes de la grille à 300 dpi : environ 2,2 et 1,0.
+  -->
+  <defs><pattern id="2023-n-pc-x1-d-1b-ver" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="3.6" height="8" fill="var(--figure-ink)"/></pattern></defs>
+  <text x="74" y="20" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="700">Concentration de</text>
+  <text x="74" y="38" fill="var(--figure-ink)" font-size="14" text-anchor="start" font-weight="700">lactate (mmol/L)</text>
+  <text x="50" y="263" fill="var(--figure-ink)" font-size="14" text-anchor="end">0</text>
+  <path d="M58 218.8H370" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="50" y="223.8" fill="var(--figure-ink)" font-size="14" text-anchor="end">0,5</text>
+  <path d="M58 179.6H370" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="50" y="184.6" fill="var(--figure-ink)" font-size="14" text-anchor="end">1,0</text>
+  <path d="M58 140.4H370" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="50" y="145.4" fill="var(--figure-ink)" font-size="14" text-anchor="end">1,5</text>
+  <path d="M58 101.2H370" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="50" y="106.2" fill="var(--figure-ink)" font-size="14" text-anchor="end">2,0</text>
+  <path d="M58 62H370" stroke="var(--figure-grid)" stroke-width="1.2"/>
+  <text x="50" y="67" fill="var(--figure-ink)" font-size="14" text-anchor="end">2,5</text>
+  <rect x="112" y="84" width="58" height="174" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <rect x="112" y="84" width="58" height="174" fill="url(#2023-n-pc-x1-d-1b-ver)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <rect x="266" y="179.6" width="58" height="78.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <rect x="266" y="179.6" width="58" height="78.4" fill="url(#2023-n-pc-x1-d-1b-ver)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <path d="M58 258L58 36" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M58 26L63 37L53 37z" fill="var(--figure-ink)"/>
+  <path d="M58 258L378 258" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M388 258L377 263L377 253z" fill="var(--figure-ink)"/>
+  <text x="141" y="278" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Individu malade</text>
+  <text x="295" y="278" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Individu sain</text>
+  <text x="200" y="308" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="700">Figure (b)</text>
+</svg>

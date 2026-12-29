@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 430" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : schéma de deux léopards. Figure 1, léopard de forme claire : pelage brun clair, avec des rosettes foncées bien visibles. Figure 2, léopard de forme sombre : pelage très foncé, où les rosettes se voient à peine.">
+  <!--
+    Sujet de SVT 2023, session normale, filière SM-A (NS 36F), exercice 4, document 1, page 4.
+    Schéma de nous, d'après les deux illustrations du sujet : même silhouette, seul le pelage change.
+    COULEURS SÉMANTIQUES: le pelage clair et le pelage sombre sont l'information ; ils ne doivent pas s'inverser en thème sombre.
+  -->
+  <g transform="translate(6 -12)">
+    <path d="M95 62C130 44 165 58 200 56C240 50 275 54 290 74C300 96 288 118 262 118C215 126 160 126 118 118C92 108 80 80 95 62z" fill="#6b5233" stroke="#6b5233" stroke-width="4"/>
+    <path d="M50 62C54 44 78 38 94 46C112 54 112 84 96 92C84 98 70 92 58 90C46 88 44 74 50 62z" fill="#6b5233" stroke="#6b5233" stroke-width="4"/>
+    <path d="M78 44C78 32 92 32 94 44z" fill="#6b5233" stroke="#6b5233" stroke-width="4"/>
+    <path d="M112 100Q104 130 84 142L76 162" fill="none" stroke="#6b5233" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 108Q150 138 142 164L132 168" fill="none" stroke="#6b5233" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M248 104Q246 132 224 146L214 164" fill="none" stroke="#6b5233" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M278 96Q284 126 308 142L310 166" fill="none" stroke="#6b5233" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M288 74C330 104 356 88 352 56C350 38 342 28 330 30" fill="none" stroke="#6b5233" stroke-width="15" stroke-linecap="round"/>
+    <path d="M95 62C130 44 165 58 200 56C240 50 275 54 290 74C300 96 288 118 262 118C215 126 160 126 118 118C92 108 80 80 95 62z" fill="#dcb984"/>
+    <path d="M50 62C54 44 78 38 94 46C112 54 112 84 96 92C84 98 70 92 58 90C46 88 44 74 50 62z" fill="#dcb984"/>
+    <path d="M78 44C78 32 92 32 94 44z" fill="#dcb984"/>
+    <path d="M112 100Q104 130 84 142L76 162" fill="none" stroke="#dcb984" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 108Q150 138 142 164L132 168" fill="none" stroke="#dcb984" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M248 104Q246 132 224 146L214 164" fill="none" stroke="#dcb984" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M278 96Q284 126 308 142L310 166" fill="none" stroke="#dcb984" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M288 74C330 104 356 88 352 56C350 38 342 28 330 30" fill="none" stroke="#dcb984" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="116" cy="70" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(0 116 70)"/>
+    <circle cx="138" cy="66" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(47 138 66)"/>
+    <circle cx="160" cy="72" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(94 160 72)"/>
+    <circle cx="182" cy="68" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(141 182 68)"/>
+    <circle cx="204" cy="74" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(188 204 74)"/>
+    <circle cx="226" cy="68" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(235 226 68)"/>
+    <circle cx="248" cy="72" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(282 248 72)"/>
+    <circle cx="270" cy="74" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(329 270 74)"/>
+    <circle cx="124" cy="90" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(16 124 90)"/>
+    <circle cx="147" cy="88" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(63 147 88)"/>
+    <circle cx="170" cy="92" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(110 170 92)"/>
+    <circle cx="193" cy="90" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(157 193 90)"/>
+    <circle cx="216" cy="94" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(204 216 94)"/>
+    <circle cx="238" cy="90" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(251 238 90)"/>
+    <circle cx="260" cy="94" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(298 260 94)"/>
+    <circle cx="280" cy="94" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(345 280 94)"/>
+    <circle cx="136" cy="108" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(32 136 108)"/>
+    <circle cx="182" cy="109" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(79 182 109)"/>
+    <circle cx="228" cy="109" r="6.4" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-dasharray="8 3" transform="rotate(126 228 109)"/>
+    <circle cx="84" cy="60" r="2.6" fill="#3b2a1a"/>
+    <circle cx="92" cy="72" r="2.6" fill="#3b2a1a"/>
+    <circle cx="80" cy="80" r="2.6" fill="#3b2a1a"/>
+    <circle cx="66" cy="56" r="2.6" fill="#3b2a1a"/>
+    <circle cx="100" cy="126" r="2.6" fill="#3b2a1a"/>
+    <circle cx="88" cy="142" r="2.6" fill="#3b2a1a"/>
+    <circle cx="147" cy="132" r="2.6" fill="#3b2a1a"/>
+    <circle cx="145" cy="150" r="2.6" fill="#3b2a1a"/>
+    <circle cx="246" cy="126" r="2.6" fill="#3b2a1a"/>
+    <circle cx="230" cy="142" r="2.6" fill="#3b2a1a"/>
+    <circle cx="284" cy="116" r="2.6" fill="#3b2a1a"/>
+    <circle cx="298" cy="134" r="2.6" fill="#3b2a1a"/>
+    <circle cx="309" cy="152" r="2.6" fill="#3b2a1a"/>
+    <circle cx="316" cy="92" r="2.6" fill="#3b2a1a"/>
+    <circle cx="338" cy="90" r="2.6" fill="#3b2a1a"/>
+    <circle cx="351" cy="72" r="2.6" fill="#3b2a1a"/>
+    <circle cx="350" cy="50" r="2.6" fill="#3b2a1a"/>
+    <circle cx="338" cy="32" r="2.6" fill="#3b2a1a"/>
+    <circle cx="62" cy="66" r="2.8" fill="#f2efe6" stroke="#3b2a1a" stroke-width="1.2"/>
+  </g>
+  <text x="200" y="190" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Figure 1 : Léopard de forme claire</text>
+  <g transform="translate(6 188)">
+    <path d="M95 62C130 44 165 58 200 56C240 50 275 54 290 74C300 96 288 118 262 118C215 126 160 126 118 118C92 108 80 80 95 62z" fill="#8a7f76" stroke="#8a7f76" stroke-width="4"/>
+    <path d="M50 62C54 44 78 38 94 46C112 54 112 84 96 92C84 98 70 92 58 90C46 88 44 74 50 62z" fill="#8a7f76" stroke="#8a7f76" stroke-width="4"/>
+    <path d="M78 44C78 32 92 32 94 44z" fill="#8a7f76" stroke="#8a7f76" stroke-width="4"/>
+    <path d="M112 100Q104 130 84 142L76 162" fill="none" stroke="#8a7f76" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 108Q150 138 142 164L132 168" fill="none" stroke="#8a7f76" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M248 104Q246 132 224 146L214 164" fill="none" stroke="#8a7f76" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M278 96Q284 126 308 142L310 166" fill="none" stroke="#8a7f76" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M288 74C330 104 356 88 352 56C350 38 342 28 330 30" fill="none" stroke="#8a7f76" stroke-width="15" stroke-linecap="round"/>
+    <path d="M95 62C130 44 165 58 200 56C240 50 275 54 290 74C300 96 288 118 262 118C215 126 160 126 118 118C92 108 80 80 95 62z" fill="#38302b"/>
+    <path d="M50 62C54 44 78 38 94 46C112 54 112 84 96 92C84 98 70 92 58 90C46 88 44 74 50 62z" fill="#38302b"/>
+    <path d="M78 44C78 32 92 32 94 44z" fill="#38302b"/>
+    <path d="M112 100Q104 130 84 142L76 162" fill="none" stroke="#38302b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 108Q150 138 142 164L132 168" fill="none" stroke="#38302b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M248 104Q246 132 224 146L214 164" fill="none" stroke="#38302b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M278 96Q284 126 308 142L310 166" fill="none" stroke="#38302b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M288 74C330 104 356 88 352 56C350 38 342 28 330 30" fill="none" stroke="#38302b" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="116" cy="70" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(0 116 70)"/>
+    <circle cx="138" cy="66" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(47 138 66)"/>
+    <circle cx="160" cy="72" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(94 160 72)"/>
+    <circle cx="182" cy="68" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(141 182 68)"/>
+    <circle cx="204" cy="74" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(188 204 74)"/>
+    <circle cx="226" cy="68" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(235 226 68)"/>
+    <circle cx="248" cy="72" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(282 248 72)"/>
+    <circle cx="270" cy="74" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(329 270 74)"/>
+    <circle cx="124" cy="90" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(16 124 90)"/>
+    <circle cx="147" cy="88" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(63 147 88)"/>
+    <circle cx="170" cy="92" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(110 170 92)"/>
+    <circle cx="193" cy="90" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(157 193 90)"/>
+    <circle cx="216" cy="94" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(204 216 94)"/>
+    <circle cx="238" cy="90" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(251 238 90)"/>
+    <circle cx="260" cy="94" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(298 260 94)"/>
+    <circle cx="280" cy="94" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(345 280 94)"/>
+    <circle cx="136" cy="108" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(32 136 108)"/>
+    <circle cx="182" cy="109" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(79 182 109)"/>
+    <circle cx="228" cy="109" r="6.4" fill="none" stroke="#120e0c" stroke-width="3" stroke-dasharray="8 3" transform="rotate(126 228 109)"/>
+    <circle cx="84" cy="60" r="2.6" fill="#120e0c"/>
+    <circle cx="92" cy="72" r="2.6" fill="#120e0c"/>
+    <circle cx="80" cy="80" r="2.6" fill="#120e0c"/>
+    <circle cx="66" cy="56" r="2.6" fill="#120e0c"/>
+    <circle cx="100" cy="126" r="2.6" fill="#120e0c"/>
+    <circle cx="88" cy="142" r="2.6" fill="#120e0c"/>
+    <circle cx="147" cy="132" r="2.6" fill="#120e0c"/>
+    <circle cx="145" cy="150" r="2.6" fill="#120e0c"/>
+    <circle cx="246" cy="126" r="2.6" fill="#120e0c"/>
+    <circle cx="230" cy="142" r="2.6" fill="#120e0c"/>
+    <circle cx="284" cy="116" r="2.6" fill="#120e0c"/>
+    <circle cx="298" cy="134" r="2.6" fill="#120e0c"/>
+    <circle cx="309" cy="152" r="2.6" fill="#120e0c"/>
+    <circle cx="316" cy="92" r="2.6" fill="#120e0c"/>
+    <circle cx="338" cy="90" r="2.6" fill="#120e0c"/>
+    <circle cx="351" cy="72" r="2.6" fill="#120e0c"/>
+    <circle cx="350" cy="50" r="2.6" fill="#120e0c"/>
+    <circle cx="338" cy="32" r="2.6" fill="#120e0c"/>
+    <circle cx="62" cy="66" r="2.8" fill="#f2efe6" stroke="#120e0c" stroke-width="1.2"/>
+  </g>
+  <text x="200" y="390" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Figure 2 : Léopard de forme sombre</text>
+  <text x="200" y="420" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Document 1 (schéma)</text>
+</svg>

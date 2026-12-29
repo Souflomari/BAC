@@ -1,0 +1,20 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "sav-genes": "Deux cuisiniers préparent le même gâteau, avec le même four et la même langue. Un mot change dans une des deux recettes, et le goût change. Dans la cellule, qu’est-ce qui joue la recette ?",
+  "sav-noyau": "Une maison garde un seul livre de recettes. On enlève le livre, mais les plats déjà prêts restent sur la table. Que ne peut-on plus faire dans cette maison ?",
+  "greffes-lire": "Tu veux savoir si un couteau coupe trop. Tu cherches des gens qui l’ont utilisé sans se blesser. Fais pareil ici : cherche des souris opérées à qui rien n’arrive.",
+  "greffes-cause": "Cache la colonne du résultat, et range les quatre lignes en deux paquets : ceux qui se ressemblent, ceux qui diffèrent. Puis découvre le résultat. Qu’ont en commun les deux lignes du même paquet ?",
+  "cmh-ou": "Pose ton doigt sur chaque cellule et réponds à deux questions. Que vois-tu au milieu ? Que vois-tu tout autour ? Une seule cellule répond « rien » : cherche ce qui lui manque.",
+  "peptides": "Devant une boulangerie, la vitrine montre des morceaux de ce qui se cuit au fond. Tu n’as pas besoin d’entrer pour deviner. Ici, trouve ce que la vitrine expose, puis cherche où la même chose est fabriquée.",
+  "cmh-genes": "Deux personnes parlent en même temps dans une pièce. Si tu entends deux voix, aucune n’a fait taire l’autre. Sur la cellule de l’enfant, combien de voix entends-tu ?",
+  "hybrides": "Un gardien connaît une liste de badges. Il arrête un visiteur qui porte un badge inconnu. Il ne remarque pas un badge qui manque. Le receveur joue le gardien : quels badges connaît la souris A ? Et le petit A×B ?",
+  "abo-lire": "Une clé tourne dans une serrure : tu sais que la serrure est là. L’anti-A est une clé, et le paquet dit qu’elle a tourné. Dans quelle goutte une clé a-t-elle trouvé sa serrure ?",
+  "inconnus": "Un cadenas à un seul chiffre s’ouvre vite par hasard. Un cadenas à six roues, avec des milliers de signes par roue, presque jamais. Pour le CMH, qu’est-ce qui joue les signes d’une roue ?",
+  "rappel": "Pense à un plateau et à ce qu’on pose dessus. Un voisin a son propre plateau. Toi, malade, tu as toujours le tien. Pour chaque cellule, dis d’abord : le plateau, ou le plat ?",
+  "sortie": "Cent élèves portent un maillot jaune dans la cour. Plus tard, il y en a 40 dans la cour et 60 en classe, toujours en jaune. Qu’ont fait ces 60 élèves ?",
+  "serum-temoin": "Un ami mélange deux poudres, et la tache part. Il dit : « C’est le mélange ». Tu réponds : « Peut-être que la seconde suffisait ». Quel essai demandes-tu pour trancher ?",
+  "protocole": "Pour savoir si un engrais marche, tu prends deux pots pareils. Même terre, même graine, même eau. Tu mets l’engrais dans un seul. Refais ce montage avec les souris et le produit.",
+  "pont": "Tu ramasses la casquette d’un voleur, et tu la montres au bout de ton propre bras. À qui est la casquette ? À qui est le bras ? Pose les deux mêmes questions au macrophage.",
+  "bac24-geste": "Deux photos presque pareilles : avant de les commenter, tu cherches la différence. Lis le nom des deux lots, mot par mot. Qu’a reçu l’un, que l’autre n’a pas ?",
+  "retour": "Dessine deux listes. Celle du rein : a et b. Celle du fils : a et c. Barre dans la liste du rein tout ce que le fils connaît déjà. Que reste-t-il, et que va en faire son corps ?",
+};

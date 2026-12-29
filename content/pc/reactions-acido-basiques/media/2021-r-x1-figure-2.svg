@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 488" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : schéma d’un montage de dosage, avec quatre flèches numérotées de 1 à 4. À gauche, un appareil à affichage numérique, qui indique 3.00, est posé sur un support élévateur ; un câble en part jusqu’à une tige plongée dans un récipient. Ce récipient, qui contient un liquide, est posé sur un boîtier muni d’un bouton. Au-dessus, un long tube vertical fixé à un support par une pince contient un liquide et se termine par un robinet. La flèche 1 touche l’appareil à affichage ; la flèche 2 touche la paroi du tube, au-dessus du liquide ; la flèche 4 entre dans la colonne de liquide du tube ; la flèche 3 entre dans le liquide du récipient.">
+  <!--
+    Sujet 2021 R, Exercice 1, Partie 1, figure 2 (alloschool element/127290, page 2).
+    Redessinée sur les cotes du scan : la pointe de chaque flèche tombe au même endroit que sur l'original
+    (2 : paroi du tube au-dessus du niveau ; 4 : dans la colonne de liquide ; 3 : dans le liquide du bécher).
+  -->
+  <rect x="294.5" y="49.4" width="11" height="381.9" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <rect x="19.8" y="429.4" width="323" height="10.6" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <rect x="25.1" y="440" width="26.6" height="7.6" fill="var(--figure-ink)"/>
+  <rect x="308.9" y="440" width="27" height="7.6" fill="var(--figure-ink)"/>
+  <path d="M 195.3 43.7 H 213.9 V 286.9 L 205.2 311.6 H 203.7 L 195.3 286.9 z" fill="var(--figure-grid)" opacity="0.8"/>
+  <path d="M 187 14.4 L 195.3 28.5 V 286.9 L 203.3 311.6 V 328.7 M 221.9 14.4 L 213.9 28.5 V 286.9 L 205.6 311.6 V 328.7 M 195.3 43.7 H 213.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M 195.3 62.7 H 201.4 M 195.3 77.1 H 201.4 M 195.3 91.6 H 201.4 M 195.3 106 H 201.4 M 195.3 120.5 H 201.4 M 195.3 134.9 H 201.4 M 195.3 176.7 H 201.4 M 195.3 191.1 H 201.4 M 195.3 205.6 H 201.4 M 195.3 220 H 201.4 M 195.3 234.5 H 201.4 M 195.3 248.9 H 201.4 M 195.3 263.3 H 201.4 M 195.3 277.8 H 201.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <rect x="197.6" y="329.8" width="14.4" height="4.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M 212.8 319.2 V 343.9" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M 204.4 334.4 V 345" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <rect x="191.5" y="144.4" width="16.7" height="27.7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M 208.2 147.1 L 244 149.7 V 166.4 L 208.2 169.1 z" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="244" y="152.8" width="89.3" height="11" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <circle cx="300.2" cy="158.8" r="12.9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M 285 144.4 Q 308.6 152.8 315.4 173.7 Q 292.6 165.3 285 144.4 z" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="0.6"/>
+  <rect x="153.5" y="386.1" width="101.8" height="43.3" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="206" cy="416.9" r="8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="170.2" y="365.6" width="67.3" height="20.5" fill="var(--figure-grid)" opacity="0.8"/>
+  <path d="M 170.2 365.6 H 237.5" fill="none" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M 170.2 323.8 V 385.3 M 237.5 326 V 385.3" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <rect x="193" y="377.7" width="24.3" height="7.6" fill="var(--figure-ink)" rx="3"/>
+  <rect x="178.6" y="323" width="9.1" height="47.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <circle cx="183.2" cy="375.4" r="4.2" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M 138.7 375.4 C 159.6 376.2 138.7 273.6 165.3 273.6 C 178.6 273.6 183.2 300.2 183.2 323" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="23.6" y="322.2" width="118.2" height="57.8" fill="var(--figure-surface)" rx="6" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="81.3" y="330.6" width="50.9" height="25.8" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <rect x="28.1" y="330.6" width="50.2" height="25.8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="0.9"/>
+  <text x="106.8" y="349.6" fill="var(--figure-ink)" font-size="14" text-anchor="middle">3.00</text>
+  <rect x="36.5" y="361.8" width="19.8" height="12.2" fill="var(--figure-ink-soft)" rx="4"/>
+  <rect x="72.2" y="361.8" width="19.8" height="12.2" fill="var(--figure-ink-soft)" rx="4"/>
+  <rect x="107.9" y="361.8" width="19.8" height="12.2" fill="var(--figure-ink-soft)" rx="4"/>
+  <rect x="30.4" y="380.8" width="104.5" height="5.3" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M 41.8 386.8 L 123.5 420.3 M 123.5 386.8 L 41.8 420.3" fill="none" stroke="var(--figure-ink)" stroke-width="4"/>
+  <rect x="28.1" y="421" width="107.9" height="6.8" fill="var(--figure-grid)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M 35 404.3 H 68.4 M 35 400.1 V 408.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M125.4 35.7L185.6 35.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M194.6 35.7L185.6 39.7L185.6 31.7z" fill="var(--figure-ink)"/>
+  <circle cx="112.1" cy="36.9" r="12.5" fill="var(--figure-ink)"/>
+  <text x="112.1" y="41.4" fill="var(--figure-surface)" font-size="13" text-anchor="middle" font-weight="700">2</text>
+  <path d="M158.8 221.2L192 221.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M201 221.2L192 225.2L192 217.2z" fill="var(--figure-ink)"/>
+  <circle cx="145.5" cy="223.1" r="12.5" fill="var(--figure-ink)"/>
+  <text x="145.5" y="227.6" fill="var(--figure-surface)" font-size="13" text-anchor="middle" font-weight="700">4</text>
+  <path d="M63.1 275.5L78 313.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M81.3 321.9L74.3 314.9L81.7 312z" fill="var(--figure-ink)"/>
+  <circle cx="55.1" cy="264.9" r="12.5" fill="var(--figure-ink)"/>
+  <text x="55.1" y="269.4" fill="var(--figure-surface)" font-size="13" text-anchor="middle" font-weight="700">1</text>
+  <path d="M263 364.8L237.4 372.5" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M228.8 375.1L236.2 368.6L238.5 376.3z" fill="var(--figure-ink)"/>
+  <circle cx="275.5" cy="361.8" r="12.5" fill="var(--figure-ink)"/>
+  <text x="275.5" y="366.3" fill="var(--figure-surface)" font-size="13" text-anchor="middle" font-weight="700">3</text>
+  <text x="188.1" y="475.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

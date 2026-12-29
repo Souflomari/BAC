@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 0 740 356" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : un globule rouge au centre, dont un point de la membrane est agrandi à gauche et à droite. Figure a : des molécules de streptolysine O ; l’une est posée sur le récepteur membranaire, porté par la membrane cytoplasmique du globule rouge ; flèches vers « Lyse du globule rouge », puis « Libération de l’hémoglobine », puis « Liquide rougi ». Figure b : des antistreptolysines O (ASLO), en forme de Y, tiennent chacune deux molécules de streptolysine O au bout de leurs bras ; le récepteur membranaire est vide ; flèche vers « Globule rouge intact ».">
+  <!--
+    Sujet de SVT 2024, session normale, filière SVT (NS 32F), exercice 4, document 2, page 6.
+    Mêmes éléments et mêmes légendes ; le bleu décoratif du centre du globule rouge n'est pas repris.
+  -->
+  <circle cx="214" cy="18" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="214" cy="18" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <circle cx="236" cy="24" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="236" cy="24" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <circle cx="178" cy="46" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="178" cy="46" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <circle cx="207" cy="44" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="207" cy="44" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <circle cx="238" cy="46" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="238" cy="46" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <circle cx="180" cy="68" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="180" cy="68" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <circle cx="203" cy="71" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="203" cy="71" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <circle cx="246" cy="64" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="246" cy="64" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <circle cx="230" cy="82" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="230" cy="82" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <rect x="134" y="128" width="150" height="52" fill="var(--figure-ink-soft)" fill-opacity=".1"/>
+  <path d="M139 133h1.4M147 133h1.4M155 133h1.4M163 133h1.4M171 133h1.4M179 133h1.4M187 133h1.4M195 133h1.4M203 133h1.4M211 133h1.4M219 133h1.4M227 133h1.4M235 133h1.4M243 133h1.4M251 133h1.4M259 133h1.4M267 133h1.4M143 139h1.4M151 139h1.4M159 139h1.4M167 139h1.4M175 139h1.4M183 139h1.4M191 139h1.4M199 139h1.4M207 139h1.4M215 139h1.4M223 139h1.4M231 139h1.4M239 139h1.4M247 139h1.4M255 139h1.4M263 139h1.4M271 139h1.4M139 145h1.4M147 145h1.4M155 145h1.4M163 145h1.4M171 145h1.4M179 145h1.4M187 145h1.4M195 145h1.4M203 145h1.4M211 145h1.4M219 145h1.4M227 145h1.4M235 145h1.4M243 145h1.4M251 145h1.4M259 145h1.4M267 145h1.4M143 151h1.4M151 151h1.4M159 151h1.4M167 151h1.4M175 151h1.4M183 151h1.4M191 151h1.4M199 151h1.4M207 151h1.4M215 151h1.4M223 151h1.4M231 151h1.4M239 151h1.4M247 151h1.4M255 151h1.4M263 151h1.4M271 151h1.4M139 157h1.4M147 157h1.4M155 157h1.4M163 157h1.4M171 157h1.4M179 157h1.4M187 157h1.4M195 157h1.4M203 157h1.4M211 157h1.4M219 157h1.4M227 157h1.4M235 157h1.4M243 157h1.4M251 157h1.4M259 157h1.4M267 157h1.4M143 163h1.4M151 163h1.4M159 163h1.4M167 163h1.4M175 163h1.4M183 163h1.4M191 163h1.4M199 163h1.4M207 163h1.4M215 163h1.4M223 163h1.4M231 163h1.4M239 163h1.4M247 163h1.4M255 163h1.4M263 163h1.4M271 163h1.4M139 169h1.4M147 169h1.4M155 169h1.4M163 169h1.4M171 169h1.4M179 169h1.4M187 169h1.4M195 169h1.4M203 169h1.4M211 169h1.4M219 169h1.4M227 169h1.4M235 169h1.4M243 169h1.4M251 169h1.4M259 169h1.4M267 169h1.4M143 175h1.4M151 175h1.4M159 175h1.4M167 175h1.4M175 175h1.4M183 175h1.4M191 175h1.4M199 175h1.4M207 175h1.4M215 175h1.4M223 175h1.4M231 175h1.4M239 175h1.4M247 175h1.4M255 175h1.4M263 175h1.4M271 175h1.4" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <path d="M134 128L284 128" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M134 180L284 180" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M198 128v-28A10 10 0 0 0 218 100v28z" stroke="var(--figure-ink)" stroke-width="1.4" fill="var(--figure-surface)" stroke-linejoin="round"/>
+  <circle cx="208" cy="97" r="7" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="208" cy="97" r="7" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <text x="66" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Streptolysine O</text>
+  <path d="M120 36L163.9 60.6" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M170 64L164.8 57L161.3 63.2z" fill="var(--figure-ink)"/>
+  <text x="66" y="80" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Récepteur</text>
+  <text x="66" y="96" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">membranaire</text>
+  <path d="M112 84L189.4 111.6" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M196 114L189.7 107.9L187.3 114.7z" fill="var(--figure-ink)"/>
+  <text x="62" y="140" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Membrane</text>
+  <text x="62" y="156" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">cytoplasmique</text>
+  <text x="62" y="172" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">du globule rouge</text>
+  <path d="M103 137L131.1 142.6" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M138 144L130.9 138.9L129.4 146z" fill="var(--figure-ink)"/>
+  <path d="M208 184L208 200" stroke="var(--figure-ink)" stroke-width="2.2" fill="none"/>
+  <path d="M208 208L213 199L203 199z" fill="var(--figure-ink)"/>
+  <text x="208" y="223" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lyse du globule rouge</text>
+  <path d="M208 230L208 246" stroke="var(--figure-ink)" stroke-width="2.2" fill="none"/>
+  <path d="M208 254L213 245L203 245z" fill="var(--figure-ink)"/>
+  <text x="208" y="269" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Libération de l’hémoglobine</text>
+  <path d="M208 276L208 292" stroke="var(--figure-ink)" stroke-width="2.2" fill="none"/>
+  <path d="M208 300L213 291L203 291z" fill="var(--figure-ink)"/>
+  <text x="208" y="315" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Liquide rougi</text>
+  <path d="M352 14L352 22" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <text x="352" y="38" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Globule rouge</text>
+  <path d="M352 46L352 72" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <path d="M352 186L352 322" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <path d="M352 82C363.7 82 379.7 84 388 92C396.3 100 401 117.7 402 130C403 142.3 400.7 156.7 394 166C387.3 175.3 373.3 183.7 362 186C350.7 188.3 336 185 326 180C316 175 306 166 302 156C298 146 299.3 130.7 302 120C304.7 109.3 309.7 98.3 318 92C326.3 85.7 340.3 82 352 82z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" stroke-linejoin="round" fill-opacity=".4"/>
+  <path d="M352 106C361.7 104.3 372.7 108.3 378 114C383.3 119.7 385.7 131.7 384 140C382.3 148.3 375.3 160 368 164C360.7 168 347.7 166.7 340 164C332.3 161.3 325.3 154.7 322 148C318.7 141.3 315 131 320 124C325 117 342.3 107.7 352 106z" stroke="var(--figure-ink)" stroke-width="1.2" fill="var(--figure-surface)" stroke-linejoin="round"/>
+  <rect x="334" y="72" width="36" height="28" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M334 84C306 82 300 104 264.6 115.3" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M256 118L267 119.7L264 110.2z" fill="var(--figure-ink)"/>
+  <path d="M370 82C400 76 410 110 440 143.3" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M446 150L443 139.2L435.6 145.9z" fill="var(--figure-ink)"/>
+  <path d="M545.8 35.8L564.2 17.4" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M550.2 40.2L568.6 21.8" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M544.9 42L519.8 48.8" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M543.3 36L518.2 42.8" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <circle cx="513.2" cy="47.3" r="6.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="513.2" cy="47.3" r="6.4" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <path d="M549.1 42.9L538.1 66.5" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M543.5 40.3L532.5 63.9" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <circle cx="532.8" cy="70.6" r="6.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="532.8" cy="70.6" r="6.4" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <path d="M468.9 84.9L444.5 76" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M471.1 79.1L446.6 70.2" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M474 78.9L500 78.9" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M474 85.1L500 85.1" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <circle cx="506" cy="82" r="6.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="506" cy="82" r="6.4" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <path d="M474.9 83.1L491.7 103" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M470.2 87.1L486.9 107" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <circle cx="493.1" cy="109.6" r="6.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="493.1" cy="109.6" r="6.4" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <path d="M551 129.2L557.7 154.3" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M545 130.8L551.7 155.9" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M543.2 128.5L528.3 107.2" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M548.2 124.9L533.3 103.6" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <circle cx="527.4" cy="100.5" r="6.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="527.4" cy="100.5" r="6.4" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <path d="M546 125.3L552.8 100.2" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <path d="M552 126.9L558.8 101.8" stroke="var(--figure-ink)" stroke-width="4.6" fill="none"/>
+  <circle cx="557.3" cy="95.2" r="6.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <circle cx="557.3" cy="95.2" r="6.4" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1.3" fill-opacity=".6"/>
+  <text x="646" y="68" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Antistreptolysine O</text>
+  <text x="646" y="84" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">(ASLO)</text>
+  <path d="M600 54L577.9 39.8" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M572 36L576.8 43.4L580.7 37.3z" fill="var(--figure-ink)"/>
+  <text x="650" y="136" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Streptolysine O</text>
+  <path d="M598 130L572 104.9" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M567 100L570.2 108.2L575.3 103z" fill="var(--figure-ink)"/>
+  <rect x="408" y="222" width="150" height="52" fill="var(--figure-ink-soft)" fill-opacity=".1"/>
+  <path d="M413 227h1.4M421 227h1.4M429 227h1.4M437 227h1.4M445 227h1.4M453 227h1.4M461 227h1.4M469 227h1.4M477 227h1.4M485 227h1.4M493 227h1.4M501 227h1.4M509 227h1.4M517 227h1.4M525 227h1.4M533 227h1.4M541 227h1.4M417 233h1.4M425 233h1.4M433 233h1.4M441 233h1.4M449 233h1.4M457 233h1.4M465 233h1.4M473 233h1.4M481 233h1.4M489 233h1.4M497 233h1.4M505 233h1.4M513 233h1.4M521 233h1.4M529 233h1.4M537 233h1.4M545 233h1.4M413 239h1.4M421 239h1.4M429 239h1.4M437 239h1.4M445 239h1.4M453 239h1.4M461 239h1.4M469 239h1.4M477 239h1.4M485 239h1.4M493 239h1.4M501 239h1.4M509 239h1.4M517 239h1.4M525 239h1.4M533 239h1.4M541 239h1.4M417 245h1.4M425 245h1.4M433 245h1.4M441 245h1.4M449 245h1.4M457 245h1.4M465 245h1.4M473 245h1.4M481 245h1.4M489 245h1.4M497 245h1.4M505 245h1.4M513 245h1.4M521 245h1.4M529 245h1.4M537 245h1.4M545 245h1.4M413 251h1.4M421 251h1.4M429 251h1.4M437 251h1.4M445 251h1.4M453 251h1.4M461 251h1.4M469 251h1.4M477 251h1.4M485 251h1.4M493 251h1.4M501 251h1.4M509 251h1.4M517 251h1.4M525 251h1.4M533 251h1.4M541 251h1.4M417 257h1.4M425 257h1.4M433 257h1.4M441 257h1.4M449 257h1.4M457 257h1.4M465 257h1.4M473 257h1.4M481 257h1.4M489 257h1.4M497 257h1.4M505 257h1.4M513 257h1.4M521 257h1.4M529 257h1.4M537 257h1.4M545 257h1.4M413 263h1.4M421 263h1.4M429 263h1.4M437 263h1.4M445 263h1.4M453 263h1.4M461 263h1.4M469 263h1.4M477 263h1.4M485 263h1.4M493 263h1.4M501 263h1.4M509 263h1.4M517 263h1.4M525 263h1.4M533 263h1.4M541 263h1.4M417 269h1.4M425 269h1.4M433 269h1.4M441 269h1.4M449 269h1.4M457 269h1.4M465 269h1.4M473 269h1.4M481 269h1.4M489 269h1.4M497 269h1.4M505 269h1.4M513 269h1.4M521 269h1.4M529 269h1.4M537 269h1.4M545 269h1.4" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <path d="M408 222L558 222" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M408 274L558 274" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M472 222v-28A10 10 0 0 0 492 194v28z" stroke="var(--figure-ink)" stroke-width="1.4" fill="var(--figure-surface)" stroke-linejoin="round"/>
+  <text x="650" y="192" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Récepteur</text>
+  <text x="650" y="208" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">membranaire</text>
+  <path d="M604 200L503 205.6" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M496 206L504.2 209.2L503.8 202z" fill="var(--figure-ink)"/>
+  <text x="646" y="242" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Membrane</text>
+  <text x="646" y="258" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">cytoplasmique</text>
+  <text x="646" y="274" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">du globule rouge</text>
+  <path d="M600 246L563 246" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M556 246L564 249.6L564 242.4z" fill="var(--figure-ink)"/>
+  <path d="M482 278L482 294" stroke="var(--figure-ink)" stroke-width="2.2" fill="none"/>
+  <path d="M482 302L487 293L477 293z" fill="var(--figure-ink)"/>
+  <text x="482" y="317" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Globule rouge</text>
+  <text x="482" y="333" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">intact</text>
+  <text x="60" y="317" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Figure a</text>
+  <text x="650" y="317" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Figure b</text>
+  <text x="352" y="346" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

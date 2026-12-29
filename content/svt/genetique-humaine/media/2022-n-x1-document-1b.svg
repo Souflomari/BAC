@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 552" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1, figure b : intervention des ribosomes dans la synthèse de l’hémoglobine, en deux cadres. Individu sain : cinq grandes et cinq petites sous-unités libres, deux flèches vers l’ARNm de l’hémoglobine, qui porte cinq grandes sous-unités, chacune avec une petite sous-unité ; flèche vers cinq molécules, « Quantité normale d’hémoglobine ». Individu malade : cinq grandes et deux petites sous-unités libres ; l’ARNm porte trois grandes sous-unités seules, puis deux grandes sous-unités avec une petite ; flèche vers deux molécules, « Quantité faible d’hémoglobine ». Légende : petite sous-unité, grande sous-unité.">
+  <!--
+    Sujet de SVT 2022, session normale, filière SVT (NS 32F), exercice 1, document 1, figure b, page 2.
+    Mêmes éléments, en même nombre et à la même place ; les molécules d'hémoglobine sont redessinées à notre main.
+  -->
+  <rect x="10" y="10" width="640" height="222" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="8 6"/>
+  <rect x="10" y="244" width="640" height="222" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="8 6"/>
+  <path d="M76.1 48.3A18 18 0 1 1 104.9 48.3z" fill="var(--figure-surface)"/>
+  <path d="M76.1 48.3A18 18 0 1 1 104.9 48.3z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M79 277.1A18 18 0 1 1 107.8 277.1z" fill="var(--figure-surface)"/>
+  <path d="M79 277.1A18 18 0 1 1 107.8 277.1z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M27 50.5A18 18 0 1 1 55.8 50.5z" fill="var(--figure-surface)"/>
+  <path d="M27 50.5A18 18 0 1 1 55.8 50.5z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M29.9 279.3A18 18 0 1 1 58.7 279.3z" fill="var(--figure-surface)"/>
+  <path d="M29.9 279.3A18 18 0 1 1 58.7 279.3z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M120.4 67.4A18 18 0 1 1 149.2 67.4z" fill="var(--figure-surface)"/>
+  <path d="M120.4 67.4A18 18 0 1 1 149.2 67.4z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M123.3 296.2A18 18 0 1 1 152.1 296.2z" fill="var(--figure-surface)"/>
+  <path d="M123.3 296.2A18 18 0 1 1 152.1 296.2z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M29.3 91.3A18 18 0 1 1 58.1 91.3z" fill="var(--figure-surface)"/>
+  <path d="M29.3 91.3A18 18 0 1 1 58.1 91.3z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M32.2 320.1A18 18 0 1 1 61 320.1z" fill="var(--figure-surface)"/>
+  <path d="M32.2 320.1A18 18 0 1 1 61 320.1z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M78.4 87.6A18 18 0 1 1 107.2 87.6z" fill="var(--figure-surface)"/>
+  <path d="M78.4 87.6A18 18 0 1 1 107.2 87.6z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M81.3 316.4A18 18 0 1 1 110.1 316.4z" fill="var(--figure-surface)"/>
+  <path d="M81.3 316.4A18 18 0 1 1 110.1 316.4z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M38.3 126.5A12.5 12.5 0 1 0 58.3 126.5z" fill="var(--figure-surface)"/>
+  <path d="M38.3 126.5A12.5 12.5 0 1 0 58.3 126.5z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M79 133.1A12.5 12.5 0 1 0 99 133.1z" fill="var(--figure-surface)"/>
+  <path d="M79 133.1A12.5 12.5 0 1 0 99 133.1z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M116.5 142.7A12.5 12.5 0 1 0 136.5 142.7z" fill="var(--figure-surface)"/>
+  <path d="M116.5 142.7A12.5 12.5 0 1 0 136.5 142.7z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M38.3 156.4A12.5 12.5 0 1 0 58.3 156.4z" fill="var(--figure-surface)"/>
+  <path d="M38.3 156.4A12.5 12.5 0 1 0 58.3 156.4z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M79 158.5A12.5 12.5 0 1 0 99 158.5z" fill="var(--figure-surface)"/>
+  <path d="M79 158.5A12.5 12.5 0 1 0 99 158.5z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M92.8 374.8A12.5 12.5 0 1 0 112.8 374.8z" fill="var(--figure-surface)"/>
+  <path d="M92.8 374.8A12.5 12.5 0 1 0 112.8 374.8z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M130 359.4A12.5 12.5 0 1 0 150 359.4z" fill="var(--figure-surface)"/>
+  <path d="M130 359.4A12.5 12.5 0 1 0 150 359.4z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M161.8 68.2L187.4 85.1" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M194.1 89.5L185.3 88.2L189.5 81.9z" fill="var(--figure-ink)"/>
+  <path d="M158.1 137.7L190.4 113.4" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M196.8 108.6L192.7 116.4L188.1 110.4z" fill="var(--figure-ink)"/>
+  <path d="M169.7 290.8L201.3 310.8" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M208 315.1L199.2 314.1L203.3 307.6z" fill="var(--figure-ink)"/>
+  <path d="M179.3 369.8L206.8 337.8" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M212 331.8L209.6 340.3L203.9 335.4z" fill="var(--figure-ink)"/>
+  <path d="M210.5 102.8L472 109.6" stroke="var(--figure-ink)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  <path d="M225.1 329.1L486.5 335.9" stroke="var(--figure-ink)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  <path d="M221.1 103.2A18 18 0 1 1 249.9 103.2z" fill="var(--figure-surface)"/>
+  <path d="M221.1 103.2A18 18 0 1 1 249.9 103.2z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M225.5 105.3A12.5 12.5 0 1 0 245.5 105.3z" fill="var(--figure-surface)"/>
+  <path d="M225.5 105.3A12.5 12.5 0 1 0 245.5 105.3z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M268.1 104.4A18 18 0 1 1 296.9 104.4z" fill="var(--figure-surface)"/>
+  <path d="M268.1 104.4A18 18 0 1 1 296.9 104.4z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M272.5 106.5A12.5 12.5 0 1 0 292.5 106.5z" fill="var(--figure-surface)"/>
+  <path d="M272.5 106.5A12.5 12.5 0 1 0 292.5 106.5z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M317.2 105.7A18 18 0 1 1 346 105.7z" fill="var(--figure-surface)"/>
+  <path d="M317.2 105.7A18 18 0 1 1 346 105.7z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M321.6 107.8A12.5 12.5 0 1 0 341.6 107.8z" fill="var(--figure-surface)"/>
+  <path d="M321.6 107.8A12.5 12.5 0 1 0 341.6 107.8z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M365.4 107A18 18 0 1 1 394.2 107z" fill="var(--figure-surface)"/>
+  <path d="M365.4 107A18 18 0 1 1 394.2 107z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M369.8 109.1A12.5 12.5 0 1 0 389.8 109.1z" fill="var(--figure-surface)"/>
+  <path d="M369.8 109.1A12.5 12.5 0 1 0 389.8 109.1z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M417.6 108.3A18 18 0 1 1 446.4 108.3z" fill="var(--figure-surface)"/>
+  <path d="M417.6 108.3A18 18 0 1 1 446.4 108.3z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M422 110.4A12.5 12.5 0 1 0 442 110.4z" fill="var(--figure-surface)"/>
+  <path d="M422 110.4A12.5 12.5 0 1 0 442 110.4z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M235.6 308.3A18 18 0 1 1 264.4 308.3z" fill="var(--figure-surface)"/>
+  <path d="M235.6 308.3A18 18 0 1 1 264.4 308.3z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M282.2 308.3A18 18 0 1 1 311 308.3z" fill="var(--figure-surface)"/>
+  <path d="M282.2 308.3A18 18 0 1 1 311 308.3z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M331.7 308.3A18 18 0 1 1 360.5 308.3z" fill="var(--figure-surface)"/>
+  <path d="M331.7 308.3A18 18 0 1 1 360.5 308.3z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M379.6 333.1A18 18 0 1 1 408.4 333.1z" fill="var(--figure-surface)"/>
+  <path d="M379.6 333.1A18 18 0 1 1 408.4 333.1z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M384 335.1A12.5 12.5 0 1 0 404 335.1z" fill="var(--figure-surface)"/>
+  <path d="M384 335.1A12.5 12.5 0 1 0 404 335.1z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M432 334.4A18 18 0 1 1 460.8 334.4z" fill="var(--figure-surface)"/>
+  <path d="M432 334.4A18 18 0 1 1 460.8 334.4z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <path d="M436.4 336.5A12.5 12.5 0 1 0 456.4 336.5z" fill="var(--figure-surface)"/>
+  <path d="M436.4 336.5A12.5 12.5 0 1 0 456.4 336.5z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <text x="451" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="end">ARNm de l’hémoglobine</text>
+  <path d="M466.6 41.2L466.6 97.5" stroke="var(--figure-ink)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <path d="M466.6 105.5L462.8 97.5L470.4 97.5z" fill="var(--figure-ink)"/>
+  <text x="461.4" y="265.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">ARNm de l’hémoglobine</text>
+  <path d="M479 265.8L479 321.3" stroke="var(--figure-ink)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <path d="M479 329.3L475.2 321.3L482.8 321.3z" fill="var(--figure-ink)"/>
+  <path d="M488.6 110L533.6 110" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M541.6 110L533.6 113.8L533.6 106.2z" fill="var(--figure-ink)"/>
+  <path d="M504.6 333.9L549.7 333.9" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M557.7 333.9L549.7 337.7L549.7 330.1z" fill="var(--figure-ink)"/>
+  <path d="M555.2 29.6c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M604 26.5c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M559.3 83.7c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M606.1 80.6c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M581.2 123.2c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M564.5 262.6c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M602 300c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <text x="588" y="188.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Quantité normale</text>
+  <text x="588" y="204.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d’hémoglobine</text>
+  <text x="592.6" y="376.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Quantité faible</text>
+  <text x="592.6" y="392.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d’hémoglobine</text>
+  <text x="311.6" y="203.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Individu sain</text>
+  <text x="311.6" y="442.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Individu malade</text>
+  <path d="M20 488.5A12.5 12.5 0 1 0 40 488.5z" fill="var(--figure-surface)"/>
+  <path d="M20 488.5A12.5 12.5 0 1 0 40 488.5z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <text x="56" y="500" fill="var(--figure-ink)" font-size="13">Petite sous-unité du ribosome</text>
+  <path d="M315.6 508.8A18 18 0 1 1 344.4 508.8z" fill="var(--figure-surface)"/>
+  <path d="M315.6 508.8A18 18 0 1 1 344.4 508.8z" stroke="var(--figure-ink)" stroke-width="1.6" fill="var(--figure-ink-soft)" fill-opacity="0.3" stroke-linejoin="round"/>
+  <text x="358" y="500" fill="var(--figure-ink)" font-size="13">Grande sous-unité du ribosome</text>
+  <text x="330" y="543" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 1 – Figure (b)</text>
+</svg>

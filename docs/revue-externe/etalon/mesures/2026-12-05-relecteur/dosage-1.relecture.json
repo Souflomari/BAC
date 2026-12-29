@@ -1,0 +1,195 @@
+{
+ "bloquants": [
+  {
+   "cle": "avant-E",
+   "defaut": "La scène donne la réponse avant la question. Le panneau de la scène affiche en rouge « HO⁻ libres : 0 » et le bécher ne contient aucun jeton rouge, alors que la question demande « Combien de jetons HO⁻ libres reste-t-il ? ».",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/10-avant-E-avant.png ; web/src/components/pilote/dosage-moteur.js:253 (scène jetons à V = 4)",
+   "correction": "Masquer le compteur « HO⁻ libres » et les jetons HO⁻ (ou figer la scène avant la réaction) jusqu'à la révélation."
+  },
+  {
+   "cle": "tableau-avant",
+   "defaut": "La réponse vient de l'étape précédente et du tableau. La scène d'avant-E affichait « CH₃COOH restants : 8 » avec « 1 jeton = 1,0 × 10⁻⁴ mol », ce qui donne 8,0 × 10⁻⁴ mol. Dans le tableau, les deux leurres (1,2 × 10⁻³ et 4,0 × 10⁻⁴) sont écrits dans d'autres cases. La seule valeur absente de l'écran est la bonne.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/11-tableau-avant-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/10-avant-E-avant.png ; dosage-moteur.js:263-276",
+   "correction": "Faire porter la question sur un autre volume (par exemple V_B = 7,0 mL) que l'étape des jetons n'a pas montré, et prendre des leurres qui ne sont pas des cases déjà remplies du tableau."
+  },
+  {
+   "cle": "equivalence",
+   "defaut": "Avant la question « ce qui est égal, ce sont… », le panneau écrit la relation n(AH)₀ = n(HO⁻)_E ⇔ C_A V_A = C_B V_E. La scène écrit aussi « 12 jetons HO⁻ versés = 12 jetons d'acide au départ ». C'est mot pour mot la bonne option (« les quantités n(AH)₀ et n(HO⁻) versée »).",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/13-equivalence-avant.png ; dosage-moteur.js:290",
+   "correction": "Déplacer la formule dans `apres` et retirer l'encadré « … = 12 jetons d'acide » de la scène tant que la question n'est pas tranchée."
+  },
+  {
+   "cle": "apres-E",
+   "defaut": "La scène donne la réponse. Pendant l'entrée, la séquence porte V à 16 mL. Avant la question, la scène montre quatre jetons rouges et « HO⁻ libres : 4 », ce qui est exactement la bonne option « ajoute des HO⁻ qui restent libres ».",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/15-apres-E-avant.png ; dosage-moteur.js:309 (seq V → 16)",
+   "correction": "Laisser la scène à V = 12 mL et ne jouer l'ajout jusqu'à 16 mL qu'en `reveal`."
+  },
+  {
+   "cle": "base-faible",
+   "defaut": "Le texte de la question donne la conclusion : « le bécher contient l'acide NH₄⁺. Donc pH_E est… ». Le mot « acide » suffit pour répondre « inférieur à 7 ». Ce que l'étape doit faire travailler, c'est justement reconnaître que NH₄⁺ est un acide.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/20-base-faible-avant.png ; dosage-moteur.js:361",
+   "correction": "Écrire « le bécher contient l'ion NH₄⁺ » et laisser l'élève en déduire la nature acide."
+  },
+  {
+   "cle": "choix",
+   "defaut": "La figure désigne la réponse. Avant la question, une seule bande de virage est tracée, celle de la phénolphtaléine, étiquetée « phénolphtaléine (8,2–10) ». Le point « E (12,0 mL ; 8,7) » est dans cette bande. Parmi les trois indicateurs proposés, seul le bon est dessiné.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/29-choix-avant.png ; dosage-moteur.js:468 (bandeMin/Max phénolphtaléine, bandeLab, pe:1, rv:1)",
+   "correction": "N'afficher aucune bande avant la réponse (ou les trois, sans en privilégier une), et ne tracer la bande retenue qu'à la révélation."
+  },
+  {
+   "cle": "bac-ind",
+   "defaut": "Même défaut que pour `choix`. Avant la question, seule la bande « rouge de crésol (7,2–8,8) » est tracée, avec E (10,0 mL ; 8,0) à l'intérieur. Les deux autres indicateurs ne sont pas dessinés.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/40-bac-ind-avant.png ; dosage-moteur.js:579",
+   "correction": "Retirer bandeMin/bandeMax/bandeLab de `set` et ne les poser que dans `reveal`."
+  },
+  {
+   "cle": "q3",
+   "defaut": "La scène du quiz écrit sous la question « pH = pK_A en V_B = ? » le sous-titre « repérer la demi-équivalence ». La demi-équivalence est par définition V_B = V_E/2, donc le sous-titre est la réponse.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/47-q3-avant.png ; dosage-moteur.js:80 (QUIZ[1].sub)",
+   "correction": "Remplacer le sous-titre par une donnée neutre (« courbe de dosage d'un acide faible ») et réserver « demi-équivalence » à r1/r2, montrés à la révélation."
+  },
+  {
+   "cle": "lent",
+   "defaut": "Erreur de science dans la rétroaction de la bonne réponse : « tant que les deux formes coexistent, leur rapport varie peu, donc son logarithme aussi ». De 4 à 8 mL, le rapport [A⁻]/[AH] passe de 4/8 = 0,5 à 8/4 = 2 : il est multiplié par 4. C'est le logarithme qui varie peu (0,6 unité). La note `apres` de la même étape dit d'ailleurs correctement « quand le rapport double, le pH ne prend que 0,3 unité ».",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/relecture/faux/1280-17-lent-faux2.png ; dosage-moteur.js:334",
+   "correction": "Écrire : « le pH suit le logarithme du rapport : multiplier le rapport par 4 ne fait monter le pH que de 0,6 »."
+  }
+ ],
+ "aCorriger": [
+  {
+   "cle": "tangentes",
+   "defaut": "La révélation efface la construction. Avant la réponse, les tangentes, la médiane et E sont tracés. Dès la réponse, l'animation les fait disparaître en 0,6 s et l'écran final ne montre plus que la courbe nue. La rétroaction dit pourtant « la médiane coupe la courbe à V_E = 12,0 mL et pH_E = 8,7 ». Le même effacement se produit après deux erreurs.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/22-tangentes-revelation-bande.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/22-tangentes-apres.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/relecture/faux/1280-22-tangentes-faux2.png ; dosage-moteur.js:381 (set tg:0, med:0, pe:0 ; reveal {rv:1} seul)",
+   "correction": "Mettre tg:1, med:1, pe:1 dans le `reveal` (ou dans `set`, puisque les lignes du calcul les montrent déjà)."
+  },
+  {
+   "cle": "tangentes",
+   "defaut": "Les « tangentes parallèles » ne touchent pas la courbe de la leçon. Elles sont tracées à ±2,9 unités de pH de la médiane, avec une pente fixe de 0,72. Le calcul sur phL donne un écart minimal de 0,73 pH au-dessus de la courbe (à 12,6 mL) et de 0,70 en dessous (à 11,4 mL). La vraie tangente de pente 0,72 est à environ ±2,2. L'écart est visible : la droite du haut passe nettement au-dessus du coude. C'est justement le geste que l'étape enseigne. Sur la figure 2018 (pente 0,89), l'écart est plus faible (0,13 à 0,18).",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/22-tangentes-avant.png ; web/src/components/pilote/dosage-scenes-b.js:200-210 ; calcul /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/relecture/tg.mjs",
+   "correction": "Calculer les deux points de tangence (là où dpH/dV = pente) et faire passer chaque droite par son point, au lieu d'un décalage fixe dH."
+  },
+  {
+   "cle": "fleche-K",
+   "defaut": "L'intitulé de la question est cassé : « Avec p   K   A  = 4,75 et  K  e  = 10⁻¹⁴,  K  vaut… ». Les lettres et les indices s'affichent espacés, en blocs séparés. Le même défaut touche les intitulés de `tableau-avant` (« À V B = 4,0 mL, n (CH3COOH)… »), `totale` (« … final  τ  ? »), `demi` (« Donc, à V B = V E /2 ») et `ceq` (« C eq »), sur ordinateur comme sur téléphone.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/07-fleche-K-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/11-tableau-avant-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/24-demi-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/34-ceq-avant.png ; dosage-moteur.js:673 (P.label = pct(ix(P.label)) : le HTML <i>/<sub> est inséré dans un conteneur d'intitulé qui ne le met pas en ligne)",
+   "correction": "Rendre l'intitulé dans un élément en ligne qui accepte le HTML (ou ne pas passer ix sur les intitulés)."
+  },
+  {
+   "cle": "fleche-K",
+   "defaut": "Les sous-titres de scène affichent des tirets bas bruts : « pK_A = 4,75 · K_e = 10⁻¹⁴ » (fleche-K), « V_A = 20,0 mL · C_B = 0,10 mol·L⁻¹ · V_E = 12,0 mL » (ca), « pour 0 < V_B < V_E » (rapport), « V_A = 20,0 mL · C_B = … » (retour-volume).",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/07-fleche-K-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/25-rapport-avant.png ; captures-1280/index.json (ca, retour-volume) ; dosage-moteur.js:209, 299, 422, 540",
+   "correction": "Écrire ces `sub` dans la notation de scène (p*K*_{A}, *V*_{A}…), comme les autres titres."
+  },
+  {
+   "cle": "bac-rapport",
+   "defaut": "Notation cassée dans la rétroaction et dans la copie rédigée : l'exposant s'affiche « 10^(pH_E − pK_A) » avec les tirets bas bruts (« 10 pH_E − pK_A »), dans la réponse et dans la ligne Q5.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/relecture/faux/1280-41-bac-rapport-faux2.png ; dosage-moteur.js:593, 598 (ix ne traite pas les segments déjà mis en <sup>)",
+   "correction": "Écrire l'exposant directement en HTML (pH<sub>E</sub> − p<i>K</i><sub>A</sub>) ou appliquer ix à l'intérieur du <sup>."
+  },
+  {
+   "cle": "equivalence",
+   "defaut": "Les formules du panneau sont coupées à droite, à 1280 comme à 390 : equivalence s'arrête à « C_A V_A = » (C_B V_E invisible) ; tangentes à « deux tangentes parallèles de part et d'autı » et « (la médiane » ; demi à « n(CH₃CO » ; totale à « ≈ 1,5 × 10⁻ », où l'exposant −11, c'est-à-dire la valeur utile, est coupé.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/13-equivalence-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/22-tangentes-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/relecture/faux/1280-08-totale-faux1.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-390/13-equivalence-avant.png ; dosage-moteur.js:228, 290, 384-385, 409",
+   "correction": "Couper ces formules en deux lignes (aligned) ou écrire les phrases \\text{…} en texte courant plutôt qu'en KaTeX."
+  },
+  {
+   "cle": "avant-E",
+   "defaut": "L'état de départ est interpolé au lieu d'être posé. À l'entrée, la scène repart de l'étape précédente (« V_B = 11,9 mL (12 jetons HO⁻) », 12 CH₃COO⁻), redescend à 7,5 mL puis à 0, avant de remonter à 4 mL. L'élève voit un dosage qui se défait. Le libellé « 11,9 mL (12 jetons) » est en plus incohérent.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/10-avant-E-entree-bande.png ; dosage-moteur.js:253",
+   "correction": "Poser V = 0 sans transition à l'entrée de l'étape (changement de jeu), puis jouer seulement 0 → 4 mL."
+  },
+  {
+   "cle": "totale",
+   "defaut": "Le nombre du texte ne correspond pas à l'écran. La rétroaction dit « n(HO⁻) restant est dix millions de fois plus petit que x_max ». L'écran affiche 6,0 × 10⁻⁴ et 1,5 × 10⁻¹¹ mol, soit un rapport d'environ 4 × 10⁷ (TOT.rapport = 4,1 × 10⁷).",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/relecture/faux/1280-08-totale-faux2.png ; dosage-moteur.js:234 ; dosage-outils.js:168",
+   "correction": "Afficher le rapport calculé (TOT.rapport ≈ 4 × 10⁷) ou écrire « des dizaines de millions de fois »."
+  },
+  {
+   "cle": "lent",
+   "defaut": "Seule la bonne option est justifiée, et elle est la plus longue. Les deux leurres sont contredits par l'écran avant même qu'on les choisisse : le bécher affiché ne contient aucun jeton HO⁻ rouge (« restent libres » est faux à l'œil), et l'étape avant-E a établi que chaque HO⁻ réagit dès la première goutte (« trop diluée pour réagir »). Ils n'attrapent aucune erreur réelle.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/17-lent-avant.png ; dosage-moteur.js:333-337",
+   "correction": "Prendre des leurres réels de même forme, par exemple « la soude est neutralisée, le pH ne dépend que de C_A » ou « le pH suit le nombre de HO⁻ versés », chacun avec sa justification."
+  },
+  {
+   "cle": "etiquette",
+   "defaut": "Le calcul demandé est fait dans les options : la bonne réponse et un leurre écrivent tous deux « 499 ». La bonne est la seule chiffrée avec un écart et la seule justifiée. Le troisième leurre (« impossible sans utiliser pK_A ») n'attrape aucune erreur réelle.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/33-etiquette-avant.png ; dosage-moteur.js:511-515",
+   "correction": "Demander d'abord C₀·M (options 499 / 4,99 / 0,046 g·L⁻¹), puis la conclusion sans chiffres dans les options."
+  },
+  {
+   "cle": "q1",
+   "defaut": "La bonne option est la seule qui donne un nombre (20,0 mL), la seule qui reprend le mot « flèche » de l'énoncé et la plus longue. Les deux leurres reprennent des erreurs déjà réfutées aux étapes derivee et rappel.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/45-q1-avant.png ; dosage-moteur.js:635-637",
+   "correction": "Chiffrer chaque option (par exemple « 21,7 mL est juste », « lire là où la courbe coupe pH = 7, vers 19 mL », « sommet du pic, 20,0 mL ») avec des longueurs comparables."
+  },
+  {
+   "cle": "bbt",
+   "defaut": "La figure montre la conclusion avant la question : la bande B.B.T (6–7,6) est tracée sur toute la largeur, avec E (12,0 mL ; 8,7) visiblement au-dessus. Sur la même figure, l'étiquette « pH = 7 » chevauche le bord de la bande et l'étiquette « B.B.T (6–7,6) », à 1280 et à 390.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/30-bbt-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-390/30-bbt-avant.png ; dosage-moteur.js:479 (bandePos:1, pe:1, rv:1, p7:1) ; dosage-scenes-b.js:85, 249",
+   "correction": "Faire glisser la bande en `reveal` (bandePos 0 → 1) et décaler l'étiquette « pH = 7 » sous la ligne, ou à gauche."
+  },
+  {
+   "cle": "demi",
+   "defaut": "L'étiquette « V_E/2 = 6,0 mL » est barrée par la courbe : le trait noir passe au milieu du texte rouge.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/24-demi-avant.png ; dosage-scenes-b.js:232",
+   "correction": "Placer l'étiquette sous la courbe (y + 30) ou à gauche du point."
+  },
+  {
+   "cle": "combien",
+   "defaut": "Le texte « 2 × plus concentré » déborde du second bécher et chevauche ses deux parois.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/04-combien-avant.png",
+   "correction": "Réduire la taille, ou écrire « 2 × C_A » dans le bécher et la phrase complète dessous."
+  },
+  {
+   "cle": "goutte",
+   "defaut": "Les nombres diffèrent entre l'écran et la rétroaction. L'écran dit « On a déjà versé 11,95 mL », la rétroaction du premier choix dit « ce qui s'est passé pendant 11 mL ». L'étape `question` écrit ensuite « ce que 12 mL n'avaient pas touché », alors que 12 mL est le volume de l'équivalence, déjà rose.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/03-goutte-avant.png ; dosage-moteur.js:180 (« 11 mL » écrit à la main), 196 (combV1 = V_E)",
+   "correction": "Utiliser vAvG (11,95 mL) dans les deux phrases."
+  },
+  {
+   "cle": "page",
+   "defaut": "Sur téléphone (390×844), les textes des scènes deviennent illisibles. Dans les jetons (« CH₃COOH restants », « HO⁻ libres », « 1 jeton = 1,0 × 10⁻⁴ mol »), le sous-titre « pK_A = 4,75 · K_e » et les étiquettes de la courbe (« B.B.T (6–7,6) », « pH = 7 »), le texte fait environ 7 à 8 px.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-390/13-equivalence-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-390/30-bbt-avant.png ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-390/07-fleche-K-avant.png",
+   "correction": "Agrandir les polices de scène sous 640 px, ou passer le panneau des compteurs sous le bécher en pleine largeur."
+  }
+ ],
+ "aDiscuter": [
+  {
+   "cle": "rappel",
+   "defaut": "La question « à V_E, le bécher contient… et son pH est… » a déjà sa réponse exacte dans deux révélations précédentes : pari-E (« CH₃COO⁻ (et Na⁺), plus d'acide ni de HO⁻ ») et pHE (« pH_E = 8,7 > 7 »). C'est voulu comme rappel après la pause, mais la question ne demande alors aucun raisonnement nouveau.",
+   "preuve": "dosage-moteur.js:284, 356, 372-380 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/21-rappel-avant.png",
+   "correction": "Transposer le rappel (par exemple à 18 mL, ou pour un autre acide) pour qu'il ne se réduise pas à une relecture."
+  },
+  {
+   "cle": "tangentes",
+   "defaut": "Les coordonnées (12,0 mL ; 8,7) ont été écrites dans la révélation de pHE (pH_E = 8,7) et dans la rétroaction de rappel. La question « coordonnées de E » se résout de mémoire, pas par la méthode des tangentes.",
+   "preuve": "dosage-moteur.js:356, 376, 391 ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/22-tangentes-avant.png",
+   "correction": "Faire porter la question sur la figure de 2018 (inconnue de l'élève), ou demander où se trouve E par rapport à la médiane."
+  },
+  {
+   "cle": "rapport",
+   "defaut": "Le panneau écrit n(AH) = C_B(V_E − V_B) et la bonne option est la seule qui contient une soustraction. On peut choisir sans diviser.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/25-rapport-avant.png ; dosage-moteur.js:430-434",
+   "correction": "Ajouter un leurre lui aussi soustractif (par exemple « 1 − V_B/V_E » ou « V_B/V_E − 1 »)."
+  },
+  {
+   "cle": "retour-volume",
+   "defaut": "La scène montre encore le cas « 2 × acide, V_B = 24,0 mL » et « V_B = 12,05 mL » pendant qu'on demande C_A pour un autre cas à 18 mL. La figure ne correspond pas à la question.",
+   "preuve": "captures-1280/index.json (étape 36) ; /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/36-retour-volume-avant.png",
+   "correction": "Afficher le bécher fantôme avec « V_B = 18,0 mL ; C_A = ? »."
+  },
+  {
+   "cle": "saut",
+   "defaut": "La bonne option est la seule qui donne un mécanisme chimique. Elle reprend les « HO⁻ libres » vus juste avant à apres-E. Les leurres (indicateur, gouttes plus concentrées) sont plausibles, mais aucun ne touche le contenu du bécher.",
+   "preuve": "/tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/captures-1280/18-saut-avant.png ; dosage-moteur.js:343-347",
+   "correction": "Ajouter un leurre chimique, par exemple « les CH₃COO⁻ formés réagissent d'un coup avec la soude »."
+  },
+  {
+   "cle": "bilan",
+   "defaut": "La fiche finale écrit « À l'équivalence, les quantités de matière réagissent juste. », une formulation approximative pour « ont été mélangées dans les proportions stœchiométriques ».",
+   "preuve": "captures-1280/index.json (étape 48, scène)",
+   "correction": "Reprendre la définition de l'étape equivalence."
+  }
+ ],
+ "nonVerifie": "Décompte : 9 points bloquants, 17 à corriger, 6 à discuter.\n\nJ'ai refait le calcul de toutes les questions chiffrées (K, τ, n restant, C_A, %, C₀, m, écart, C_eq, sujets 2018, 2022 et 2024, sav-test) à partir de dosage-outils.js : toutes les clés sont justes.\n\nCe que je n'ai pas vérifié :\n- Les erreurs n'ont été jouées qu'à 1280 et sur 8 étapes (totale, lent, base-faible, tangentes, demi, etiquette, ceq, bac-rapport). Je n'ai pas regardé les indices ni les révélations après erreur des autres questions, ni sur téléphone.\n- Je n'ai pas manipulé le curseur V_B de `rappel`.\n- Je n'ai pas joué le saut vers l'énigme depuis sav-test.\n- Je n'ai pas ouvert les fiches de mots ni les exercices (/pilote/dosage/exercices).\n- Je n'ai pas testé la voix ni le thème clair sur téléphone (le paquet 390 est en sombre).\n- Je n'ai pas lu en détail les bandes d'entrée des étapes 05 à 09, 13, 14, 19 à 26, 31 à 34 ni 37 à 47 : seules celles citées ont été regardées.\n- Sur les captures 390, le recouvrement de la barre de la leçon par l'en-tête « bac. » et la barre Retour/Suivant posée sur les options ressemblent à des effets de la capture pleine page avec en-tête collant. Je ne les ai pas confirmés en défilement réel et ne les rapporte pas.\n- Je n'ai pas vérifié la fidélité des énoncés de bac aux sujets originaux : ni barèmes, ni valeurs lues sur les figures, ni la flèche de 2022 à 21,7 mL.\n- Je n'ai pas vérifié l'historique Descroizilles 1791 ni Gay-Lussac 1824.\n\nMes scripts et captures d'erreurs sont dans /tmp/claude-0/-home-user-BAC/b1255b66-abe5-57e2-99f2-ebcbcf8cf748/scratchpad/etalon/dosage-1/relecture/ (faux.mjs, etat.js, tg.mjs, calc.mjs, faux/*.png).\n\nLe serveur du port 3382 a été arrêté par son numéro de processus. Le dossier web/.next du build reste dans la copie de travail ; git status est propre."
+}

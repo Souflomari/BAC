@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 374" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : courbe de x, en mètres, en fonction de t au carré, en secondes au carré, sur un quadrillage de six carreaux sur six. L’axe vertical porte les graduations 0 ; 2 et 4 ; l’axe horizontal, les graduations 2 et 4. La courbe est une droite qui monte depuis l’origine jusqu’au coin opposé du cadre.">
+  <!--
+    Sujet 2022 R, exercice 4, partie 1, figure 2 — droite x = t², mesurée au pixel (docs/sujets/_incoming/pc-spc-2022-r.md) :
+    elle joint l'origine au coin (4 s² ; 4 m). Quadrillage imprimé conservé : six intervalles par axe
+    (pas de 2/3), un trait sur deux plus clair ; seules les graduations 2 et 4 sont chiffrées.
+  -->
+  <rect x="72" y="42" width="270" height="270" fill="var(--figure-surface)"/>
+  <path d="M117 42V312M207 42V312M297 42V312M72 267H342M72 177H342M72 87H342" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.7" opacity="0.28"/>
+  <path d="M72 42V312M162 42V312M252 42V312M342 42V312M72 312H342M72 222H342M72 132H342M72 42H342" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M72 42H342V312H72Z" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M72 312L354 312" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M362 312L353 315.6L353 308.4Z" fill="var(--figure-ink)"/>
+  <path d="M72 312L72 32" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M72 24L75.6 33L68.4 33Z" fill="var(--figure-ink)"/>
+  <text x="81" y="33" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">x</tspan> (m)</text>
+  <text x="386" y="316" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">t</tspan><tspan dy="-5" font-size="9.5">2</tspan><tspan dy="5"> (s</tspan><tspan dy="-5" font-size="9.5">2</tspan><tspan dy="5">)</tspan></text>
+  <path d="M207 309L207 316" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="207" y="329" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <path d="M342 309L342 316" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="342" y="329" fill="var(--figure-ink)" font-size="13" text-anchor="middle">4</text>
+  <path d="M68 312L75 312" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="64" y="316.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M68 177L75 177" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="64" y="181.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <path d="M68 42L75 42" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="64" y="46.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <path d="M72.0 312.0L342.0 42.0" fill="none" stroke="var(--figure-accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="207" y="364" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

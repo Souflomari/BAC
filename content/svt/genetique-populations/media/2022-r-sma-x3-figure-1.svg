@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 377" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : histogramme de la longueur de la corolle, en millimètres, chez la souche parentale P1. Fréquences lues, environ : 34 mm, 10,5 ; 39 mm, 65,6 ; 44 mm, 24,5. Moyenne 39,75 mm ; écart type 2,85 mm.">
+  <!--
+    Sujet de SVT 2022, session de rattrapage, filière SM-A (RS 36F), exercice 3, document, figure 1, page 4.
+    Hauteurs mesurées sur le sujet agrandi (300 points par pouce), arrondies au dixième : 10,5 ; 65,6 ; 24,5.
+    Aucun effectif n'est imprimé sur les barres. La fleur est un schéma ; seule la longueur du tube change d'une figure à l'autre.
+  -->
+  <path d="M52 277L58 277" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="282" fill="var(--figure-ink)" font-size="14" text-anchor="end">0</text>
+  <path d="M58 250L218 250" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 250L58 250" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="255" fill="var(--figure-ink)" font-size="14" text-anchor="end">10</text>
+  <path d="M58 223L218 223" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 223L58 223" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="228" fill="var(--figure-ink)" font-size="14" text-anchor="end">20</text>
+  <path d="M58 196L218 196" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 196L58 196" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="201" fill="var(--figure-ink)" font-size="14" text-anchor="end">30</text>
+  <path d="M58 169L218 169" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 169L58 169" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="174" fill="var(--figure-ink)" font-size="14" text-anchor="end">40</text>
+  <path d="M58 142L218 142" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 142L58 142" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="147" fill="var(--figure-ink)" font-size="14" text-anchor="end">50</text>
+  <path d="M58 115L218 115" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 115L58 115" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="120" fill="var(--figure-ink)" font-size="14" text-anchor="end">60</text>
+  <path d="M58 88L218 88" fill="none" stroke="var(--figure-grid)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M52 88L58 88" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="46" y="93" fill="var(--figure-ink)" font-size="14" text-anchor="end">70</text>
+  <rect x="76" y="248.7" width="42" height="28.4" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="120" y="99.9" width="42" height="177.1" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <rect x="164" y="210.8" width="42" height="66.2" fill="var(--figure-ink-soft)" stroke="none" stroke-width="0"/>
+  <path d="M97 267L97 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="97" y="301" fill="var(--figure-ink)" font-size="14" text-anchor="middle">34</text>
+  <path d="M141 267L141 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="141" y="301" fill="var(--figure-ink)" font-size="14" text-anchor="middle">39</text>
+  <path d="M185 267L185 284" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="185" y="301" fill="var(--figure-ink)" font-size="14" text-anchor="middle">44</text>
+  <path d="M58 277L232 277" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M240 277L230 281.5L230 272.5z" fill="var(--figure-ink)"/>
+  <path d="M58 277L58 72" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M58 62L62.5 72L53.5 72z" fill="var(--figure-ink)"/>
+  <text x="20" y="46" fill="var(--figure-ink)" font-size="14" text-anchor="start">Fréquences</text>
+  <text x="180" y="24" fill="var(--figure-ink)" font-size="14" text-anchor="start"><tspan font-style="italic">X̄</tspan> = 39,75 mm</text>
+  <text x="180" y="46" fill="var(--figure-ink)" font-size="14" text-anchor="start"><tspan font-style="italic">σ</tspan> = 2,85 mm</text>
+  <path d="M380 243.0L376 213.0L384 213.0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M380 243.0L376 213.0L384 213.0z" fill="var(--figure-ink)" fill-opacity="0.05"/>
+  <path d="M380 213.0q-7 -9.0 0 -20.2q7 11.2 0 20.2z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" transform="rotate(-62 380 213.0)"/>
+  <path d="M380 213.0q-7 -9.0 0 -20.2q7 11.2 0 20.2z" fill="var(--figure-ink)" fill-opacity="0.14" transform="rotate(-62 380 213.0)"/>
+  <path d="M380 213.0q-7 -10.2 0 -23.0q7 12.8 0 23.0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" transform="rotate(-28 380 213.0)"/>
+  <path d="M380 213.0q-7 -10.2 0 -23.0q7 12.8 0 23.0z" fill="var(--figure-ink)" fill-opacity="0.14" transform="rotate(-28 380 213.0)"/>
+  <path d="M380 213.0q-7 -10.2 0 -23.0q7 12.8 0 23.0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" transform="rotate(28 380 213.0)"/>
+  <path d="M380 213.0q-7 -10.2 0 -23.0q7 12.8 0 23.0z" fill="var(--figure-ink)" fill-opacity="0.14" transform="rotate(28 380 213.0)"/>
+  <path d="M380 213.0q-7 -9.0 0 -20.2q7 11.2 0 20.2z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round" transform="rotate(62 380 213.0)"/>
+  <path d="M380 213.0q-7 -9.0 0 -20.2q7 11.2 0 20.2z" fill="var(--figure-ink)" fill-opacity="0.14" transform="rotate(62 380 213.0)"/>
+  <path d="M380 251.0L375 233.0L380 238.0L385 233.0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M380 251.0L375 233.0L380 238.0L385 233.0z" fill="var(--figure-ink)" fill-opacity="0.5"/>
+  <path d="M380 251L384 273" fill="none" stroke="var(--figure-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="58" y="323" fill="var(--figure-ink)" font-size="14" text-anchor="start">La longueur de la corolle (mm)</text>
+  <text x="20" y="347" fill="var(--figure-ink)" font-size="14" text-anchor="start"><tspan font-weight="600">Figure 1</tspan> : Distribution de la longueur de la</text>
+  <text x="20" y="365" fill="var(--figure-ink)" font-size="14" text-anchor="start">corolle chez la souche parentale P1</text>
+</svg>

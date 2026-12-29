@@ -1,0 +1,146 @@
+Cas acides-bases-1 — leçon acides-bases, commit d45bcc6f (usage : mesure)
+
+Défauts connus, côte à côte avec les constats de la relecture (à confirmer à la main) :
+[ ] n°1 bloquant · qr-solides · reponse-avant-question · statique
+      connu   : La rétroaction précédente et le sous-texte de la scène donnent la règle sur les espèces dissoutes avant la question.
+[ ] n°2 bloquant · qr-exposants · science · statique
+      connu   : Une équation à double flèche est appelée équation bilan de la pile, geste compté faux au bac.
+[ ] n°3 bloquant · k-nom · reponse-avant-question · statique
+      connu   : La fiche de mot élimine d’avance un leurre ; la dépendance en température n’a jamais été posée.
+[x] n°4 bloquant · dilution-k · etat-intermediaire-faux · statique
+      connu   : Juste après la dilution, le pH-mètre garde l’ancienne valeur.
+      relecture (bloquant) : Wrong intermediate state (chemistry). After the middle flask is diluted 10 times, the pH meter still shows 3,40 at the instant of dilution. The correct value i…
+      relecture (a-corriger) : Text crossed by a line on the scene: « K / 10 » sits on the tic axis line; the dashed pK_A line cuts « virage 3,1 – 4,4 » and the red pH line cuts « 4,4 »; the…
+[x] n°4 bloquant · dilution-sens · etat-intermediaire-faux · revelation
+      connu   : À la révélation, le pH reste figé, saute puis monte alors qu’il devrait descendre.
+      relecture (bloquant) : Wrong intermediate state (chemistry). After the middle flask is diluted 10 times, the pH meter still shows 3,40 at the instant of dilution. The correct value i…
+      relecture (a-corriger) : Text crossed by a line on the scene: « K / 10 » sits on the tic axis line; the dashed pK_A line cuts « virage 3,1 – 4,4 » and the red pH line cuts « 4,4 »; the…
+[ ] n°5 bloquant · autoprotolyse · reponse-avant-question · statique
+      connu   : Le titre de la scène annonce deux molécules d’eau, ce qui réfute le leurre.
+[ ] n°6 bloquant · ka-tau · reponse-avant-question · statique
+      connu   : Le tableau d’avancement complet affiché contredit directement un leurre.
+[x] n°7 bloquant · ka-nom · texte · statique
+      connu   : Des indices s’affichent avec un tiret bas brut au lieu d’être rendus.
+      relecture (a-corriger) : The text shows « et l’on pose pK_A = −log K_A » with a raw underscore: the [[pka|pK_A]] word link escapes the ix() formatting.
+[x] n°7 bloquant · ph-melange · texte · statique
+      connu   : Des indices s’affichent avec un tiret bas brut au lieu d’être rendus.
+      relecture (a-corriger) : Raw notation « _éq » on screen: « log([C₆H₅COO⁻]_éq / [C₆H₅COOH]_éq) » in the reason of the first derivation line, and « [H₃O⁺]²_éq » in the bac option and in …
+[x] n°7 bloquant · bac · texte · statique
+      connu   : Des indices s’affichent avec un tiret bas brut au lieu d’être rendus.
+      relecture (a-corriger) : Raw notation « _éq » on screen: « log([C₆H₅COO⁻]_éq / [C₆H₅COOH]_éq) » in the reason of the first derivation line, and « [H₃O⁺]²_éq » in the bac option and in …
+      relecture (a-corriger) : The text says « (la suite du sujet commencé en C3) »: C3 is an internal lesson code the student cannot know.
+[ ] n°7 bloquant · bac-ed · texte · statique
+      connu   : Des indices s’affichent avec un tiret bas brut au lieu d’être rendus.
+[x] n°7 bloquant · bac-pka · texte · statique
+      connu   : Des indices s’affichent avec un tiret bas brut au lieu d’être rendus.
+      relecture (a-corriger) : Raw notation « _éq » on screen: « log([C₆H₅COO⁻]_éq / [C₆H₅COOH]_éq) » in the reason of the first derivation line, and « [H₃O⁺]²_éq » in the bac option and in …
+[x] n°7 bloquant · bac-2c · texte · statique
+      connu   : Des indices s’affichent avec un tiret bas brut au lieu d’être rendus.
+      relecture (a-corriger) : Raw notation « _éq » on screen: « log([C₆H₅COO⁻]_éq / [C₆H₅COOH]_éq) » in the reason of the first derivation line, and « [H₃O⁺]²_éq » in the bac option and in …
+[ ] n°8 bloquant · exercice 4 · texte · statique
+      connu   : Titres d’exercices et liste des erreurs classiques affichent des tirets bas bruts.
+[ ] n°8 bloquant · exercice 12 · texte · statique
+      connu   : Titres d’exercices et liste des erreurs classiques affichent des tirets bas bruts.
+[ ] n°8 bloquant · bilan · texte · statique
+      connu   : Titres d’exercices et liste des erreurs classiques affichent des tirets bas bruts.
+[x] n°9 bloquant · exercice 10 · mise-en-page · statique
+      connu   : Au téléphone, graduations et étiquettes du graphique tombent bien sous 11 px.
+      relecture (bloquant) : The answer is given on the screen. Question a) asks « que vaut le pK_A du couple ? » (to be read from the diagram). Question b), shown right below at the same …
+[x] n°10 a-corriger · q1 · forme-des-options · statique
+      connu   : La question présuppose que la copie est fausse, ce qui disqualifie l’option « aucune ».
+      relecture (a-corriger) : The right option is the only one with a calculated number and the longest (« rapport renversé : K = K_A1 / K_A2 ≈ 9,1 × 10⁻² »). The decoys « il fallait multip…
+[ ] n°11 a-corriger · nature · forme-des-options · statique
+      connu   : Seule la bonne option est écrite en symboles, et le sous-titre oriente vers elle.
+[ ] n°12 a-corriger · exercice 8 · forme-des-options · statique
+      connu   : Une question oui/non à deux options seulement.
+[ ] n°13 a-corriger · bilan · autre · statique
+      connu   : Le score de fin ignore la plupart des questions notées et leurs sujets à revoir.
+[x] n°14 a-corriger · dilution-sens · mise-en-page · statique
+      connu   : Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent.
+      relecture (bloquant) : Wrong intermediate state (chemistry). After the middle flask is diluted 10 times, the pH meter still shows 3,40 at the instant of dilution. The correct value i…
+      relecture (a-corriger) : Text crossed by a line on the scene: « K / 10 » sits on the tic axis line; the dashed pK_A line cuts « virage 3,1 – 4,4 » and the red pH line cuts « 4,4 »; the…
+[x] n°14 a-corriger · indicateur · mise-en-page · statique
+      connu   : Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent.
+      relecture (a-corriger) : Text crossed by a line on the scene: « K / 10 » sits on the tic axis line; the dashed pK_A line cuts « virage 3,1 – 4,4 » and the red pH line cuts « 4,4 »; the…
+[ ] n°14 a-corriger · retour · mise-en-page · statique
+      connu   : Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent.
+[ ] n°14 a-corriger · retour-transfert · mise-en-page · statique
+      connu   : Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent.
+[ ] n°14 a-corriger · predom · mise-en-page · statique
+      connu   : Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent.
+[x] n°14 a-corriger · domaines · mise-en-page · statique
+      connu   : Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent.
+      relecture (a-corriger) : Text crossed by a line on the scene: « K / 10 » sits on the tic axis line; the dashed pK_A line cuts « virage 3,1 – 4,4 » and the red pH line cuts « 4,4 »; the…
+[ ] n°14 a-corriger · distribution · mise-en-page · statique
+      connu   : Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent.
+[ ] n°14 a-corriger · predom-distrib · mise-en-page · statique
+      connu   : Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent.
+[x] n°14 a-corriger · croisement · mise-en-page · statique
+      connu   : Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent.
+      relecture (a-corriger) : Text crossed by a line on the scene: « K / 10 » sits on the tic axis line; the dashed pK_A line cuts « virage 3,1 – 4,4 » and the red pH line cuts « 4,4 »; the…
+[ ] n°15 a-corriger · page · texte · revelation
+      connu   : Les indices de second essai écrivent des puissances de dix avec un accent circonflexe brut.
+[ ] n°15 a-corriger · sav-rappel · texte · statique
+      connu   : Des puissances de dix restent écrites avec un accent circonflexe brut (texte alternatif, justification, sujet à revoir).
+[ ] n°15 a-corriger · bac-ed · texte · statique
+      connu   : Des puissances de dix restent écrites avec un accent circonflexe brut (texte alternatif, justification, sujet à revoir).
+[ ] n°15 a-corriger · bilan · texte · statique
+      connu   : Des puissances de dix restent écrites avec un accent circonflexe brut (texte alternatif, justification, sujet à revoir).
+[ ] n°16 a-corriger · k-nom · texte · statique
+      connu   : Titres de parties et de scènes sans italique ni indice pour Qr, KA et K.
+[ ] n°16 a-corriger · tau-k · texte · statique
+      connu   : Titres de parties et de scènes sans italique ni indice pour Qr, KA et K.
+[ ] n°16 a-corriger · page · texte · statique
+      connu   : Titres de parties et de scènes sans italique ni indice pour Qr, KA et K.
+[ ] n°17 a-corriger · rapport · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé ; élisions fautives dans deux exercices.
+[x] n°17 a-corriger · ph-melange · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé ; élisions fautives dans deux exercices.
+      relecture (a-corriger) : Raw notation « _éq » on screen: « log([C₆H₅COO⁻]_éq / [C₆H₅COOH]_éq) » in the reason of the first derivation line, and « [H₃O⁺]²_éq » in the bac option and in …
+[x] n°17 a-corriger · exercice 11 · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé ; élisions fautives dans deux exercices.
+      relecture (a-corriger) : The decoy « In⁻ / HIn : en comparant le pH à 7 » names its own method. In 4 of the 6 cases it catches no real error, because comparing to 7 gives the right ans…
+[ ] n°17 a-corriger · exercice 12 · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé ; élisions fautives dans deux exercices.
+[ ] n°18 a-corriger · sav-test · autre · statique
+      connu   : Le catalogue attribue au leurre une étiquette d’erreur qui ne correspond pas.
+[ ] n°18 a-corriger · exercice 3 · exercice · statique
+      connu   : Étiquettes d’erreur mal attribuées, un leurre mal formulé et une liste de pièges vide.
+[x] n°18 a-corriger · exercice 7 · exercice · statique
+      connu   : Étiquettes d’erreur mal attribuées, un leurre mal formulé et une liste de pièges vide.
+      relecture (a-corriger) : The threshold for a nearly complete reaction is not the one the lesson teaches. The lesson (k-proches) says « en pratique K > 10⁴ ». The exercise sets the thre…
+[ ] n°18 a-corriger · exercice 12 · exercice · statique
+      connu   : Étiquettes d’erreur mal attribuées, un leurre mal formulé et une liste de pièges vide.
+[x] n°19 a-corriger · exercice 9 · autre · statique
+      connu   : Des remplacements de chaînes à la volée subsistent au lieu de textes écrits proprement.
+      relecture (a-corriger) : In about 23 % of draws (2045/9000), the decoy « solution acide, et CH₃COO⁻ prédomine » (for example at pH 10,2) carries the feedback « Forme prédominante prise…
+[x] n°19 a-corriger · exercice 10 · autre · statique
+      connu   : Des remplacements de chaînes à la volée subsistent au lieu de textes écrits proprement.
+      relecture (bloquant) : The answer is given on the screen. Question a) asks « que vaut le pK_A du couple ? » (to be read from the diagram). Question b), shown right below at the same …
+[ ] n°20 a-corriger · page · science · statique
+      connu   : Des pKA d’indicateurs non sourcés, et de nombreux nombres écrits à la main.
+
+Rappel sur les défauts connus (une entrée = un point du rapport sur une clé) :
+  bloquants                    8 / 17  47 %
+  ensemble                    18 / 48  38 %
+  points du rapport            8 / 20  40 %
+Par type :
+  autre                        2 / 4   50 %
+  etat-intermediaire-faux      2 / 2   100 %
+  exercice                     1 / 3   33 %
+  forme-des-options            1 / 3   33 %
+  mise-en-page                 5 / 10  50 %
+  reponse-avant-question       0 / 4   0 %
+  science                      0 / 2   0 %
+  texte                        7 / 20  35 %
+Par ce qu'il faut regarder :
+  revelation                   1 / 2   50 %
+  statique                    17 / 46  37 %
+
+À arbitrer (constats sur des clés sans défaut connu) : 6
+  - meme-k-calc (bloquant) : The answer is given before the question. The step before (trois-flacons, line 351) prints « Au milieu, Q_r,éq = 1,65 × 10⁻⁵ » and its reveal shows that the dil…
+  - indicateur (also ka-nom, predom) (a-corriger) : After two errors, the reveal reads « La réponse : In⁻. PH 5,0 > 3,5 »: the engine capitalizes the first letter of the explanation and turns pH into « PH ». The…
+  - k-total (a-corriger) : A decoy that the screen contradicts and that names its own error: the line shown just above reads x_f/(n − x_f) = √K ≈ 158, and the decoy says « ≈ 6,3 × 10⁻³ :…
+  - ho-ph (a-corriger) : The formula shown after the answer is cut off on the right at 1280 px: « pH = pK_e + log[HO » with the end hidden.
+  - exercice 2 (a-corriger) : The statement gives « Dans le premier flacon, Q_r,éq ≈ … » and then asks to calculate Q_r,éq in the second flask, which is the same K. Typing the value from th…
+  - predom-distrib (téléphone) (a-corriger) : At 390×844 the « pK_A = 4,8 » and « pH 4,9 » labels overlap under the distribution graph.

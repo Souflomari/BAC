@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 4 : dérivée di/dt, en milliers d’ampères par seconde, en fonction de l’intensité i en milliampères, sur quadrillage. Graduations 1 et 2 sur les deux axes. Une droite décroissante traverse le cadre.">
+  <!--
+    Sujet 2024 N, Exercice 4, figure 4 : droite de (0 ; 3) à (6 ; 0), d'un coin à l'autre du cadre,
+    soit di/dt = 3 - 0,5 i (10^3 A/s, i en mA) : E/L = 6/0,002 = 3000 A/s et i = 6 mA quand di/dt = 0.
+    Cadre de 6 divisions sur 3, sous-quadrillage à 5 carreaux par division, comme sur l'original.
+    Aucune étiquette ajoutée : les deux coins ne sont pas chiffrés, sur l'original non plus.
+  -->
+  <rect x="52" y="66" width="372" height="174" fill="var(--figure-surface)"/>
+  <path d="M64.4 66V240M76.8 66V240M89.2 66V240M101.6 66V240M126.4 66V240M138.8 66V240M151.2 66V240M163.6 66V240M188.4 66V240M200.8 66V240M213.2 66V240M225.6 66V240M250.4 66V240M262.8 66V240M275.2 66V240M287.6 66V240M312.4 66V240M324.8 66V240M337.2 66V240M349.6 66V240M374.4 66V240M386.8 66V240M399.2 66V240M411.6 66V240M52 228.4H424M52 216.8H424M52 205.2H424M52 193.6H424M52 170.4H424M52 158.8H424M52 147.2H424M52 135.6H424M52 112.4H424M52 100.8H424M52 89.2H424M52 77.6H424" stroke="var(--figure-grid)" stroke-width="0.5" fill="none" opacity="0.9"/>
+  <path d="M52 66V240M114 66V240M176 66V240M238 66V240M300 66V240M362 66V240M424 66V240M52 240H424M52 182H424M52 124H424M52 66H424" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M52 66H424V240H52z" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M52 240H444M52 240V38" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M450 240L441 244L441 236z" fill="var(--figure-ink)"/>
+  <path d="M52 32L56 41L48 41z" fill="var(--figure-ink)"/>
+  <path d="M114 240v5M176 240v5M52 182h-5M52 124h-5" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <text x="114" y="258" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <text x="176" y="258" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <text x="43" y="186.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">1</text>
+  <text x="43" y="128.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <text x="47" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="61" y="38" fill="var(--figure-ink)" font-size="13"></text>
+  <text x="452" y="258" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">i</tspan> (mA)</text>
+  <text x="79" y="25" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d<tspan font-style="italic">i</tspan></text>
+  <path d="M69 30.5H89" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <text x="79" y="44" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d<tspan font-style="italic">t</tspan></text>
+  <text x="95" y="35" fill="var(--figure-ink)" font-size="13">(10<tspan dy="-5" font-size="9.5">3</tspan><tspan dy="5"> A.s</tspan><tspan dy="-5" font-size="9.5">−1</tspan><tspan dy="5">)</tspan></text>
+  <path d="M52 66L424 240" stroke="var(--figure-accent)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <text x="250" y="291" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 4</text>
+</svg>

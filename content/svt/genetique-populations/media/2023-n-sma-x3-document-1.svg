@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 1 : schéma d’un pied de maïs. Une tige droite sort du sol, avec des racines, et porte de longues feuilles. Des épis poussent le long de la tige, à la base des feuilles. Légendes : épis, pied de maïs.">
+  <!--
+    Sujet de SVT 2023, session normale, filière SM-A (NS 36F), exercice 3, document 1, page 3.
+    Schéma de nous, d'après l'illustration en couleurs du sujet : cinq épis, deux légendés, feuilles, racines et sol gardés.
+  -->
+  <path d="M130 322L130 70" fill="none" stroke="var(--figure-ink)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M127 285C100 246 65 259 49 307C72 277 100 272 127 294z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M133 240C160 201 195 214 211 262C188 232 160 227 133 249z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M127 232C100 193 65 206 49 254C72 224 100 219 127 241z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M133 190C160 151 195 164 211 212C188 182 160 177 133 199z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M127 172C100 133 65 146 49 194C72 164 100 159 127 181z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M133 140C160 101 195 114 211 162C188 132 160 127 133 149z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M127 120C100 81 65 94 49 142C72 112 100 107 127 129z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <g transform="translate(127 92) rotate(-28)">
+    <path d="M0 0C-13 -12 -12 -38 0 -50C12 -38 13 -12 0 0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+    <path d="M-8.5 -12Q0 -8 8.5 -12" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -20Q0 -16 8.5 -20" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -28Q0 -24 8.5 -28" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -36Q0 -32 8.5 -36" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -4L0 -48M-4 -8L-4 -42M4 -8L4 -42" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -50Q-6 -58 -9 -64M0 -50Q0 -60 1 -67M0 -50Q6 -58 9 -63" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  </g>
+  <g transform="translate(134 84) rotate(24)">
+    <path d="M0 0C-13 -12 -12 -38 0 -50C12 -38 13 -12 0 0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+    <path d="M-8.5 -12Q0 -8 8.5 -12" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -20Q0 -16 8.5 -20" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -28Q0 -24 8.5 -28" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -36Q0 -32 8.5 -36" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -4L0 -48M-4 -8L-4 -42M4 -8L4 -42" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -50Q-6 -58 -9 -64M0 -50Q0 -60 1 -67M0 -50Q6 -58 9 -63" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  </g>
+  <g transform="translate(134 138) rotate(26)">
+    <path d="M0 0C-13 -12 -12 -38 0 -50C12 -38 13 -12 0 0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+    <path d="M-8.5 -12Q0 -8 8.5 -12" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -20Q0 -16 8.5 -20" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -28Q0 -24 8.5 -28" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -36Q0 -32 8.5 -36" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -4L0 -48M-4 -8L-4 -42M4 -8L4 -42" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -50Q-6 -58 -9 -64M0 -50Q0 -60 1 -67M0 -50Q6 -58 9 -63" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  </g>
+  <g transform="translate(127 184) rotate(-30)">
+    <path d="M0 0C-13 -12 -12 -38 0 -50C12 -38 13 -12 0 0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+    <path d="M-8.5 -12Q0 -8 8.5 -12" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -20Q0 -16 8.5 -20" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -28Q0 -24 8.5 -28" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -36Q0 -32 8.5 -36" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -4L0 -48M-4 -8L-4 -42M4 -8L4 -42" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -50Q-6 -58 -9 -64M0 -50Q0 -60 1 -67M0 -50Q6 -58 9 -63" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  </g>
+  <g transform="translate(134 262) rotate(34)">
+    <path d="M0 0C-13 -12 -12 -38 0 -50C12 -38 13 -12 0 0z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.5"/>
+    <path d="M-8.5 -12Q0 -8 8.5 -12" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -20Q0 -16 8.5 -20" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -28Q0 -24 8.5 -28" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M-8.5 -36Q0 -32 8.5 -36" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -4L0 -48M-4 -8L-4 -42M4 -8L4 -42" fill="none" stroke="var(--figure-ink)" stroke-width="0.9"/>
+    <path d="M0 -50Q-6 -58 -9 -64M0 -50Q0 -60 1 -67M0 -50Q6 -58 9 -63" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  </g>
+  <path d="M152 108L245 150" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M108 164L245 150" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="252" y="155" fill="var(--figure-ink)" font-size="15" text-anchor="start">Épis</text>
+  <path d="M50 322Q62 316 74 322T98 322T122 322T146 322T170 322T194 322T212 322L212 348L50 348z" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M130 322Q116 334 92 342" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M130 322Q124 336 114 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M130 322L130 345" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M130 322Q138 336 148 344" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M130 322Q146 334 170 342" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="130" y="368" fill="var(--figure-ink)" font-size="15" text-anchor="middle">Pied de maïs</text>
+  <text x="180" y="392" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Document 1 (schéma)</text>
+</svg>

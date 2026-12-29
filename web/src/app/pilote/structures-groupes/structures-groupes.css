@@ -1,0 +1,103 @@
+/* Leçon « Lois et groupes » (V3) : ce qui est propre aux maths, par-dessus pilote.css (partagé).
+   Tout est scopé sous [data-pilote="structures-groupes"] ; couleurs : jetons seulement. */
+
+/* un exposant dans le panneau (2<sup>3</sup>) ne décale pas la ligne */
+.pilote[data-pilote="structures-groupes"] sup { line-height: 0; font-size: 0.72em; }
+.pilote[data-pilote="structures-groupes"] sub { line-height: 0; font-size: 0.72em; }
+
+/* un bouton d'action dans le panneau (« Montre-moi ») */
+.pilote[data-pilote="structures-groupes"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; margin-top: 12px; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="structures-groupes"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="structures-groupes"] .ctl-btn[hidden] { display: none; }
+.pilote[data-pilote="structures-groupes"] .ctl-btn:disabled { opacity: .35; cursor: default; }
+.pilote[data-pilote="structures-groupes"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+/* présent, mais invisible */
+.pilote[data-pilote="structures-groupes"] .lg-cache { visibility: hidden; }
+
+/* « Passer à l'énigme » : le test de « Ce qu'il faut savoir » réussi du premier coup */
+.pilote[data-pilote="structures-groupes"] .lg-saut { margin-top: 10px; font: 700 1rem var(--font-ui); padding: 12px 16px; min-height: 48px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+.pilote[data-pilote="structures-groupes"] .lg-saut:hover { background: var(--color-surface-container-low); }
+.pilote[data-pilote="structures-groupes"] .lg-saut:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* la rédaction attendue au bac, et l'énoncé cité : une copie, ligne à ligne */
+.pilote[data-pilote="structures-groupes"] .lg-copie { margin: 4px 0 16px; padding: 12px 16px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 6px; font-size: 1.0625rem; line-height: 1.45; }
+.pilote[data-pilote="structures-groupes"] .lg-copie p { margin: 0; }
+.pilote[data-pilote="structures-groupes"] .lg-copie i { font-family: var(--font-reading-serif), Georgia, serif; padding-right: .08em; }
+.dark .pilote[data-pilote="structures-groupes"] .lg-copie { background: var(--color-surface-container-high); }
+.pilote[data-pilote="structures-groupes"] .lg-enonce { border-left-style: dashed; }
+
+/* la fin : une ligne de résultat */
+.pilote[data-pilote="structures-groupes"] .lg-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
+
+/* au téléphone (390 px de large, la toile mesure 1 000 unités), le texte de la scène part de 28 unités, soit 11 px réels :
+   le noyau remonte déjà chaque texte à 11 px, mais il en rabat un dès que deux se touchent, et il ne s'en souvient plus d'une
+   étape à l'autre. Avec une taille d'origine à 28, aucun ne redescend sous 11 px. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="structures-groupes"] [data-pilote-scene] .t-titre { font-size: 29px; }
+  .pilote[data-pilote="structures-groupes"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
+}
+
+/* dix parties et un titre long : de 1100 à 1599 px, la barre des parties se resserre (sinon elle déborde sur « Exercices ») */
+@media (min-width: 1100px) and (max-width: 1599px) {
+  .pilote[data-pilote="structures-groupes"] .beats { gap: 4px; }
+  .pilote[data-pilote="structures-groupes"] .beat { font-size: 0.6875rem; }
+}
+/* de 1100 à 1199 px, même chose qu'en dessous de 1100 : la barre des parties passe sur sa propre ligne */
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .pilote[data-pilote="structures-groupes"] .pilote-barre { flex-wrap: wrap; row-gap: 8px; }
+  .pilote[data-pilote="structures-groupes"] .beats { order: 3; flex-basis: 100%; }
+}
+
+/* le i italique (« i² », « 2i ») : Archivo n'a pas d'italique, l'oblique synthétique du i recevait l'exposant sur son point.
+   Le sérif de lecture, comme dans les phrases, partout où le i apparaît dans le panneau (options, calculs, contrôles). */
+.pilote[data-pilote="structures-groupes"] :is(.opt, .deriv, .apres, .ctl, .pari-k, .formula, .mot-carte) i { font-family: var(--font-reading-serif), Georgia, serif; padding-right: .08em; }
+
+/* téléphone : le titre est la seule ligne de la barre à ne pas passer à la ligne (white-space: nowrap dans pilote.css,
+   feuille PARTAGÉE avec les autres leçons) ; on le laisse passer à la ligne ici seulement. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="structures-groupes"] .pilote-titre { white-space: normal; flex-wrap: wrap; row-gap: 2px; min-width: 0; }
+  .pilote[data-pilote="structures-groupes"] .pilote-barre { min-width: 0; }
+}
+
+/* au téléphone, les exposants et les indices des étiquettes de la scène (e^{iπ/4}, cos²x) mesuraient 0,7 × 20 unités, soit 5 px réels :
+   on les cale sur la taille de l'étiquette (28 unités remontées à 11 px), à 0,88 de sa hauteur (0,78 donnait 8 px). */
+@media (max-width: 639px) {
+  .pilote[data-pilote="structures-groupes"] [data-pilote-scene] tspan[font-size] { font-size: 0.88em; }
+}
+
+/* la formule d'un énoncé cité reste d'un seul morceau : en bloc, sur sa propre ligne */
+.pilote[data-pilote="structures-groupes"] .lg-enonce .m[data-display="1"] { display: block; margin: 0; overflow-x: auto; }
+.pilote[data-pilote="structures-groupes"] .lg-enonce .katex-display { margin: 0; }
+.pilote[data-pilote="structures-groupes"] .lg-enonce .m[data-display="1"] .katex { font-size: 1.05em; }
+.pilote[data-pilote="structures-groupes"] .lg-copie.lg-enonce { padding: 8px 14px; gap: 2px; line-height: 1.35; }
+
+/* le détail de la fin : trois groupes, chacun avec son titre */
+.pilote[data-pilote="structures-groupes"] .prof li.tete { list-style: none; font-weight: 700; margin-top: 12px; }
+.pilote[data-pilote="structures-groupes"] .prof li.tete:first-child { margin-top: 0; }
+
+/* une égalité écrite dans le texte (NW(...)) tient d'un seul morceau : jamais coupée entre deux lignes */
+.pilote[data-pilote="structures-groupes"] .nw { white-space: nowrap; }
+
+/* saisir un nombre */
+.pilote[data-pilote="structures-groupes"] .ctl-btns { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.pilote[data-pilote="structures-groupes"] .saisie { display: flex; align-items: center; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="structures-groupes"] .saisie input { font: 1.0625rem var(--font-ui); padding: 10px 12px; min-height: 48px; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); width: min(14rem, 100%); flex: 0 1 auto; min-width: 0; }
+.pilote[data-pilote="structures-groupes"] .saisie span { white-space: nowrap; }
+.pilote[data-pilote="structures-groupes"] :is(.saisie, .sg-mat) input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
+.pilote[data-pilote="structures-groupes"] :is(.saisie, .sg-mat) input:disabled { color: var(--color-text-secondary); }
+
+.pilote[data-pilote="structures-groupes"] :is(.saisie, .sg-mat)[hidden] { display: none; }
+
+/* une matrice 2 × 2 à remplir : quatre cases entre deux grandes parenthèses droites */
+.pilote[data-pilote="structures-groupes"] .sg-mat { display: grid; grid-template-columns: repeat(2, minmax(0, 5.5rem)); gap: 8px; width: fit-content; padding: 6px 12px; border: 2px solid var(--color-text-primary); border-block: 0; border-radius: 14px; }
+.pilote[data-pilote="structures-groupes"] .sg-mat input { font: 1.0625rem var(--font-ui); text-align: center; min-height: 48px; width: 100%; padding: 8px; border: 1px solid var(--color-text-primary); background: var(--color-surface-base); color: var(--color-text-primary); }
+
+/* les gestes du matelas, et les quatre gestes possibles pour une case de la table */
+.pilote[data-pilote="structures-groupes"] .sg-gestes { display: grid; gap: 8px; margin-top: 12px; }
+.pilote[data-pilote="structures-groupes"] .sg-gestes .ctl-btn { margin-top: 0; text-align: left; }
+.pilote[data-pilote="structures-groupes"] .sg-cases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.pilote[data-pilote="structures-groupes"] .sg-cases .ctl-btn { margin-top: 0; padding: 12px 4px; }
+.pilote[data-pilote="structures-groupes"] .sg-cases .ctl-note { grid-column: 1 / -1; }
+
+/* un texte de scène en gras, sans changer sa taille */
+.pilote[data-pilote="structures-groupes"] [data-pilote-scene] .sg-f { font-weight: 700; }

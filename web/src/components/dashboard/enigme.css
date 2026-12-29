@@ -1,0 +1,60 @@
+/* L'énigme de l'accueil : l'image change avec la réponse choisie, sans attendre JavaScript (sélecteurs « ~ », pas de
+   `:has()` : iOS 15). Couleurs : les jetons seulement. */
+/* bord à bord au téléphone, dans la bande de page au-delà */
+@media (max-width: 839px) { .enigme-cadre { margin-inline: calc(var(--gutter) * -1); } }
+.enigme { display: grid; grid-template-areas: "scene" "texte" "c1" "c2" "c3" "retour"; }
+.enigme-texte { grid-area: texte; }
+.enigme-retours { grid-area: retour; }
+.enigme-scene { grid-area: scene; }
+.enigme-radio, .enigme-option { margin: 0 var(--gutter) 0.5rem; }
+/* au téléphone, l'image reste sous l'en-tête (3,5 rem et son trait) pendant qu'on joue : c'est elle qu'on regarde. Elle
+   s'étend sur toutes les rangées de la grille, sinon elle n'aurait pas la place de rester. */
+@media (max-width: 839px) and (min-height: 560px) {
+  .enigme { grid-template-rows: 244px; }
+  .enigme-scene { grid-area: 1 / 1 / -1 / 2; align-self: start; position: sticky; top: calc(3.5rem + 1px); z-index: 2; }
+}
+
+.enigme-radio { z-index: 1; appearance: none; -webkit-appearance: none; display: flex; align-items: center; padding-left: 1rem; background: none; border: 0; border-radius: 0; cursor: pointer; }
+.enigme-radio::before { content: ""; box-sizing: border-box; width: 1rem; height: 1rem; border: 2px solid var(--color-border-field); border-radius: 50%; }
+.enigme-radio:checked::before { border: 5px solid var(--color-signal); }
+.enigme-option { transition: background-color var(--duration-micro) var(--ease-out), border-color var(--duration-micro) var(--ease-out); }
+#enigme-couches:hover ~ [for="enigme-couches"],
+#enigme-carbone:hover ~ [for="enigme-carbone"],
+#enigme-pierres:hover ~ [for="enigme-pierres"] { border-color: var(--color-text-primary); }
+#enigme-couches:checked ~ [for="enigme-couches"],
+#enigme-carbone:checked ~ [for="enigme-carbone"],
+#enigme-pierres:checked ~ [for="enigme-pierres"] { border-color: var(--color-text-primary); background: var(--color-surface-container-low); }
+
+.enigme-retour, .enigme-suite { display: none; }
+#enigme-couches:checked ~ .enigme-retours [data-de="couches"],
+#enigme-carbone:checked ~ .enigme-retours [data-de="carbone"],
+#enigme-pierres:checked ~ .enigme-retours [data-de="pierres"],
+.enigme-radio:checked ~ .enigme-retours .enigme-suite { display: block; }
+
+.enigme-scene svg { display: block; width: 100%; height: 100%; }
+.enigme-scene [data-vue] { opacity: 0; transition: opacity 360ms var(--ease-out); }
+.enigme-scene [data-vue="depart"] { opacity: 1; }
+.enigme-radio:checked ~ .enigme-scene [data-vue="depart"] { opacity: 0; }
+#enigme-couches:checked ~ .enigme-scene [data-vue="couches"],
+#enigme-carbone:checked ~ .enigme-scene [data-vue="carbone"],
+#enigme-pierres:checked ~ .enigme-scene [data-vue="pierres"] { opacity: 1; }
+
+/* le temps passe : quel que soit le choix, l'image montre les atomes du crâne, et la date.
+   `:not(#_)` : le poids d'un identifiant, pour l'emporter sur les vues choisies plus haut */
+.enigme-cadre[data-temps]:not(#_) .enigme-scene [data-vue] { opacity: 0; }
+.enigme-cadre[data-temps]:not(#_) .enigme-scene [data-vue="carbone"],
+.enigme-cadre[data-temps]:not(#_) .enigme-scene [data-vue="temps"] { opacity: 1; }
+.enigme-atome { transition: fill-opacity 220ms var(--ease-out), stroke-opacity 220ms var(--ease-out); }
+.enigme-atome.parti { fill-opacity: 0; stroke-opacity: 0.45; }
+.enigme-tenir { border-color: var(--color-text-primary); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.enigme-tenir.tenu { background: var(--color-surface-container-low); }
+.enigme-tenir:disabled { border-color: var(--color-border-soft); color: var(--color-text-secondary); }
+@media (prefers-reduced-motion: reduce) {
+  .enigme-scene [data-vue] { transition: none; }
+  .enigme-atome { transition: none; }
+}
+
+@media (min-width: 840px) {
+  .enigme-radio, .enigme-option { margin-inline: 0; }
+  .enigme { grid-template: "scene texte" auto "scene c1" auto "scene c2" auto "scene c3" auto "scene retour" 1fr / minmax(0, 7fr) minmax(0, 5fr); column-gap: 3rem; }
+}
