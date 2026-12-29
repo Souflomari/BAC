@@ -1,6 +1,7 @@
-# Mise en production du 30 décembre : la séance, pas à pas
+# L'ouverture du site : la séance, pas à pas
 
-> **Proposition**, écrite le 25 décembre. Le propriétaire a fixé la date ; il décide et valide chaque geste en direct.
+> **Proposition**, écrite le 25 décembre pour une ouverture le 30. Le 29, le propriétaire a décalé l'ouverture : **pas de date
+> pour l'instant**. C'est lui qui la fixera ; il décide et valide chaque geste en direct.
 > Rien ici ne se fait sans lui.
 
 ## Ce qui a été constaté le 25 décembre
@@ -30,7 +31,7 @@ Supabase, réglage de Vercel) ne se déclenche tout seul sur `main`.
 - [ ] Une adresse de contact au nom du site, posée dans la page Confidentialité.
 - [ ] Le nom du site et son adresse (rester sur `bac-pink.vercel.app` est possible).
 - [ ] La visibilité du dépôt est décidée.
-- [ ] Dernier jour pour une nouveauté : le 29. Le 30, on ne corrige que ce qui bloque.
+- [ ] Dernier jour pour une nouveauté : la veille. Le jour même, on ne corrige que ce qui bloque.
 
 ## Pendant (une demi-heure)
 

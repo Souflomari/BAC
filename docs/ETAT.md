@@ -32,8 +32,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   « À revoir aujourd'hui » (`/revision`, trois questions au plus). Les chapitres sont sur `/matieres`, un seul bouton par
   chapitre. L'énigme (`EnigmeAccueil.tsx`) se joue au pouce : prédire, puis tenir le bouton et voir partir les atomes.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
-  [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
-  **Mise en production fixée au 30 décembre par le propriétaire** (25 décembre) : [la séance, pas à pas](ouverture-30-decembre.md).
+  [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)).
+  **Ouverture décalée par le propriétaire le 29 décembre, sans nouvelle date** (elle était prévue le 30) : `SITE_OUVERT` reste à `false`.
+  La séance est prête, à la date qu'il choisira : [pas à pas](ouverture.md).
 - **L'audit du 25 décembre** ([neuf domaines, seuils fixés avant de mesurer](audits/2026-12-25-audit-complet.md)) : réponses justes
   (0 clé fausse sur 153 tirées au sort). Corrigé le jour même : les étapes et les résultats des corrigés d'épreuves (1 132 questions)
   s'affichent, avec un lien vers les chapitres cités ; les comptes sont fermés dans le code (`COMPTES_OUVERTS`, `lib/auth/mode.ts`), quel
@@ -142,7 +143,7 @@ Restes connus :
 La fusion de la PR 2 serait un déploiement **et** apporterait les migrations 048 à 051, que la production n'a jamais
 reçues. Avant : séance supervisée de synchronisation (règle 7, `docs/pipeline/production-sync-session.md`),
 `scripts/branch-test.ps1` vert contre staging, décision du propriétaire. L'ouverture sans compte n'a pas besoin de cette fusion :
-[deux façons d'ouvrir](ouverture-30-decembre.md).
+[deux façons d'ouvrir](ouverture.md).
 
 ## Décisions attendues du propriétaire
 
