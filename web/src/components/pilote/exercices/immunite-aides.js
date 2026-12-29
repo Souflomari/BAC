@@ -13,8 +13,8 @@ const C = { ink: "var(--color-text-primary)", a: "var(--color-signal)", line: "v
 const cap = (...n) => n.map((k) => `svt-svt 5.${k}`);
 const X = {
   ordre: "un maillon pris pour un autre", igm: "les rôles du mastocyte et du plasmocyte échangés", premier: "l’allergie crue frapper sans préparation", def: "l’allergie prise pour un manque de défense", ser: "ce que transporte un sérum mal compris", lu: "document mal lu", deux: "une comparaison où deux choses changent",
-  adn: "le passage de l’ARN à l’ADN oublié", cib: "la cible du VIH mal identifiée", lat: "la latence prise pour un arrêt du virus", axe: "les deux axes échangés", sero: "séropositif confondu avec malade du SIDA", rap: "rapport et différence confondus", guerit: "un effet mesuré pris pour une guérison",
-  pass: "les anticorps reçus crus durer", vacs: "vaccin et sérum échangés", vacu: "un vaccin cru bon pour tout", mep: "moelle osseuse et moelle épinière échangées", conf: "allergie et SIDA échangés", hs: "une idée sans rapport avec la question",
+  adn: "le passage de l’ARN à l’ADN oublié", cib: "la cible du VIH mal identifiée", ltc: "la cible des LTc mal identifiée", lat: "la latence prise pour un arrêt du virus", axe: "les deux axes échangés", sero: "séropositif confondu avec malade du SIDA", rap: "rapport et différence confondus", guerit: "un effet mesuré pris pour une guérison",
+  pass: "les anticorps reçus crus durer", vacs: "vaccin et sérum échangés", vacu: "un vaccin cru bon pour tout", sans: "un vaccin cru utile sans lymphocytes", mep: "moelle osseuse et moelle épinière échangées", conf: "allergie et SIDA échangés", hs: "une idée sans rapport avec la question",
 };
 /** Un QCM : [texte, juste ?, explication, erreur], mélangé. */
 const qcm = (h, q, O, indice) => ({ type: "qcm", q, ...(indice ? { indice } : {}), options: h.melange(O.map(([t, ok, fb, erreur]) => (ok ? { t, ok: true, fb } : { t, fb, erreur }))) });
@@ -164,7 +164,7 @@ const ex4 = {
 
 /* =============================== 5 : deux lots, un vaccin d'essai =============================== */
 const ex5 = {
-  id: "vih-vaccin", titre: "Comparer deux lots", niveau: 3, capacites: cap("3.2", "4.2"), erreurs: [X.rap, X.lu, X.guerit, X.cib, X.hs],
+  id: "vih-vaccin", titre: "Comparer deux lots", niveau: 3, capacites: cap("3.2", "4.2"), erreurs: [X.rap, X.lu, X.guerit, X.ltc, X.hs],
   gen(h) {
     const v = h.pick([4, 5, 6, 8]), k = h.pick([3, 4, 5, 6]), n = v * k, v2 = v + 1, m = h.pick([2, 3]), n2 = n * m, a = h.pick(["des macaques", "des singes"]);
     return {
@@ -182,7 +182,7 @@ const ex5 = {
           ["Il empêche le virus d’entrer en eux", 0, "Les vaccinés portent le virus dans leur sang. Il est donc entré.", X.guerit]], "La valeur des vaccinés est-elle nulle ?"),
         qcm(h, "Les vaccinés ont beaucoup de LTc contre ce virus. Comment ces cellules agissent-elles ?", [
           ["Elles détruisent les cellules infectées", 1, "Oui : moins de cellules infectées, donc moins de virus fabriqués."],
-          ["Elles détruisent les virus libres", 0, "Un LTc lit un peptide sur le CMH d’une cellule. Un virus n’en a pas.", X.cib],
+          ["Elles détruisent les virus libres", 0, "Un LTc lit un peptide sur le CMH d’une cellule. Un virus n’en a pas.", X.ltc],
           ["Elles sécrètent des anticorps", 0, "Ce sont les plasmocytes qui sécrètent des anticorps.", X.hs]], "Où un LTc lit-il sa cible ?"),
       ],
       correction: [{ t: `À 8 semaines : ${n} ÷ ${v} = ${k}. La charge des non vaccinés est ${k} fois plus grande.` }, { t: `De 8 à 24 semaines : de ${n} à ${n2} sans vaccin (× ${m}), de ${v} à ${v2} avec vaccin (elle augmente peu).` }, { t: "Le vaccin freine la multiplication du virus. Il ne l’élimine pas, car la charge n’est pas nulle." }, { t: "Les LTc détruisent les cellules infectées, celles qui fabriquent le virus." }],
@@ -237,13 +237,13 @@ const CAS = [
 ];
 const AIDES = ["Un sérum", "Un vaccin", "Un sérum et un vaccin", "Une greffe de moelle osseuse"];
 const ex7 = {
-  id: "aid-choix", titre: "Choisir la bonne aide", niveau: 2, capacites: cap("4.1", "4.2"), erreurs: [X.vacs, X.pass, X.mep, X.vacu, X.hs],
+  id: "aid-choix", titre: "Choisir la bonne aide", niveau: 2, capacites: cap("4.1", "4.2"), erreurs: [X.vacs, X.pass, X.mep, X.vacu, X.sans, X.hs],
   gen(h) {
     const i = h.int(0, 3), K = CAS[i], g = h.int(0, 1), m = h.pick(["la grippe", "la rougeole", "la rubéole"]);
     return {
       enonce: `${K.t} (Situation construite. Ce n’est pas un avis médical.)`,
       questions: [
-        qcm(h, "Quelle aide convient ?", AIDES.map((t, k) => (k === K.r ? [t, 1, `Oui. ${K.pq[0]}.`] : [t, 0, K.fb[k], k === 0 ? X.pass : k === 3 ? X.hs : K.r === 3 ? X.vacu : X.vacs])), "Demande-toi : quand faut-il être protégé, et pour combien de temps ?"),
+        qcm(h, "Quelle aide convient ?", AIDES.map((t, k) => (k === K.r ? [t, 1, `Oui. ${K.pq[0]}.`] : [t, 0, K.fb[k], k === 0 ? X.pass : k === 3 ? X.hs : K.r === 3 ? X.sans : X.vacs])), "Demande-toi : quand faut-il être protégé, et pour combien de temps ?"),
         i === 3 || g ? qcm(h, "Où prélève-t-on les cellules d’une greffe de moelle ?", [
           ["Dans l’os du bassin", 1, "Oui : la moelle osseuse est dans les os larges."],
           ["Dans la colonne, entre les nerfs", 0, "C’est la moelle épinière, faite de neurones. Elle ne fait pas de sang.", X.mep],

@@ -46,7 +46,7 @@ export function scenesC(ctx, O, { FIN, MAILLONS }) {
       [[250, "sans le produit"], [750, "avec le produit"]].forEach(([x, n]) => { souris(g, x, 330, 1.25); fx(g, x, 480, n, "im-n s-ink", "middle"); });
       fx(g, 500, 170, "deux lots infectés, le même jour", "im-p s-ink", "middle"); fx(g, 500, 655, "bactéries par souris, deux jours après", "im-p s-dim", "middle");
       this.qs = E("g", {}, g); [250, 750].forEach((x) => fx(this.qs, x, 580, "?", "im-g s-dim", "middle"));
-      this.bs = E("g", {}, g); barres(this.bs, 285, 558, 5, 3); barres(this.bs, 750, 545, 18, 8);
+      this.bs = E("g", {}, g); barres(this.bs, 255, 558, 5, 3); barres(this.bs, 750, 545, 18, 8);
     },
   };
   scene("carte", {

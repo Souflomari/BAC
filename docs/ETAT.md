@@ -52,6 +52,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   ressort-incline, conductivite, atome, probabilites-sm) : un seul défaut arrêtait l'élève (probabilites-sm, « Avancer pour moi » ; corrigé dans le
   moteur commun) ; les autres défauts confirmés sont corrigés, dont les titres de
   scène minuscules de controle-evolution et l'espace mangée après une lettre penchée (outil de texte partagé). Écartés : les nombres justes recopiés dans le code, les leurres que la figure réfute, sans effet pour l'élève.
+  Six autres le 29 décembre (heredite-sexe, immunite-soi, immunite-reponse, immunite-aides, geologie-chaines, geologie-subduction) : aucun bloquant,
+  défauts confirmés corrigés, dont deux fiches de glossaire qui donnaient la réponse et deux figures d'épreuve rapprochées du document officiel
+  (SVT 2016 N : pas de « 0 » au bas de l'axe ; SVT 2018 R : la mention des anticorps). Restent quatorze leçons à relire.
 - **Les sujets à rédiger, comparés aux scans officiels** : physique-chimie, 32 leçons sur 32 conformes (texte, données, barème, résultat ;
   [rapport](revue-externe/rapports/bac-redige-physique-chimie.md)), 26 par l'autre famille de modèles et 6 par une
   séance d'ici. Restent les maths et la SVT.

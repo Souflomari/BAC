@@ -113,7 +113,7 @@ export function scenesCoupe(ctx, O) {
       [[500, 254, 249], [750, 286, 297], [1000, 371, 362]].forEach(([v, y, z]) => { fx(g, 262, y, `${v}°C`, "ge-p s-ink", "end"); fx(g, 880, z, `${v}°C`, "ge-p s-ink"); });
       fleche(g, 500, 376, 544, 343, "ink", 7); fleche(g, 520, 398, 563, 364, "ink", 7); repere(g, 290, 500, 498, 380, "H₂O");
       repere(g, 250, 120, 318, 164, "fosse", "ge-p s-ink"); repere(g, 600, 62, 557, 108, "volcans", "ge-p s-ink"); repere(g, 800, 108, 700, 172, "croûte continentale", "ge-p s-ink"); fx(g, 740, 330, "manteau", "ge-p s-ink", "middle");
-      repere(g, 830, 442, 590, 336, "zone de fusion partielle", "ge-p s-ink"); repere(g, 830, 520, 664, 552, "croûte océanique", "ge-p s-ink"); repere(g, 840, 690, 676, 640, "lithosphère océanique", "ge-p s-ink");
+      repere(g, 830, 442, 590, 336, "zone de fusion partielle", "ge-p s-ink"); repere(g, 830, 520, 664, 552, "croûte océanique", "ge-p s-ink"); repere(g, 840, 690, 612, 606, "lithosphère océanique", "ge-p s-ink");
       return () => {};
     },
   };

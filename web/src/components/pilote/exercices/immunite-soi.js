@@ -15,7 +15,7 @@ const X = {
   dose: "le rejet jugé sur la ressemblance", op: "le rejet attribué à l’opération ou à l’animal", manque: "ce qui manque au greffon pris pour la cause", support: "le support et le peptide confondus", cache: "un microbe entré cru invisible",
   sys: "ABO, CMH et anticorps confondus", agac: "marqueur et anticorps échangés", vise: "le marqueur du receveur visé au lieu de celui du donneur", frat: "la même famille crue identique", compte: "cases mal comptées", dom: "un allèle du CMH cru dominant",
   germe: "pas de microbe, donc pas de réaction", cause: "cause et signe mal associés", place: "les cellules oubliées dans l’inflammation", ordre: "étape de la phagocytose mal placée", spe: "la première défense crue spécifique", comp: "le complément pris pour un anticorps", lu: "valeurs lues sans comparer", expl: "expliquer au lieu de déduire", temoin: "témoin mal choisi", sens: "les deux lots échangés",
-  hs: "une idée sans rapport avec la question", goutte: "goutte mal lue", pop: "une personne confondue avec la population",
+  hs: "une idée sans rapport avec la question", greffon: "la cellule d’un autre crue du soi", saine: "une cellule saine crue modifiée", goutte: "goutte mal lue", pop: "une personne confondue avec la population",
 };
 /** Un QCM : [texte, juste ?, explication, erreur], mélangé. */
 const qcm = (h, q, L, indice) => ({ type: "qcm", q, ...(indice ? { indice } : {}), options: h.melange(L.map(([t, ok, fb, erreur]) => (ok ? { t, ok: true, ...(fb ? { fb } : {}) } : { t, fb, erreur }))) });
@@ -76,11 +76,11 @@ const CELL = [
   { n: "un globule rouge mûr, en bonne santé", c: ["Du soi", "Ses molécules viennent toutes des gènes du corps, même sans CMH de classe I."], p: "" },
 ];
 const ex2 = {
-  id: "soi-membrane", titre: "Lire la membrane d’une cellule", niveau: 1, capacites: cap("1.2"), erreurs: [X.support, X.cache, X.sys, X.hs],
+  id: "soi-membrane", titre: "Lire la membrane d’une cellule", niveau: 1, capacites: cap("1.2"), erreurs: [X.support, X.cache, X.greffon, X.saine, X.sys, X.hs],
   gen(h) {
     const k = h.int(0, 4), K = CELL[k], bon = K.c[0];
     const fb = (t) => (t === "Du soi" ? (k === 1 ? "Le virus fait fabriquer ses protéines. La cellule en montre des morceaux." : k === 2 ? "Elle vient du corps, mais elle montre des peptides anormaux." : "Elle vient d’un autre individu : son CMH n’est pas celui du receveur.") : t === "Du soi modifié" ? (k === 0 || k === 4 ? "Aucun peptide étranger ici : la cellule est en bonne santé." : "Ici, c’est le CMH lui-même qui diffère, pas seulement le peptide.") : k === 4 ? "Ses molécules viennent des gènes de ce corps. Rien n’est étranger ici." : "Son CMH vient bien des gènes de ce corps. Il n’est pas étranger.");
-    const err = (t) => (t !== "Du soi" ? X.support : k === 1 ? X.cache : k === 2 ? X.support : X.hs);
+    const err = (t) => (t === "Du soi" ? (k === 1 ? X.cache : k === 2 ? X.support : X.greffon) : t === "Du soi modifié" && (k === 0 || k === 4) ? X.saine : X.support);
     const Q2 = k === 3 ? qcm(h, "Quelle molécule de cette cellule le corps du receveur lit-il ?", [
       ["Son CMH", 1, "Oui : c’est un marqueur majeur, et il diffère presque toujours entre deux inconnus."],
       ["Son ADN", 0, "L’ADN reste dans le noyau. Le corps lit la surface.", X.hs],

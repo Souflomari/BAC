@@ -105,7 +105,7 @@ export const IMMUNITE_AIDES: CatalogueLecon = {
         "document mal lu": "inattention",
         "un effet mesuré pris pour une guérison": "ima.freine-guerit",
         "une idée sans rapport avec la question": "aucune",
-        "la cible du VIH mal identifiée": "ima.cible-vih",
+        "la cible des LTc mal identifiée": "aucune",
       },
     },
     "aid-courbe": {
@@ -119,6 +119,7 @@ export const IMMUNITE_AIDES: CatalogueLecon = {
     "aid-choix": {
       capacites: ["svt-svt 5.4.1", "svt-svt 5.4.2"], niveau: 2, optionsQcm: 3,
       erreurs: {
+        "un vaccin cru utile sans lymphocytes": "aucune",
         "vaccin et sérum échangés": "ima.vaccin-serum",
         "les anticorps reçus crus durer": "ima.passive",
         "une idée sans rapport avec la question": "aucune",

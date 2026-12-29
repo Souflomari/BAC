@@ -88,6 +88,7 @@ export const IMMUNITE_REPONSE: CatalogueLecon = {
     "rep-lyse": {
       capacites: ["svt-svt 5.2.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
+        "un seul virus cru capable de faire agir des LTc": "aucune",
         "résultat mal lu": "inattention",
         "une comparaison qui prouve autre chose": "imr.comparaison",
         "le CMH ou le peptide oublié": "imr.cmh-oublie",
@@ -109,7 +110,6 @@ export const IMMUNITE_REPONSE: CatalogueLecon = {
       capacites: ["svt-svt 5.2.4", "svt-svt 5.2.5"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "les LB crus suffisants": "imr.lb-seuls",
-        "résultat mal lu": "inattention",
         "une comparaison qui prouve autre chose": "imr.comparaison",
         "deux choses changées dans une comparaison": "imr.comparaison",
         "LB et LT échangés": "imr.lb-lt",

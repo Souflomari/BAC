@@ -104,7 +104,7 @@ export function scenesCoupe(ctx, O) {
     caucase(g) {
       const D = ["−95 à −75 Ma", "−75 à −65 Ma", "−13 à −6 Ma"], T = ["Un océan sépare deux blocs", "Le bloc de gauche touche les volcans", "Une seule masse, une chaîne"], Y = [58, -26, -100], H = [118, 318, 516], N = ["subduction", "blocage, puis collision", "suture, déformations"];
       fx(g, 30, 96, "Sud-Arménien", "ge-p s-ink"); fx(g, 312, 96, "océan", "ge-p s-ink", "middle"); fx(g, 590, 96, "Eurasiatique", "ge-p s-ink", "end");
-      const on = D.map((d, i) => { const gg = E("g", { transform: `translate(0 ${Y[i]})` }, g); sujet(gg, `caucase${i + 1}`); fx(g, 610, H[i] + 28, d, "ge-ti s-ink"); bloc(g, 610, H[i] + 82, T[i], 22, "ge-p s-ink", "start"); const t = fx(g, 610, H[i] + 158, N[i], "ge-n s-a"); return { t, c: E("rect", { x: 8, y: H[i] - 10, width: 984, height: 190, rx: 12, class: "nofill k-ink", "stroke-width": 5 }, g) }; });
+      const on = D.map((d, i) => { const gg = E("g", { transform: `translate(0 ${Y[i]})` }, g); sujet(gg, `caucase${i + 1}`); fx(g, 610, H[i] + 28, d, "ge-ti s-ink"); bloc(g, 610, H[i] + 82, T[i], 22, "ge-p s-ink", "start"); const t = fx(g, 610, H[i] + 158, N[i], "ge-n s-a"); return { t, c: E("rect", { x: 8, y: H[i] - 10, width: 984, height: 199, rx: 12, class: "nofill k-ink", "stroke-width": 5 }, g) }; });
       return (p) => on.forEach((q, i) => { show(q.t, clamp(p.n - i, 0, 1)); show(q.c, Math.round(p.n) === i ? 1 : 0); });
     },
     /* 2023, rattrapage : la coupe des Alpes */

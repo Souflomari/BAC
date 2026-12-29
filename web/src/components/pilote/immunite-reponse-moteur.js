@@ -339,7 +339,7 @@ function pariForme() { const r = ctx.rep("avance-pari"); return r == null ? "" :
 const mots = {
   anticorps: { t: "anticorps", d: "Une protéine libre, dans le sang et la lymphe. Elle se fixe à une molécule précise. On dit aussi immunoglobuline." },
   antigene: { t: "antigène", d: "Une molécule que des lymphocytes reconnaissent comme étrangère, et qui déclenche une réponse. Sur une bactérie, il y en a plusieurs." },
-  macrophage: { t: "macrophage", d: "Une grande cellule qui avale et digère les microbes. Elle en montre des morceaux sur son CMH de classe II." },
+  macrophage: { t: "macrophage", d: "Une grande cellule qui avale et digère les microbes, puis en montre des morceaux à sa surface." },
   lymphocyte: { t: "lymphocyte", d: "Une petite cellule de défense, dans le sang, la lymphe et les ganglions. Il y a deux familles, B et T." },
   lb: { t: "lymphocyte B, LB", d: "Il porte des anticorps sur sa membrane : ce sont ses récepteurs. Il peut fixer un antigène libre." },
   plasmocyte: { t: "plasmocyte", d: "Un lymphocyte B qui s’est transformé. Il est plus gros, et il sécrète des anticorps, d’un seul type." },

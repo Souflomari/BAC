@@ -73,6 +73,7 @@ export const GEOLOGIE_CHAINES: CatalogueLecon = {
     "nappe-carte": {
       capacites: ["svt-svt 6.2.2", "svt-pc 4.2.2", "svt-svt 6.2.3", "svt-pc 4.2.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
+        "la distance parcourue par la nappe mal lue": "inattention",
         "klippe et fenêtre échangées": "geo.klippe-fenetre",
         "le paquet du dessus mal repéré": "geo.paquet-du-dessus",
         "un contact du vieux sur le jeune pris pour un dépôt": "geo.contact-pris-pour-depot",

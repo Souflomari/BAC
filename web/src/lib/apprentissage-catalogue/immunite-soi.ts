@@ -73,6 +73,8 @@ export const IMMUNITE_SOI: CatalogueLecon = {
     "soi-membrane": {
       capacites: ["svt-svt 5.1.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
+        "une cellule saine crue modifiée": "aucune",
+        "la cellule d’un autre crue du soi": "aucune",
         "une idée sans rapport avec la question": "aucune",
         "le support et le peptide confondus": "ims.support-peptide",
         "ABO, CMH et anticorps confondus": "ims.abo-cmh",

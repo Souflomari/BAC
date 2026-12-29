@@ -12,7 +12,7 @@ import { NB, fr, lyse, anticorpsFaits } from "../immunite-reponse-outils.js";
 const C = { ink: "var(--color-text-primary)", a: "var(--color-signal)", dim: "var(--color-text-tertiary)", bg: "var(--color-surface-base)", cell: "var(--color-surface-raised)", line: "var(--color-border-soft)" };
 const cap = (...n) => n.map((k) => `svt-svt 5.${k}`);
 const X = {
-  uni: "un anticorps ou un lymphocyte cru bon pour tout", lu: "résultat mal lu", moule: "l’antigène cru fabriquer la bonne cellule", ordre: "phases dans le désordre", thy: "rôle du thymus et de la moelle échangé", lblt: "LB et LT échangés",
+  uni: "un anticorps ou un lymphocyte cru bon pour tout", seul: "un seul virus cru capable de faire agir des LTc", lu: "résultat mal lu", moule: "l’antigène cru fabriquer la bonne cellule", ordre: "phases dans le désordre", thy: "rôle du thymus et de la moelle échangé", lblt: "LB et LT échangés",
   acd: "l’anticorps cru capable de détruire seul", acin: "l’anticorps cru capable d’entrer dans une cellule", mono: "le CMH ou le peptide oublié", deux: "deux choses changées dans une comparaison", lt4: "LT4 et LTc confondus", seulb: "les LB crus suffisants",
   cont: "le message pris pour un contact", ag: "l’antigène oublié", rep: "le résultat répété à la place d’une cause", inv: "conclusion inverse", oubli: "la mémoire oubliée", mem: "la mémoire attribuée aux anticorps", vite: "plus rapide et plus fort confondus", hs: "une idée sans rapport avec la question", autre: "une comparaison qui prouve autre chose", mit: "la mitose crue changer les gènes",
 };
@@ -139,11 +139,11 @@ const ex3 = {
 
 /* =============================== 4 : un tableau de lyse =============================== */
 const ex4 = {
-  id: "rep-lyse", titre: "Prévoir une lyse", niveau: 2, capacites: cap("2.3"), erreurs: [X.mono, X.uni, X.autre, X.lu, X.hs],
+  id: "rep-lyse", titre: "Prévoir une lyse", niveau: 2, capacites: cap("2.3"), erreurs: [X.mono, X.uni, X.seul, X.autre, X.lu, X.hs],
   gen(h) {
     const [p, q] = h.pick([["X", "Y"], ["V", "W"], ["J", "K"]]), s = h.pick([p, q]), a = s === p ? q : p, cas = h.int(0, 2), oui = (b) => (b ? "oui" : "non");
     const cel = h.melange([["saine", null], [`infectée par ${p}`, p], [`infectée par ${q}`, q]]), li = (v) => cel.findIndex((x) => x[1] === v) + 1, paire = (x, y) => `Les lignes ${Math.min(li(x), li(y))} et ${Math.max(li(x), li(y))}`, CAS = [
-      { q: `On prend les LTc d’une autre souris, infectée par ${a}. Ils rencontrent une cellule infectée par ${a}, de la même souche. Que devient-elle ?`, r: lyse(a, a), O: [["Détruite : ces LTc visent ce virus", 1, `Oui : même virus, et même CMH.`], [`Intacte : seul ${s} fait agir des LTc`, 0, `Chaque souris a des LTc contre le virus qu’elle a rencontré. Ici, c’est ${a}.`, X.uni], ["Détruite : tout LTc tue une cellule infectée", 0, `Le verdict est juste, pas la raison. Dans le tableau, la cellule infectée par ${a} est restée intacte.`, X.uni]] },
+      { q: `On prend les LTc d’une autre souris, infectée par ${a}. Ils rencontrent une cellule infectée par ${a}, de la même souche. Que devient-elle ?`, r: lyse(a, a), O: [["Détruite : ces LTc visent ce virus", 1, `Oui : même virus, et même CMH.`], [`Intacte : seul ${s} fait agir des LTc`, 0, `Chaque souris a des LTc contre le virus qu’elle a rencontré. Ici, c’est ${a}.`, X.seul], ["Détruite : tout LTc tue une cellule infectée", 0, `Le verdict est juste, pas la raison. Dans le tableau, la cellule infectée par ${a} est restée intacte.`, X.uni]] },
       { q: `On remplace la cellule infectée par ${s} par une cellule d’une autre souche, infectée par ${s} aussi. En quelques heures, que devient-elle ?`, r: lyse(s, s, false), O: [["Intacte : son CMH n’est pas le bon", 1, "Oui : un LTc lit le peptide et le CMH ensemble."], ["Détruite : elle montre le bon peptide", 0, "Le peptide y est, mais sur un autre CMH. Le LTc ne le lit pas.", X.mono], ["Intacte : ce virus n’entre pas chez elle", 0, "L’énoncé dit qu’elle est infectée. Cherche ce qui change dans ce qu’elle montre.", X.lu]] },
       { q: `Une autre souris a rencontré ${p} et ${q}. On met ses LT avec une cellule infectée par ${a}, de même souche. Que devient-elle ?`, r: true, O: [[`Détruite : certains de ses LTc visent ${a}`, 1, "Oui : cette souris a deux groupes de LTc, un par virus."], [`Détruite : chacun de ses LTc vise ${p} et ${q}`, 0, "Le verdict est juste, pas la raison. Un LTc n’a qu’un type de récepteur.", X.uni], [`Intacte : ses LTc hésitent entre ${p} et ${q}`, 0, "Chaque LTc a sa cible. Ceux qui visent l’autre virus ne gênent pas.", X.hs]] },
     ], K = CAS[cas];
@@ -200,7 +200,7 @@ const ex5 = {
 /* =============================== 6 : des lots de souris =============================== */
 const NOMSL = { b: "LB", t: "LT", bt: "LB + LT", r: "rien" };
 const ex6 = {
-  id: "rep-lots", titre: "Choisir ses lots", niveau: 3, capacites: cap("2.4", "2.5"), erreurs: [X.seulb, X.lblt, X.autre, X.cont, X.deux, X.ag, X.lu],
+  id: "rep-lots", titre: "Choisir ses lots", niveau: 3, capacites: cap("2.4", "2.5"), erreurs: [X.seulb, X.lblt, X.autre, X.cont, X.deux, X.ag],
   gen(h) {
     const ag = h.pick(["une toxine", "des globules rouges de mouton", "une protéine étrangère"]), ordre = h.melange(["b", "t", "bt"]), i = ordre.indexOf("bt") + 1, ib = ordre.indexOf("b") + 1, it = ordre.indexOf("t") + 1, sorte = h.int(0, 1);
     const f = (k) => anticorpsFaits({ lb: k !== "t", lt: k !== "b", antigene: true });
@@ -212,7 +212,7 @@ const ex6 = {
         qcm(h, "Dans quels lots trouve-t-on beaucoup d’anticorps ?", [
           [`Le lot ${i} seul`, 1, "Oui : il a les LB et les LT."],
           [`Les lots ${Math.min(i, ib)} et ${Math.max(i, ib)}`, 0, `Le lot ${ib} a des LB, mais aucun LT pour les aider.`, X.seulb],
-          [`Les lots ${Math.min(i, it)} et ${Math.max(i, it)}`, 0, `Le lot ${it} n’a pas de LB : aucun plasmocyte ne s’y forme.`, X.lu]], "Qui devient plasmocyte ? Qui l’aide ?"),
+          [`Les lots ${Math.min(i, it)} et ${Math.max(i, it)}`, 0, `Le lot ${it} n’a pas de LB : aucun plasmocyte ne s’y forme.`, X.lblt]], "Qui devient plasmocyte ? Qui l’aide ?"),
         qcm(h, "On veut savoir si les LB peuvent se passer des LT. Quels lots faut-il comparer ?", [
           [`Les lots ${Math.min(i, ib)} et ${Math.max(i, ib)}`, 1, "Oui : les deux ont des LB. Seuls les LT changent."],
           [`Les lots ${Math.min(ib, it)} et ${Math.max(ib, it)}`, 0, "Deux choses changent : les LB et les LT.", X.deux],

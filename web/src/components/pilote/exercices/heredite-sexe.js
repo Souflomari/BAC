@@ -215,7 +215,7 @@ export const EXERCICES = [
         questions: [{ type: "qcm", q: "Quel croisement explique ces effectifs ?", options: h.melange(Object.keys(CAS).map((x) => (x === k ? opt(CAS[x].t, true) : opt(CAS[x].t, false, `Tu as choisi un croisement qui donne ${CAS[x].cl}. ${fait}`, `${C.dit} lu comme un autre rapport`)))) }],
         correction: [
           { t: C.p.length === 3 ? "Trois classes : aucun allèle n’est masqué, l’hybride a son propre phénotype." : `Deux classes : on divise le grand effectif par le petit, ${tri[0]} ÷ ${tri[1]} ≈ ${q}.` },
-          { t: `Le rapport est proche de ${C.dit} : ${C.t}.`, r: { dom: "Trois cases sur quatre portent l’allèle dominant.", codo: "Deux cases sur quatre sont hybrides.", letal: "Une case sur quatre ne naît pas : il en reste trois, dont deux hybrides.", pur: "Le parent pur donne un seul gamète, l’hybride en donne deux." }[k] },
+          { t: `Le rapport est proche de ${C.dit} : ${C.t}.`, r: { dom: "Trois cases sur quatre portent l’allèle dominant.", codo: "Deux cases sur quatre sont hybrides.", letal: "Une case sur quatre ne naît pas : il en reste trois, dont deux hybrides.", pur: "Le parent pur donne un seul gamète, l’hybride en donne deux. Avec une dominance, un hybride croisé avec un parent récessif donne aussi 1 pour 1." }[k] },
         ],
       };
     },

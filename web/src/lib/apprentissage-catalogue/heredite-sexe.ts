@@ -52,7 +52,7 @@ export const HEREDITE_SEXE: CatalogueLecon = {
     "bac-indep": { capacites: DEUX, juste: 0, options: [{ t: "Ils sont portés par deux chromos", e: "aucune" }, { t: "Les deux caractères n’ont aucun", e: "hs.independance-mal-justifiee" }, { t: "La F₁ montre deux phénotypes à p", e: "hs.independance-mal-justifiee" }] },
     "bac-2a": { capacites: DEUX, juste: 0, options: [{ t: "½ XJ A/ ; ½ Y A/", e: "aucune" }, { t: "½ XJ A/ ; ½ YJ A/", e: "hs.y-porte-allele" }, { t: "½ XJ Y ; ½ A//A", e: "hs.gamete-mal-forme" }] },
     "bac-2b": { capacites: DEUX, juste: 0, options: [{ t: "XJ Y ; A//a", e: "aucune" }, { t: "XN Y ; A//a", e: "hs.x-pere-fils" }, { t: "XN XJ ; A//a", e: "hs.male-deux-alleles" }] },
-    "bac2-lieu": { capacites: DEUX, juste: 0, options: [{ t: "Yeux : sur l’X ; corps : sur un", e: "aucune" }, { t: "Yeux : sur un autosome ; corps :", e: "inattention" }, { t: "Yeux et corps : tous les deux su", e: "hs.caractere-etendu" }] },
+    "bac2-lieu": { capacites: DEUX, juste: 0, options: [{ t: "Yeux : sur l’X ; corps : sur un", e: "aucune" }, { t: "Yeux : sur un autosome ; corps :", e: "inattention" }, { t: "Yeux et corps : chacun sur un au", e: "hs.caractere-etendu" }] },
     "bac2-gametes": { capacites: DEUX, juste: 0, options: [{ t: "Quatre types, à parts égales", e: "aucune" }, { t: "Deux types, à parts égales", e: "hs.genes-lies-supposes" }, { t: "Quatre types, à parts inégales", e: "hs.genes-lies-supposes" }] },
     "bac2-fin": { capacites: DEUX, juste: 1, options: [{ t: "Aucune", e: "hs.recessif-x-males" }, { t: "1/8", e: "aucune" }, { t: "1/4", e: "hs.mauvais-total" }] },
     q1: { capacites: UN, juste: 0, options: [{ t: "XD Y", e: "aucune" }, { t: "D//d", e: "hs.deux-phenotypes-hybride" }, { t: "XD Yd", e: "hs.y-porte-allele" }] },

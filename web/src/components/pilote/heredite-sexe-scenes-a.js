@@ -121,8 +121,8 @@ export function scenesA(ctx, O) {
       const R = this.R; clear(R); this.cells = []; this.bil = [];
       if (!G) return;
       const nc = G.cols.length, nr = G.rows.length, large = G.rows.some((r) => r.t.length > 9);
-      const ix = large ? 250 : 210, iy = 236, iw = 960 - ix, ih = nr > 2 ? 372 : nr === 2 ? 320 : 170, cw = iw / nc, rh = ih / nr;
-      fx(R, ix + iw / 2, 150, G.sexes === false ? "gamètes du taureau ♂" : "gamètes du mâle ♂", "t-lab s-dim", "middle", 29);
+      const ix = large ? 250 : 210, iy = 248, iw = 960 - ix, ih = nr > 2 ? 360 : nr === 2 ? 308 : 160, cw = iw / nc, rh = ih / nr;
+      fx(R, ix + iw / 2, 164, G.sexes === false ? "gamètes du taureau ♂" : "gamètes du mâle ♂", "t-lab s-dim", "middle", 29);
       fx(R, ix - 16, iy - 14, G.sexes === false ? "vache ♀" : "femelle ♀", "t-lab s-dim", "end", 29);
       G.cols.forEach((c, i) => fx(R, ix + cw * (i + 0.5), iy - 16, `${c.pl} ${c.t}`, "t-lab2 s-ink", "middle", 36));
       G.rows.forEach((r, i) => fx(R, ix - 16, iy + rh * (i + 0.5) + 12, `${r.pl} ${r.t}`, "t-lab2 s-ink", "end", large ? 33 : 36));

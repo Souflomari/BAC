@@ -279,7 +279,7 @@ const STEPS = [
   pari: { label: "Réponds", apres: { html: cite(["Pour le caractère \"couleur des yeux\" : la génération F’₁ est hétérogène et le croisement réciproque donne une génération uniforme → le gène responsable est porté par le chromosome sexuel X", "Pour le caractère \"couleur du corps\" : la génération F’₁ est homogène, de même pour la génération issue du croisement réciproque → le gène responsable est porté par un autosome."], "2 × 0,25 pt") }, ...VF([
     ["Yeux : sur l’X ; corps : sur un autosome", true, "Oui : la couleur des yeux change avec le croisement et le sexe, celle du corps ne change pas."],
     ["Yeux : sur un autosome ; corps : sur l’X", false, "Tu as échangé les deux caractères. Le corps est gris dans les deux croisements.", "Quel caractère sépare les mâles des femelles ?"],
-    ["Yeux et corps : tous les deux sur l’X", false, "Tu as étendu à un caractère le résultat de l’autre. Le corps ne change ni avec le sexe ni avec le croisement.", "La couleur du corps dépend-elle du sexe ?"]]) } },
+    ["Yeux et corps : chacun sur un autosome", false, "Tu as étendu aux yeux le résultat du corps. Les yeux changent avec le sexe et avec le croisement.", "La couleur des yeux est-elle la même chez les mâles et les femelles de la F’₁ ?"]]) } },
 { cle: "bac2-gametes", beat: 6, scene: "bac", tag: TAG24, set: { ex: 2, z: -1 }, sujet: "les gamètes de la femelle hybride",
   text: [H("Question 4 (1 pt). La femelle est X^{R} X^{r} ; N//n : yeux rouges, ailes normales."), { t: "Quels types de gamètes donne-t-elle ?", fort: true }],
   pari: { label: "Réponds", apres: { html: `${copie([`<b>♀</b> : ${GRI.sma.rows.map((g) => `${g.pl} ${g.t}`).join(" ; ")}`, `<b>♂</b> : ${GRI.sma.cols.map((g) => `${g.pl} ${g.t}`).join(" ; ")}`])}${H("Le corrigé met la barre devant l’allèle : X^{R} /N. C’est le même gamète.")} Génotypes 0,25, gamètes 0,25.` }, ...VF([
@@ -290,7 +290,7 @@ const STEPS = [
   text: [H("Sur ta feuille, remplis l’échiquier avec le mâle X^{r} Y ; n//n."), { t: "Quelle part de la descendance est une femelle [r ; n] ?", fort: true }],
   pari: { label: "Réponds", fixe: true, reveal: [{ p: { fill: 8 }, d: 2600 }, { p: { cls: "F[r ; n]" }, d: 300 }], apres: { html: `${cite(["¼ [ R; N]; ¼ [R; n]; ¼ [ r ; N]; ¼ [r ; n]"], "échiquier 0,25 pt, proportions 0,25 pt")}` }, ...VF([
     ["Aucune", false, H("Tu as cru le caractère récessif de l’X réservé aux mâles. Le père donne X^{r} à ses filles, la mère peut le donner aussi."), "Quel X le père donne-t-il à ses filles ?"],
-    [part(CR.sma[7].p), true, "Oui : ¼ × ½. Une case sur huit."],
+    [part(CR.sma.find((c) => c.sexe === "F" && c.phe === "[r ; n]").p), true, "Oui : ¼ × ½. Une case sur huit."],
     ["1/4", false, "Tu as compté mâles et femelles ensemble. [r ; n] fait bien ¼ de la descendance, dont la moitié sont des femelles.", "Parmi les individus [r ; n], combien de cases sont des femelles ?"]]) } },
 { cle: "bac-redige", beat: 6, scene: "bac", tag: TAGP24, set: { ex: 3, z: -1 }, sujet: "déterminer et justifier un mode de transmission",
   text: ["Deux croisements de drosophiles : la couleur du corps, et des ailes avec ou sans nervures transversales.",
