@@ -1,7 +1,7 @@
 # L'ouverture du site : la séance, pas à pas
 
-> **Proposition**, écrite le 25 décembre pour une ouverture le 30. Le 29, le propriétaire a décalé l'ouverture : **pas de date
-> pour l'instant**. C'est lui qui la fixera ; il décide et valide chaque geste en direct.
+> **Proposition**, écrite le 25 décembre pour une ouverture le 30. Le 29, le propriétaire l'a décalée à la
+> **mi-janvier** (jour proposé, à confirmer par lui : le vendredi 15). Il décide et valide chaque geste en direct.
 > Rien ici ne se fait sans lui.
 
 ## Ce qui a été constaté le 25 décembre
